@@ -91,6 +91,15 @@ Models are named arrays of parts. Each part has name, at (center), size (full di
 
 A look has id, name, description, accent, sky, air, sun direction, lightColor, ambient, mist, wet, weather (rain or pollen), steps (cel shading), type (book for softer shapes), variants (base id → alternate model) and materials. A material is a #rrggbb string or an object with color, rough, metal, glow and pattern (0 plain, 1 stone, 2 worn metal, 3 water, 4 grain). The lab previews up to four simultaneous looks. Color edits are local to the chosen look. Shared part transforms affect all looks referencing that geometry. Use undo or read back a saved recipe from the same project. Geometry steps are 0.001 metres and rotations are in degrees. Save the chosen JSON and rebuild from it. When a scene exists, you can also export the selected game HTML directly from review. That export still needs offline verification. GLB retains named mesh parts, colors, roughness, metal, emissive factors and sockets. Shader noise, weather and game logic stay in the web runtime.
 
+## Performance · character animation and sound
+
+Use the PlayX 0.6+ CLI for this optional path. A standalone Skill installation does not include the Studio compiler. Detect the checkout or installed CLI before using it. Preserve the ordinary Canvas route without those tools. Never silently install services or transmit recordings.
+
+1. Identify the signal the player needs. Map the input, visible consequence, timing and mute-safe visual feedback. Preserve a person's art and voice choices. For user-owned bone JSON select a short clip. For a new character author original joint transforms and flat polygons. A bare skeleton is a motion proof, not finished art.
+2. For a new Canvas game run `playx starter media base.json`. Use the existing .playx.json for a Studio project. If local Leonxlnx Earshot is available, try `playx sound "a soft bubble pop" pop.wav 21`. Check the returned match and audition it. Otherwise use a supplied WAV or an original local effect. Never mistake sound design for speech or music.
+3. Run `playx bind base.json next.json pickup --rig hero.json --clip cheer --wav pop.wav --volume 40`. For Studio use supported action, success or miss events, then remix. For custom games use `playx perform next.json game.js playable.html` and the same key in the game. In draw, call `api.actor("pickup", elapsedSeconds, x, y, radius, false)`. In the actual transition call `api.sound("pickup")` once. Use the built-in cue helper for a transient overlay instead. Keep a fallback silhouette if actor returns false.
+4. Compare on/off in the same encounter. Check the hit frame, missed input, repeated triggers, no autoplay, low motion, mute and reset in an offline player. Return the source, project, asset credits and an immutable playable export. The main checkout includes studio/kite.json and examples/kite.js as format examples. Check studio/README.md for limits.
+
 ## Offline delivery
 
 Use the full repo's CLI on trusted builds. Keep the play plan outside the submitted files.

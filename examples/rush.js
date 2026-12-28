@@ -164,10 +164,10 @@ function createGame({
     if (result.peak > shift.limit) {
       fin = "jam";
       advice = recover(shift, decisions);
-      cue(200, 83, 320);
+      cue(200, 83, 320, "miss");
     } else if (turn === shift.flow.length) {
       fin = "win";
-      cue(453, 972, 220);
+      cue(453, 972, 220, "success");
       best[chapter] = Math.min(best[chapter] ?? Infinity, result.wait);
     }
   }

@@ -178,7 +178,7 @@ function createGame({
       }
       reset();
       state = "ride";
-      cue(280, 720);
+      cue(280, 720, 80, "action", runner + 78, floor - 145 - lift());
       return;
     }
 
@@ -189,7 +189,7 @@ function createGame({
     if (low) {
       if (t - jump >= 0.81) {
         duck = t;
-        cue(310, 112);
+        cue(310, 112, 80, "action", runner + 78, floor - 145 - lift());
       }
       return;
     }
@@ -197,11 +197,11 @@ function createGame({
       jump = t;
       duck = -5;
       flip = false;
-      cue(330, 730, 120);
+      cue(330, 730, 120, "action", runner + 78, floor - 145 - lift());
     } else if (t - jump > 0.18 && t - jump < 0.53 && !flip) {
       flip = true;
       flipAt = t;
-      cue(610, 1090);
+      cue(610, 1090, 80, "action", runner + 78, floor - 145 - lift());
     }
   }
   function nextAt(n) {
@@ -223,13 +223,13 @@ function createGame({
         score += 10 + streak * 2 + (flip && high ? 10 : 0);
         boost = 0.52;
         feedback = flip && high ? "FLIP +10" : "×" + streak + " NICE!";
-        cue(710, 980);
+        cue(710, 980, 80, "success", runner + 78, floor - 145 - lift());
       } else {
         streak = 0;
         hits--;
         flash = 0.55;
         feedback = high ? dual("JUMP!", "要跳！") : dual("DUCK!", "快蹲！");
-        cue(196, 60, 170);
+        cue(196, 60, 170, "miss", runner + 78, floor - 145 - lift());
       }
       checked++;
     }

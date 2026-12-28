@@ -18,7 +18,14 @@ export function stage(canvas, make, lookId, still = false, edition = {}) {
     el.addEventListener(key, handler);
     listeners.push(() => el.removeEventListener(key, handler));
   };
-  function cue(hz = 350, to = 150, ms = 80) {
+  let effect;
+  function cue(hz = 350, to = 150, ms = 80, event = "action", x, y) {
+    const item = edition.media?.[event];
+    if (active && item?.rig && !still) effect = { rig: item.rig, t: 0, x, y };
+    if (active && audio && item?.sound && !still) {
+      playEffect(audio, item.sound, item.volume);
+      return;
+    }
     if (!active || still || !audio) return;
     const osc = audio.createOscillator(),
       amp = audio.createGain(),
@@ -47,6 +54,25 @@ export function stage(canvas, make, lookId, still = false, edition = {}) {
     ctx,
     input,
     cue,
+    actor(event, seconds, x, y, radius, loop = true) {
+      const rig = edition.media?.[event]?.rig;
+      if (!rig) return false;
+      const t = Math.max(0, seconds);
+      drawEffect(
+        ctx,
+        rig,
+        motion ? 0 : loop ? t % rig.duration : t,
+        x,
+        y,
+        radius,
+      );
+      return true;
+    },
+    sound(event) {
+      const item = edition.media?.[event];
+      if (active && audio && item?.sound && !still)
+        playEffect(audio, item.sound, item.volume);
+    },
     motion,
     look: lookId,
     still,
@@ -122,6 +148,21 @@ export function stage(canvas, make, lookId, still = false, edition = {}) {
     ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
     ctx.clearRect(0, 0, w, h);
     game.draw();
+    if (effect) {
+      const { rig, t, x, y } = effect,
+        radius = Math.min(w, h) * 0.108;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, (rig.duration - t) * 10);
+      drawEffect(
+        ctx,
+        rig,
+        motion ? 0 : t,
+        x ?? w * 0.82,
+        y ?? h * 0.32,
+        radius,
+      );
+      ctx.restore();
+    }
     ctx.restore();
     if (live) {
       const state = game.status();
@@ -154,6 +195,8 @@ export function stage(canvas, make, lookId, still = false, edition = {}) {
     previous = t;
     if (running && active) {
       while (remaining >= 1 / 60) {
+        if (effect && (effect.t += 1 / 60) >= effect.rig.duration)
+          effect = null;
         game.tick?.(1 / 60);
         remaining -= 1 / 60;
       }
@@ -228,6 +271,7 @@ export function stage(canvas, make, lookId, still = false, edition = {}) {
     input.keys.add(e.code);
     if (e.code === "KeyR") {
       cancel();
+      effect = null;
       game.reset();
       draw();
     } else send("key", e.code);

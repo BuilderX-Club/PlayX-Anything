@@ -154,7 +154,12 @@ function createGame({
     hint = "";
     orders = next;
     served += k;
-    cue(feedback ? 240 + 100 * feedback : 120, feedback ? 760 : 90, 130);
+    cue(
+      feedback ? 240 + 100 * feedback : 120,
+      feedback ? 760 : 90,
+      130,
+      feedback ? "success" : "miss",
+    );
     if (!orders.some(Boolean)) state = "won";
     else if (served.length === limit) state = "lost";
   }

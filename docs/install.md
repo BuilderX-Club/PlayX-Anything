@@ -103,3 +103,5 @@ node cli.js check my-game.html
 ```
 
 The Skill installer installs the Skill only. The Studio interface is a separate offline file. [工作台操作说明、模板贡献和版本兼容](../studio/README.md)。
+
+[动作和音效配置 / Motion and sound](../studio/README.md#media) covers the bundled Rigby2D core, optional local Earshot installation and a complete offline example.

@@ -118,6 +118,7 @@ function select(next) {
         settings: { ...live().draft.settings, [key]: Number(control.value) },
       });
   }
+  selectMedia();
   sync();
   versions();
   preview();
@@ -197,7 +198,7 @@ $("file").onchange = async (e) => {
   e.target.value = "";
   if (!file) return;
   try {
-    if (file.size > 64000) throw Error("项目文件过大，限 64 KB");
+    if (file.size > 6000000) throw Error("项目文件过大，限 6 MB");
     const imported = api.validate(JSON.parse(await file.text()));
     id = imported.template;
     commit();
@@ -212,7 +213,7 @@ $("file").onchange = async (e) => {
 $("save").onclick = () => {
   download(
     id + ".playx.json",
-    JSON.stringify(live().draft, null, 2),
+    JSON.stringify(live().draft),
     "application/json",
   );
   info("项目文件可发给 Agent，也能用「打开项目」继续改。");
@@ -237,10 +238,210 @@ $("handoff").onclick = () => {
     "",
     "项目数据与创作备注（仅供本地使用）",
     "",
-    JSON.stringify(p, null, 2),
+    ...(p.media
+      ? [
+          "请同时读取配套 .playx.json，保留原有动作和音效。下方摘要省略媒体数据。",
+        ]
+      : []),
+    JSON.stringify({ ...p, media: undefined }, null, 2),
   ].join("\n");
   download(id + "-agent.md", task, "text/markdown");
-  info("任务单含创作备注。请自行检查后交给编程 Agent。");
+  info(
+    p.media
+      ? "请同时保存并交给 Agent 项目文件。任务单已省略媒体数据。"
+      : "任务单含创作备注。请自行检查后交给编程 Agent。",
+  );
 };
+const tools = mediaTools(loadRigby()),
+  events = ["action", "success", "miss"];
+const presets = Object.fromEntries(
+  ["wing", "pop"].map((k) => [
+    k,
+    tools.sound(Uint8Array.from(atob(kit[k]), (c) => c.charCodeAt(0))),
+  ]),
+);
+const motions = Object.fromEntries(
+  tools.clips(kit.rig).map((k) => [k, tools.bake(kit.rig, k)]),
+);
+let ctxAudio, playing, raf, localDoc;
+const current = () => live().draft.media?.[$("event").value] || {};
+function monitor(time = 0) {
+  const { rig, sound } = current(),
+    c = $("monitor").getContext("2d");
+  c.clearRect(0, 0, 260, 150);
+  c.fillStyle = "#2e4956";
+  for (let i = 10; i < 260; i += 20)
+    for (let j = 10; j < 150; j += 20) c.fillRect(i, j, 2, 2);
+  if (sound) {
+    const raw = atob(sound);
+    for (let i = 0; i < 130; i++) {
+      const index = 2 * Math.floor((i * raw.length) / 260);
+      const sample = raw.charCodeAt(index + 1);
+      const h =
+        Math.abs(sample > 127 ? sample - 256 : sample) * (rig ? 0.4 : 1.4) + 1;
+      c.fillStyle =
+        i < ((time * 44100) / raw.length) * 130 ? "#ff895f" : "#82dcc5";
+      c.fillRect(i * 2, (rig ? 127 : 75) - h / 2, 1.6, h);
+    }
+  }
+  if (rig) drawEffect(c, rig, time, 130, sound ? 61 : 75, sound ? 59 : 72);
+  if (!rig && !sound) {
+    c.fillStyle = "#b7c5cb";
+    c.font = "24px system-ui";
+    c.textAlign = "center";
+    c.fillText("原版反馈", 130, 84);
+  }
+}
+function selectMedia() {
+  localDoc = null;
+  $("event").replaceChildren();
+  api.get(id).events.forEach((label, i) => {
+    if (label) $("event").add(new Option(label, events[i]));
+  });
+  showMedia();
+}
+function showMedia() {
+  cancelAnimationFrame(raf);
+  playing?.stop();
+  playing = null;
+  const { rig, sound, volume } = current();
+  const clip = $("clip"),
+    audio = $("sound");
+  clip.replaceChildren(
+    new Option("无附加动作", ""),
+    new Option("机械风筝 · 展翼", "soar"),
+    new Option("机械风筝 · 翻转", "spin"),
+  );
+  if (localDoc)
+    tools
+      .clips(localDoc)
+      .forEach((name, i) =>
+        clip.add(new Option("导入 · " + name, "input" + i)),
+      );
+  if (rig) {
+    const match = Object.keys(motions).find(
+      (k) => JSON.stringify(motions[k]) === JSON.stringify(rig),
+    );
+    if (!match) clip.add(new Option("已绑定 · " + rig.clip, "saved"));
+    clip.value = match || "saved";
+  }
+  audio.replaceChildren(
+    new Option("原版音效", ""),
+    new Option("掠过 · Air", "wing"),
+    new Option("气泡 · Pop", "pop"),
+  );
+  if (sound) {
+    const match = Object.keys(presets).find((k) => presets[k] === sound);
+    if (!match) audio.add(new Option("已导入 WAV", "saved"));
+    audio.value = match || "saved";
+  }
+  $("volume").disabled = !sound;
+  $("volume").value = volume ?? 45;
+  $("gain").textContent = sound ? volume + "%" : "—";
+  $("clear").disabled = $("audition").disabled = !rig && !sound;
+  monitor();
+}
+function bindMedia(patch) {
+  const key = $("event").value,
+    media = { ...live().draft.media };
+  const entry = { ...media[key], ...patch };
+  if (entry.rig || entry.sound) media[key] = entry;
+  else delete media[key];
+  edit({ media: Object.keys(media).length ? media : undefined });
+  showMedia();
+  info(
+    "已绑定到「" +
+      $("event").selectedOptions[0].text +
+      "」。在游戏里触发，或点击预览。",
+  );
+}
+$("event").onchange = () => {
+  localDoc = null;
+  showMedia();
+};
+$("clear").onclick = () => {
+  bindMedia({ rig: undefined, sound: undefined });
+  info("已恢复该事件的原版反馈。");
+};
+$("clip").onchange = () => {
+  try {
+    const k = $("clip").value;
+    bindMedia({
+      rig: k.startsWith("input")
+        ? tools.bake(localDoc, tools.clips(localDoc)[Number(k.slice(5))])
+        : motions[k],
+    });
+  } catch (e) {
+    showMedia();
+    info(e.message);
+  }
+};
+$("sound").onchange = () =>
+  bindMedia({
+    sound: presets[$("sound").value],
+    volume: current().volume ?? 45,
+  });
+$("volume").oninput = () => {
+  $("gain").textContent = $("volume").value + "%";
+};
+$("volume").onchange = () => bindMedia({ volume: Number($("volume").value) });
+for (const [button, field] of [
+  ["importRig", "rigfile"],
+  ["importSound", "wavfile"],
+]) {
+  $(button).onclick = () => $(field).click();
+  $(field).onchange = async (e) => {
+    const file = e.target.files[0],
+      target = live().draft,
+      key = $("event").value;
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const isRig = field === "rigfile";
+      if (file.size > (isRig ? 1000000 : 2400000)) throw Error("素材过大");
+      const bytes = await file.arrayBuffer();
+      if (target !== live().draft || key !== $("event").value)
+        throw Error("事件已切换，请重新选择");
+      if (isRig) {
+        const doc = JSON.parse(new TextDecoder().decode(bytes));
+        const rig = tools.bake(doc);
+        localDoc = doc;
+        bindMedia({ rig });
+        info("已导入骨骼动作。仅显示矢量部件或骨架，不加载外部贴图。");
+      } else
+        bindMedia({
+          sound: tools.sound(new Uint8Array(bytes)),
+          volume: current().volume ?? 45,
+        });
+    } catch (e) {
+      info("未导入 · " + e.message);
+    }
+  };
+}
+$("audition").onclick = () => {
+  const { sound, volume, rig } = current();
+  cancelAnimationFrame(raf);
+  playing?.stop();
+  if (sound && volume)
+    try {
+      ctxAudio ??= new AudioContext();
+      ctxAudio.resume().catch(() => info("当前浏览器不支持试听"));
+      playing = playEffect(ctxAudio, sound, volume);
+    } catch {
+      info("当前浏览器不支持试听");
+    }
+  const start = performance.now(),
+    duration = Math.max(
+      rig?.duration || 0,
+      sound ? atob(sound).length / 44100 : 0,
+    );
+  const step = (now) => {
+    const t = Math.max(0, (now - start) / 1000);
+    monitor(matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : t);
+    if (t < duration) raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+};
+
 select(catalog[0].id);
 $("storage").textContent = "草稿只保存在本机。保存项目可带走当前版本。";

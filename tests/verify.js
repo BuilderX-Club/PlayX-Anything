@@ -1,3 +1,4 @@
+import { author } from "../studio/author.js";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import fs from "node:fs";
@@ -18,7 +19,25 @@ const save = (name, file) => {
   return p;
 };
 try {
+  const empty = save("empty.json", '{"format":"playx/media/1","media":{}}');
+  const [launch, score, kite] = ["launch.json", "score.json", "kite.html"].map(
+    (name) => path.join(dir, name),
+  );
+  author("bind", [
+    empty,
+    launch,
+    "action",
+    "--rig",
+    "studio/kite.json",
+    "--clip",
+    "soar",
+    "--wav",
+    "studio/wing.wav",
+  ]);
+  author("bind", [launch, score, "success", "--wav", "studio/pop.wav"]);
+  author("perform", [score, "examples/kite.js", kite]);
   for (const [file, scenario] of [
+    [kite, "kite"],
     ["out/cable.html", "cable"],
     ["out/grind.html", "grind"],
     ["out/diner.html", "diner"],

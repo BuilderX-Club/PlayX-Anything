@@ -8,7 +8,7 @@
 
 [Apache-2.0](LICENSE) · [Game rights and third-party notices](NOTICE.md)
 
-A game creation Skill by the BuilderX community
+An AI-native game creation platform by the BuilderX community
 
 **Turn a joke, a moment or a project into a game you can play.**
 
@@ -54,6 +54,8 @@ Deliver across Chongqing. Release early to compensate for swing, then land on a 
 [![Local PlayX Studio editor](docs/images/studio.png)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)
 
 Save the draft as editable JSON, hand your instructions to your coding agent, or export a standalone game without private notes. This first local editor supports three parameterized games. It has a Chinese interface and no embedded model or account requirement. Use the Skill for new mechanics.
+
+**Motion and sound.** Select a game event, try the mechanical kite and a whoosh, then play the same action in the game. Import Rigby2D bone animation and local WAV effects or let an agent synthesize effects via Earshot. The exported player works offline. [Create your own animated actor](studio/README.md#media) · [Playable example source](examples/kite.js)
 
 [Project format and templates](studio/README.md) · [Studio contribution queue](ROADMAP.md#studio)
 

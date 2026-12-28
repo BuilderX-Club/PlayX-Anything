@@ -1,6 +1,6 @@
 {
   "name": "playx-anything",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "bin": {
@@ -33,7 +33,7 @@
   "engines": {
     "node": ">=22"
   },
-  "description": "Co-design games from ideas and projects with your coding agent.",
+  "description": "AI-native game production with a local Studio, agent Skill and offline build tools.",
   "repository": "github:BuilderX-Club/PlayX-Anything",
   "files": [
     "cli.js",
@@ -46,6 +46,8 @@
     "LICENSE",
     "NOTICE",
     "studio",
+    "examples/kite.js",
+    "examples/kite-offline.json",
     "examples/grind.js",
     "examples/diner.js",
     "examples/rush.js"

@@ -20,6 +20,94 @@ export function workspace(catalog) {
       brief: "",
     };
   }
+  function validateMedia(input, custom = false) {
+    const output = {};
+    const check = (value) => {
+      if (!value) throw Error("动作或音效数据无效");
+    };
+    const numbers = (a, n) =>
+      Array.isArray(a) &&
+      a.length === n &&
+      a.every((x) => Number.isFinite(x) && Math.abs(x) <= 100000);
+    check(input && typeof input === "object" && !Array.isArray(input));
+    for (const [event, item] of Object.entries(input)) {
+      check(
+        (custom
+          ? /^[a-z][a-z0-9_-]{0,39}$/.test(event) &&
+            !Object.hasOwn(Object.prototype, event)
+          : ["action", "success", "miss"].includes(event)) && item,
+      );
+      const { sound, volume, rig } = item,
+        entry = {};
+      if (sound !== undefined) {
+        check(
+          typeof sound === "string" &&
+            sound.length > 0 &&
+            sound.length <= 235200 &&
+            /^[a-zA-Z0-9+/]+={0,2}$/.test(sound),
+        );
+        const pcm = atob(sound);
+        check(
+          pcm.length % 2 === 0 &&
+            btoa(pcm) === sound &&
+            Number.isInteger(volume) &&
+            volume >= 0 &&
+            volume <= 100,
+        );
+        Object.assign(entry, { sound, volume });
+      }
+      if (rig) {
+        const { clip, duration, radius, frames, parts } = rig;
+        check(
+          typeof clip === "string" &&
+            clip.length > 0 &&
+            clip.length <= 100 &&
+            Number.isFinite(duration) &&
+            duration > 0 &&
+            duration <= 4 &&
+            Number.isInteger(radius) &&
+            radius >= 1 &&
+            radius <= 100000,
+        );
+        check(
+          Array.isArray(frames) &&
+            frames.length === Math.ceil(duration * 30) + 1,
+        );
+        const count = frames[0]?.length;
+        check(
+          count >= 1 &&
+            count <= 64 &&
+            frames.every(
+              (row) =>
+                Array.isArray(row) &&
+                row.length === count &&
+                row.every((m) => numbers(m, 6)),
+            ),
+        );
+        check(Array.isArray(parts) && parts.length > 0 && parts.length <= 128);
+        for (const part of parts) {
+          check(Array.isArray(part) && part.length === 3);
+          const [i, color, xy] = part;
+          check(
+            Number.isInteger(i) &&
+              i >= 0 &&
+              i < count &&
+              typeof color === "string" &&
+              /^#[0-9a-f]{6}$/i.test(color) &&
+              xy?.length >= 6 &&
+              xy.length <= 128 &&
+              xy.length % 2 === 0 &&
+              numbers(xy, xy.length),
+          );
+        }
+        entry.rig = { clip, duration, radius, frames, parts };
+      }
+      check(entry.sound || entry.rig);
+      output[event] = entry;
+    }
+    check(JSON.stringify(output).length <= 1200000);
+    return output;
+  }
   function validate(raw) {
     if (raw?.format !== "playx/1")
       throw Error("需要 PlayX 项目文件 · Unsupported format");
@@ -49,15 +137,24 @@ export function workspace(catalog) {
     p.title = raw.title.trim();
     p.look = raw.look;
     p.brief = raw.brief;
+    if (raw.media !== undefined) {
+      p.media = validateMedia(raw.media);
+      for (const event of Object.keys(p.media))
+        if (!t.events[["action", "success", "miss"].indexOf(event)])
+          throw Error("当前模板没有这个事件");
+    }
     return p;
   }
   function render(raw, source) {
-    const { title, look, settings } = validate(raw);
+    const { title, look, settings, media } = validate(raw);
     const marker = "/*PLAYX_DRAFT_V1*/{}";
     if (source.split(marker).length !== 2) throw Error("Invalid template slot");
     return source.replace(marker, () =>
-      JSON.stringify({ title, look, settings }).replaceAll("<", "\\u003c"),
+      JSON.stringify({ title, look, settings, media }).replaceAll(
+        "<",
+        "\\u003c",
+      ),
     );
   }
-  return { create, validate, get, render };
+  return { create, validate, validateMedia, get, render };
 }

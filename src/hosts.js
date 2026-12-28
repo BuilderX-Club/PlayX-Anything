@@ -39,8 +39,11 @@ export const usage = `PlayX-Anything ${version} · Node 22+
   playx doctor [workspace] [--agent name | --all] [--require-browser]
   playx update|remove [workspace] [--agent name | --all] [--dry-run]
   playx studio <new-studio.html>
-  playx starter <grind|diner|rush> <new.playx.json>
+  playx starter <grind|diner|rush|media> <new.playx.json>
   playx remix <input.playx.json> <new-game.html>
+  playx sound "a short airy whoosh" <new.wav> [seed]
+  playx bind <input.playx.json> <new.playx.json> <event> [--rig rig.json --clip name] [--wav cue.wav --volume 45]
+  playx perform <input.playx.json> <authored.js> <new.html>
   playx demo <new-arcade.html>
   playx check <html|zip|directory>
   playx pack <input> <new-folder>

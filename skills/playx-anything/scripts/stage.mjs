@@ -19,6 +19,7 @@ export function canvasGame(
   )
     throw Error("Supply a local createGame(api) function with no HTML scripts");
   const extras = [
+    ...(studio ? ["performance.js"] : []),
     ...(/\bdirectionKit\s*\(/.test(code) ? ["direction.js"] : []),
     ...(/\binkStudio\s*\(/.test(code) ? ["print.js"] : []),
     ...(/\btoonStage\s*\(/.test(code) ? ["miniature.js", "toon.js"] : []),

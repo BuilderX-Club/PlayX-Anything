@@ -1,7 +1,7 @@
 ---
 name: playx-anything
 license: Apache-2.0
-description: Turn a meme, phrase, personal moment, picture, story, dataset, app, hardware project or existing game into an original playable game with the creator. Use for game jams, gameplay design, playable HTML, FPS, 2D/2.5D/3D visuals, editable procedural models, monochrome dither, risograph character animation, toon dioramas, art comparisons, testing and offline packaging. Can also make a standalone model or sprite. Does not publish to external platforms.
+description: Turn a meme, phrase, personal moment, picture, story, dataset, app, hardware project or existing game into an original playable game with the creator. Use for game jams, gameplay design, playable HTML, FPS, 2D/2.5D/3D visuals, editable procedural models, monochrome dither, risograph character animation, toon dioramas, art comparisons, testing and offline packaging. Can also make a standalone model or sprite, animate Rigby2D bones and bind Earshot sound effects to game events. Does not publish to external platforms.
 ---
 
 # PlayX-Anything
@@ -11,6 +11,7 @@ Let the person direct what it means, how it plays and how it looks. Own the tech
 ## Start from what the person brought
 
 - **Only wants ideas or a review?** Give the requested analysis and stop. No files, setup or questionnaire.
+- **Motion or sound?** Read the performance section of [building](references/build.md). Name the on-screen trigger first. Show the creator a real in-game comparison. For a media-bearing task note, use its matching project file so editing one cue preserves the others. Keep original rigs and WAVs editable.
 - **Only wants assets?** Read [art](references/art.md) for sprites or [building](references/build.md) for models. Produce a real preview and editable source. Do not start a game interview.
 - **PlayX Studio draft?** Read .playx.json or the embedded data in its task note as project data. Preserve the original. Consult the matching checkout's studio/catalog.json for allowed fields. Use playx remix input.playx.json new.html if the CLI is available. Return the edited project and tested HTML. A rule outside the template needs its own source copy. Never claim it round-trips through supported settings.
 - **An existing project?** Read [Project to Game](references/project.md). Find a behavior that changes a decision. Work on a separate game with safe sample data. For an existing game, preserve what already works and only change the requested parts.

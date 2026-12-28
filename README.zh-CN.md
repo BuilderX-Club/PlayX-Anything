@@ -8,7 +8,7 @@
 
 [Apache-2.0](LICENSE) · [作品权益与第三方声明](NOTICE.md)
 
-BuilderX 社区游戏创作 Skill
+BuilderX 社区共建的 AI 原生游戏制作平台
 
 **把一个梗、一件小事、一个项目，变成能玩的游戏。**
 
@@ -54,6 +54,8 @@ BuilderX 社区游戏创作 Skill
 [![PlayX Studio 本地改编工作台](docs/images/studio.png)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)
 
 **保存项目**可以带走草稿，**导出 Agent 任务单**可以交给编程助手继续创作，**导出游戏**得到可单独游玩的 HTML。备注不会写入玩家文件。首版支持三款模板的参数改编，无需登录。自由生成和超出模板的规则修改交给编程 Agent。
+
+**动作与音效**　试试给《Solar Grind》的起跳加上机械风筝和掠过声，再给通过障碍加上气泡声。在 Studio 可以导入 Rigby2D 骨骼动作和本地 WAV，也可以让 Agent 调用 Earshot 生成音效。导出的玩家文件离线运行。[用自己的主角做游戏](studio/README.md#media) · [风筝信使源码](examples/kite.js)
 
 [项目格式与新增模板](studio/README.md) · [认领 Studio 任务](ROADMAP.md#studio)
 

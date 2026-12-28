@@ -1,0 +1,29 @@
+{
+ "skeleton":{"fps":30},
+ "bones":[{"name":"hull"},{"name":"left","parent":"hull","x":-4,"length":49},{"name":"right","parent":"hull","x":4,"length":49},{"name":"tail","parent":"hull","y":-8,"length":26}],
+ "slots":[], "skins":[],
+ "animations":{
+  "soar":{"bones":{
+    "hull":{"translate":[{"y":-12},{"time":0.26,"y":12},{"time":0.6,"y":5}],"rotate":[{"value":-12},{"time":0.35,"value":8},{"time":0.6,"value":0}]},
+    "left":{"rotate":[{"value":-54},{"time":0.16,"value":24},{"time":0.34,"value":-36},{"time":0.49,"value":20},{"time":0.6,"value":-20}]},
+    "right":{"rotate":[{"value":54},{"time":0.16,"value":-24},{"time":0.34,"value":36},{"time":0.49,"value":-20},{"time":0.6,"value":20}]},
+    "tail":{"rotate":[{"value":34},{"time":0.27,"value":-18},{"time":0.6,"value":12}]}
+  }},
+  "spin":{"bones":{
+   "hull":{"rotate":[{"value":0},{"time":0.2,"value":-120},{"time":0.4,"value":-240},{"time":0.6,"value":-360}]},
+   "left":{"rotate":[{"value":-20},{"time":0.3,"value":-55},{"time":0.6,"value":-20}]},
+   "right":{"rotate":[{"value":20},{"time":0.3,"value":55},{"time":0.6,"value":20}]}
+  }}
+ },
+ "playxParts":[
+  ["tail","#ff7044",[-6,4,6,4,0,-25,-4,-16,-10,-20]],
+  ["left","#ffe645",[0,0,-46,20,-34,-3,-13,-11,2,-7]],
+  ["left","#ff743f",[-10,-4,-39,14,-22,-4]],
+  ["right","#ffe645",[0,0,46,20,34,-3,13,-11,-2,-7]],
+  ["right","#ff743f",[10,-4,39,14,22,-4]],
+  ["hull","#62edcd",[-16,5,-6,16,7,16,16,6,13,-9,0,-15,-12,-9]],
+  ["hull","#fff8de",[-12,7,11,7,11,-5,-12,-5]],
+  ["hull","#182738",[-7,4,-5,4,-5,-2,-7,-2]],
+  ["hull","#182738",[4,4,6,4,6,-2,4,-2]]
+ ]
+}

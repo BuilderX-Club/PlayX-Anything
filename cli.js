@@ -41,6 +41,10 @@ function load(file, readInput) {
 async function run() {
   if (["-v", "--version"].includes(command))
     return console.log(usage.split(" · ")[0]);
+  if (["sound", "bind", "perform"].includes(command)) {
+    const { author } = await import("./studio/author.js");
+    return author(command, process.argv.slice(3));
+  }
   if (["studio", "starter", "remix"].includes(command)) {
     const { studioCommand } = await import("./studio/build.js");
     return studioCommand(command, input, dest);

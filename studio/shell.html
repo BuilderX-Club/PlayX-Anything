@@ -42,6 +42,18 @@ output{font-variant-numeric:tabular-nums;color:var(--mint)}
 #mode{color:var(--warm);font-size:12px}#commit,#handoff{width:100%;margin-top:8px}#handoff{background:transparent;color:var(--mint)}
 #history{margin-top:10px}
 #storage{display:block;margin-top:10px}
+#media{border-block:1px solid var(--line);margin:16px 0;padding:14px 0}
+#media .field{flex-wrap:wrap}#media select{font-size:13px;padding:6px;max-width:100%}
+#assets{display:grid;grid-template-columns:124px 1fr 1fr;gap:14px;margin-top:12px}
+#assets>div{display:grid;gap:5px;align-content:start;min-width:0}
+#assets button{font-size:12px;padding:4px 7px;min-height:30px}
+#monitor{width:100%;height:auto;border-radius:7px;background:#101b22;border:1px solid var(--line)}
+#assets small{color:var(--mint)}#assets .row{gap:6px}
+#assets select{width:100%;min-width:0}
+#media #clear{font-size:12px;padding:5px 8px;min-height:26px}
+#media + #context{border:none;margin-top:12px;padding-top:0}
+@media(max-width:1200px){#assets{grid-template-columns:104px 1fr 1fr;gap:9px}}
+@media(max-width:850px){#assets{grid-template-columns:1fr 1fr}#assets>div:first-child{grid-column:1/-1;display:flex;align-items:center}#monitor{width:100px}}
 @media(max-width:1080px){
  main{grid-template-columns:1fr 270px}aside:first-child{grid-column:1/-1;border-bottom:1px solid var(--line);padding:11px 18px}
  #library{grid-template-columns:repeat(3,1fr);gap:6px}#library button{display:grid;grid-template-columns:36% auto;gap:0 10px;align-items:center}
@@ -65,8 +77,20 @@ output{font-variant-numeric:tabular-nums;color:var(--mint)}
 <section>
  <div class="bar"><div class="tabs"><button id="draft">我的改编</button><button id="original">原作</button></div>
  <div class="row"><button id="ratio">竖屏预览</button><button id="restart">↻ 重玩</button></div></div>
- <div id="playfield"><iframe title="试玩当前版本" sandbox="allow-scripts" allow="autoplay 'none'"></iframe></div>
+ <div id="playfield"><iframe title="试玩当前版本" sandbox="allow-scripts"></iframe></div>
  <h1 id="heading"></h1><div id="mode"></div><p id="tip"></p>
+ <div id="media">
+ <div class="field"><b>动作与音效</b><div class="row"><select id="event" aria-label="触发事件"></select><button id="clear">清除此事件</button></div></div>
+ <div id="assets">
+ <div><canvas id="monitor" width="260" height="150" aria-label="动作及音效波形"></canvas><button id="audition">▶ 预览</button></div>
+ <div><small>Rigby2D · 骨骼动作</small>
+ <select id="clip" aria-label="选择动作"></select>
+ <input hidden type="file" accept=".json" id="rigfile"><button id="importRig">导入骨骼 JSON</button></div>
+ <div><small>Earshot · 事件音效</small>
+ <select id="sound" aria-label="选择音效"></select>
+ <input hidden type="file" accept=".wav" id="wavfile"><button id="importSound">导入 WAV</button>
+ <div class="row"><input type="range" min="0" max="100" value="45" id="volume" aria-label="音效音量"><output id="gain"></output></div></div>
+ </div></div>
  <div id="context"><div class="field"><b>版本记录</b><small>最近 10 版</small></div>
  <div class="row" id="history"><select id="versions" aria-label="选择版本"></select><button id="restore">恢复此版</button></div>
  <p id="status" role="status"></p><small id="storage"></small>

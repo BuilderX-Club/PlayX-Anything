@@ -60,3 +60,50 @@ Revisions identify a template's parameter contract. Unknown versions and unknown
 ## What stays separate
 
 [project.js](project.js) is the shared data contract. [build.js](build.js) packages the local resources and supports the CLI. [client.js](client.js) handles draft and version state. [shell.html](shell.html) is the editor layout. The sandboxed preview loads a bundled game. The HTML exported to players contains only that template, its public settings and the runtime license. It does not contain a preview iframe.
+
+<a id="media"></a>
+## 动作与音效 · Motion and sound
+
+先选事件，再试听并试玩。同一段动作既能在 Studio 里用作过关反馈，也能交给 Agent 做成一款新游戏的主角。
+
+| 事件 | Solar Grind | Orbit Diner | 换乘潮 |
+|---|---|---|---|
+| action | 出发、起跳、翻板、滑铲 | — | 选择闸机 |
+| success | 通过障碍 | 满足订单 | 通关 |
+| miss | 撞上障碍 | 上错菜 | 拥堵 |
+
+在「动作与音效」选择机械风筝和掠过声，点预览，进入游戏触发同一个动作。可单独换动作、调节音量或清除此事件。默认使用游戏原来的反馈。声音只在手势后开启。导入动作后从下拉框选择片段，切换事件后若要选同一源文件的其他片段，请重新导入。项目保存选中的采样结果。原始骨骼文件和 WAV 请另存。带素材的任务单省略媒体数据，请把项目 JSON 一起交给 Agent。
+
+### Build an original game using the same assets
+
+Use Node 22+ from this checkout. All destinations must be new. These commands work offline with the included sounds.
+
+```sh
+node cli.js starter media empty.json
+node cli.js bind empty.json fly.json action --rig studio/kite.json --clip soar --wav studio/wing.wav --volume 45
+node cli.js bind fly.json mail.json success --wav studio/pop.wav
+node cli.js perform mail.json examples/kite.js kite.html
+node cli.js check kite.html
+```
+
+Open kite.html, hold Space or touch to climb, release to glide, collect mail. The source in [examples/kite.js](../examples/kite.js) shows a looping actor and two independent audio events. Use [the offline test plan](../examples/kite-offline.json) for release checks.
+
+- Studio project `playx/1` supports the events in the table. Use `starter grind`, `bind`, then `remix` to edit it. `perform` can also reuse its media in your own Canvas source.
+- CLI media bank `playx/media/1` supports custom keys such as double-jump or door-open. Use lowercase ASCII names starting with a letter, up to 40 letters, digits, underscores or hyphens. This format has no template, and cannot be opened as a Studio game.
+- In your trusted createGame(api) source use `api.actor(event, seconds, x, y, radius, loop)` in draw, and `api.sound(event)` on the transition. For a short overlay with fallback oscillator call `api.cue(350, 150, 80, event, x, y)` instead. Bindings travel in the player, never the authoring engine. Prefer a non-audio success or error cue too.
+- [Rigby2D](https://github.com/jaisurya-dev-art/rigby2d) JS core samples local bone transforms at 30 fps. Input is skeleton JSON with a skeleton header, ordered bones and animation bone timelines. Up to 64 bones and 4 seconds per clip, 1 MB input. The [example](kite.json) shows the optional PlayX extension playxParts, a draw-ordered list of bone name, six-digit hex color and flat XY polygon coordinates in local Y-up space. Up to 128 polygons, 64 vertices each. Unstyled bones draw as guides. Source textures, weighted meshes, IK, physics, skinning and editor projects are outside this adapter.
+- WAV input accepts mono or stereo PCM, 16/24-bit, 8–96 kHz, up to 4 seconds and 2.4 MB. The player uses embedded mono 22.05 kHz signed PCM. Total normalized bindings are capped at 1.2 million JSON characters. Save to disk if storage is full.
+
+### Optional Earshot synthesis
+
+The browser includes two starter effects and accepts WAVs. Generating a new sound from words uses the local [Leonxlnx Earshot](https://github.com/Leonxlnx/earshot) command. Install separately in an isolated environment with Python 3.10+ and Git. Use the pinned repository to avoid similarly named packages. This installation needs network access. Playback does not.
+
+```sh
+uv venv --python 3.12 .cache/earshot
+uv pip install --python .cache/earshot/bin/python "git+https://github.com/Leonxlnx/earshot.git@613c86743cc912c1dbbbf7a8c54ac472184b5b05"
+export PLAYX_EARSHOT="$PWD/.cache/earshot/bin/earshot"
+node cli.js sound "a quick airy whoosh" air.wav 37
+node cli.js sound "a soft bubble pop" pop.wav 21
+```
+
+The two prompts and seeds above produced studio/wing.wav and studio/pop.wav. The adapter uses local make in mono mode. It does not run recording search or speech synthesis. Check which words matched, audition the result and keep the approved WAV with your source. On Windows set PLAYX_EARSHOT to the absolute path of Scripts/earshot.exe.

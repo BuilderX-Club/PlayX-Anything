@@ -34,9 +34,41 @@ try {
       const d = await promise;
       return fs.readFileSync(await d.path(), "utf8");
     };
+    await p.addInitScript(() => {
+      const start = AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start = function (...args) {
+        window.sampleLength = this.buffer.length;
+        return start.apply(this, args);
+      };
+      const draw = CanvasRenderingContext2D.prototype.transform;
+      CanvasRenderingContext2D.prototype.transform = function (...args) {
+        if (this.strokeStyle === "#152238") {
+          window.poses ??= new Set();
+          window.poses.add(args.join(","));
+        }
+        return draw.apply(this, args);
+      };
+    });
     await p.goto(pathToFileURL("studio/index.html").href);
     await expect(/ready 0 3/);
+    await p.selectOption("#clip", "soar");
+    await p.selectOption("#sound", "wing");
+    await p.click("#audition");
+    await p.waitForFunction(
+      () => window.sampleLength > 1000 && window.poses?.size > 8,
+    );
     await p.screenshot({ path: "out/studio.png", fullPage: true });
+    await p.locator("#rigfile").setInputFiles("studio/kite.json");
+    await p.selectOption("#clip", "input1");
+    await p.locator("#wavfile").setInputFiles("studio/pop.wav");
+    await p.waitForFunction(
+      () => document.querySelector("#sound").value === "pop",
+    );
+    await p.locator("#volume").press("ArrowRight");
+    await p.selectOption("#event", "success");
+    await p.selectOption("#clip", "soar");
+    await p.selectOption("#event", "action");
+    assert.equal(await p.inputValue("#clip"), "spin");
     await p.fill("#title", "Night session");
     await p.fill("#brief", "private briefing");
     await p.click("[data-id=dusk]");
@@ -61,10 +93,14 @@ try {
     await expect(/ready 0 2/);
     const raw = await download("save"),
       project = JSON.parse(raw);
+    assert.equal(project.media.action.rig.clip, "spin");
+    assert.equal(project.media.action.volume, 46);
+    assert.equal(project.media.success.rig.clip, "soar");
     assert.equal(project.title, "Night session");
     assert.equal(project.look, "dusk");
     const note = await download("handoff");
     assert(note.includes("private briefing"));
+    assert(!note.includes(project.media.action.sound));
     const html = await download("export");
     assert(!html.includes("private briefing"));
     assert.equal(html, workspace(catalog).render(project, template("grind")));
@@ -78,13 +114,11 @@ try {
     await p.selectOption("#language", "en");
     await p.click("[data-id=after]");
     const upload = (buffer) =>
-      p
-        .locator("#file")
-        .setInputFiles({
-          name: "import.playx.json",
-          mimeType: "application/json",
-          buffer: Buffer.from(buffer),
-        });
+      p.locator("#file").setInputFiles({
+        name: "import.playx.json",
+        mimeType: "application/json",
+        buffer: Buffer.from(buffer),
+      });
     await upload('{"format":"incompatible"}');
     await p.locator("#status").filter({ hasText: "未导入" }).waitFor();
     await expect(/1 0 play/);
@@ -98,6 +132,14 @@ try {
       .filter({ hasText: "ready 0 2" })
       .waitFor({ state: "attached" });
     assert.equal(await p.title(), project.title);
+    await p.locator("canvas").click();
+    await p.waitForFunction(
+      () => window.poses?.size > 8 && window.sampleLength > 1000,
+    );
+    assert.equal(
+      await p.evaluate(() => window.sampleLength),
+      Buffer.from(project.media.action.sound, "base64").length / 2,
+    );
     assert.deepEqual(errors, []);
     console.log(
       "Studio: three templates, original/draft, real interaction, versions, reload, import, export, privacy and mobile passed",

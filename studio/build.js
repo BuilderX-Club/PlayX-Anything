@@ -30,6 +30,24 @@ export function studioBuild() {
     source: template(t.id),
   }));
   const code =
+    read("rigby.js").replace(
+      "export function loadRigby",
+      "function loadRigby",
+    ) +
+    "\n" +
+    read("media.js").replace(
+      "export function mediaTools",
+      "function mediaTools",
+    ) +
+    "\n" +
+    read("../skills/playx-anything/assets/performance.js") +
+    "\nconst kit=" +
+    JSON.stringify({
+      rig: JSON.parse(read("kite.json")),
+      wing: read("wing.wav", "base64"),
+      pop: read("pop.wav", "base64"),
+    }).replaceAll("<", "\\u003c") +
+    ";\n" +
     workspace.toString() +
     "\nconst catalog=" +
     JSON.stringify(resources).replaceAll("<", "\\u003c") +
@@ -52,7 +70,16 @@ export function studioCommand(op, input, dest) {
     );
     console.log("Open " + resolve(input));
   } else if (op === "starter") {
-    write(dest, JSON.stringify(api.create(input), null, 2));
+    write(
+      dest,
+      JSON.stringify(
+        input === "media"
+          ? { format: "playx/media/1", media: {} }
+          : api.create(input),
+        null,
+        2,
+      ),
+    );
   } else {
     const p = api.validate(JSON.parse(readFileSync(input, "utf8")));
     write(dest, api.render(p, template(p.template)));

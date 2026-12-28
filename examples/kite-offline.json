@@ -1,0 +1,12 @@
+{
+  "size":[900,510],
+  "fixedClock":true,
+  "steps":[
+    {"expect":{"selector":"#state","text":"ready 0 0"}},
+    {"down":"Space"},{"tick":75},{"up":"Space"},{"tick":38},
+    {"expect":{"selector":"#state","text":"fly 1 1"}},
+    {"tick":5},{"capture":"flight"},
+    {"tick":830},{"expect":{"selector":"#state","text":"landed 10"}},
+    {"key":"r"},{"expect":{"selector":"#state","text":"ready 0 0"}}
+  ]
+}

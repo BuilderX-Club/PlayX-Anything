@@ -1,6 +1,7 @@
 [
   {
     "id": "grind",
+    "events": ["出发 / 跳跃 / 滑铲", "通过障碍", "撞上障碍"],
     "version": 1,
     "cover": "grind",
     "name": "Solar Grind",
@@ -18,6 +19,7 @@
   },
   {
     "id": "diner",
+    "events": [null, "满足订单", "上错菜"],
     "version": 1,
     "cover": "diner",
     "name": "Orbit Diner",
@@ -35,6 +37,7 @@
   },
   {
     "id": "rush",
+    "events": ["选择闸机", "通关", "拥堵"],
     "version": 1,
     "cover": "flow",
     "name": "换乘潮",
