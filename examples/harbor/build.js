@@ -1,0 +1,24 @@
+import { generate } from "../../skills/duo-anything/scripts/art.mjs";
+import {
+  readFileSync as read,
+  writeFileSync as write,
+  mkdirSync,
+} from "node:fs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+const dir = fileURLToPath(new URL(".", import.meta.url));
+const load = (n) => read(path.join(dir, n), "utf8");
+let code = load("game.html").replace(
+  "/*RULES*/",
+  load("planner.js").replace(/^export /gm, ""),
+);
+for (const [file, token] of [
+  ["boat", "SHIP_DATA"],
+  ["glint", "GLOW_DATA"],
+]) {
+  const { png, preview } = await generate(JSON.parse(load(file + ".json")));
+  code = code.replace(token, Buffer.from(png).toString("base64"));
+  mkdirSync("out", { recursive: true });
+  write("out/" + file + ".html", preview);
+}
+write(path.join(dir, "index.html"), code);

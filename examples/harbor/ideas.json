@@ -1,0 +1,16 @@
+{
+ "stage":"idea",
+ "mapping":{
+ "source":"planner.js · schedule(detours)",
+ "rule":"Four crossings cost four minutes each. All scenic detours share the remaining 14 minutes.",
+ "boundary":"30 minutes catches the departure. 31 minutes misses it.",
+ "keep":"A local indulgence can rule out a later, better stop.",
+ "simulate":"Fictional distances and views. A 30 minute planning horizon replaces the real clock.",
+ "omit":"Map service, ticketing, accounts and location data."
+ },
+ "options":[
+ {"id":"ferry","title":"Last Light","verb":"Route","signal":"Time remaining and future scenic bonuses","choice":"Bank four minutes or visit Glass Bay","consequence":"The last two scenic stops may no longer fit","risk":"Mental arithmetic may dominate","binding":"Use schedule on the player's four decisions"},
+ {"id":"dock","title":"Harbor Shift","verb":"Reorder","signal":"Queue of boats and fixed gate times","choice":"Place a short crossing before a crowded boat or clear the queue","consequence":"A boat may miss its own connecting trip","risk":"The queue can feel opaque","binding":"Recompute each boat's arrival against an inclusive deadline"},
+ {"id":"radio","title":"The Last Call","verb":"Negotiate","signal":"A passenger's request and promised arrival","choice":"Promise the stop or ask the passenger to give it up","consequence":"A broken promise changes who trusts you next time","risk":"Dialogue may hide travel costs","binding":"Every promised detour spends real itinerary minutes"}
+ ]
+}

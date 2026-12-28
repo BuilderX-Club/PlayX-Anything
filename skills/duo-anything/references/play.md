@@ -1,0 +1,27 @@
+# From a choice to a tested game
+
+Write the loop in one sentence. At an observable cue, the player acts, sees an immediate result, then faces a changed choice. Add a new variable only if it changes what someone might do. Select a fitting test, including for genres without scores or failure.
+
+|Form|Decision to expose|Test|
+|---|---|---|
+|Action or rhythm|Act now or wait for a clearer window|Compare early, late and well-timed input, including held input|
+|Strategy, cards or economy|Spend now or preserve an option|Trace a greedy policy and a delayed payoff from the same start|
+|Puzzle or investigation|Commit a deduction or acquire evidence|Demonstrate a solution, a wrong move and a recovery|
+|RPG or narrative|Whose account to believe or which cost to accept|Diverge from the same choice and check a later consequence|
+|Sandbox or expressive play|Construct, erase or transform|Two intentions yield recognizably different outputs. Test undo|
+|Social or cooperative|Who has information and who acts|Swap roles. For offline prototypes label simulated players|
+|Other or hybrid|Invent a bespoke action and feedback relationship|State what would disprove the design, then attempt it|
+
+## First playable
+
+Derive one falsifiable question. Build the smallest real input and feedback needed to answer it. Present the same information a new player would receive. Give the player a reason to act before telling them the answer. For touch games preserve safe areas, readable targets, silent feedback and a clear retry. For an existing game preserve its input conventions.
+
+## Challenge the rules
+
+Try doing nothing, repeating one action, always taking the largest reward and following the cue. If the same blind policy always wins a decision game, change a consequence or remove the false choice. Where feasible enumerate short runs against the same code as the game. For an expressive toy test agency instead. Do not add arbitrary points or timers to force a win condition.
+
+## Verify the actual game
+
+Use a trusted local build. Play with real keyboard, pointer or touch input. Capture first screen, a meaningful transition, ending and restart. Verify an observable change in game state as well as the rendered view. Inspect errors, unexpected remote requests, clipping and overlap. Test at intended mobile and desktop sizes. Re-run after changes. Keep helpers out of exports.
+
+Invite a blind player to try without the solution. Ask what they thought would happen before a move and what convinced them afterward. Record observations separately from interpretation. A browser test cannot tell whether the player wanted another round. If testing is unavailable, list exactly which actions were not run.
