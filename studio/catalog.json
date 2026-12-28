@@ -1,0 +1,53 @@
+[
+  {
+    "id": "grind",
+    "version": 1,
+    "cover": "grind",
+    "name": "Solar Grind",
+    "type": "街机 · 跑酷",
+    "tip": "点击游戏出发，左半屏起跳，右半屏滑铲。起跳后再点一次翻板。",
+    "language": "zh",
+    "looks": [
+      ["lemon", "日光印刷", "#ffce28", "#fc5186"],
+      ["dusk", "霓虹暮色", "#aff551", "#7354de"]
+    ],
+    "controls": [
+      ["interval", "障碍间隔", 85, 135, 5, 100, "%"],
+      ["lives", "每关机会", 1, 3, 1, 3, "次"]
+    ]
+  },
+  {
+    "id": "diner",
+    "version": 1,
+    "cover": "diner",
+    "name": "Orbit Diner",
+    "type": "3D · 顺序解谜",
+    "tip": "看每位客人最左边的点单。同一道菜可以同时满足多位客人。需要 WebGL 2。",
+    "language": "zh",
+    "looks": [
+      ["mint", "薄荷空间站", "#76cfc9", "#fc8368"],
+      ["nova", "紫色星云", "#965abe", "#ff9151"]
+    ],
+    "controls": [
+      ["start", "开始班次", 1, 4, 1, 1, ""],
+      ["extra", "额外餐盘", 0, 2, 1, 0, "盘"]
+    ]
+  },
+  {
+    "id": "rush",
+    "version": 1,
+    "cover": "flow",
+    "name": "换乘潮",
+    "type": "模拟 · 策略",
+    "tip": "观察接下来两波客流。切换闸机方向会损失一轮额外运力。",
+    "language": "zh",
+    "looks": [
+      ["mint", "午后站台", "#8aded8", "#eece9a"],
+      ["after", "末班夜色", "#344378", "#ed8a54"]
+    ],
+    "controls": [
+      ["start", "起始时段", 1, 3, 1, 1, ""],
+      ["margin", "额外排队空间", 0, 4, 1, 0, "人"]
+    ]
+  }
+]

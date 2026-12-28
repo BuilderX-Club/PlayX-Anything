@@ -1,13 +1,13 @@
 {
   "name": "playx-anything",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "bin": {
     "playx": "./cli.js"
   },
   "scripts": {
-    "build": "node examples/harbor/build.js && node examples/build.js && node examples/arcade.js",
+    "build": "node examples/harbor/build.js && node examples/build.js && node examples/arcade.js && npm run studio",
     "test": "node --test tests/*.test.js",
     "smoke": "node tests/smoke.js && node tests/flight.js",
     "art": "node skills/playx-anything/scripts/art.mjs",
@@ -15,7 +15,9 @@
     "showcase": "node tests/media.js",
     "verify": "node tests/verify.js",
     "spatial": "node skills/playx-anything/scripts/playx.mjs",
-    "canvas": "node skills/playx-anything/scripts/stage.mjs"
+    "canvas": "node skills/playx-anything/scripts/stage.mjs",
+    "studio": "node studio/build.js",
+    "studio:test": "node tests/studio.js"
   },
   "dependencies": {
     "acorn": "^8.19.2",
@@ -42,7 +44,11 @@
     "README.zh-CN.md",
     "examples/arcade.html",
     "LICENSE",
-    "NOTICE"
+    "NOTICE",
+    "studio",
+    "examples/grind.js",
+    "examples/diner.js",
+    "examples/rush.js"
   ],
   "license": "Apache-2.0"
 }

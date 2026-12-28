@@ -87,6 +87,7 @@ function recover(shift, decisions) {
   return { keep: 0, lane: 0 };
 }
 function createGame({
+  settings = {},
   ctx: c,
   rect,
   dot,
@@ -98,7 +99,11 @@ function createGame({
   motion,
   still,
 }) {
-  let en = Number(new URLSearchParams(location.search).get("lang") === "en");
+  let en = Number(
+    settings.lang
+      ? settings.lang === "en"
+      : new URLSearchParams(location.search).get("lang") === "en",
+  );
   const ink = "#112e39",
     cream = "#fff3cd",
     pale = "#faf5df",
@@ -111,7 +116,7 @@ function createGame({
     text(s, x, y, font, color, align);
   const mid = (s, x, y, font = bold, color = ink) =>
     t(s, x, y, font, color, "center");
-  let chapter = 0,
+  let chapter = (settings.start ?? 1) - 1,
     wide = false,
     shift,
     decisions,
@@ -125,7 +130,10 @@ function createGame({
     changes,
     advice;
   const restart = () => {
-    shift = rushHours[chapter];
+    shift = {
+      ...rushHours[chapter],
+      limit: rushHours[chapter].limit + (settings.margin ?? 0),
+    };
     decisions = [];
     result = rushRun(shift, []);
     age = 2;

@@ -6,7 +6,12 @@ import { pathToFileURL } from "node:url";
 const asset = (n) =>
   fs.readFileSync(new URL("../assets/" + n, import.meta.url), "utf8");
 // A game is a trusted local JS source file the agent authored. The builder only reads its text.
-export function canvasGame(code, id = "default", proofs = false) {
+export function canvasGame(
+  code,
+  id = "default",
+  proofs = false,
+  studio = false,
+) {
   if (
     code.includes("</script") ||
     /<\/script/i.test(code) ||
@@ -20,8 +25,10 @@ export function canvasGame(code, id = "default", proofs = false) {
   ]
     .map(asset)
     .join("\n");
-  const setup = proofs
-    ? `
+  const setup = studio
+    ? "const edition=/*PLAYX_DRAFT_V1*/{};stage(document.querySelector('canvas'),createGame,edition.look,false,edition)"
+    : proofs
+      ? `
  document.querySelector('canvas').remove()
  const header=document.createElement('h1')
  header.textContent='PLAYX / 选择画面方向'
@@ -36,7 +43,7 @@ export function canvasGame(code, id = "default", proofs = false) {
   holder.append(panel)
   stage(canvas,createGame,look.id,true)
  }`
-    : `stage(document.querySelector('canvas'),createGame,${JSON.stringify(id).replaceAll("<", "\\u003c")})`;
+      : `stage(document.querySelector('canvas'),createGame,${JSON.stringify(id).replaceAll("<", "\\u003c")})`;
   return withLicense(asset("stage.html")).replace(
     "/*MODULES*/",
     () =>

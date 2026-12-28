@@ -38,6 +38,9 @@ export const usage = `PlayX-Anything ${version} · Node 22+
   playx init [workspace] [--agent codex,claude | --all] [--dry-run]
   playx doctor [workspace] [--agent name | --all] [--require-browser]
   playx update|remove [workspace] [--agent name | --all] [--dry-run]
+  playx studio <new-studio.html>
+  playx starter <grind|diner|rush> <new.playx.json>
+  playx remix <input.playx.json> <new-game.html>
   playx demo <new-arcade.html>
   playx check <html|zip|directory>
   playx pack <input> <new-folder>

@@ -14,7 +14,7 @@ BuilderX 社区游戏创作 Skill
 
 你选创意、玩法和画风。编程 Agent 负责建模、实现、试玩和打包。
 
-[**下载试玩馆 · 11 款游戏**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[安装教程](docs/install.md)　·　[创作流程](skills/playx-anything/SKILL.md)　·　[测试结果](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
+[**下载工作台**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)　·　[**下载试玩馆 · 11 款游戏**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[安装教程](docs/install.md)　·　[创作流程](skills/playx-anything/SKILL.md)　·　[测试结果](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
 
 [社区路线图](ROADMAP.md)　·　[认领任务](ROADMAP.md#tasks)　·　[贡献指南](CONTRIBUTING.md)　·　[模型评测](ROADMAP.md#models)
 
@@ -46,6 +46,16 @@ BuilderX 社区游戏创作 Skill
 </table>
 
 **通关后再试一局。** 滑板路线、餐厅订单、江风和落点都会变化。遇到点单失误，结算时点左边可退到仍有解的那一步。新关卡用固定种子复验。[对照改进记录](docs/visuals.md#second-review--04)
+
+## PlayX Studio · 从试玩到改编
+
+[保存工作台 HTML](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)，用浏览器打开即可。选《Solar Grind》《Orbit Diner》或《换乘潮》，动手改一个参数，切换画风，和原作做对照。
+
+[![PlayX Studio 本地改编工作台](docs/images/studio.png)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)
+
+**保存项目**可以带走草稿，**导出 Agent 任务单**可以交给编程助手继续创作，**导出游戏**得到可单独游玩的 HTML。备注不会写入玩家文件。首版支持三款模板的参数改编，无需登录。自由生成和超出模板的规则修改交给编程 Agent。
+
+[项目格式与新增模板](studio/README.md) · [认领 Studio 任务](ROADMAP.md#studio)
 
 ## 安装到你的项目
 

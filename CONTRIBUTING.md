@@ -16,6 +16,10 @@ Unless you explicitly state otherwise, contributions intentionally submitted for
 2. Test a contrasting action. Show the difference in a small clip or two frames. State the exact point of confusion. A failed run is valid evidence.
 3. Open an issue with those observations. For code, link a focused PR, include the old behavior, the new behavior and a way to repeat the test. Let another contributor review it.
 
+## Studio contributions / 工作台贡献
+
+Start with [the Studio backlog](ROADMAP.md#studio) and [the project format](studio/README.md). Search by ST number before opening an issue. For a first PR, demonstrate one change to a playable decision. Test the original, your variant and restoring the previous state. Run `npm run studio:test` after building. Do not submit working drafts with personal notes or change an existing game’s default behavior merely to support the editor.
+
 ## Build and verify / 本地验证
 
 Use Node 22+ and Chrome. Run in the checkout, following any host-specific browser launch requirements.

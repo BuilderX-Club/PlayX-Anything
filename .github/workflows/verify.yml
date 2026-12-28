@@ -15,5 +15,6 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: node cli.js pack examples/harbor/index.html out/check
+      - run: npm run studio:test
       - run: npm run smoke
       - run: npm run verify

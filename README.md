@@ -14,7 +14,7 @@ A game creation Skill by the BuilderX community
 
 You direct the idea, gameplay and art. Your coding agent builds, tests and packages it.
 
-[**Get the arcade · 11 games**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[Install guide](docs/install.md)　·　[Creator workflow](skills/playx-anything/SKILL.md)　·　[Checks](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
+[**Get Studio**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)　·　[**Get the arcade · 11 games**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[Install guide](docs/install.md)　·　[Creator workflow](skills/playx-anything/SKILL.md)　·　[Checks](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
 
 [Roadmap](ROADMAP.md)　·　[Pick a task](ROADMAP.md#tasks)　·　[Contribute](CONTRIBUTING.md)　·　[Model evaluation](ROADMAP.md#models)
 
@@ -46,6 +46,16 @@ Deliver across Chongqing. Release early to compensate for swing, then land on a 
 </table>
 
 **After your first clear**, try new obstacle sequences, customer orders and crosswinds. In Orbit Diner, rewind a failed shift to the last recoverable choice. [See the second review](docs/visuals.md#second-review--04).
+
+## PlayX Studio · Remix a playable example
+
+[Save Studio as HTML](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html) and open it in a browser. Adjust the timing in Solar Grind, the dish budget in Orbit Diner or the queue limits in Flow. Switch looks and compare the original.
+
+[![Local PlayX Studio editor](docs/images/studio.png)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)
+
+Save the draft as editable JSON, hand your instructions to your coding agent, or export a standalone game without private notes. This first local editor supports three parameterized games. It has a Chinese interface and no embedded model or account requirement. Use the Skill for new mechanics.
+
+[Project format and templates](studio/README.md) · [Studio contribution queue](ROADMAP.md#studio)
 
 ## Install in a game workspace
 

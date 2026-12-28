@@ -1,6 +1,6 @@
 # PlayX-Anything · Community roadmap / 社区路线图
 
-[领取任务 · Pick a task](#tasks) · [提交方式 · Contribute](CONTRIBUTING.md) · [模型对照实验 · Evaluation](#models) · [作品传播 · Showcase](#showcase) · [Issues](https://github.com/BuilderX-Club/PlayX-Anything/issues)
+[Studio 贡献入口](#studio) · [领取任务 · Pick a task](#tasks) · [提交方式 · Contribute](CONTRIBUTING.md) · [模型对照实验 · Evaluation](#models) · [作品传播 · Showcase](#showcase) · [Issues](https://github.com/BuilderX-Club/PlayX-Anything/issues)
 
 **目标是让每个人都能把自己的经历、创意或项目变成游戏，并保留创作决定权。** BuilderX 维护一个入口、一套可替换的工具和一组可以复验的作品。贡献可以是一条失败录像、一张分镜、一条测试或一个小型可玩作品。
 
@@ -8,7 +8,7 @@
 
 ## 从哪里开始
 
-当前版本 0.4，项目采用 [Apache-2.0](LICENSE)。试玩馆收录 11 款游戏和 2 个工具。前三款的演示来自浏览器实录。游戏与 Skill 源码分开，样例规则不决定下一款游戏的题材。现有自动检查覆盖可玩路径和特定输入，无法替代新人试玩。模型升级、品牌触达和用户增长仍需用后续数据验证。
+当前版本 0.5，项目采用 [Apache-2.0](LICENSE)。试玩馆收录 11 款游戏和 2 个工具。前三款的演示来自浏览器实录。游戏与 Skill 源码分开，样例规则不决定下一款游戏的题材。现有自动检查覆盖可玩路径和特定输入，无法替代新人试玩。模型升级、品牌触达和用户增长仍需用后续数据验证。
 
 | 阶段 | 提议周期 | 社区交付 | 进入下一阶段的条件 |
 |---|---|---|---|
@@ -83,3 +83,25 @@ node evals/compare.mjs baseline.json candidate.json
 每条任务由认领者和另一位复核者共同完成。建议维护组设置发布、体验、美术、生态四个职责，允许一人兼任，但不得单人审批自己的版本。轮值维护者每周整理新问题，每月核对一次兼容矩阵和展示页。两次轮值未响应时，由备份维护人接管并公开交接状态。
 
 [提交与维护清单](CONTRIBUTING.md) · [行为评测](evals/README.md) · [美术与原型依据](docs/visuals.md) · [提交新建议](https://github.com/BuilderX-Club/PlayX-Anything/issues/new)
+
+<a id="studio"></a>
+## PlayX Studio · 从本地样例走向社区工作台
+
+**已交付 / Shipped · 0.5**　[本地工作台](studio/README.md)已有三个可改编样例、横竖屏预览、原作对照、草稿与版本恢复、JSON 导入导出、Agent 任务单和单文件 HTML 导出。可继续仅使用 Skill 或 CLI。当前没有内置模型、云端工作区、账号系统或真实平台上传。
+
+**运作方式 / How to contribute**　下面是候选任务，尚未分派。先按编号检查 [现有 Issues](https://github.com/BuilderX-Club/PlayX-Anything/issues)，没有重复再用任务链接建帖，说明认领范围和验收办法。维护人确认范围后小步提交。每个 PR 关联一个任务，附操作录屏、失败路径和复现命令。另一位贡献者在新工作区复测，合并后在此处补 PR、版本和署名。设计参考 [OpenGame 的改编和验证流程](https://github.com/nexu-io/opengame)。本项目保持独立实现，优先验证从选题到第一局的体验。
+
+| 顺序 | 任务与提案入口 | 合并前的验收条件 |
+|---|---|---|
+| Now · 入门 | [ST-01 新增一个模板 / Template](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=ST-01%20Template%20proposal) | 用现有注册表增加一款有授权的作品。至少一个玩法参数影响结果，两种视觉方向，原作可复原，含离线回放 |
+| Now · 入门 | [ST-02 国际化与无障碍 / Accessibility](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=ST-02%20Studio%20accessibility) | 编辑器中英文切换，键盘可操作，窄屏无溢出，焦点不困在预览区 |
+| Now · 入门 | [ST-03 首次改编盲测 / First remix](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=ST-03%20First%20remix) | 一位新人从试玩到导出，记录用时、第一处误解和改前改后的实际差异。先征得记录授权 |
+| Next | [ST-04 项目迁移与分支 / Project migration](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=ST-04%20Project%20migration) | 两个版本的项目可显式迁移，保留原件、来源与改动对比。旧项目遇到未知模板能恢复 |
+| Next | [ST-05 项目变游戏 / Project to Game](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=ST-05%20Project%20to%20game) | 用户选择允许读取的文档与数据，给出不同玩法并确认一条核心规则。反例能改变结果，私有输入不进入分享包 |
+| Next | [ST-06 Agent 工具接口 / Tool API](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=ST-06%20Tool%20API) | 先用 CLI 覆盖读写、试玩和验证，再评估 MCP。至少两个宿主复现相同项目，关闭模型后依然能玩和导出 |
+| Next | [ST-07 作品传播 / Share kit](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=ST-07%20Share%20kit) | 从实机生成封面、短片和双语作品卡。保留作者、改编来源和署名，宣传授权独立确认 |
+| Next | [ST-08 平台适配 / Publishing](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=ST-08%20Publishing) | 与 PX-10 合并跟踪。优先验证哆米游的作者授权、提交、审核状态、重试、链接与撤回规则。未获接口时只交本地材料 |
+| Later | [ST-09 可选的模型与素材服务 / Providers](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=ST-09%20Providers) | 有明确需求再引入。展示传出内容和费用，允许拒绝与替换供应商，用相同任务比较增益。无密钥仍可本地运行 |
+| Later | [ST-10 团队与云端协作 / Team workspace](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=ST-10%20Team%20workspace) | 先记录本地工作流的真实协作障碍。后续方案须覆盖权限、冲突、撤销、成本和完整本地导出 |
+
+**暂缓**　多平台广告网络、交易市场、通用大型引擎编辑器与托管模型计费。出现可复现的需求后再提案。未通过真实作者授权和平台回执验证的功能不得宣称已上线。

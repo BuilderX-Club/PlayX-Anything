@@ -1,5 +1,5 @@
 // A small offline canvas host. The author supplies every rule, graphic and control.
-export function stage(canvas, make, lookId, still = false) {
+export function stage(canvas, make, lookId, still = false, edition = {}) {
   const ctx = canvas.getContext("2d");
   if (!ctx) throw Error("Canvas 2D unavailable");
   const title = document.querySelector("title");
@@ -43,6 +43,7 @@ export function stage(canvas, make, lookId, still = false) {
       } catch {}
   }
   const api = {
+    settings: Object.freeze({ ...edition.settings }),
     ctx,
     input,
     cue,
@@ -111,7 +112,7 @@ export function stage(canvas, make, lookId, still = false) {
   fit();
   canvas.setAttribute("aria-label", game.title + " · " + game.hint);
   if (!still) {
-    title.textContent = game.title;
+    title.textContent = edition.title || game.title;
     document.body.style.background = game.background || "#161a23";
     document.documentElement.lang = game.lang || "zh-CN";
     canvas.style.width = "min(100vw, " + (100 * w) / h + "svh)";

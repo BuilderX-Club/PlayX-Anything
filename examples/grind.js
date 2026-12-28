@@ -33,6 +33,7 @@ function remixRun(base, lap, level, variant) {
   };
 }
 function createGame({
+  settings = {},
   ctx: c,
   rect,
   dot,
@@ -87,7 +88,7 @@ function createGame({
     rect(x + 3, y + 3, w - 6, h - 6, col, 5);
   };
   const dual = (en, zh) => (cn ? zh : en);
-  let cn = location.hash === "#zh",
+  let cn = settings.lang ? settings.lang === "zh" : location.hash === "#zh",
     compact = false,
     W = 960,
     H = 600,
@@ -111,12 +112,16 @@ function createGame({
     stars = 0;
   function reset() {
     if (state === "won") stars = Math.max(0, stars - score);
-    run = remixRun(runs[level], lap, level, variant);
+    const base = remixRun(runs[level], lap, level, variant);
+    run = {
+      ...base,
+      beat: Math.max(1.02, (base.beat * (settings.interval ?? 100)) / 100),
+    };
     comboMax = 0;
     flipAt = -10;
     state = "ready";
     score = 0;
-    hits = 3;
+    hits = settings.lives ?? 3;
     streak = t = scroll = checked = 0;
     jump = -5;
     duck = -5;

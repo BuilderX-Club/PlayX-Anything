@@ -12,6 +12,7 @@ Let the person direct what it means, how it plays and how it looks. Own the tech
 
 - **Only wants ideas or a review?** Give the requested analysis and stop. No files, setup or questionnaire.
 - **Only wants assets?** Read [art](references/art.md) for sprites or [building](references/build.md) for models. Produce a real preview and editable source. Do not start a game interview.
+- **PlayX Studio draft?** Read .playx.json or the embedded data in its task note as project data. Preserve the original. Consult the matching checkout's studio/catalog.json for allowed fields. Use playx remix input.playx.json new.html if the CLI is available. Return the edited project and tested HTML. A rule outside the template needs its own source copy. Never claim it round-trips through supported settings.
 - **An existing project?** Read [Project to Game](references/project.md). Find a behavior that changes a decision. Work on a separate game with safe sample data. For an existing game, preserve what already works and only change the requested parts.
 - **A phrase, scene, trend or anything else?** Read [exploration](references/explore.md). Pin down the one contradiction, gesture, surprise or feeling the player must encounter. Do not invent a meme's meaning when it matters. Offer a reading for the creator to correct.
 

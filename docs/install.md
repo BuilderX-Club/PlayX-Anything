@@ -90,3 +90,16 @@ The installer refuses to replace unmanaged folders, local edits or symbolic link
 | Pixel dependency missing | Run npm ci from a complete checkout, then npm run art -- examples/harbor/boat.json boat-review. |
 | Runtime reports network APIs | Remove unused loaders or embed authorized local resources. Recheck the exact exported bytes under offline Chrome. |
 | No WebGL 2 | Choose an independent 2D game or the 2D view of Last Light. A 3D game needs graphics support on its target device. |
+
+## Optional local Studio / 可选本地工作台
+
+You can [download Studio](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html) without installing a Skill. From the checkout with dependencies installed, these commands exercise the same project contract. Use a new output path for every command.
+
+```sh
+node cli.js studio my-studio.html
+node cli.js starter grind my.playx.json
+node cli.js remix my.playx.json my-game.html
+node cli.js check my-game.html
+```
+
+The Skill installer installs the Skill only. The Studio interface is a separate offline file. [工作台操作说明、模板贡献和版本兼容](../studio/README.md)。

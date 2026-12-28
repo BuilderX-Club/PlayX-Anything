@@ -55,6 +55,7 @@ function remixMenu(level, lap, variant) {
   );
 }
 function createGame({
+  settings = {},
   ctx: c,
   rect,
   dot,
@@ -80,7 +81,7 @@ function createGame({
     weight: 1.55,
   });
   const { solid: box, ball, bake } = m;
-  let stage = 0,
+  let stage = (settings.start ?? 1) - 1,
     t = 0,
     age = 0,
     limit,
@@ -91,7 +92,7 @@ function createGame({
     feedback,
     compact = false,
     hint = "",
-    cn = location.hash === "#zh";
+    cn = settings.lang ? settings.lang === "zh" : location.hash === "#zh";
   const tr = (en, zh) => (cn ? zh : en);
   const foodNames = () =>
     cn ? ["虾卷", "汉堡", "汽水"] : ["Roll", "Burger", "Fizz"];
@@ -134,7 +135,7 @@ function createGame({
     optimal = chef(menu);
     orders = [...menu];
     turns = [];
-    limit = chef(orders).length + (stage < 2 ? 1 : 0);
+    limit = optimal.length + (stage < 2 ? 1 : 0) + (settings.extra ?? 0);
     state = "serve";
     served = "";
     age = 5;
@@ -637,8 +638,19 @@ function createGame({
       rect(0, 463, W, 49, ink);
       tag(tr("Plates served", "已上菜"), 78, 487, 15, white);
       for (let i = 0; i < limit; i++) {
-        dot(167 + i * 41, 487, 16, "#524475");
-        if (served[i]) dish(served[i], 167 + i * 41, 487, 12);
+        dot(
+          155 + i * Math.min(41, 285 / Math.max(1, limit - 1)),
+          487,
+          16,
+          "#524475",
+        );
+        if (served[i])
+          dish(
+            served[i],
+            155 + i * Math.min(41, 285 / Math.max(1, limit - 1)),
+            487,
+            12,
+          );
       }
     }
     const bar = compact ? 509 : 440;
