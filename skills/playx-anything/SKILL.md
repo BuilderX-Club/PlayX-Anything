@@ -1,6 +1,6 @@
 ---
 name: playx-anything
-description: Turn a meme, phrase, personal moment, picture, story, dataset, app, hardware project or existing game into an original playable game with the creator. Use for game jams, gameplay design, playable HTML, FPS, 2D/2.5D/3D visuals, editable procedural models, art comparisons, testing and offline packaging. Can also make a standalone model or sprite. Does not publish to external platforms.
+description: Turn a meme, phrase, personal moment, picture, story, dataset, app, hardware project or existing game into an original playable game with the creator. Use for game jams, gameplay design, playable HTML, FPS, 2D/2.5D/3D visuals, editable procedural models, monochrome dither, risograph character animation, toon dioramas, art comparisons, testing and offline packaging. Can also make a standalone model or sprite. Does not publish to external platforms.
 ---
 
 # PlayX-Anything
@@ -23,7 +23,7 @@ Default to collaboration at material creative forks. Treat already supplied deci
 1. **Direction.** Translate the chosen idea into one player action with a consequence. Explain what would disappear if the original premise were removed.
 2. **Rules.** Read [play](references/play.md). Walk through two choices from the same instant. Test one easy way to break it. For a toy, test two expressive intentions instead. Ask only about meaningful differences in play.
 3. **Prototype.** Use [building](references/build.md) to make the smallest playable slice that tests the most uncertain part. Start with offline HTML unless another target was requested. Build the interaction before scenery. Share a playable file, what to try and what is uncertain. Preserve what the player remembers when changing a mechanic.
-4. **Art.** Read [visual direction](references/visuals.md). When taste is undecided, present two or three actual rendered treatments of the same moment before full production. Change silhouette, framing, material or motion, not just colors. After selection, apply that language to characters, props, interface and effects together. Art can come before the prototype if it drives the idea.
+4. **Art.** Read [visual direction](references/visuals.md). When taste is undecided, present two or three actual rendered treatments of the same moment before full production. Change silhouette, framing, material or motion, not just colors. For print or ensemble scenes, use the [reusable drawing and cast tools](references/visuals.md#production-tools) and show one reaction in motion. After selection, apply that language to characters, props, interface and effects together. Art can come before the prototype if it drives the idea.
 5. **Finish.** Resolve obvious problems without asking. Test real input, a contrasting outcome and reset on the delivered file. Follow the offline check in [building](references/build.md). Hand over the playable file first, then editable sources, controls and the actual evidence and limits. Keep author data, review UI and debug helpers out of exports.
 
 For multi-turn work, use the optional [decision journal](references/session.md). In a short request a brief in chat suffices. A rejection changes only the dependent choices. If the user rejects the entire approach or asks to stop, respect that.

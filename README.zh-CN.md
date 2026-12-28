@@ -10,7 +10,7 @@
 
 你选创意、玩法和画风。编程 Agent 负责建模、实现、试玩和打包。
 
-[**下载试玩馆 · 9 款游戏**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[安装教程](docs/install.md)　·　[创作流程](skills/playx-anything/SKILL.md)　·　[测试结果](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
+[**下载试玩馆 · 11 款游戏**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[安装教程](docs/install.md)　·　[创作流程](skills/playx-anything/SKILL.md)　·　[测试结果](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
 
 </div>
 
@@ -19,22 +19,22 @@
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html"><img width="100%" alt="重庆 → 一楼见！" src="docs/images/chongqing.gif"></a><br>
-<b>重庆 → 一楼见！</b><br>
-朋友也在一楼，为什么还要坐电梯？穿楼换乘，最后一关拿到毛肚只有三步。<br>
-<a href="examples/chongqing.js">查看源码 ↗</a>
+<a href="https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html"><img width="100%" alt="日冕滑板 · 孔版漫画" src="docs/images/grind.gif"></a><br>
+<b>日冕滑板 · 孔版漫画</b><br>
+读路标，跳路障，滑过招牌。落地前能否再翻一次板？<br>
+<a href="examples/grind.js">查看源码 ↗</a>
 </td>
 <td width="33%" valign="top">
-<a href="https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html"><img width="100%" alt="客流预报 → 换乘潮" src="docs/images/rush.gif"></a><br>
-<b>客流预报 → 换乘潮</b><br>
-开哪边的闸？换向会损失一轮运力。看后两波客流，别总追着最长的队跑。<br>
-<a href="examples/rush.js">查看源码 ↗</a>
+<a href="https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html"><img width="100%" alt="星际餐厅 · 卡通 3D" src="docs/images/diner.gif"></a><br>
+<b>星际餐厅 · 卡通 3D</b><br>
+外星客人只吃订单最左边那道菜。安排出菜顺序，用一盘满足多人。<br>
+<a href="examples/diner.js">查看源码 ↗</a>
 </td>
 <td width="33%" valign="top">
-<a href="https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html"><img width="100%" alt="第一人称任务 → 日蚀之前" src="docs/images/drift.gif"></a><br>
-<b>倒计时般的压力 → 日蚀之前</b><br>
-躲开巡游机，顶着压力为棱镜充能，再找到传送门。全程可以不开一枪。<br>
-<a href="examples/field.js">查看源码 ↗</a>
+<a href="https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html"><img width="100%" alt="山城搬运工 · 单色网点" src="docs/images/cable.gif"></a><br>
+<b>山城搬运工 · 单色网点</b><br>
+看准吊钩惯性，顶着江风把货物放上移动驳船。<br>
+<a href="examples/cable.js">查看源码 ↗</a>
 </td>
 </tr>
 </table>
@@ -69,7 +69,7 @@ npx --yes --package=https://github.com/BuilderX-Club/PlayX-Anything/archive/refs
 <td valign="top"><b>就眯五分钟</b><br>按住睡觉，站牌消失，时间加速。松手睁眼，别睡过站。<br><a href="examples/nap.js">看时机判定</a></td>
 </tr></table>
 
-**以《一楼见！》为例**，两个人都说自己在一楼。玩家走过一条水平连廊，眼看着楼层数字变了，才体验到山城的高差。四关依次考察高度、取物、折返和取货顺序。游戏会按当前位置和已拿到的物品重新计算下一步提示。
+**画面本身也能教玩法。**《山城搬运工》用朱红标出货箱和交付区。《日冕滑板》让玩家从身体轮廓分辨起跳和滑铲。《星际餐厅》的订单跟着角色移动，一盘送对几个人，看他们的反应就知道。三款均有中英文切换。[阅读美术实现](docs/visuals.md#three-in-game-art-studies)。
 
 | 你决定 | Agent 交付 |
 |---|---|
@@ -88,7 +88,7 @@ npx --yes --package=https://github.com/BuilderX-Club/PlayX-Anything/archive/refs
 
 ![机械萤火虫邮差的两套造型](docs/images/firefly.png)
 
-试玩馆还有三款可比较的作品。[末班渡轮](examples/harbor)把一份行程表做成四种画风的路线游戏。[Sunbeam](examples/flight)让高度决定你能否穿过飞行环。《风的图鉴》复用第一人称控制器，用观察和取景完成任务。
+[《换乘潮》](examples/rush.js)让你预判客流，[《日蚀之前》](examples/field.js)让你在第一人称任务中选择交战或绕行。[末班渡轮](examples/harbor)把一份行程表做成四种画风的路线游戏。[Sunbeam](examples/flight)让高度决定你能否穿过飞行环。《风的图鉴》复用第一人称控制器，用观察和取景完成任务。
 
 ## 从源码复现
 
@@ -106,12 +106,12 @@ npm run verify
 
 | 想做什么 | 在仓库根目录运行 |
 |---|---|
-| 生成重庆小游戏 | `node cli.js canvas examples/chongqing.js city.html river` |
-| 比较昼夜样稿 | `node cli.js canvas examples/chongqing.js compare.html --proofs` |
+| 生成重庆小游戏 | `node cli.js canvas examples/cable.js city.html paper` |
+| 比较两种印刷样稿 | `node cli.js canvas examples/cable.js compare.html --proofs` |
 | 做一个 3D 道具 | `node cli.js model examples/firefly.json courier.glb 邮差 bell` |
 | 打开可编辑的建模方案 | `node cli.js review examples/firefly.json courier.html 邮差` |
 | 生成第一人称场景 | `node cli.js play out/drift.json mission.html violet` |
-| 运行离线验收 | `node cli.js release out/chongqing.html city-release examples/chongqing-offline.json` |
+| 运行离线验收 | `node cli.js release out/cable.html city-release examples/cable-offline.json` |
 
 输出请用新文件名。对不熟悉的作品先看源码。`check` 只做静态检查，`pack` 生成本地草稿，`release` 在断网 Chrome 测试真实 ZIP。测试结论限定在已执行的路径。8 MB 是本地检查规则，哆米游接口仍只预留草稿。
 

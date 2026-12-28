@@ -83,6 +83,46 @@ try {
       console.log("Captured", name, count, "frames");
       fs.rmSync(dir, { recursive: true });
     }
+    const still = async (n) =>
+      p.screenshot({ path: "docs/images/" + n + ".png" });
+    if (wants("grind")) {
+      await start("grind");
+      await still("grind");
+      await p.keyboard.press("Space");
+      await record(9);
+      await p.keyboard.press("ArrowUp");
+      await record(3);
+      await p.keyboard.press("ArrowUp");
+      await record(2);
+      await record(12);
+      await p.keyboard.press("ArrowUp");
+      await record(19);
+      await p.keyboard.press("ArrowDown");
+      await record(10);
+      finish("grind");
+    }
+    if (wants("cable")) {
+      await start("cable");
+      await p.keyboard.press("Space");
+      await record(21);
+      await still("cable");
+      await record(17);
+      await p.keyboard.press("Space");
+      await record(13);
+      finish("cable");
+    }
+    if (wants("diner")) {
+      await start("diner");
+      await still("diner");
+      await record(5);
+      for (const n of "312") {
+        await p.keyboard.press(n);
+        await record(13);
+      }
+      await p.mouse.click(402, 367);
+      await record(7);
+      finish("diner");
+    }
     if (wants("chongqing")) {
       await start("chongqing");
       await record(5);

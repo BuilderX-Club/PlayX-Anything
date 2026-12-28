@@ -12,6 +12,12 @@ export function canvasGame(code, id = "default", proofs = false) {
     !code.includes("function createGame(")
   )
     throw Error("Supply a local createGame(api) function with no HTML scripts");
+  const extras = [
+    ...(/\binkStudio\s*\(/.test(code) ? ["print.js"] : []),
+    ...(/\btoonStage\s*\(/.test(code) ? ["miniature.js", "toon.js"] : []),
+  ]
+    .map(asset)
+    .join("\n");
   const setup = proofs
     ? `
  document.querySelector('canvas').remove()
@@ -33,6 +39,8 @@ export function canvasGame(code, id = "default", proofs = false) {
     "/*MODULES*/",
     () =>
       asset("stage.js").replace("export function stage", "function stage") +
+      "\n" +
+      extras +
       "\n" +
       code +
       "\n" +

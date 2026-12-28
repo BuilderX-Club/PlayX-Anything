@@ -26,7 +26,16 @@ for (const name of ["pulse", "skiff", "spire", "lens"])
     glb(makeForm(data.models, name, data.looks[0]), name),
   );
 import { canvasGame } from "../skills/playx-anything/scripts/stage.mjs";
-for (const name of ["revision", "nap", "chongqing", "stamps", "rush"]) {
+for (const name of [
+  "revision",
+  "nap",
+  "chongqing",
+  "stamps",
+  "rush",
+  "grind",
+  "diner",
+  "cable",
+]) {
   const source = fs.readFileSync("examples/" + name + ".js", "utf8");
   fs.writeFileSync("out/" + name + ".html", canvasGame(source));
   fs.writeFileSync(

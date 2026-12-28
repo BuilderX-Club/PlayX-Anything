@@ -32,3 +32,54 @@ For painted animation, photorealistic environments or complex rigs, explicitly c
 ## Run a check
 
 Test mobile touch and desktop input, a transition, reset, camera extremes, depth order, reachability and a missing WebGL context. Offer a deliberate 2D alternative if the same interaction survives. Otherwise report the graphics requirement before starting. Keep visual variants on one shared simulation. Only bundle the needed assets in a production export. Static file checks do not establish device or platform compatibility.
+
+## Production tools
+
+Choose based on what the player must notice. Use these from an authored createGame function in [the canvas builder](build.md). Calling inkStudio(...) or toonStage(...) by that literal name includes only the corresponding local helpers. No server, font download or external assets are required. Use imaginative subjects and rules of your own. A technique is not a game template.
+
+### High contrast / ordered dither
+
+Use two values plus one semantic signal color. Define the paper, ink, sunlit edge, mid-tone, contact shadow, and the one decision that receives color. Work at logical resolution and anchor textured areas to their objects. Broad value groups should be legible when the screenshot is reduced to 240 px. Try hiding the accent as a final test. Shape and contrast must still identify the interactive objects.
+
+    const press = inkStudio(ctx, {paper:'#fff4d4', ink:'#17101d'})
+    const distance = press.dither(.25, 2)
+    const shade = press.dither(.68, 2)
+    const detail = press.dither(.5, 1, '#17101d', null)
+
+Coverage uses an ordered 4 × 4 threshold matrix. The second argument is logical cell size. Use the resulting patterns as fillStyle. Keep active silhouettes and text on solid plates. Separate repeating detail from moving objects. Do not quantize a complete screen as a last step. Check for moiré, thin lines and unreadable type at both viewport sizes.
+
+### Risograph / illustrated motion
+
+Assign a separate job to each ink. Pick one deep key color, two competing action colors, a high-value highlight and unprinted paper. Build a recognizable foreground silhouette, a second plane of reacting characters and a cached environmental plate. Use body posture, not costume alone, to distinguish actions. For illustrated sprites, use original art or supplied references, keep a frame and palette ledger, and preserve one anchor across states. For drawn rigs, pose extremities separately and keep contact points planted.
+
+    const p = inkStudio(ctx, {seed:33, ink:'#27183c', paper:'#fff4d4'})
+    const back = p.plate('back', 960, 600, (g,w,h)=>{ /* paint only static scenery */ })
+    ctx.drawImage(back,0,0)
+    p.print('M10 50L90 5L88 88Z','#ef5480',{
+      under:'#fed443', register:[3,-2], screen:p.dots('#261b4855',7,1.4)
+    })
+    const motionName = p.pose([[90,'prepare'],[170,'rise'],[140,'land']],elapsedSeconds)
+    p.print(p.burst(200,140,58,40), '#fed443')
+    p.grain(0,0,960,600,.14)
+
+Use unique plate keys for each layout and palette. Call clear() after changing colors. The third pose parameter enables loops. Combine timed poses with real feedback states. Keep grain behind HUD text. Include reduced motion and verify a success and a failure on the same time axis. Audio must not be the sole cue.
+
+### Toon stage / ensemble performance
+
+Use for a room, ensemble or shared board where multiple characters must remain readable. Build broad silhouettes and flat volumes first. Make each actor recognizable without text. Show at least neutral, success and setback poses with distinct brows, hands, timing or stance. Stage the consequence before switching to results.
+
+    const set = toonStage(960,540,{outline:'#241638',weight:1.4,strength:.92,background:'#ffc970'})
+    set.solid(0,-.1,0,10,.1,8,'da8a54')
+    const room = set.bake()
+    // On each draw:
+    const cam = {yaw:.2,tilt:.33,target:[0,1,0],halfHeight:3.4,distance:17}
+    const bob = set.reaction(time,secondsSinceAction,mood,actorPhase,reducedMotion)
+    set.ball(0,1+bob,0,.6,.8,.6,'ff915c',12)
+    ctx.drawImage(set.draw(cam,room),0,0,960,540)
+    const tags = set.labels([[0,2+bob,0]],cam,{width:960,scale:1,x:0,y:0,gap:8},[125])
+
+This helper uses WebGL 2, stepped lighting, a color and depth pass, and depth-edge ink. Weight is a sampling distance in framebuffer pixels. Solid and ball use six hex digits without #. Ball dimensions are radii. Bake static objects once. Dynamic geometry is consumed by draw(). Reaction mood is negative, zero or positive. The returned label center accounts for neighbors. Draw a tail to the original projected x/y. Use the real viewport offset and scale; shorten text or reduce label count before a row cannot fit. Review in portrait as well as landscape. Provide a readable fallback when WebGL 2 is absent. For complex custom assets use the separate mesh recipe and GLB workflow.
+
+### Acceptance
+
+Show a still and a real input sequence. Judge foreground separation, one purposeful motion, two distinct reactions, the consequence of a bad action and how to retry. Check English and Chinese for overflow, verify touch regions after resizing, and rerun offline on the delivered archive. Distinguish an automated path from a human judgement of clarity or fun.

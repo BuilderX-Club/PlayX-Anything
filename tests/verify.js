@@ -19,6 +19,9 @@ const save = (name, file) => {
 };
 try {
   for (const [file, scenario] of [
+    ["out/cable.html", "cable"],
+    ["out/grind.html", "grind"],
+    ["out/diner.html", "diner"],
     ["out/drift-sol.html", "field"],
     ["examples/harbor/index.html", "harbor"],
     ["out/revision.html", "revision"],

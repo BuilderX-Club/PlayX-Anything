@@ -2,14 +2,34 @@
 import fs from "node:fs";
 const cards = [
   [
-    "chongqing",
-    "city",
-    "一楼见！",
-    "Meet me on 1F",
-    "重庆 · 路线解谜",
-    "Chongqing • Puzzle",
-    "坐穿楼轻轨，拿齐火锅菜，找到另一个一楼。",
-    "Find a second ground floor and bring the hotpot ingredients.",
+    "grind",
+    "grind",
+    "日冕滑板",
+    "Solar Grind",
+    "孔版漫画 · 极限运动",
+    "Riso • Arcade",
+    "跳过路障，滑过招牌，在空中二次点按翻板。",
+    "Jump the barriers, duck the signs and flip for extra points.",
+  ],
+  [
+    "diner",
+    "diner",
+    "星际餐厅",
+    "Orbit Diner",
+    "卡通餐厅 · WebGL 2",
+    "Toon • WebGL 2",
+    "决定上菜顺序，一盘满足多位外星客人。",
+    "Serve the leftmost dish. One tray can feed several guests.",
+  ],
+  [
+    "cable",
+    "cable",
+    "山城搬运工",
+    "Cable Shift",
+    "重庆 · 单色印刷",
+    "Chongqing • Timing",
+    "看风向，算惯性，给移动驳船送货。",
+    "Time the release. Account for crosswinds and moving targets.",
   ],
   [
     "rush",
@@ -151,7 +171,7 @@ let en=location.hash==='#en'?1:0
 function render(){
  document.documentElement.lang=en?'en':'zh-CN'
  document.querySelector('h1').textContent=en?'What can become a game?':'什么都能玩一局。'
- document.querySelector('p').textContent=en?'9 games and 2 art tools. All included in this file. Open in a new tab or save a standalone copy. Game languages vary.':'9 款游戏，2 个创作工具。点击封面直接玩，也能单独保存，断网照样打开。'
+ document.querySelector('p').textContent=en?'11 games and 2 art tools. All included in this file. Open in a new tab or save a standalone copy. Game languages vary.':'11 款游戏，2 个创作工具。点击封面直接玩，也能单独保存，断网照样打开。'
  const parent=document.querySelector('section')
  parent.replaceChildren()
  for(const [i,item] of shelf.entries()){
@@ -163,8 +183,8 @@ function render(){
   a.querySelector('h2').textContent=item.copy[en]
   a.querySelector('p').textContent=item.copy[4+en]
   const links=a.querySelectorAll('a')
-  for(const link of links)link.href=item.url+(en?'#en':'')
-  links[1].textContent=i<9?(en?'Play ↗':'玩一局 ↗'):(en?'Open ↗':'打开 ↗')
+  for(const link of links)link.href=item.url+(en?'#en':'#zh')
+  links[1].textContent=i<11?(en?'Play ↗':'玩一局 ↗'):(en?'Open ↗':'打开 ↗')
   links[2].download=item.id+'.html';links[2].textContent=en?'Save HTML':'保存 HTML'
   parent.append(a)
  }

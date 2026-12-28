@@ -117,3 +117,105 @@ test("Crowd shifts: enumerate every strategy and rewind to the latest decision t
     if (index === 2) assert.equal(rushRun(shift, greedy).peak, 11);
   }
 });
+
+test("Hoist release windows include robust hits and obvious misses in all three winds", () => {
+  const { jobs, hoist, dock, dropPoint } = vm.runInNewContext(
+    read("cable") + ";({jobs,hoist,dock,dropPoint})",
+  );
+  for (const job of jobs) {
+    let longest = 0,
+      streak = 0,
+      misses = 0;
+    for (let i = 0; i < 600; i++) {
+      const t = i / 60,
+        { dt } = hoist(job, t);
+      assert(Number.isFinite(dt) && dt > 0);
+      if (Math.abs(dropPoint(job, t) - dock(job, t + dt)) <= job.r - 23)
+        streak++;
+      else {
+        streak = 0;
+        misses++;
+      }
+      longest = Math.max(streak, longest);
+    }
+    assert(longest >= 10 && misses > 250);
+  }
+});
+test("Cantina: independent exhaustive search confirms the minimum dish budgets and a bad first move", () => {
+  const { menus, chef, serve } = vm.runInNewContext(
+    read("diner") + ";({menus,chef,serve})",
+  );
+  const minimum = (orders) => {
+    let active = [orders];
+    for (let n = 0; n < 9; n++) {
+      if (active.some((o) => o.every((s) => !s.length))) return n;
+      active = active.flatMap((o) =>
+        ["0", "1", "2"].map((k) => o.map((v) => (v[0] === k ? v.slice(1) : v))),
+      );
+    }
+  };
+  assert.deepEqual(Array.from(menus, minimum), [3, 5, 6, 7]);
+  for (const orders of menus) {
+    const suggested = chef(orders);
+    assert.equal(suggested.length, minimum(orders));
+    assert([...suggested].reduce(serve, orders).every((s) => !s));
+  }
+  assert(["0", "1", "2"].some((k) => minimum(serve(menus[3], k)) > 6));
+});
+test("Print motion grammar: non-looping holds the pose, looping wraps with long frames", () => {
+  const ink = vm.runInNewContext(
+    fs.readFileSync("skills/playx-anything/assets/print.js", "utf8") +
+      ";inkStudio({})",
+  );
+  const seq = [
+    [60, "anticipate"],
+    [80, "jump"],
+    [170, "land"],
+  ];
+  assert.equal(ink.pose(seq, 0.12), "jump");
+  assert.equal(ink.pose(seq, 0.34), "land");
+  assert.equal(ink.pose(seq, 0.34, true), "anticipate");
+});
+test("Runner: no input fails, pause freezes time and a correctly timed flip increases score", () => {
+  const make = () =>
+    vm.runInNewContext(
+      read("grind") + ";createGame({cue(){},input:{},ctx:{},motion:true})",
+      { location: { hash: "" }, inkStudio: () => ({ dots() {} }) },
+    );
+  const init = () => {
+    const game = make();
+    const key = (code) => game.action("key", code);
+    const run = (n) => {
+      for (let i = 0; i < n; i++) game.tick(1 / 60);
+    };
+    key("Space");
+    return { game, key, run };
+  };
+  const a = init();
+  a.key("KeyP");
+  a.run(800);
+  assert.match(a.game.status(), /pause 0 3/);
+  a.key("KeyP");
+  a.run(500);
+  assert.match(a.game.status(), /lost/);
+  const b = init(),
+    d = init();
+  for (const x of [b, d]) {
+    x.run(55);
+    x.key("ArrowUp");
+    x.run(16);
+  }
+  b.key("ArrowUp");
+  b.run(14);
+  d.run(14);
+  assert.match(b.game.status(), /1 3 22$/);
+  assert.match(d.game.status(), /1 3 12$/);
+});
+test("Visual layers are optional. Scene content stays in the game source", () => {
+  const html = (n) => canvasGame(read(n));
+  assert(!html("nap").includes("function inkStudio"));
+  assert(html("cable").includes("function inkStudio"));
+  assert(!html("grind").includes("function toonStage"));
+  assert(html("diner").includes("function toonStage"));
+  assert(!html("diner").includes("function inkStudio"));
+});

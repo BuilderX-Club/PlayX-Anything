@@ -10,7 +10,7 @@
 
 You direct the idea, gameplay and art. Your coding agent builds, tests and packages it.
 
-[**Get the arcade · 9 games**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[Install guide](docs/install.md)　·　[Creator workflow](skills/playx-anything/SKILL.md)　·　[Checks](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
+[**Get the arcade · 11 games**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[Install guide](docs/install.md)　·　[Creator workflow](skills/playx-anything/SKILL.md)　·　[Checks](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
 
 </div>
 
@@ -19,22 +19,22 @@ Open the downloaded `arcade.html` in a browser. Click a cover to play, or save a
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html"><img width="100%" alt="A city → Meet me on 1F" src="docs/images/chongqing.gif"></a><br>
-<b>A city → Meet me on 1F</b><br>
-Both of you are on the first floor. Why take the lift? Cross the hillside and deliver the last order in three moves.<br>
-<a href="examples/chongqing.js">Source ↗</a>
+<a href="https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html"><img width="100%" alt="Solar Grind · Risograph" src="docs/images/grind.gif"></a><br>
+<b>Solar Grind · Risograph</b><br>
+Read the signs, jump the barricades and duck the overheads. Try a midair flip to extend a perfect run.<br>
+<a href="examples/grind.js">Source ↗</a>
 </td>
 <td width="33%" valign="top">
-<a href="https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html"><img width="100%" alt="A forecast → Flow" src="docs/images/rush.gif"></a><br>
-<b>A forecast → Flow</b><br>
-Read two waves ahead. A lane reversal costs capacity, so chasing the longest line can strand your passengers.<br>
-<a href="examples/rush.js">Source ↗</a>
+<a href="https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html"><img width="100%" alt="Orbit Diner · Toon 3D" src="docs/images/diner.gif"></a><br>
+<b>Orbit Diner · Toon 3D</b><br>
+One tray can feed three customers. Find an order of dishes that fits the plate budget.<br>
+<a href="examples/diner.js">Source ↗</a>
 </td>
 <td width="33%" valign="top">
-<a href="https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html"><img width="100%" alt="A rescue run → Before Eclipse" src="docs/images/drift.gif"></a><br>
-<b>A rescue run → Before Eclipse</b><br>
-Charge a prism under pressure, then find the gate. You can make it out without firing a shot.<br>
-<a href="examples/field.js">Source ↗</a>
+<a href="https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html"><img width="100%" alt="Cable Shift · Dither" src="docs/images/cable.gif"></a><br>
+<b>Cable Shift · Dither</b><br>
+Deliver across Chongqing. Release early to compensate for swing, then land on a moving barge.<br>
+<a href="examples/cable.js">Source ↗</a>
 </td>
 </tr>
 </table>
@@ -69,7 +69,7 @@ Reopen your project. Start with `$playx-anything` in Codex or `/playx-anything` 
 <td valign="top"><b>Five more minutes</b><br>Hold to sleep. Time speeds up and station signs disappear. Wake up in time to get off.<br><a href="examples/nap.js">Timing rules</a></td>
 </tr></table>
 
-**Inside Meet me on 1F:** two friends in a hillside city both insist they're on the ground floor. You walk across a level bridge and the floor number changes. Four chapters introduce height, pickups, backtracking and a delivery window. Hints recalculate from your current floor and inventory. The route is fictional.
+**How the art teaches the rules.** Cable Shift leaves the cargo and target in a single signal ink. Solar Grind communicates actions through the skater’s silhouette. Orbit Diner anchors every order to its speaker and makes a good move visible through simultaneous reactions. All three support English and Chinese. [Read the production notes](docs/visuals.md#three-in-game-art-studies).
 
 | You choose | Your agent brings |
 |---|---|
@@ -88,7 +88,7 @@ Compare the same mission with different architecture, lighting, props and UI acc
 
 ![Two original firefly couriers](docs/images/firefly.png)
 
-Three more games round out the collection. [Last Light](examples/harbor) turns a trip planner into four views of the same route. [Sunbeam](examples/flight) makes altitude matter. Wind Journal uses the first-person controls to observe moving objects. The arcade has an English menu. Several games currently use Chinese text.
+Try [Flow](examples/rush.js) for a forecasting puzzle and [Before Eclipse](examples/field.js) for a first-person mission. [Last Light](examples/harbor) turns a trip planner into four views of the same route. [Sunbeam](examples/flight) makes altitude matter. Wind Journal uses the first-person controls to observe moving objects. The arcade has an English menu. Several games currently use Chinese text.
 
 ## Build from source
 
@@ -106,12 +106,12 @@ Browser checks use installed Chrome. Spatial examples require WebGL 2. Open `exa
 
 | Task | Run from the checkout |
 |---|---|
-| Build the Chongqing puzzle | `node cli.js canvas examples/chongqing.js city.html river` |
-| Compare day and night | `node cli.js canvas examples/chongqing.js compare.html --proofs` |
+| Build the crane challenge | `node cli.js canvas examples/cable.js city.html paper` |
+| Compare two print treatments | `node cli.js canvas examples/cable.js compare.html --proofs` |
 | Export a 3D prop | `node cli.js model examples/firefly.json courier.glb 邮差 bell` |
 | Edit a model recipe | `node cli.js review examples/firefly.json courier.html 邮差` |
 | Build a first-person scene | `node cli.js play out/drift.json mission.html violet` |
-| Verify an offline game | `node cli.js release out/chongqing.html city-release examples/chongqing-offline.json` |
+| Verify an offline game | `node cli.js release out/cable.html city-release examples/cable-offline.json` |
 
 Use new output paths and inspect unfamiliar code before running it. `check` is static. `pack` produces a local draft. `release` tests the resulting ZIP in offline Chrome. Evidence is limited to the paths executed. The local 8 MB profile is provisional. The DomiYou adapter only prepares a draft.
 

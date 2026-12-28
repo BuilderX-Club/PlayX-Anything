@@ -18,3 +18,17 @@ Run npm ci, npm run build, npm test and npm run smoke. Chrome with WebGL 2 is ne
 For an independent game, run node skills/playx-anything/scripts/flight.mjs flight.html in the checkout. Arrow keys or pointer drag steer. At the second gate, steering left while keeping the original altitude hits in 2.5D but misses in 3D. Use up as well. Inspect the rule in skills/playx-anything/assets/flight.js.
 
 The browser tests run against local files. They do not imply support by a particular third-party WebView, game portal or device.
+
+## Three in-game art studies
+
+The following design studies reference Game-Anything at commit 5480b6f. The art, character designs, game rules and rendering helpers in PlayX were created independently. The examples share one Skill. Their content lives under examples, outside the Skill.
+
+| Source studied | What the implementation taught us | How to verify the original PlayX example |
+|---|---|---|
+| [Big-O Warehouse · style pack](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/sorter/game/style-pack/pack.json) and [drawing recipes](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/sorter/game/style-pack/recipes.mjs) | The contrast system, pattern placement and typography are deliberate. Reserve detail for areas away from information. | [Cable Shift](../examples/cable.js) separates mountains, windows and dock with ordered dither. Release on the next swing and compare the miss distance. Wind and dock motion change the answer. |
+| [Street Band · art plan](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/harmony/design/art.md) and [render loop](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/harmony/game/main.js) | The reference uses layered artwork, alternate character poses and limited spot inks. Color carries meaning across the HUD and the playfield. | [Solar Grind](../examples/grind.js) draws an original skater with articulated arms, legs, board and scarf over a cached skyline. Jump or duck in response to contrasting signals, then try a midair flip. Compare a clean run with a miss. |
+| [Objection! · scene](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/objection/game/court.js) and [event handling](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/objection/game/main.js) | Character silhouettes, projected dialogue positions and coordinated pose changes turn choices into a scene. | [Orbit Diner](../examples/diner.js) uses original geometry, a depth-based ink pass, three alien guests and a shared order puzzle. Try matching two orders at once. Four rounds require a minimum of 3, 5, 6 and 7 dishes. |
+
+[Reusable API](../skills/playx-anything/references/visuals.md#production-tools) · [Print and pose helpers](../skills/playx-anything/assets/print.js) · [Toon renderer](../skills/playx-anything/assets/toon.js) · [Behavior tests](../tests/creative.test.js)
+
+**Reproduction.** Run npm ci and npm run build. Open out/grind.html, out/diner.html or out/cable.html. Run npm run verify in a Chrome-enabled environment. The three play plans cover 151 scripted steps across ten stages including retries. Browser simulation verifies the tested paths. Visual preference, hardware performance and real players' enjoyment require separate judgement.

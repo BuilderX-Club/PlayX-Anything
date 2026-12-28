@@ -1,0 +1,130 @@
+{
+ "mobile": true,
+ "size": [
+  480,
+  760
+ ],
+ "fixedClock": true,
+ "steps": [
+  {
+   "touch": [
+    230,
+    660
+   ]
+  },
+  {
+   "tick": 5
+  },
+  {
+   "touch": [
+    230,
+    660
+   ]
+  },
+  {
+   "tick": 57
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "1 miss"
+   }
+  },
+  {
+   "key": "r"
+  },
+  {
+   "touch": [
+    230,
+    660
+   ]
+  },
+  {
+   "tick": 226
+  },
+  {
+   "touch": [
+    230,
+    660
+   ]
+  },
+  {
+   "tick": 59
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "1 cleared"
+   }
+  },
+  {
+   "capture": "delivery0"
+  },
+  {
+   "touch": [
+    230,
+    660
+   ]
+  },
+  {
+   "tick": 108
+  },
+  {
+   "touch": [
+    230,
+    660
+   ]
+  },
+  {
+   "tick": 59
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "2 cleared"
+   }
+  },
+  {
+   "capture": "delivery1"
+  },
+  {
+   "touch": [
+    230,
+    660
+   ]
+  },
+  {
+   "tick": 115
+  },
+  {
+   "touch": [
+    230,
+    660
+   ]
+  },
+  {
+   "tick": 59
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "3 won"
+   }
+  },
+  {
+   "capture": "delivery2"
+  },
+  {
+   "touch": [
+    230,
+    660
+   ]
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "1 moving"
+   }
+  }
+ ]
+}

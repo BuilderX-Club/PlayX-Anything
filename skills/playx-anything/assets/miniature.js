@@ -1,6 +1,6 @@
 // Tiny mesh builder. Coordinates are X right, Y up, Z toward the camera.
 // Upright boxes and tapered rings are sufficient for a blockout and a small diorama.
-function miniature(canvas) {
+function miniature(canvas, { toon = false, background = null } = {}) {
   const gl = canvas.getContext("webgl2", {
     alpha: false,
     antialias: true,
@@ -33,6 +33,7 @@ function miniature(canvas) {
   float w=1.-depth*perspective;
   gl_Position=vec4(x*scale/aspect,y*scale,-depth*.026,w);
   float diffuse=max(dot(normal,normalize(vec3(-.65,1.,.42))),0.);
+ ${toon ? "diffuse=diffuse>.72?1.:diffuse>.25?.70:.24;" : ""}
   color=tint*(vec3(.59,.65,.77)+vec3(.56,.47,.33)*diffuse);
   color=mix(color,vec3(.92,.81,.70),clamp(-depth*.012,0.,.34)*step(.001,perspective));
  }`,
@@ -62,7 +63,15 @@ function miniature(canvas) {
     ]),
   );
   gl.enable(gl.DEPTH_TEST);
-  gl.clearColor(0.91, 0.82, 0.69, 1);
+  gl.clearColor(
+    ...(background
+      ? background
+          .slice(1)
+          .match(/../g)
+          .map((x) => parseInt(x, 16) / 255)
+      : [0.91, 0.82, 0.69]),
+    1,
+  );
   const colors = new Map();
   let coords = [];
   function triangle(a, b, c, hex) {
@@ -116,6 +125,8 @@ function miniature(canvas) {
     return result;
   }
   function draw(scene, { yaw, tilt, target, halfHeight, distance = Infinity }) {
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform4f(
