@@ -74,6 +74,8 @@ The installer refuses to replace unmanaged folders, local edits or symbolic link
 
 ### What can run offline? · 离线范围
 
+- **Mistweaver / 雾海织星** — [Download the game](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/mistweaver/index.html) or open the first card in the arcade. Chinese UI. [Controls and source](../examples/mistweaver/).
+- **Style library / 风格库** — [Download the standalone gallery](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html) to inspect all seven examples and save their production briefs.
 - **Player / 玩家** — save [arcade.html](../examples/arcade.html) and open it locally. No npm, credentials or server. Spatial games need WebGL 2. On mobile, a chat file preview may block scripts. Open the file in a browser.
 - **Skill / 创作** — the Canvas, model and first-person builders need only Node 22+ and the Skill folder. AI reasoning depends on the host. The optional pixel pipeline uses ply2d. Run it from a full checkout with npm ci.
 - **Delivery / 交付** — run npm ci in the checkout, then `node cli.js doctor ../my-game --agent codex --require-browser` to check local Chrome. The command launches and closes headless Chrome. Use your environment's browser launcher where required. An offline test runs only trusted code.

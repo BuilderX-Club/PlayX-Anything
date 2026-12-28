@@ -7,7 +7,7 @@
     "playx": "./cli.js"
   },
   "scripts": {
-    "build": "node examples/harbor/build.js && node examples/build.js && node examples/arcade.js && npm run studio",
+    "build": "node examples/harbor/build.js && node examples/build.js && node examples/mistweaver/build.js && node examples/arcade.js && npm run studio",
     "test": "node --test tests/*.test.js",
     "smoke": "node tests/smoke.js && node tests/flight.js",
     "art": "node skills/playx-anything/scripts/art.mjs",
@@ -43,6 +43,8 @@
     "NOTICE.md",
     "README.zh-CN.md",
     "examples/arcade.html",
+    "examples/mistweaver",
+    "examples/stylebook.html",
     "LICENSE",
     "NOTICE",
     "studio",

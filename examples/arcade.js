@@ -3,6 +3,16 @@ import { withLicense } from "../skills/playx-anything/scripts/attribution.mjs";
 import fs from "node:fs";
 const cards = [
   [
+    "mistweaver",
+    "mist-garden",
+    "雾海织星",
+    "Mistweaver",
+    "像素肉鸽 · 法术构筑",
+    "Pixel roguelike • Chinese UI",
+    "拼出 64 种法术。敌人会偷学你的招式，及时换咒反击。",
+    "Weave 64 spells. Switch spells before enemies learn your attack.",
+  ],
+  [
     "grind",
     "grind",
     "日冕滑板",
@@ -136,12 +146,15 @@ const cards = [
 function base(file) {
   return fs.readFileSync(file).toString("base64");
 }
+const tools = new Set(["firefly", "board"]);
+const games = cards.length - tools.size;
 const data = cards.map(([id, img, ...copy]) => ({
   id,
+  tool: tools.has(id),
   copy,
   img: base("docs/images/" + img + ".png"),
   file: base(
-    ["harbor", "flight"].includes(id)
+    ["harbor", "flight", "mistweaver"].includes(id)
       ? "examples/" + id + "/index.html"
       : "out/" + id + ".html",
   ),
@@ -172,12 +185,13 @@ let en=location.hash==='#en'?1:0
 function render(){
  document.documentElement.lang=en?'en':'zh-CN'
  document.querySelector('h1').textContent=en?'What can become a game?':'什么都能玩一局。'
- document.querySelector('p').textContent=en?'11 games and 2 art tools. All included in this file. Open in a new tab or save a standalone copy. Game languages vary.':'11 款游戏，2 个创作工具。点击封面直接玩，也能单独保存，断网照样打开。'
+ document.querySelector('p').textContent=en?'${games} games and ${tools.size} art tools. All included in this file. Open in a new tab or save a standalone copy. Game languages vary.':'${games} 款游戏，${tools.size} 个创作工具。点击封面直接玩，也能单独保存，断网照样打开。'
  const parent=document.querySelector('section')
  parent.replaceChildren()
- for(const [i,item] of shelf.entries()){
+ for(const item of shelf){
   if(!item.url)item.url=URL.createObjectURL(new Blob([Uint8Array.from(atob(item.file),c=>c.charCodeAt(0))],{type:'text/html;charset=utf-8'}))
   const a=document.createElement('article')
+  a.dataset.id=item.id
   a.innerHTML='<a target="_blank" rel="noopener"><img></a><small></small><h2></h2><p></p><footer><a target="_blank" rel="noopener"></a><a download></a></footer>'
   const img=a.querySelector('img');img.src='data:image/png;base64,'+item.img;img.alt=item.copy[en]
   a.querySelector('small').textContent=item.copy[2+en]
@@ -185,7 +199,7 @@ function render(){
   a.querySelector('p').textContent=item.copy[4+en]
   const links=a.querySelectorAll('a')
   for(const link of links)link.href=item.url+(en?'#en':'#zh')
-  links[1].textContent=i<11?(en?'Play ↗':'玩一局 ↗'):(en?'Open ↗':'打开 ↗')
+  links[1].textContent=!item.tool?(en?'Play ↗':'玩一局 ↗'):(en?'Open ↗':'打开 ↗')
   links[2].download=item.id+'.html';links[2].textContent=en?'Save HTML':'保存 HTML'
   parent.append(a)
  }

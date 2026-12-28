@@ -28,28 +28,27 @@ function execute(exe, args, options = {}) {
     throw Error(p.stderr?.slice(-600) || "Tool exited without a result");
   return p.stdout;
 }
+export function stylebookBuild() {
+  const images = {};
+  for (const s of library) {
+    if (!/^[a-z0-9-]+$/.test(s.proof)) throw Error("Unsafe proof name");
+    images[s.proof] =
+      "data:image/png;base64," +
+      fs.readFileSync(
+        path.join(here, "../docs/images", s.proof + ".png"),
+        "base64",
+      );
+  }
+  const doc = fs.readFileSync(path.join(here, "stylebook.html"), "utf8");
+  return doc.replace("/*GALLERY*/", () =>
+    JSON.stringify({ styles: library, images }).replaceAll("<", "\\u003c"),
+  );
+}
 export function studioTool(op, args) {
   const [input, ...queries] = args;
   if (op === "stylebook") {
     if (!input) throw Error("playx stylebook <new.html>");
-    const images = {};
-    for (const s of library) {
-      if (!/^[a-z0-9-]+$/.test(s.proof)) throw Error("Unsafe proof name");
-      images[s.proof] =
-        "data:image/png;base64," +
-        fs.readFileSync(
-          path.join(here, "../docs/images", s.proof + ".png"),
-          "base64",
-        );
-    }
-    const doc = fs.readFileSync(path.join(here, "stylebook.html"), "utf8");
-    fs.writeFileSync(
-      input,
-      doc.replace("/*GALLERY*/", () =>
-        JSON.stringify({ styles: library, images }).replaceAll("<", "\\u003c"),
-      ),
-      { flag: "wx" },
-    );
+    fs.writeFileSync(input, stylebookBuild(), { flag: "wx" });
     return;
   }
   if (op === "styles") {

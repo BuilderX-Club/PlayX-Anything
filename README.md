@@ -14,13 +14,27 @@ An AI-native game creation platform by the BuilderX community
 
 You direct the idea, gameplay and art. Your coding agent builds, tests and packages it.
 
-[**Get Studio**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)　·　[**Get the arcade · 11 games**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[Install guide](docs/install.md)　·　[Creator workflow](skills/playx-anything/SKILL.md)　·　[Checks](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
+[**Get Studio**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)　·　[**Get the arcade · 12 games**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[**Get the style library**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html)　·　[Install guide](docs/install.md)　·　[Creator workflow](skills/playx-anything/SKILL.md)　·　[Checks](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
 
 [Roadmap](ROADMAP.md)　·　[Pick a task](ROADMAP.md#tasks)　·　[Contribute](CONTRIBUTING.md)　·　[Model evaluation](ROADMAP.md#models)
 
 </div>
 
 Open the downloaded `arcade.html` in a browser. Click a cover to play, or save an individual game. Everything is in one file. No developer setup needed.
+
+## Mistweaver · A pixel roguelike
+
+**Would you cast your best spell if the enemy could learn it?** Cast the same spell six times in a row and a scribe copies it, gains resistance and fires it back. Switch early to keep your secret, or bait the scribe and counter with a second spell.
+
+[![Mistweaver gameplay showing the spell loom and a mid-fight swap](docs/images/mistweaver.gif)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/mistweaver/index.html)
+
+[**Download the standalone game**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/mistweaver/index.html) · [Controls and source](examples/mistweaver/) · [Offline test plan](examples/mistweaver/offline.json) · Chinese UI
+
+- **Weave** 64 combinations from four elements, four shapes and four modifiers. Press E to edit and Q to swap. Slow a target with frost, then hit it with fire to shatter the ice.
+- **Survive** with WASD and Space, or drag and tap on a phone. Pick one of three relics after each wave. A boss arrives every fifth wave.
+- **Sign** discoveries in a local spellbook. Send a spell code to a friend to share your credit when they import it.
+
+## More from the arcade
 
 <table>
 <tr>
@@ -49,9 +63,21 @@ Deliver across Chongqing. Release early to compensate for swing, then land on a 
 
 ## Art direction and connected tools
 
-[Browse the style guide](docs/art-direction.md) · [Rigby2D, Earshot and optional local MCP](studio/README.md#connections)
+Compare Mistweaver’s two arenas. Bright diamond tiles make incoming shots stand out in the garden. Muted stonework lets spells glow against the night sky at the harbor.
 
-Run `node cli.js stylebook looks.html` to browse seven illustrated production directions offline. Search by medium, camera and space. Choose a reference for your agent in Studio. The choice travels with the project and task note, and does not repaint the current game.
+[![PlayX art library with seven in-game examples, camera and medium filters, and a color palette](docs/images/stylebook.png)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html)
+
+[**Download the offline style library**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html) · [Art studies](docs/art-direction.md) · [Contribute a style card](skills/playx-anything/assets/styles.json)
+
+**Seven directions** cover the island garden, moonlit harbor, risograph, monochrome dither, toon diorama, layered cutaway and low-poly space. Filter by dimension, camera or medium. Download a JSON brief with palette, composition, silhouettes, motion, effects and review criteria. Studio saves the direction in your project and agent brief, keeping the original game available for comparison.
+
+| Creative task | What PlayX 0.7 supports |
+|---|---|
+| Make a joint follow a target | Edit in Rigby2D, then bake inverse kinematics and flat-colored deforming meshes into the game. Try the lantern clip in Studio. |
+| Pick a casting sound | Generate an effect with Earshot, measure loudness and clipping or check its match to a description with local listening models. |
+| Hand work to an agent | The optional local MCP server can search styles, inspect saved event summaries and preview volume changes. Games and exports work without it. |
+
+[Tool setup and optional services](studio/README.md#connections) · [Lantern rig](studio/lantern.json)
 
 ## PlayX Studio · Remix a playable example
 

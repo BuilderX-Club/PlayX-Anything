@@ -14,13 +14,27 @@ BuilderX 社区共建的 AI 原生游戏制作平台
 
 你选创意、玩法和画风。编程 Agent 负责建模、实现、试玩和打包。
 
-[**下载工作台**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)　·　[**下载试玩馆 · 11 款游戏**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[安装教程](docs/install.md)　·　[创作流程](skills/playx-anything/SKILL.md)　·　[测试结果](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
+[**下载工作台**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)　·　[**下载试玩馆 · 12 款游戏**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[**下载美术风格库**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html)　·　[安装教程](docs/install.md)　·　[创作流程](skills/playx-anything/SKILL.md)　·　[测试结果](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
 
 [社区路线图](ROADMAP.md)　·　[认领任务](ROADMAP.md#tasks)　·　[贡献指南](CONTRIBUTING.md)　·　[模型评测](ROADMAP.md#models)
 
 </div>
 
 下载后在浏览器打开 `arcade.html`，点击封面试玩或单独保存游戏。全部收在一个文件里，无需安装开发工具。
+
+## 雾海织星 · 像素肉鸽
+
+**如果敌人学会了你最强的法术，你还敢再放一次吗？** 连续施放同一招六次，抄咒者就能用它反击，并抵抗这套法术。你可以提早换咒，也可以等它现身后，再用另一套法术击破它。
+
+[![雾海织星实机演示，打开织星台、编织雷扇与换咒](docs/images/mistweaver.gif)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/mistweaver/index.html)
+
+[**下载单文件游戏**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/mistweaver/index.html) · [玩法与源码](examples/mistweaver/) · [离线验收步骤](examples/mistweaver/offline.json)
+
+- **编织**　四种元素 × 四种形态 × 四种附咒，共 64 种组合。按 E 编织，Q 切换两套法术。试试先用霜减速，再用炎击碎冰层。
+- **守夜**　WASD 移动、空格闪避，手机拖动并点按屏幕按钮。清场后从三件遗物中选一件，每五潮迎战首领。
+- **署名**　首次发现记入本机星谱。把星码发给朋友，对方导入后就能看到你的署名。
+
+## 从试玩馆再挑一款
 
 <table>
 <tr>
@@ -49,9 +63,21 @@ BuilderX 社区共建的 AI 原生游戏制作平台
 
 ## 美术风格库与制作工具
 
-[美术分类与实机样张](docs/art-direction.md) · [Rigby2D、Earshot 与本地 MCP](studio/README.md#connections)
+同一款《雾海织星》，林地用明亮的菱形草地衬出敌弹，夜港用低对比石砖突出法术光芯。把两张实机图放在一起，就能看出换场景后哪些细节需要调整。
 
-在仓库运行 `node cli.js stylebook looks.html` 可生成离线图库。按空间、视角、媒介和关键词筛选七个方向，下载制作说明。把选定的风格写入 Studio 任务单，再由 Agent 修改游戏。当前游戏画面保留原样，方便做前后对照。
+[![PlayX 游戏美术风格库，可按空间、镜头和媒介筛选七种实机风格](docs/images/stylebook.png)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html)
+
+[**下载离线风格库**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html) · [美术分类和实机对照](docs/art-direction.md) · [贡献风格数据](skills/playx-anything/assets/styles.json)
+
+**七种方向**包括海岛林地、月港星台、套色海报、单色版画、玩具微缩景、分层剖景和低多边形空间。按空间、视角和媒介筛选，下载包含色板、构图、造型、动作、特效与验收要求的 JSON。Studio 会把选择写入项目和 Agent 任务单，原画面保留作对照。
+
+| 创作任务 | PlayX 0.7 能做什么 |
+|---|---|
+| 让关节跟随目标 | 用 Rigby2D 编辑骨骼，再把 IK 姿态和纯色网格形变带进游戏。试试工作台里的「悬灯」动作。 |
+| 为施法选音效 | 用 Earshot 生成短音效，测量响度与削波，或用本地模型对照文字描述试听。 |
+| 让 Agent 接手 | 可选的本地 MCP 能查风格、读取已保存项目的事件摘要、预览音量变化。试玩和导出无需 MCP。 |
+
+[制作工具与可选服务配置](studio/README.md#connections) · [查看悬灯源文件](studio/lantern.json)
 
 ## PlayX Studio · 从试玩到改编
 

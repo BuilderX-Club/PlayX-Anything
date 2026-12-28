@@ -36,8 +36,13 @@ try {
   ]);
   author("bind", [launch, score, "success", "--wav", "studio/pop.wav"]);
   author("perform", [score, "examples/kite.js", kite]);
-  for (const [file, scenario] of [
+  for (const [file, scenario, testPlan] of [
     [kite, "kite"],
+    [
+      "examples/mistweaver/index.html",
+      "mistweaver",
+      "examples/mistweaver/offline.json",
+    ],
     ["out/cable.html", "cable"],
     ["out/grind.html", "grind"],
     ["out/diner.html", "diner"],
@@ -55,7 +60,7 @@ try {
     assert.match(text(buf), /connect-src 'none'/);
     const p = save("index.html", buf);
     const plan = JSON.parse(
-      fs.readFileSync("examples/" + scenario + "-offline.json"),
+      fs.readFileSync(testPlan ?? "examples/" + scenario + "-offline.json"),
     );
     const { steps } = await auditFile(b, p, [p], plan);
     console.log(file, steps, "offline steps");

@@ -1,0 +1,14 @@
+{
+ "fixedClock":true,"size":[960,600],
+ "steps":[
+ {"expect":{"selector":"#state","text":"home"}},
+ {"key":"Enter"},{"tick":263},{"expect":{"selector":"#state","text":"copies 1"}},
+ {"key":"e"},{"expect":{"selector":"#state","text":"forge"}},
+ {"key":"Enter"},{"key":"q"},{"tick":50},{"expect":{"selector":"#state","text":"121"}},
+ {"down":"ArrowRight"},{"tick":13},{"up":"ArrowRight"},{"key":"Space"},{"tick":16},
+ {"key":"p"},{"expect":{"selector":"#state","text":"pause"}},{"key":"p"},
+ {"key":"b"},{"expect":{"selector":"#state","text":"book"}},{"key":"Escape"},
+ {"key":"r"},{"expect":{"selector":"#state","text":"home"}},
+ {"key":"Enter"},{"tick":80},{"expect":{"selector":"#state","text":"fight 1"}},{"capture":"proof"}
+ ]
+}

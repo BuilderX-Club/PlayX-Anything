@@ -72,7 +72,8 @@ try {
           "-i",
           dir + "/%04d.png",
           "-filter_complex",
-          "scale=432:270:flags=lanczos,split[a][b];[a]palettegen=max_colors=190[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle",
+          (name === "mistweaver" ? "scale=672:420" : "scale=432:270") +
+            ":flags=lanczos,split[a][b];[a]palettegen=max_colors=190[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle",
           "-loop",
           "0",
           "docs/images/" + name + ".gif",
@@ -85,6 +86,35 @@ try {
     }
     const still = async (n) =>
       p.screenshot({ path: "docs/images/" + n + ".png" });
+    if (wants("stylebook")) {
+      await p.setViewportSize({ width: 1350, height: 846 });
+      await p.goto(pathToFileURL("examples/stylebook.html").href);
+      await p.evaluate(() =>
+        Promise.all([...document.images].map((img) => img.decode())),
+      );
+      await still("stylebook");
+      await p.setViewportSize({ width: 960, height: 600 });
+    }
+    if (wants("mistweaver")) {
+      await start("mistweaver");
+      await p.keyboard.press("Enter");
+      await step(175);
+      await record(15);
+      await p.keyboard.press("e");
+      await record(5);
+      await p.mouse.click(567, 225);
+      await record(4);
+      await p.mouse.click(595, 378);
+      await record(5);
+      await p.mouse.click(528, 495);
+      await record(17);
+      await p.keyboard.press("q");
+      await p.keyboard.down("ArrowRight");
+      await record(4);
+      await p.keyboard.up("ArrowRight");
+      await record(13);
+      finish("mistweaver");
+    }
     if (wants("grind")) {
       await start("grind");
       await still("grind");

@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import { canvasGame } from "../skills/playx-anything/scripts/stage.mjs";
 import { withLicense } from "../skills/playx-anything/scripts/attribution.mjs";
+import { stylebookBuild } from "./tools.js";
 import { workspace } from "./project.js";
 const read = (file, encoding = "utf8") =>
   readFileSync(new URL(file, import.meta.url), encoding);
@@ -92,4 +93,8 @@ if (
   fileURLToPath(import.meta.url) === realpathSync(process.argv[1])
 ) {
   writeFileSync(new URL("./index.html", import.meta.url), studioBuild());
+  writeFileSync(
+    new URL("../examples/stylebook.html", import.meta.url),
+    stylebookBuild(),
+  );
 }

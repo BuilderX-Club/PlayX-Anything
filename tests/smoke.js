@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
 mkdirSync("out", { recursive: true });
@@ -25,6 +25,60 @@ try {
       p.on("request", (r) => {
         if (/^https?:/.test(r.url())) errors.push(r.url());
       });
+      await p.goto(pathToFileURL("examples/arcade.html").href);
+      const arcade = p.locator('article[data-id="mistweaver"]');
+      assert.equal(await arcade.locator("h2").innerText(), "雾海织星");
+      await p.click("#lang");
+      assert.equal(await arcade.locator("h2").innerText(), "Mistweaver");
+      assert.equal(
+        await p.locator("footer a").filter({ hasText: "Play ↗" }).count(),
+        12,
+      );
+      assert.equal(
+        await p.locator("footer a").filter({ hasText: "Open ↗" }).count(),
+        2,
+      );
+      const next = ctx.waitForEvent("page", { timeout: 9000 });
+      await arcade.locator("footer a").first().click();
+      const tab = await next;
+      tab.setDefaultTimeout(7000);
+      tab.on("pageerror", (e) => errors.push(String(e)));
+      try {
+        const waitForState = async (mode) =>
+          tab
+            .locator("#state")
+            .filter({ hasText: mode })
+            .waitFor({ state: "attached" });
+        await waitForState("home");
+        const player = tab.locator("canvas");
+        if (mobile) {
+          const rect = await player.boundingBox();
+          await tab.touchscreen.tap(
+            rect.x + rect.width / 2,
+            rect.y + rect.height * 0.703,
+          );
+        } else await tab.keyboard.press("Enter");
+        await waitForState("fight");
+        await tab.keyboard.press("e");
+        await waitForState("forge");
+      } finally {
+        await tab.close();
+      }
+      const download = p.waitForEvent("download", { timeout: 7000 });
+      await arcade.locator("a[download]").click();
+      const file = await download;
+      assert.equal(file.suggestedFilename(), "mistweaver.html");
+      assert(
+        readFileSync(await file.path()).equals(
+          readFileSync("examples/mistweaver/index.html"),
+        ),
+      );
+      await p.goto(pathToFileURL("examples/stylebook.html").href);
+      await p.selectOption("#medium", "pixel");
+      assert.equal(await p.locator("#strip button").count(), 2);
+      await p.waitForFunction(
+        () => document.querySelector("#proof").naturalWidth > 0,
+      );
       await p.goto(pathToFileURL("examples/harbor/index.html").href);
       await p.waitForFunction(
         () => ship.naturalWidth > 0 && spark.naturalWidth > 0,
