@@ -1,0 +1,106 @@
+# Local production recipes
+
+The agent operates the tools. S is the absolute path of the installed Skill folder containing SKILL.md. Use an isolated working folder in the user's project. Never work in or overwrite the source project. Node 22+ is sufficient for the built-in first-person, procedural model, flight and 2D tools. No npm installation or network is required for these builders. Output paths must be new. Use a trusted source file you author for the JS route. Read only the section needed.
+
+## Choose a route
+
+- Original mechanic, meme, illustration, interaction, narrative or physics toy → **Canvas** below or your own single HTML.
+- Walkable world, target challenge, exploration or first-person game → **Spatial** below.
+- A standalone mesh and a look comparison → **Model** below.
+- Pixel frames or turning pixel props → art.md. The pixel renderer needs ply2d.
+- Free flight → visual guide. An existing engine → keep its entry point. For complex requirements the helpers are optional. Do not turn an unrelated game into a shooter for convenience.
+
+## Canvas: write the missing mechanic
+
+Author game.js with a top-level directions array and a function named createGame(api). The following tiny example only demonstrates the API. Design your own mechanic, feedback, style and failure or discovery.
+
+    const directions=[
+      {id:'paper',title:'Paper',note:'Folded paper and a carved circle'},
+      {id:'wire',title:'Wire',note:'A small star on a line'}
+    ]
+    function createGame({ctx,rect,dot,text,path,input,look,cue,motion,still}){
+      let x=150
+      return {width:360,height:640,title:'Fold',hint:'Tap a destination',
+        reset(){x=150},
+        status(){return 'position '+Math.round(x)},
+        action(event,key){if(event==='down'){x=input.x;cue()}},
+        tick(dt){},
+        draw(){
+          rect(0,0,360,640,'#112034')
+          if(look==='wire'){rect(0,319,360,2,'#8ae6f7');rect(x-8,312,16,16,'#ffa930')}
+          else dot(x,320,44,'#ffb471')
+          text('Tap',180,450,'bold 20px system-ui','#ffffff','center')
+        }
+      }
+    }
+
+    node "$S/scripts/stage.mjs" game.js proofs.html --proofs
+    node "$S/scripts/stage.mjs" game.js play.html paper
+
+The host calls draw immediately. Draw a meaningful first frame. Time starts on first input. For a path traced through small targets, return dragStep:12 (maximum logical pixels between interpolated events). For different portrait and landscape compositions add layout(windowWidth,windowHeight) returning {width,height}. Keep progress while the device rotates. tick receives seconds at 60 Hz. DOM input maps to logical coordinates. action receives down, drag, up, cancel, key or release. Keyboard key is a KeyboardEvent.code. R resets. input exposes x/y, dx/dy, down and a Set of keys. Clear held actions on cancel. Implement a visible replay control, touch input, and a keyboard equivalent. Use status() for short, observable state descriptions. cue(fromHz,toHz,durationMs) is an optional synthesized effect after a gesture. still is true during art comparison. motion is true for reduced motion. rect accepts optional corner radius. path accepts SVG path data, fill, stroke and width. Avoid network calls. The text builder only embeds source, it does not run JS or generate ideas.
+
+## Spatial: prove movement and purpose before decoration
+
+Save a JSON recipe. This is sufficient for a working greybox:
+
+    {
+      "title":"Light the beacon",
+      "scene":{
+        "size":[12,14],"start":[0,5],
+        "objects":[{"at":[2,0,0],"block":[1,1.5,2]}],
+        "objectives":[
+          {"id":"on","title":"Activate","kind":"hold","at":[0,0]},
+          {"id":"leave","title":"Exit","kind":"reach","at":[-4,-4],"requires":["on"]}
+        ]
+      }
+    }
+
+    node "$S/scripts/playx.mjs" play recipe.json prototype.html
+    node "$S/scripts/playx.mjs" review recipe.json compare.html
+    node "$S/scripts/playx.mjs" play edited.json chosen.html
+
+Use the exported selection from the comparison, or pass a confirmed look id after chosen.html. Fixed-camera travel, racing or non-Euclidean games should get purpose-built logic. The spatial runtime uses WebGL 2, a flat walkable plane, gravity, box collision and a conservative navigation grid. It is not a universal 3D engine.
+
+- **Coordinates**. Metres, +Y up, forward −Z. size is [width,depth] between 6 and 100. start, objective at and spawn points use [x,z]. yaw is initial degrees. Objects use at [x,baseY,z], model (a named recipe), optional rot [x,y,z] in degrees and scale. block [width,height,depth] is an explicit axis-aligned collider, independent of art rotation and scale. A block alone gets greybox geometry. Keep collision, cover and visible walls consistent. Do not block lintels. Test both sides, low cover, door width and all objectives. The grid checks reachability ahead of play.
+- **Objective graph**. Give each a unique id and localized title. List prerequisites first. Requires all by default, order open unless requires supplies ids. hold uses E and loses progress on interruption. scan needs aim and held action. reach triggers by proximity. defend accumulates control time when the area is clear. score uses a cumulative count of disabled actors. Fields include seconds, radius, height, accuracy (scan cosine), decay, model, mark, beacon (height), spin, float, resupply, wave (list of actor names) and delay. Place the interaction point in reachable air, not inside a wall. Time in seconds is optional at scene.time.
+- **Tools**. Default observe has no attacks. For FPS set scene.tool.mode to pulse, then tune capacity, reserve, interval, reload, power, range, recoil, spread and noise. The hand model uses its own perspective. The pose [x,y,z] in view coordinates, lift and scale should leave the target visible at rest and while focusing. The name is displayed in the HUD. Stow the tool for a quiet exploration game by omitting its model.
+- **Actors**. Declare scene.actors as an object keyed by type id. Each may specify model, health, speed, fly (base height), center, radius, weakY, weakRadius, sight, fieldOfView (degrees), range, power, tell (warning time), delay (cooldown), shotSpeed or passive. Give scene.points a list of spawn coordinates. scene.initial is a list of type ids. Waves use the same ids. Use cap, stagger, attackers, seed, speed, health, regen and recovery to tune pressure. Observe mode should avoid score targets. Test full reset, lost focus, hiding around corners and ignoring all opponents.
+- **Evaluation**. Test an unobstructed action and one through a wall. Check a button has an effect on both mouse and touch. Check chase after sight loss, a cooldown, reload, goal order, interruption, retry, non-combat victory and a fresh seed. Never accept a map because it only looks right. The built-in statistics are diagnostic, not a device benchmark.
+
+## Model: from a description to editable geometry
+
+Identify the object's recognizable feature at play scale. Decide the pivot and units. Break it into a silhouette, medium forms, joints, a few readable accents and a collision proxy. Build in neutral colors. Offer variations of proportion and material. Inspect front, side, back, top, exploded view and actual in-game size. Avoid costly detail that disappears at target resolution. Retain the JSON. GLB is a snapshot for Blender, not a lossless source of the editable recipe.
+
+    {
+     "title":"Signal buoy",
+     "looks":[
+       {"id":"sun","name":"Day","materials":{"body":"#ef642c","tip":"#fbe5b1"}},
+       {"id":"fog","name":"Fog","variants":{"body":"tall"},"materials":{"body":"#227786","tip":"#ffffbd"}}
+     ],
+     "models":{
+       "body":[{"shape":"cylinder","mat":"body","at":[0,0.5,0],"size":[1,1,1],"top":0.6},{"ref":"cap","at":[0,1,0]}],
+       "tall":[{"shape":"box","mat":"body","at":[0,0.75,0],"size":[0.65,1.5,0.65],"bevel":0.1},{"ref":"cap","at":[0,1.5,0]}],
+       "cap":[{"shape":"ball","mat":"tip","size":[0.35,0.35,0.35]}]
+     }
+    }
+
+    node "$S/scripts/playx.mjs" review recipe.json compare.html body
+    node "$S/scripts/playx.mjs" model recipe.json chosen.glb body sun
+
+Models are named arrays of parts. Each part has name, at (center), size (full dimensions), rot (XYZ degrees), scale (positive scalar or XYZ), mat and shape. Default is a box. Use bevel (0–0.44 fraction), cylinder with top radius ratio, ball, ring with tube radius as a fraction, lathe with profile [[height,radius],…] bottom to top in normalized units, or prism with convex ordered outline [[x,z],…]. Use sides 3–96. A part can instead be a ref to another named model with transforms, or a socket at a point. Use repeat with step [x,y,z] or orbit degrees for radial arrays. Model ids must not form cycles. Work from large forms to details, test units and count triangles before adding subdivisions.
+
+A look has id, name, description, accent, sky, air, sun direction, lightColor, ambient, mist, wet, weather (rain or pollen), steps (cel shading), type (book for softer shapes), variants (base id → alternate model) and materials. A material is a #rrggbb string or an object with color, rough, metal, glow and pattern (0 plain, 1 stone, 2 worn metal, 3 water, 4 grain). The lab previews up to four simultaneous looks. Color edits are local to the chosen look. Shared part transforms affect all looks referencing that geometry. Use undo or read back a saved recipe from the same project. Geometry steps are 0.001 metres and rotations are in degrees. Save the chosen JSON and rebuild from it. When a scene exists, you can also export the selected game HTML directly from review. That export still needs offline verification. GLB retains named mesh parts, colors, roughness, metal, emissive factors and sockets. Shader noise, weather and game logic stay in the web runtime.
+
+## Offline delivery
+
+Use the full repo's CLI on trusted builds. Keep the play plan outside the submitted files.
+
+    node cli.js check game.html
+    node cli.js pack game.html new-draft
+    node cli.js release game.html new-export plan.json
+
+A local draft is not a tested game. release requires installed dependencies including playwright-core and Chrome. Follow the host's browser launcher rules for this command. It verifies the actual local ZIP in a new browser context. A minimum plan is {"steps":[{"click":"#start"},{"expect":{"selector":"#objective","text":"Find"}}]}. Adapt the selector to your game. Exercise at least one consequential move, a different outcome, end and restart where possible. Mouse drag and mobile swipe take [x1,y1,x2,y2] in viewport pixels. Use mobile:true for swipe, touch [x,y] and tap selectors. key, down and up accept browser key names. tick requires fixedClock:true and advances requestAnimationFrame callbacks only. For games built with stage.mjs, check status() via #state. Example:
+
+    {"size":[360,660],"mobile":true,"steps":[{"swipe":[180,483,67,483]},{"expect":{"selector":"#state","text":"1/4"}},{"capture":"first"}]}
+
+Do not upload. If only the Skill folder is installed, inspect your output and run offline browser checks with available tools, or explicitly report missing checks. Never report a simulation, unsupported device or path as tested.

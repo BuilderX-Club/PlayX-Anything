@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { decodePng, encodePng } from "ply2d/importers";
-import { generate } from "../skills/duo-anything/scripts/art.mjs";
+import { generate } from "../skills/playx-anything/scripts/art.mjs";
 const recipe = (name) =>
   JSON.parse(fs.readFileSync("examples/harbor/" + name + ".json"));
 test("Turns stay centred and unclipped. Strip round-trips to the same pixels", async () => {

@@ -1,96 +1,118 @@
-![Duo-Anything · Turn anything into a game. A working ferry game and the original pixel boat in five directions.](docs/images/cover.png)
+<div align="center">
 
-[简体中文](README.zh-CN.md) · [Try the example](#play-last-light) · [Agent Skill](skills/duo-anything/SKILL.md) · [Design research](docs/research.md)
+[English](README.md) · [简体中文](README.zh-CN.md)
 
-# Duo-Anything
+<img src="docs/images/mark.svg" alt="PlayX" width="84">
 
-**You choose the idea, the way it plays and the look. Your coding agent handles the build.**
+# PlayX-Anything
 
-Bring a sentence, a drawing or a project from another hackathon track. Duo-Anything is a Skill for a coding agent. It helps the agent explore genuinely different moves, turn a real constraint into a playable decision, and show you something you can try before committing to a direction.
+**Turn a joke, a moment or a project into a game you can play.**
 
-## Game dimensions and art styles
+You direct the idea, gameplay and art. Your coding agent builds, tests and packages it.
 
-<p>
-  <img src="docs/images/ink.png" width="32%" alt="Canvas illustration">
-  <img src="docs/images/iso.png" width="32%" alt="Orthographic diorama">
-  <img src="docs/images/start3d.png" width="32%" alt="Perspective view">
-</p>
+[**Get the arcade · 9 games**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[Install guide](docs/install.md)　·　[Creator workflow](skills/playx-anything/SKILL.md)　·　[Checks](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
 
-[Compare four looks](examples/harbor/index.html) on the same itinerary. Choose a 2D cut-paper illustration, a fixed 2.5D diorama, a 3D orbit camera or pixel art. Progress carries across views.
+</div>
 
-<img src="docs/images/free.png" width="50%" alt="Sunbeam">
+Open the downloaded `arcade.html` in a browser. Click a cover to play, or save an individual game. Everything is in one file. No developer setup needed.
 
-[Sunbeam](examples/flight/index.html) changes the rules as well. Steer sideways in 2.5D or align both position and altitude in 3D. Use arrow keys or drag. Both spatial modes require WebGL 2. [Visual guide](skills/duo-anything/references/visuals.md) · [Source review](docs/visuals.md)
+<table>
+<tr>
+<td width="33%" valign="top">
+<a href="https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html"><img width="100%" alt="A city → Meet me on 1F" src="docs/images/chongqing.gif"></a><br>
+<b>A city → Meet me on 1F</b><br>
+Both of you are on the first floor. Why take the lift? Cross the hillside and deliver the last order in three moves.<br>
+<a href="examples/chongqing.js">Source ↗</a>
+</td>
+<td width="33%" valign="top">
+<a href="https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html"><img width="100%" alt="A forecast → Flow" src="docs/images/rush.gif"></a><br>
+<b>A forecast → Flow</b><br>
+Read two waves ahead. A lane reversal costs capacity, so chasing the longest line can strand your passengers.<br>
+<a href="examples/rush.js">Source ↗</a>
+</td>
+<td width="33%" valign="top">
+<a href="https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html"><img width="100%" alt="A rescue run → Before Eclipse" src="docs/images/drift.gif"></a><br>
+<b>A rescue run → Before Eclipse</b><br>
+Charge a prism under pressure, then find the gate. You can make it out without firing a shot.<br>
+<a href="examples/field.js">Source ↗</a>
+</td>
+</tr>
+</table>
 
-## Play Last Light
+## Install in a game workspace
 
-[Download the self-contained HTML](https://github.com/BuilderX-Club/Duo-Anything/raw/refs/heads/main/examples/harbor/index.html) and open it in a browser. No account, server or API key required.
-
-You have four stops and 14 spare minutes. Is the view at Glass Bay worth the detour if you might miss the last ferry?
-
-|Source|Possible adaptations|What we built|
-|---|---|---|
-|[A fictional route planner](examples/harbor/planner.js)|[Plan a route, prioritize a queue, or negotiate promises](examples/harbor/ideas.json)|[A four-decision game](examples/harbor/index.html) sharing the planner's actual arrival rule. Arriving at 18:30 works. At 18:31 the boat is gone.|
-
-## Start a collaboration
-
-Clone this repo, use Node 22+ and run the following in the checkout.
+Open a terminal in your game folder. With Node.js 22+ and npm, install from this repository's current main branch.
 
 ```sh
+npx --yes --package=https://github.com/BuilderX-Club/PlayX-Anything/archive/refs/heads/main.tar.gz playx init --all
+```
+
+Reopen your project. Start with `$playx-anything` in Codex or `/playx-anything` in Claude Code. Your agent can also read [SKILL.md](skills/playx-anything/SKILL.md) directly. Try one of these prompts.
+
+> Turn “while we're here…” into a phone game. Pitch three different things I could do with one finger. Let me pick.
+
+> Use the missed connection rule from my trip planner. You choose the mechanics. Deliver one offline HTML file.
+
+> Design a wind-up firefly that carries mail through a mushroom forest. Let me compare two silhouettes before you export a Blender-ready model.
+
+[Host paths, tested versions, updates, removal and troubleshooting](docs/install.md) · [Installer source](src/hosts.js)
+
+## Play the punchline
+
+<table><tr>
+<td width="33%"><img src="docs/images/stamps.png" alt="While we're here"></td>
+<td width="33%"><img src="docs/images/revision.png" alt="One last revision"></td>
+<td width="33%"><img src="docs/images/nap.png" alt="Five more minutes"></td>
+</tr><tr>
+<td valign="top"><b>While we're here</b><br>Drag a yellow flag uphill. The longer you detour for souvenir stamps, the bigger the surprise at the summit.<br><a href="examples/stamps.js">Path rules</a></td>
+<td valign="top"><b>One last revision</b><br>The client wants a larger moon, visible stars and less ink. Try a different printing technique.<br><a href="examples/revision.js">Design puzzle</a></td>
+<td valign="top"><b>Five more minutes</b><br>Hold to sleep. Time speeds up and station signs disappear. Wake up in time to get off.<br><a href="examples/nap.js">Timing rules</a></td>
+</tr></table>
+
+**Inside Meet me on 1F:** two friends in a hillside city both insist they're on the ground floor. You walk across a level bridge and the floor number changes. Four chapters introduce height, pickups, backtracking and a delivery window. Hints recalculate from your current floor and inventory. The route is fictional.
+
+| You choose | Your agent brings |
+|---|---|
+| A moment worth playing | Three different actions and consequences, or start from your settled brief |
+| How it plays | One playable scene that lets you test two outcomes |
+| How it feels | Side-by-side renders, editable models and materials |
+| What to keep | An offline build, editable source, test evidence and limitations |
+
+[Creative exploration](skills/playx-anything/references/explore.md) · [Project to Game](skills/playx-anything/references/project.md) · [Gameplay tests](skills/playx-anything/references/play.md) · [Decision journal](skills/playx-anything/references/session.md)
+
+## Art direction and models
+
+![Three treatments of the same mission](docs/images/board.png)
+
+Compare the same mission with different architecture, lighting, props and UI accents. Export the selected scene directly as a game. Switch to model view to rotate and explode parts, adjust the geometry and materials, save a JSON recipe or export a GLB.
+
+![Two original firefly couriers](docs/images/firefly.png)
+
+Three more games round out the collection. [Last Light](examples/harbor) turns a trip planner into four views of the same route. [Sunbeam](examples/flight) makes altitude matter. Wind Journal uses the first-person controls to observe moving objects. The arcade has an English menu. Several games currently use Chinese text.
+
+## Build from source
+
+```sh
+git clone https://github.com/BuilderX-Club/PlayX-Anything.git
+cd PlayX-Anything
 npm ci
 npm run build
 npm test
-```
-
-Point your agent at [skills/duo-anything/SKILL.md](skills/duo-anything/SKILL.md) and the game folder. Keep the checkout intact for the local renderer and packager. Try one prompt at a time.
-
-> Read skills/duo-anything/SKILL.md. My lost umbrella knows every street in the city. Give me three ways to play and let me pick before you code.
-
-> Use Duo-Anything on examples/harbor/planner.js. Keep the last departure rule. Make it a story told by the passengers. No maps.
-
-> Make a rotating lighthouse sprite for my game. Show two silhouette studies before producing the full sheet.
-
-The Skill uses your host agent's reasoning and tools. The CLI alone runs deterministic steps. There is no hosted model here.
-
-|You decide|Your agent brings|
-|---|---|
-|Which idea is worth pursuing?|Contrasting actions, tradeoffs and a recommendation|
-|What should the player do?|One turn, an alternative move and a way to break the rules|
-|Would you play again?|A playable prototype with an explicit uncertainty|
-|What should it look like?|Visual proofs at game scale|
-|Is it ready?|A tested build, local report and known limitations|
-
-Already settled a decision? Keep it. Change your mind? [The optional journal](skills/duo-anything/references/session.md) retains approved choices up to that point and reopens dependent ones.
-
-## Make game art
-
-![Day and night silhouette proofs rendered from local recipes](docs/images/proofs.png)
-
-The agent authors the recipe. The local renderer uses [ply2d](https://github.com/danielwh2/ply2d) for rotating pixel props. It also packs hand-authored pixel rows and equal-size PNG frames. [Art guide and input formats](skills/duo-anything/references/art.md).
-
-```sh
-npm run art -- examples/harbor/boat.json boat-review
-npm run art -- examples/harbor/glint.json glint-review
-```
-
-Open preview.html in each new folder. Scrub frames, inspect the transparent sheet and read sprite.json for timing, anchor and bounds. The boat also exports a regenerable slice strip.
-
-## Check and export
-
-```sh
-node cli.js check examples/harbor/index.html
-node cli.js pack examples/harbor/index.html ferry-export
 npm run smoke
+npm run verify
 ```
 
-Use a fresh output directory. The local packager accepts a trusted HTML file, ZIP or built directory. It produces game.zip, report.json and draft.json. Smoke tests require installed Chrome. They play the included example offline, then check the sprite viewer. Run npm run showcase after smoke to regenerate the README images.
+Browser checks use installed Chrome. Spatial examples require WebGL 2. Open `examples/arcade.html` after building. Individual pages, models and recipes are in `out/`.
 
-**Scope.** Creative design is genre-independent. This release targets small offline Canvas games. The [local profile](src/profile.js) uses a provisional 8,000,000-byte limit before and after compression. Heuristics can miss dynamically generated resources or reject working games. Check the export in its intended environment. The [DomiYou draft](platforms/domiyou/draft.js) contains no credentials, requests, submission or claimed publication URL.
+| Task | Run from the checkout |
+|---|---|
+| Build the Chongqing puzzle | `node cli.js canvas examples/chongqing.js city.html river` |
+| Compare day and night | `node cli.js canvas examples/chongqing.js compare.html --proofs` |
+| Export a 3D prop | `node cli.js model examples/firefly.json courier.glb 邮差 bell` |
+| Edit a model recipe | `node cli.js review examples/firefly.json courier.html 邮差` |
+| Build a first-person scene | `node cli.js play out/drift.json mission.html violet` |
+| Verify an offline game | `node cli.js release out/chongqing.html city-release examples/chongqing-offline.json` |
 
-## Inside the project
+Use new output paths and inspect unfamiliar code before running it. `check` is static. `pack` produces a local draft. `release` tests the resulting ZIP in offline Chrome. Evidence is limited to the paths executed. The local 8 MB profile is provisional. The DomiYou adapter only prepares a draft.
 
-- [Creative exploration](skills/duo-anything/references/explore.md) · [Project to Game](skills/duo-anything/references/project.md) · [Gameplay](skills/duo-anything/references/play.md)
-- [Runtime source and art recipes](examples/harbor) · [Automated tests](tests) · [Agent and human evaluation prompts](evals/README.md)
-- [References and design decisions](docs/research.md) · [Third-party notes](NOTICE.md)
-
-To contribute a new genre, show a playable decision, a counterexample and a test. Use original or authorized materials. Keep private project sources and local journals out of submissions.
+[Authoring reference](skills/playx-anything/references/build.md) · [Evaluation & contributions](evals/README.md) · [Source research](docs/research.md) · [Component credits and license status](NOTICE.md)

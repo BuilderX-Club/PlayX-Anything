@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { realpathSync } from "node:fs";
 // Local journal for a creator and an agent. Never executes input projects.
 import fs from "node:fs";
 import path from "node:path";
@@ -38,6 +39,11 @@ function validate(s, p) {
   need(p.stage === stage, "Expected " + stage);
   const rows = p.options;
   need(Array.isArray(rows) && rows.length, "Provide options");
+  if (stage === "idea" && s.mode === "source") {
+    fields(p.mapping, "anchor tension payoff");
+    for (const row of rows) fields(row, "binding");
+    distinct(rows, "binding");
+  }
   if (stage === "idea" && s.mode === "project") {
     fields(p.mapping, "source rule boundary keep simulate omit");
     for (const row of rows) fields(row, "binding");
@@ -51,6 +57,14 @@ function validate(s, p) {
   } else need(rows.length === 1, "Test one version at a time");
   for (const row of rows) fields(row, "id " + required[stage]);
   distinct(rows, "id");
+  if (stage === "art" && rows.length > 1) {
+    distinct(rows, "direction");
+    const hashes = new Set(rows.map((row) => digest(row.preview)));
+    need(
+      hashes.size === rows.length || rows.every((row) => row.board === true),
+      "Supply distinct proofs or set board:true for a real multi-option board",
+    );
+  }
   if (stage === "idea") {
     distinct(rows, "verb");
     distinct(rows, "choice");
@@ -87,8 +101,8 @@ export function transition(previous, [op, a, b, c], proposal) {
   if (op === "init") {
     need(!previous, "Journal already exists");
     need(
-      ["idea", "project", "remix"].includes(a) && line(b),
-      'init idea|project|remix "brief"',
+      ["idea", "project", "remix", "source"].includes(a) && line(b),
+      'init idea|project|remix|source "brief"',
     );
     return {
       version: 1,
@@ -146,15 +160,16 @@ export function transition(previous, [op, a, b, c], proposal) {
   return s;
 }
 function main(args) {
-  const journal = ".duo/session.json";
-  const prev = fs.existsSync(journal)
-    ? JSON.parse(fs.readFileSync(journal, "utf8"))
+  const journal = ".playx/session.json";
+  const source = fs.existsSync(journal) ? journal : ".duo/session.json";
+  const prev = fs.existsSync(source)
+    ? JSON.parse(fs.readFileSync(source, "utf8"))
     : null;
   const payload =
     args[0] === "offer" ? JSON.parse(fs.readFileSync(args[1], "utf8")) : null;
   const s = transition(prev, args, payload);
   if (args[0] !== "status") {
-    fs.mkdirSync(".duo", { recursive: true });
+    fs.mkdirSync(".playx", { recursive: true });
     const temp = journal + "." + process.pid;
     fs.writeFileSync(temp, JSON.stringify(s, null, 2), {
       flag: "wx",
@@ -169,6 +184,7 @@ function main(args) {
         mode: s.mode,
         stage: s.stage,
         feedback: s.feedback,
+        mapping: s.decisions[0]?.proposal?.mapping,
         decisions: s.decisions.map((d) => ({
           stage: d.proposal.stage,
           selection: d.proposal.options.find((x) => x.id === d.id),
@@ -183,7 +199,7 @@ function main(args) {
 }
 if (
   process.argv[1] &&
-  import.meta.url === pathToFileURL(process.argv[1]).href
+  import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href
 ) {
   try {
     main(process.argv.slice(2));

@@ -1,0 +1,4 @@
+interface:
+  display_name: "PlayX-Anything"
+  short_description: "Turn ideas and existing projects into playable games"
+  default_prompt: "Use $playx-anything to turn my project into a game. Show me different ways to play before building."

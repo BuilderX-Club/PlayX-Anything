@@ -1,3 +1,4 @@
+import { realpathSync } from "node:fs";
 import { createVolume, encodeStrip } from "ply2d";
 import {
   rotZXY,
@@ -261,9 +262,9 @@ export async function generate(spec, dir = ".") {
     slices: model?.h,
   };
   const png = await encodePng(sheet);
-  const preview = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Duo · Sprite review</title>
+  const preview = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>PlayX · Sprite review</title>
  <style>body{margin:4vw;background:#10142a;color:white;font:16px system-ui}canvas,img{image-rendering:pixelated;background:repeating-conic-gradient(#272f4b 0 25%,#1e2540 0 50%) 0/24px 24px;max-width:100%}canvas{display:block;width:min(65vw,400px);margin:auto}section{text-align:center;padding:24px}button,input{vertical-align:middle}img{width:100%;display:block}</style>
- <h2>Duo-Anything　 /　 ${manifest.type}　·　${w} × ${h}</h2><canvas width="${w}" height="${h}"></canvas>
+ <h2>PlayX-Anything　 /　 ${manifest.type}　·　${w} × ${h}</h2><canvas width="${w}" height="${h}"></canvas>
  <section><button>Pause / Play</button> <input type="range" min="0" max="${count - 1}" value="0"><output></output></section>
  <img alt="Full sheet" src="data:image/png;base64,${Buffer.from(png).toString("base64")}">
  <script>const ctx=document.querySelector('canvas').getContext('2d'),img=document.querySelector('img'),slider=document.querySelector('input'),ms=${JSON.stringify(timing)};
@@ -274,7 +275,7 @@ export async function generate(spec, dir = ".") {
 }
 if (
   process.argv[1] &&
-  import.meta.url === pathToFileURL(process.argv[1]).href
+  import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href
 ) {
   const [, , src, out] = process.argv;
   if (!src || !out) throw Error("art.mjs <recipe.json> <new-output-directory>");

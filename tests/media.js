@@ -1,0 +1,158 @@
+// Optional README capture. Frames come from actual offline builds and player input.
+import { chromium } from "playwright-core";
+import { spawnSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
+import fs from "node:fs";
+import path from "node:path";
+const b = await chromium.launch({
+  channel: "chrome",
+  headless: true,
+  timeout: 20000,
+});
+const requested = process.argv.slice(2);
+const wants = (k) => !requested.length || requested.includes(k);
+try {
+  const ctx = await b.newContext({
+    viewport: { width: 960, height: 600 },
+    offline: true,
+  });
+  try {
+    const p = await ctx.newPage();
+    const errors = [];
+    p.setDefaultTimeout(15000);
+    p.on("pageerror", (e) => errors.push(e.message));
+    await p.addInitScript(() => {
+      let now = 0,
+        seq = 1;
+      const q = new Map();
+      Object.defineProperty(performance, "now", { value: () => now });
+      window.requestAnimationFrame = (f) => {
+        q.set(seq, f);
+        return seq++;
+      };
+      window.cancelAnimationFrame = (id) => q.delete(id);
+      window.stepGame = (n) => {
+        for (let i = 0; i < n; i++) {
+          const work = [...q.values()];
+          q.clear();
+          now += 1000 / 60;
+          for (const f of work) f(now);
+        }
+      };
+    });
+    const step = (n) => p.evaluate((k) => window.stepGame(k), n);
+    let dir, count;
+    const photo = async (n) => {
+      await step(n);
+      await p.screenshot({
+        path: path.join(dir, String(count++).padStart(4, "0") + ".png"),
+      });
+    };
+    const record = async (amount) => {
+      for (let i = 0; i < amount; i++) await photo(6);
+    };
+    async function start(name) {
+      dir = fs.mkdtempSync("out/movie-");
+      count = 0;
+      await p.goto(pathToFileURL("out/" + name + ".html").href);
+      await step(2);
+      if (errors.length) throw Error(errors[0]);
+    }
+    function finish(name) {
+      if (errors.length) throw Error(errors[0]);
+      const result = spawnSync(
+        "ffmpeg",
+        [
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-y",
+          "-framerate",
+          "10",
+          "-i",
+          dir + "/%04d.png",
+          "-filter_complex",
+          "scale=432:270:flags=lanczos,split[a][b];[a]palettegen=max_colors=190[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle",
+          "-loop",
+          "0",
+          "docs/images/" + name + ".gif",
+        ],
+        { encoding: "utf8", timeout: 60000 },
+      );
+      if (result.status !== 0) throw Error(result.stderr || result.error);
+      console.log("Captured", name, count, "frames");
+      fs.rmSync(dir, { recursive: true });
+    }
+    if (wants("chongqing")) {
+      await start("chongqing");
+      await record(5);
+      for (const [x, y] of [
+        [458, 354],
+        [648, 354],
+        [648, 274],
+        [838, 274],
+        [838, 194],
+      ]) {
+        await p.mouse.click(x, y);
+        await record(11);
+      }
+      await record(8);
+      finish("chongqing");
+    }
+    if (wants("rush")) {
+      await start("rush");
+      await record(4);
+      for (const n of "001111") {
+        await p.keyboard.press(n === "0" ? "ArrowLeft" : "ArrowRight");
+        await record(9);
+      }
+      finish("rush");
+    }
+    if (wants("drift")) {
+      await start("drift-violet");
+      await p.locator("#audio").evaluate((el) => el.click());
+      await p.locator("#play").evaluate((el) => el.click());
+      await record(4);
+      await p.keyboard.down("Enter");
+      await record(5);
+      await p.keyboard.up("Enter");
+      await p.keyboard.down("w");
+      await record(16);
+      await p.keyboard.up("w");
+      await p.keyboard.down("e");
+      await record(17);
+      await p.keyboard.up("e");
+      await p.keyboard.down("w");
+      await record(18);
+      await p.keyboard.up("w");
+      await p.keyboard.down("ArrowRight");
+      await record(5);
+      await p.keyboard.up("ArrowRight");
+      await p.keyboard.down("w");
+      await record(14);
+      await p.keyboard.up("w");
+      await record(3);
+      finish("drift");
+    }
+    if (wants("proofs")) {
+      await p.setViewportSize({ width: 1320, height: 680 });
+      for (const name of ["board", "firefly", "workshop"]) {
+        await p.goto(pathToFileURL("out/" + name + ".html").href);
+        if (name === "firefly") await p.mouse.wheel(0, -140);
+        await p.screenshot({ path: "docs/images/" + name + ".png" });
+      }
+      await p.setViewportSize({ width: 396, height: 728 });
+      for (const name of ["revision", "stamps", "nap", "chongqing"]) {
+        await p.goto(pathToFileURL("out/" + name + ".html").href);
+        await step(2);
+        await p.screenshot({ path: "docs/images/" + name + ".png" });
+      }
+    }
+    if (errors.length) throw Error(errors.join(","));
+  } finally {
+    await ctx.close();
+  }
+} finally {
+  await b.close();
+  if (b.isConnected()) throw Error("Browser still running");
+}

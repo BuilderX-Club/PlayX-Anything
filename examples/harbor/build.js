@@ -1,4 +1,4 @@
-import { generate } from "../../skills/duo-anything/scripts/art.mjs";
+import { generate } from "../../skills/playx-anything/scripts/art.mjs";
 import {
   readFileSync as read,
   writeFileSync as write,
@@ -24,7 +24,7 @@ for (const [file, token] of [
 code = code.replace("/*SCENES*/", () =>
   [
     load("landscape.js"),
-    load("../../skills/duo-anything/assets/miniature.js"),
+    load("../../skills/playx-anything/assets/miniature.js"),
     load("islands.js"),
   ].join("\n"),
 );

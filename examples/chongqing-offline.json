@@ -1,0 +1,466 @@
+{
+ "size": [
+  432,
+  790
+ ],
+ "mobile": true,
+ "fixedClock": true,
+ "steps": [
+  {
+   "touch": [
+    360,
+    299
+   ]
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "先找相连的楼层"
+   }
+  },
+  {
+   "touch": [
+    71,
+    430
+   ]
+  },
+  {
+   "tick": 65
+  },
+  {
+   "touch": [
+    75,
+    734
+   ]
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "1 00"
+   }
+  },
+  {
+   "touch": [
+    338,
+    740
+   ]
+  },
+  {
+   "touch": [
+    76,
+    107
+   ]
+  },
+  {
+   "touch": [
+    72,
+    431
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "1 02"
+   }
+  },
+  {
+   "touch": [
+    216,
+    431
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "1 12"
+   }
+  },
+  {
+   "touch": [
+    216,
+    365
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "1 13"
+   }
+  },
+  {
+   "touch": [
+    360,
+    365
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "1 23"
+   }
+  },
+  {
+   "touch": [
+    360,
+    299
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "1 24"
+   }
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "碰头啦"
+   }
+  },
+  {
+   "capture": "arrival1"
+  },
+  {
+   "touch": [
+    300,
+    475
+   ]
+  },
+  {
+   "touch": [
+    72,
+    497
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "2 01"
+   }
+  },
+  {
+   "touch": [
+    216,
+    497
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "2 11"
+   }
+  },
+  {
+   "touch": [
+    216,
+    431
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "2 12"
+   }
+  },
+  {
+   "touch": [
+    360,
+    431
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "2 22"
+   }
+  },
+  {
+   "touch": [
+    360,
+    299
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "2 24"
+   }
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "碰头啦"
+   }
+  },
+  {
+   "capture": "arrival2"
+  },
+  {
+   "touch": [
+    300,
+    475
+   ]
+  },
+  {
+   "touch": [
+    72,
+    233
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "3 05"
+   }
+  },
+  {
+   "touch": [
+    72,
+    365
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "3 03"
+   }
+  },
+  {
+   "touch": [
+    216,
+    365
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "3 13"
+   }
+  },
+  {
+   "touch": [
+    216,
+    497
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "3 11"
+   }
+  },
+  {
+   "touch": [
+    360,
+    497
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "3 21"
+   }
+  },
+  {
+   "touch": [
+    360,
+    431
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "3 22"
+   }
+  },
+  {
+   "touch": [
+    360,
+    299
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "3 24"
+   }
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "碰头啦"
+   }
+  },
+  {
+   "capture": "arrival3"
+  },
+  {
+   "touch": [
+    300,
+    475
+   ]
+  },
+  {
+   "touch": [
+    72,
+    233
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "4 05"
+   }
+  },
+  {
+   "touch": [
+    216,
+    233
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "4 15"
+   }
+  },
+  {
+   "touch": [
+    216,
+    365
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "4 13"
+   }
+  },
+  {
+   "touch": [
+    216,
+    563
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "4 10"
+   }
+  },
+  {
+   "touch": [
+    360,
+    563
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "4 20"
+   }
+  },
+  {
+   "touch": [
+    360,
+    299
+   ]
+  },
+  {
+   "tick": 60
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "4 24"
+   }
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "碰头啦"
+   }
+  },
+  {
+   "capture": "arrival4"
+  },
+  {
+   "touch": [
+    300,
+    475
+   ]
+  },
+  {
+   "expect": {
+    "selector": "#state",
+    "text": "1 00"
+   }
+  }
+ ]
+}

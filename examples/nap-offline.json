@@ -1,0 +1,5 @@
+{"size":[396,724],"fixedClock":true,"steps":[
+ {"down":"Space"},{"tick":448},{"up":"Space"},{"expect":{"selector":"#state","text":"坐过站啦"}},
+ {"key":"Enter"},{"down":"Space"},{"tick":334},{"up":"Space"},{"tick":11},{"key":"Enter"},
+ {"expect":{"selector":"#state","text":"准点到站"}},{"capture":"home"},{"key":"Enter"},{"expect":{"selector":"#state","text":"ready"}}
+]}

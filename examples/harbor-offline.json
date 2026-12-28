@@ -1,0 +1,6 @@
+{"mobile":true,"size":[375,760],"steps":[
+ {"expect":{"selector":"#clock","text":"18:00"}},{"tap":"#actions button:first-child"},
+ {"tap":"#actions button:last-child"},{"tap":"#actions button:last-child"},{"tap":"#actions button:first-child"},
+ {"expect":{"selector":"h2","text":"Perfect crossing!"}},{"capture":"win"},
+ {"tap":"#actions button"},{"expect":{"selector":"#clock","text":"18:00"}}
+]}

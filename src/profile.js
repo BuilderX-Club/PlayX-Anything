@@ -1,6 +1,6 @@
 // Provisional local profile. No official API or credentials.
 export const profile = {
-  id: "duo-offline-canvas-v0",
+  id: "playx-offline-canvas-v0",
   maxBytes: 8_000_000,
   maxFiles: 512,
   maxInput: 16_000_000,
@@ -12,5 +12,8 @@ export const profile = {
     "EventSource",
     "sendBeacon",
     "WebTransport",
+    "RTCPeerConnection",
+    "Worker",
+    "SharedWorker",
   ],
 };

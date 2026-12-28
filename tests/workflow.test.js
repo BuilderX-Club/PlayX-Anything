@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { transition as step } from "../skills/duo-anything/scripts/session.mjs";
+import { transition as step } from "../skills/playx-anything/scripts/session.mjs";
 import { schedule } from "../examples/harbor/planner.js";
 const ideas = JSON.parse(fs.readFileSync("examples/harbor/ideas.json"));
 const start = () => step(null, ["init", "project", "Use my timetable"]);
@@ -140,4 +140,21 @@ test("A decided brief is respected without requiring fictitious alternatives", (
   const p = { stage: "idea", options: [ideas.options[0]] };
   assert.throws(() => offer(s, p), /alternatives/);
   assert.equal(pick(offer(s, { ...p, fixed: s.brief })).stage, "rules");
+});
+test("Source mode preserves a meme as a mechanic and requires distinct bindings", () => {
+  const s = step(null, [
+    "init",
+    "source",
+    "The printer jams whenever I am in a hurry",
+  ]);
+  const example = structuredClone(ideas);
+  delete example.mapping;
+  assert.throws(() => offer(s, example), /anchor/);
+  example.mapping = {
+    anchor: "paper",
+    tension: "speed builds heat",
+    payoff: "hurry costs more",
+  };
+  example.options[1].binding = example.options[0].binding;
+  assert.throws(() => offer(s, example), /binding/);
 });

@@ -1,0 +1,92 @@
+# Install PlayX-Anything · 安装与验证
+
+[English README](../README.md) · [中文首页](../README.zh-CN.md) · [Skill](../skills/playx-anything/SKILL.md)
+
+## Quick path · 工作区安装
+
+Open a terminal in an existing game workspace. The command uses Node.js 22+ and npm. The first download uses the network. The exported games run locally. The coding agent still uses whatever model access you configure separately.
+
+请在**打算制作游戏的工作区**运行下面的命令。第一次下载需要联网。编程 Agent 负责理解提示词，安装器不会修改模型设置、启动付费会话或上传游戏。
+
+```sh
+npx --yes --package=https://github.com/BuilderX-Club/PlayX-Anything/archive/refs/heads/main.tar.gz playx init --all
+```
+
+For one host, replace `--all` with `--agent codex`, `--agent claude`, or an ID below. Use `--agent codex,claude` for several. Omit both to install only under `.agents/skills`. Reopen the workspace. If a host asks about workspace trust, review the files before enabling them.
+
+只装一个客户端可将末尾的 `--all` 换成 `--agent codex` 或 `--agent claude`。日常只用一种 Agent 时优先选单个目录，避免某些版本同时发现兼容目录里的相同 Skill。重新打开工作区后，在 Agent 中输入下列提示。
+
+> Use playx-anything. Turn a three-minute lunch break into a game. Pitch three different ways to play before writing code.
+
+> 用 playx-anything，把“就眯五分钟”做成一个单手玩的小游戏。请让我先选玩法。
+
+Codex can use `$playx-anything`. Claude Code can use `/playx-anything`. If automatic discovery fails, point the agent directly at the installed SKILL.md. No global configuration, MCP server or instruction file is required by PlayX.
+
+## Host matrix · 适配范围
+
+Each root below contains **one** `playx-anything/SKILL.md` and its support files. Shared means `.agents/skills/`. The table distinguishes local discovery from knowledge of the folder layout. No paid generation call was used for these host checks.
+
+| Host | ID | Workspace root | Evidence / 验证 |
+|---|---|---|---|
+| [Codex](https://developers.openai.com/codex/skills) | codex | Shared | app-server skills/list found and enabled the Skill · 0.180.0-alpha.5.1 |
+| [OpenCode](https://opencode.ai/docs/skills/) | opencode | Shared | debug skill listed it · 1.2.10, optional default plugins disabled |
+| [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) | pi | Shared | SDK DefaultResourceLoader found the Skill · 1.10.0 |
+| [Claude Code](https://code.claude.com/docs/en/skills) | claude | .claude/skills/ | Documented path · 目录已测 |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | gemini | Shared | Documented alias · 目录已测 |
+| [Cursor](https://cursor.com/docs/context/skills) | cursor | Shared | Documented path · 目录已测 |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | copilot | Shared | Documented path · 目录已测 |
+| [Windsurf](https://docs.windsurf.com/windsurf/cascade/skills) | windsurf | Shared | Compatibility path · 目录已测 |
+| WorkBuddy / CodeBuddy | workbuddy | .codebuddy/skills/ | Reference mapping only · 仅测试文件布局 |
+| Antigravity | antigravity | Shared | Reference mapping only · 仅测试文件布局 |
+| DeepSeek Harness | deepseek | Shared | Reference mapping only · 仅测试文件布局 |
+| nanobot | nanobot | Shared | Reference mapping only · 仅测试文件布局 |
+
+The last four mappings follow the [Game-Anything host table](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/integrations/HOSTS.md). Host versions, workspace trust and discovery settings vary. PlayX does not install Game-Anything's host automation, model providers or an agent reviewer.
+
+**文件安装通过**表示 Skill 已正确复制、摘要一致。**宿主发现通过**表示客户端或其加载器列出了该 Skill。各宿主真实生成游戏的质量仍需独立评测。
+
+## Source checkout · 从源码安装
+
+Use a trusted checkout. Replace the last path with an existing game folder. Relative and absolute paths work. Quote paths containing spaces. Node can run init directly, with no shell installer. On Windows use the same Node commands with your own path.
+
+```sh
+git clone https://github.com/BuilderX-Club/PlayX-Anything.git
+cd PlayX-Anything
+node cli.js init ../my-game --agent codex --dry-run
+node cli.js init ../my-game --agent codex
+node cli.js doctor ../my-game --agent codex
+```
+
+If your agent has no Skill installer, copy the **entire** [Skill folder](../skills/playx-anything) into a location your agent supports. Keep scripts, references, assets, package.json and the host metadata together. Manual copies remain unmanaged. Or ask the agent to open this checkout's SKILL.md directly.
+
+### Updates and removal · 更新与移除
+
+Run from the checkout after pulling a reviewed update. Use the same target and the same host flags as before. With npx, replace the final `init --all` with the command and flags you need.
+
+```sh
+node cli.js update ../my-game --agent codex --dry-run
+node cli.js update ../my-game --agent codex
+node cli.js remove ../my-game --agent codex --dry-run
+node cli.js remove ../my-game --agent codex
+```
+
+The installer refuses to replace unmanaged folders, local edits or symbolic links in the destination chain. It leaves existing AGENTS.md, CLAUDE.md and GEMINI.md alone. All hosts sharing one folder share its updates and removal. Preserve edits elsewhere before replacing a manual copy. Legacy decision history is read on first use and new changes go into `.playx/`.
+
+### What can run offline? · 离线范围
+
+- **Player / 玩家** — save [arcade.html](../examples/arcade.html) and open it locally. No npm, credentials or server. Spatial games need WebGL 2. On mobile, a chat file preview may block scripts. Open the file in a browser.
+- **Skill / 创作** — the Canvas, model and first-person builders need only Node 22+ and the Skill folder. AI reasoning depends on the host. The optional pixel pipeline uses ply2d. Run it from a full checkout with npm ci.
+- **Delivery / 交付** — run npm ci in the checkout, then `node cli.js doctor ../my-game --agent codex --require-browser` to check local Chrome. The command launches and closes headless Chrome. Use your environment's browser launcher where required. An offline test runs only trusted code.
+- **Reproducibility / 复现** — the main archive changes with new commits. To pin a release, replace /archive/refs/heads/main.tar.gz with /archive/FULL_COMMIT_SHA.tar.gz using the desired full commit id.
+
+## Troubleshooting · 排查
+
+| Symptom / 现象 | Next check / 建议 |
+|---|---|
+| npm download fails | Clone the repo, use the local installer or manually copy the Skill directory. Check Node with node -v. |
+| Agent cannot see it | Open the same workspace you installed into. Check the matrix, restart or reload, then open the actual SKILL.md. |
+| Local edits or unmanaged | Keep the existing work. Compare the installed folder with the checkout. Never delete custom files to make an installer pass. |
+| Chrome missing | Run static checks only or install Chrome separately. A draft is not a verified release. |
+| Pixel dependency missing | Run npm ci from a complete checkout, then npm run art -- examples/harbor/boat.json boat-review. |
+| Runtime reports network APIs | Remove unused loaders or embed authorized local resources. Recheck the exact exported bytes under offline Chrome. |
+| No WebGL 2 | Choose an independent 2D game or the 2D view of Last Light. A 3D game needs graphics support on its target device. |

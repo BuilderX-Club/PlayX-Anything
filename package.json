@@ -1,33 +1,45 @@
 {
-  "name": "duo-anything",
-  "version": "0.1.0",
+  "name": "playx-anything",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "bin": {
-    "duo": "./cli.js"
+    "playx": "./cli.js"
   },
   "scripts": {
-    "build": "node examples/harbor/build.js",
+    "build": "node examples/harbor/build.js && node examples/build.js && node examples/arcade.js",
     "test": "node --test tests/*.test.js",
     "smoke": "node tests/smoke.js && node tests/flight.js",
-    "art": "node skills/duo-anything/scripts/art.mjs",
-    "session": "node skills/duo-anything/scripts/session.mjs",
-    "showcase": "node tests/showcase.js"
+    "art": "node skills/playx-anything/scripts/art.mjs",
+    "session": "node skills/playx-anything/scripts/session.mjs",
+    "showcase": "node tests/media.js",
+    "verify": "node tests/verify.js",
+    "spatial": "node skills/playx-anything/scripts/playx.mjs",
+    "canvas": "node skills/playx-anything/scripts/stage.mjs"
   },
   "dependencies": {
     "acorn": "^8.19.2",
     "acorn-walk": "^8.3.5",
     "fflate": "^0.8.4",
     "parse5": "^8.1.1",
+    "playwright-core": "^1.66.1",
     "ply2d": "^0.1.1"
   },
   "devDependencies": {
-    "playwright-core": "^1.66.1",
     "prettier": "^3.10.3"
   },
   "engines": {
     "node": ">=22"
   },
   "description": "Co-design games from ideas and projects with your coding agent.",
-  "repository": "github:BuilderX-Club/Duo-Anything"
+  "repository": "github:BuilderX-Club/PlayX-Anything",
+  "files": [
+    "cli.js",
+    "src",
+    "skills",
+    "platforms",
+    "NOTICE.md",
+    "README.zh-CN.md",
+    "examples/arcade.html"
+  ]
 }

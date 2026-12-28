@@ -1,0 +1,125 @@
+{
+  "size": [
+    960,
+    600
+  ],
+  "steps": [
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "Backspace"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 0 play"
+      }
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 6 win"
+      }
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "2 8 win"
+      }
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "3 10 win"
+      }
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 0 play"
+      }
+    }
+  ]
+}

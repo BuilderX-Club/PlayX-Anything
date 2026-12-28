@@ -25,3 +25,9 @@ Try doing nothing, repeating one action, always taking the largest reward and fo
 Use a trusted local build. Play with real keyboard, pointer or touch input. Capture first screen, a meaningful transition, ending and restart. Verify an observable change in game state as well as the rendered view. Inspect errors, unexpected remote requests, clipping and overlap. Test at intended mobile and desktop sizes. Re-run after changes. Keep helpers out of exports.
 
 Invite a blind player to try without the solution. Ask what they thought would happen before a move and what convinced them afterward. Record observations separately from interpretation. A browser test cannot tell whether the player wanted another round. If testing is unavailable, list exactly which actions were not run.
+
+## Give later play a purpose
+
+For a full game or portfolio example, name the skill the player learns in the opening. Use it again under a changed constraint. A finale should force a choice the opening never required. If the request is a one-joke toy, prefer a compact payoff and contrasting replay instead of stretching the joke into levels.
+
+For a puzzle or economy with a small state space, enumerate legal decisions. Record whether every reachable state can recover or lose explicitly, the shortest valid solution, the range of outcomes and the performance of the obvious shortcut. If the shortcut also clears the hardest scene, decide whether that undermines the idea. For open play, save two meaningfully different outcomes from the same initial state. Explain one missed opportunity in terms of the player's last choice. Offer another attempt without reinstalling or reloading.

@@ -142,6 +142,23 @@ export function inspect(entries) {
             canvas = true;
         };
         simple(ast, {
+          ExportNamedDeclaration: (n) => {
+            if (n.source) ref(n.source.value);
+          },
+          ExportAllDeclaration: (n) => ref(n.source.value),
+          MemberExpression: (n) => {
+            const k = n.property?.name ?? n.property?.value;
+            if (
+              ["window", "globalThis", "self", "navigator"].includes(
+                n.object?.name,
+              ) &&
+              cfg.network.includes(k) &&
+              !issues.some(
+                (e) => e.detail.includes("使用 " + k) && e.file === file,
+              )
+            )
+              bad("network", "禁止引用网络 API " + k);
+          },
           CallExpression: check,
           NewExpression: check,
           ImportDeclaration: (n) => ref(n.source.value),
@@ -176,7 +193,10 @@ export function inspect(entries) {
         a["http-equiv"]?.toLowerCase() === "refresh"
       )
         bad("tag", "移除或改写 <" + tag + ">");
-      for (const k of ["src", "poster", "href"]) if (a[k]) ref(a[k]);
+      if (a.srcset || a.ping || a.action || a.formaction)
+        bad("url", "请移除候选外链 " + tag);
+      for (const k of ["src", "poster", "href", "xlink:href"])
+        if (a[k]) ref(a[k]);
       if (a.style) css(a.style);
       for (const key in a)
         if (key.startsWith("on"))

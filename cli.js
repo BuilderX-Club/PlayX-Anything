@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import { inspect, readInput } from "./src/core.js";
+import { manage, runStudio, usage, demo } from "./src/hosts.js";
 import { profile } from "./src/profile.js";
 import { prepare } from "./platforms/domiyou/draft.js";
-const [command, input, dest] = process.argv.slice(2);
-function load(file) {
+const [command, input, dest, planFile] = process.argv.slice(2);
+function load(file, readInput) {
   const stat = fs.lstatSync(file);
   if (!stat.isDirectory()) {
     if (!stat.isFile() || stat.size > profile.maxInput)
@@ -29,34 +29,75 @@ function load(file) {
         entries.length >= profile.maxFiles
       )
         throw Error("目录含特殊文件或超出读取限制");
-      entries.push([path.relative(file, f), fs.readFileSync(f)]);
+      entries.push([
+        path.relative(file, f).split(path.sep).join("/"),
+        fs.readFileSync(f),
+      ]);
     }
   }
   visit(file);
   return entries;
 }
-try {
+async function run() {
+  if (["-v", "--version"].includes(command))
+    return console.log(usage.split(" · ")[0]);
+  if (command === "demo") return demo(input);
   if (
-    !["check", "pack"].includes(command) ||
+    !command ||
+    command === "--help" ||
+    command === "help" ||
+    command === "-h"
+  )
+    return console.log(usage);
+  if (["init", "update", "remove", "doctor"].includes(command))
+    return await manage(command, process.argv.slice(3));
+  if (
+    ["play", "review", "model", "flight", "session", "canvas", "art"].includes(
+      command,
+    )
+  )
+    return runStudio(command, process.argv.slice(3));
+  if (
+    !["check", "pack", "release"].includes(command) ||
     !input ||
-    (command === "pack" && !dest)
+    (command !== "check" && !dest) ||
+    (command === "release" && !planFile)
   )
     throw Error(
-      "node cli.js check <HTML|ZIP|目录> 或 node cli.js pack <输入> <新输出目录>",
+      "node cli.js check <file> | pack <file> <new-dir> | release <trusted-file> <new-dir> <plan.json>",
     );
-  const r = inspect(load(input));
+  const { inspect, readInput } = await import("./src/core.js");
+  let r = inspect(load(input, readInput));
+  if (command !== "check" && r.archive) {
+    if (fs.existsSync(dest)) throw Error("Choose a new output directory");
+    const { seal, verify } = await import("./src/offline.js");
+    r = seal(r);
+    if (r.archive) {
+      const proof =
+        command === "release"
+          ? await verify(
+              r,
+              JSON.parse(fs.readFileSync(planFile, "utf8")),
+              path.dirname(path.resolve(dest)),
+            )
+          : { report: { offline: "not-tested" }, screenshots: {} };
+      Object.assign(r.report, proof.report);
+      const draft = prepare(r, path.parse(input).name);
+      fs.mkdirSync(dest);
+      for (const [n, data] of Object.entries({
+        "game.zip": draft.archive,
+        "report.json": JSON.stringify(r.report, null, 2),
+        "draft.json": JSON.stringify(draft.manifest, null, 2),
+        ...proof.screenshots,
+      }))
+        fs.writeFileSync(path.join(dest, n), data, { flag: "wx" });
+    }
+  }
   console.log(JSON.stringify(r.report, null, 2));
   if (!r.archive) process.exitCode = 1;
-  else if (command === "pack") {
-    const draft = prepare(r, path.parse(input).name);
-    fs.mkdirSync(dest);
-    for (const [n, data] of Object.entries({
-      "game.zip": draft.archive,
-      "report.json": JSON.stringify(r.report, null, 2),
-      "draft.json": JSON.stringify(draft.manifest, null, 2),
-    }))
-      fs.writeFileSync(path.join(dest, n), data, { flag: "wx" });
-  }
+}
+try {
+  await run();
 } catch (e) {
   console.error(e.message);
   process.exitCode = 2;

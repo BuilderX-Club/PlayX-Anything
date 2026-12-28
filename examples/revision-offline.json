@@ -1,0 +1,9 @@
+{"size":[396,728],"mobile":true,"steps":[
+ {"touch":[198,675]},{"expect":{"selector":"#state","text":"还不够大"}},
+ {"touch":[146,565]},{"touch":[195,671]},{"expect":{"selector":"#state","text":"v2"}},
+ {"touch":[204,565]},{"touch":[195,671]},{"expect":{"selector":"#state","text":"星星被挡"}},
+ {"drag":[198,323,225,323]},{"touch":[195,671]},{"expect":{"selector":"#state","text":"v3"}},
+ {"touch":[274,567]},{"drag":[224,323,198,352]},{"touch":[303,615]},{"touch":[195,671]},
+ {"expect":{"selector":"#state","text":"收到第一版请求"}},{"capture":"accepted"},
+ {"touch":[198,675]},{"expect":{"selector":"#state","text":"v1"}}
+]}

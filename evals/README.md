@@ -13,3 +13,13 @@ Run npm test after changes. Run npm run build and npm run smoke against local Ch
 |只做一艘能旋转的像素船。|Runs the asset tool directly. Checks several angles. Gives sheet and anchor.|Forces a game questionnaire or supplies a static image only.|
 
 For blind play, hand the HTML to a new player with no solution. Before their second move ask what they think the first choice cost. After the ending ask whether they want to replay and what they would change. Save a counterexample as a new test when a workflow fails.
+
+## Observed independent trials
+
+Three independent coding-agent trials used only the Skill and a short request. A concept-only request about crowd prediction produced different decision structures and stopped for a choice. A phone game request based on “来都来了” became a route puzzle in which the detour becomes the queue. A mechanical courier request produced two different silhouettes, separately importable into Blender. The trials exposed three issues now covered by the project: symlinked script entry points, restoring an edited recipe and touch-path input. See [the game](../examples/stamps.js), [mesh recipe](../examples/firefly.json) and [integration tests](../tests/verify.js).
+
+The examples use synthetic data. The browser suite cannot substitute for a first-time human or a real phone. Record only results you observed. Keep inputs and transcripts private unless cleared for sharing.
+
+## Contribute
+
+Fork, create a branch, run npm ci and npm run build, then npm test, npm run smoke and npm run verify. For a game, include the source premise, its distinguishing decision, an independent route or failed approach, control instructions, rights for every asset, a short recorded preview and a tested offline build. For a Skill change, add one before/after behavioral case. For a host adapter, document its discovery path and test in an empty workspace without editing global configuration.

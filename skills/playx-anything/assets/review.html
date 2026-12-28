@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
+<title>PlayX-Anything · 选稿</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12171e;color:#eef0e8;font:15px/1.55 system-ui}main{max-width:1540px;margin:auto;padding:3vw 4vw}
+header,nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #ffffff26;padding:0 0 16px;letter-spacing:.12em;font:600 13px monospace}
+h1{font-size:clamp(23px,3vw,44px);margin:20px 0 4px}p{margin:6px 0 16px;color:#b9c4ce}
+button,select{border:1px solid #48505a;background:#202830;color:inherit;border-radius:7px;padding:9px 13px;font:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}button:hover,button[aria-pressed=true],button:focus-visible{color:#101719;background:#e9f89a;border-color:#e9f89a}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,316px),1fr));gap:16px;margin:18px 0}
+article{position:relative;background:#1c232c;border-radius:12px;overflow:hidden;border:1px solid #424951}
+article[data-chosen=true]{border-color:#dffb99}
+canvas{display:block;touch-action:none;width:100%}.fx{position:absolute;inset:0;pointer-events:none}input[type=number]{background:#11161c;color:#f7f5dc;border:1px solid #566575;padding:6px;border-radius:4px}section{padding:14px 19px}
+article b{font-size:19px}article p{font-size:14px;margin:7px 0}
+small{color:#b3c2ca;font:12px monospace}
+label{display:flex;align-items:center;gap:7px;color:#c0c6cc}input{accent-color:#dffb99;cursor:pointer;width:110px}
+input[type=color]{width:42px;height:32px;padding:0;border:none;background:transparent}
+aside{display:flex;gap:15px;flex-wrap:wrap;padding:16px 0}#edit{border-bottom:1px solid #ffffff28}
+footer{margin-top:17px}footer>div{display:flex;flex-wrap:wrap;gap:6px}#save{background:#e1f797;color:#10211d}#selection{color:#e1f797}
+@media(max-width:590px){main{padding:20px 12px}nav{justify-content:flex-start}button,select{font-size:14px}article b{font-size:17px}}
+</style>
+<main>
+<header><span>PLAYX-ANYTHING　 /　 ART DIRECTION</span><span id="tag"></span></header>
+<h1></h1><p id="intro"></p>
+<nav><div class="row"><select aria-label="查看对象" id="model"></select><button id="return">复位视角</button><button id="split">拆开部件</button></div><div id="axis" class="row"></div></nav>
+<div id="grid"></div>
+<section id="edit"><b id="selection"></b><aside id="palette"></aside><aside id="parts"></aside></section>
+<footer><div><input id="recipeFile" type="file" accept=".json" hidden>
+<button id="load">读回配方</button> <button id="undo" disabled>撤销修改</button>
+<button id="save">保存选择与配方</button> <button id="game">导出游戏 HTML</button> <button id="export">导出当前模型 GLB</button></div><small id="note">仅保存在本机</small></footer>
+</main>
+<script>
+/*MODULES*/
+</script></html>

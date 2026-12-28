@@ -1,0 +1,6 @@
+{"fixedClock":true,"steps":[
+ {"click":"#audio"},{"click":"#play"},{"down":"Enter"},{"tick":20},{"up":"Enter"},
+ {"down":"w"},{"tick":98},{"up":"w"},{"tick":3},{"expect":{"selector":"#prompt","text":"充能"}},
+ {"down":"e"},{"tick":100},{"up":"e"},{"expect":{"selector":"#objective b","text":"穿过传送门"}},
+ {"down":"w"},{"tick":145},{"up":"w"},{"down":"d"},{"tick":96},{"up":"d"},{"expect":{"selector":"h1","text":"光已送达"}},
+ {"capture":"finish"},{"click":"#play"},{"tick":3},{"expect":{"selector":"#objective b","text":"为棱镜充能"}}]}

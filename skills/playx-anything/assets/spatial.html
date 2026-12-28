@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data:; connect-src 'none'; worker-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PlayX-Anything</title>
+<style>
+*{box-sizing:border-box}body{background:#11191f;color:#fffef4;margin:0;font:15px system-ui,sans-serif;overflow:hidden;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+main,canvas,#hud,#menu,#controls,#shade{position:fixed;inset:0;width:100%;height:100%}
+main{--ink:#ffcd62;--font:system-ui;--r:3px;--pad:max(4vw,22px);--top:max(4vh,18px)}
+button{font:inherit;color:inherit;background:transparent;border:none;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#hud,#shade,#controls{pointer-events:none}#hud{font-weight:600;text-shadow:0 1px 5px #081920aa}
+#shade{box-shadow:inset 0 0 13vmax #080f233f}
+#menu{background:linear-gradient(90deg,#091520e8,#0c1f2a79 38%,#0014200a 82%),linear-gradient(0deg,#09131b9c,transparent 44%);display:flex;align-items:flex-end;padding:var(--pad);padding-bottom:max(7vh,28px);pointer-events:auto}
+#panel{width:min(100%,600px)}
+h1{font-family:var(--font);line-height:1.06;font-size:clamp(38px,min(8vw,13vh),96px);letter-spacing:-.035em;margin:20px 0}
+#label,#spec,.sub{font:700 12px/1.45 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+#label{display:flex;align-items:center;gap:13px;color:var(--ink)}
+#label:before{content:"";background:currentColor;height:3px;width:40px}
+#message{color:#f2f4ed;font-size:clamp(14px,1.45vw,19px);max-width:33em;line-height:1.7;margin:0 0 26px}
+#buttons,#meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#buttons button,#meta button{border-radius:var(--r);font-weight:600;letter-spacing:.03em;min-height:42px;padding:10px 18px;border:1px solid #fffbdf64;background:#07162245}
+#buttons button:hover,#meta button:hover{border-color:#fff}
+#buttons #play{padding:15px 31px;font-size:18px;background:var(--ink);color:#101b24;border:0}
+#meta{position:absolute;top:var(--top);right:var(--pad);font-size:12px}
+#brand{position:absolute;left:var(--pad);top:calc(var(--top) + 8px);font:bold 16px monospace;letter-spacing:.08em}
+#instructions{font-size:13px;color:#e6e7dfcf;margin-top:20px;line-height:1.8}
+#objective{position:absolute;left:var(--pad);top:var(--top);padding:6px 14px;border-left:3px solid var(--ink);background:linear-gradient(90deg,#06141db5,transparent);max-width:52vw}
+#objective b{font-size:clamp(15px,2vw,23px);font-family:var(--font)}
+#compass{position:absolute;top:var(--top);left:50%;transform:translateX(-50%);text-align:center}
+#vitals,#tool{position:absolute;bottom:5vh;background:linear-gradient(0deg,#05202d66,transparent);padding:8px}
+#tool{right:var(--pad);text-align:right}
+#vitals{left:var(--pad)}
+#hud .sub{color:var(--ink);font-size:12px}
+#tool b,#vitals b{font:700 clamp(20px,4vw,46px) ui-monospace,monospace}
+#meter{height:5px;width:125px;background:#fff4}#meter i{background:var(--ink);height:100%;display:block}
+#prompt,#notice{position:absolute;text-align:center;left:50%;transform:translateX(-50%);padding:7px 14px;background:#0a1826bf;border-radius:var(--r);max-width:85vw;width:max-content}
+#prompt{top:61%;border-bottom:3px solid var(--ink)}#notice{bottom:9%;font-size:14px;color:var(--ink)}
+#notice:empty,#prompt:empty,[hidden]{display:none!important}
+#pause{position:absolute;right:var(--pad);top:var(--top);border-radius:50%;width:44px;height:44px;background:#0d1929a6;pointer-events:auto}
+#controls button{position:absolute;bottom:6%;pointer-events:auto;touch-action:none;border-radius:50%;background:#0b192a88;width:53px;height:53px;border:1px solid #fff8;font-weight:600;font-size:13px}
+#controls button:active{background:#fff5}
+#controls [data-act=fire]{right:5%;bottom:20%;width:78px;height:78px;border:2px solid var(--ink);font-size:16px}
+#controls [data-act=use]{right:calc(5% + 90px);bottom:23%}
+#controls [data-act=reload]{right:6%}#controls [data-act=jump]{right:calc(6% + 62px)}#controls [data-act=aim]{right:calc(6% + 124px)}
+#stick{position:absolute;left:14%;bottom:15%;border:1px solid #fff9;background:#0b192a55;width:100px;height:100px;border-radius:50%;transform:translate(-50%,50%)}
+#stick i{width:40%;height:40%;background:#fff9;border-radius:50%;position:absolute;left:30%;top:30%}
+main.touch #vitals{bottom:auto;top:calc(var(--top) + 60px)}main.touch #tool{bottom:auto;top:calc(var(--top) + 46px)}
+main.touch #notice{bottom:auto;top:35%}
+@media(max-width:700px),(max-height:520px){
+ main{--pad:16px;--top:15px}#brand{font-size:12px}#meta{gap:4px}#meta button{padding:5px 9px;min-height:32px}
+ #compass{display:none}#buttons #play{font-size:16px;padding:10px 18px}#buttons button{font-size:13px;padding:9px}
+ #objective{max-width:72vw}#objective b{font-size:15px}#vitals b,#tool b{font-size:19px}#meter{width:80px}#instructions{font-size:12px}
+}
+@media(max-height:520px){h1{margin:10px 0;font-size:38px}#message{margin-bottom:12px;max-width:76vw}#instructions{margin-top:8px}#menu{padding-bottom:14px}#controls [data-act=fire]{bottom:24%;height:62px;width:62px}#controls button{bottom:3%;height:42px;width:42px}}
+</style>
+<main>
+ <canvas id="world" aria-label="第一人称场景"></canvas>
+ <div id="shade"></div>
+ <section id="hud" hidden>
+  <canvas id="overlay"></canvas>
+  <div id="objective"><div class="sub"></div><b></b></div>
+  <div id="compass" class="sub"></div>
+  <div id="vitals"><div class="sub"></div><b></b><div id="meter"><i></i></div></div>
+  <div id="tool"><b></b><div class="sub"></div></div>
+  <div id="prompt"></div><div id="notice" aria-live="polite"></div>
+  <button id="pause" aria-label="暂停">Ⅱ</button>
+ </section>
+ <section id="controls" hidden>
+  <div id="stick"><i></i></div>
+  <button data-act="jump">跳跃</button><button data-act="reload">装填</button>
+  <button data-act="aim">聚焦</button><button data-act="use">交互</button><button data-act="fire">发射</button>
+ </section>
+ <section id="menu">
+  <div id="brand">PLAYX / PLAY</div>
+  <div id="meta"><button id="audio">音效 · 开</button><button id="quality">画质 · 自动</button></div>
+  <div id="panel">
+   <div id="label"></div><h1></h1><p id="message"></p>
+   <div id="buttons"><button id="play">开始</button><button id="restart" hidden>重新开始</button></div>
+   <div id="instructions"></div>
+  </div>
+ </section>
+</main>
+<script>
+/*MODULES*/
+</script></html>

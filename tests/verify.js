@@ -1,0 +1,156 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright-core";
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { auditFile, seal } from "../src/offline.js";
+import { bytes, text, inspect, readInput } from "../src/core.js";
+const b = await chromium.launch({
+  channel: "chrome",
+  headless: true,
+  chromiumSandbox: true,
+  timeout: 20000,
+});
+const dir = fs.mkdtempSync("out/playx-test-");
+const save = (name, file) => {
+  const p = path.join(dir, name);
+  fs.writeFileSync(p, file);
+  return p;
+};
+try {
+  for (const [file, scenario] of [
+    ["out/drift-sol.html", "field"],
+    ["examples/harbor/index.html", "harbor"],
+    ["out/revision.html", "revision"],
+    ["out/nap.html", "nap"],
+    ["out/rush.html", "rush"],
+    ["out/stamps.html", "stamps"],
+    ["out/chongqing.html", "chongqing"],
+  ]) {
+    const result = seal(inspect(readInput(file, fs.readFileSync(file))));
+    assert(result.archive, JSON.stringify(result.report.issues));
+    const [[, buf]] = readInput("game.zip", result.archive);
+    assert.match(text(buf), /connect-src 'none'/);
+    const p = save("index.html", buf);
+    const plan = JSON.parse(
+      fs.readFileSync("examples/" + scenario + "-offline.json"),
+    );
+    const { steps } = await auditFile(b, p, [p], plan);
+    console.log(file, steps, "offline steps");
+  }
+  const local = save(
+    "bad.html",
+    '<canvas></canvas><button>Test</button><script>document.querySelector("button").onclick=()=>{const img=new Image(); img.src="https://example.invalid/probe"}</script>',
+  );
+  await assert.rejects(
+    auditFile(b, local, [local], {
+      steps: [
+        { click: "button" },
+        { expect: { selector: "button", text: "Test" } },
+      ],
+    }),
+    /Out-of-package|Failed/,
+  );
+  const ctx = await b.newContext({
+    viewport: { width: 1280, height: 828 },
+    offline: true,
+    acceptDownloads: true,
+  });
+  try {
+    const p = await ctx.newPage(),
+      errors = [];
+    p.setDefaultTimeout(9000);
+    p.on("pageerror", (err) => errors.push(err.message));
+    const go = (f) => p.goto(pathToFileURL("out/" + f + ".html").href);
+    await go("board");
+    assert.equal(await p.locator("article").count(), 3);
+    const download = async (id, name) => {
+      const promise = p.waitForEvent("download");
+      await p.click("#" + id);
+      const d = await promise;
+      const file = path.join(dir, name);
+      await d.saveAs(file);
+      return fs.readFileSync(file);
+    };
+    await p.locator("article button").nth(1).click();
+    await p.selectOption("#model", "pulse");
+    await p.click("#split");
+    await p.getByText("侧面", { exact: true }).click();
+    await p
+      .locator("#palette input")
+      .first()
+      .evaluate((input) => {
+        input.value = "#275FAA";
+        input.dispatchEvent(new Event("change"));
+      });
+    await p.locator("#parts input").first().fill("0.125");
+    await p.locator("#parts input").first().blur();
+    const spec = JSON.parse(await download("save", "test.json"));
+    assert.equal(spec.selected, "violet");
+    assert.equal(spec.models.prism[0].at[0], 0.125);
+    assert(JSON.stringify(spec.looks[1].materials).includes("#275faa"));
+    assert.equal(
+      (await download("export", "test.glb")).readUInt32LE(0),
+      0x46546c67,
+    );
+    const exportGame = await download("game", "export.html");
+    assert(inspect([["index.html", exportGame]]).archive);
+    await p.click("#undo");
+    await p.locator("#recipeFile").setInputFiles(path.join(dir, "test.json"));
+    await p.waitForFunction(() =>
+      document.getElementById("note").textContent.includes("已读回"),
+    );
+    assert.equal(await p.locator("#parts input").first().inputValue(), "0.125");
+    await p.goto(pathToFileURL(path.join(dir, "export.html")).href);
+    await p.waitForFunction(() => window.playxStats?.().mode === "title");
+    await go("album-reed");
+    await p.click("#play");
+    await p.keyboard.down("Enter");
+    await p.waitForFunction(() =>
+      window.playxStats().objectives.some((n) => n === 1),
+    );
+    await p.keyboard.up("Enter");
+    assert.equal(await p.evaluate(() => window.playxStats().shots), 0);
+    await p.keyboard.press("KeyP");
+    assert.equal(await p.evaluate(() => window.playxStats().mode), "pause");
+    await p.click("#restart");
+    await p.waitForFunction(() => window.playxStats().mode === "play");
+    assert.deepEqual(
+      await p.evaluate(() => window.playxStats().objectives),
+      [0, 0, 0],
+    );
+    assert.deepEqual(errors, []);
+  } finally {
+    await ctx.close();
+  }
+  const mob = await b.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    offline: true,
+  });
+  try {
+    const p = await mob.newPage();
+    p.setDefaultTimeout(8000);
+    await p.goto(pathToFileURL("out/drift-violet.html").href);
+    await p.tap("#play");
+    const fire = p.locator("button[data-act=fire]");
+    await fire.tap();
+    await p.waitForFunction(() => window.playxStats().shots > 0);
+    await p.tap("#pause");
+    assert.equal(await p.evaluate(() => window.playxStats().mode), "pause");
+    await p.screenshot({ path: "out/touch-menu.png" });
+    await p.click("#restart");
+    await p.waitForTimeout(250);
+    await p.screenshot({ path: "out/touch-game.png" });
+    assert.equal(await p.evaluate(() => window.playxStats().ammo), 18);
+  } finally {
+    await mob.close();
+  }
+  console.log(
+    "Live model edits, GLB, observation, touch fire, pause, restart and offline failure checks passed",
+  );
+} finally {
+  await b.close();
+  assert(!b.isConnected());
+  fs.rmSync(dir, { recursive: true, force: true });
+}
