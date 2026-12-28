@@ -6,11 +6,15 @@
 
 # PlayX-Anything
 
+A game creation Skill by the BuilderX community
+
 **Turn a joke, a moment or a project into a game you can play.**
 
 You direct the idea, gameplay and art. Your coding agent builds, tests and packages it.
 
 [**Get the arcade · 11 games**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[Install guide](docs/install.md)　·　[Creator workflow](skills/playx-anything/SKILL.md)　·　[Checks](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
+
+[Roadmap](ROADMAP.md)　·　[Pick a task](ROADMAP.md#tasks)　·　[Contribute](CONTRIBUTING.md)　·　[Model evaluation](ROADMAP.md#models)
 
 </div>
 
@@ -38,6 +42,8 @@ Deliver across Chongqing. Release early to compensate for swing, then land on a 
 </td>
 </tr>
 </table>
+
+**After your first clear**, try new obstacle sequences, customer orders and crosswinds. In Orbit Diner, rewind a failed shift to the last recoverable choice. [See the second review](docs/visuals.md#second-review--04).
 
 ## Install in a game workspace
 

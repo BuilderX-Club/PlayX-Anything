@@ -13,6 +13,7 @@ export function canvasGame(code, id = "default", proofs = false) {
   )
     throw Error("Supply a local createGame(api) function with no HTML scripts");
   const extras = [
+    ...(/\bdirectionKit\s*\(/.test(code) ? ["direction.js"] : []),
     ...(/\binkStudio\s*\(/.test(code) ? ["print.js"] : []),
     ...(/\btoonStage\s*\(/.test(code) ? ["miniature.js", "toon.js"] : []),
   ]

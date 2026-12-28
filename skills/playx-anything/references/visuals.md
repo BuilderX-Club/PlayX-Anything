@@ -83,3 +83,13 @@ This helper uses WebGL 2, stepped lighting, a color and depth pass, and depth-ed
 ### Acceptance
 
 Show a still and a real input sequence. Judge foreground separation, one purposeful motion, two distinct reactions, the consequence of a bad action and how to retry. Check English and Chinese for overflow, verify touch regions after resizing, and rerun offline on the delivered archive. Distinguish an automated path from a human judgement of clarity or fun.
+
+## Directing a performance without a fixed cast
+
+Call `directionKit(motion)` from createGame. The canvas builder includes [direction.js](../assets/direction.js) only when used. Here motion is the host's reduced-motion preference. Design the performance around the player's inputs, not around any sample's characters.
+
+- Mark a silhouette at rest, anticipation, contact, follow-through and recovery. Keep a planted hand or foot fixed. At least one small secondary detail should lag the body. Offset crowd reactions by character, and have each react to what actually happened to them.
+- Use `track(elapsedSeconds, [[0,0],[.1,-3],[.26,12],[.5,0]], 0)` for a continuous offset. Keep times increasing. The final parameter is the still value for reduced motion. Show feedback through shape and text even when animation is disabled.
+- Use `bend([hipX,hipY],[footX,footY],upper,lower,side)` to place a joint between two target points. Switch side between +1 and -1 to reverse the bend. Keep target separation within the lengths. This is a two-segment 2D placement helper, not a full skeleton.
+- Separate physical state, pose time and interface time. When the player acts, let the world react first. A result screen should never hide the moment that explained the outcome. Watch a real frame sequence, not just the opening artwork.
+- Plan detail by scale. Check one large story landmark, medium repeated features, and a small set of asymmetric details up close. At phone size remove noise competing with the primary signal. Cache the still artwork and inspect the live composite against the reference pose.

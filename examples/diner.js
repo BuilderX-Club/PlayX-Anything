@@ -31,6 +31,29 @@ function chef(orders, memo = new Map()) {
   memo.set(key, best);
   return best;
 }
+function remixMenu(level, lap, variant) {
+  if (!lap) return menus[level];
+  const length = 3 + Math.min(2, level);
+  return (
+    variant(
+      1901 * lap + level,
+      (r) =>
+        Array.from({ length: 3 }, () =>
+          Array.from({ length }, () => Math.floor(r() * 3)).join(""),
+        ),
+      (o) => {
+        const best = chef(o).length;
+        return (
+          new Set(o).size === 3 &&
+          new Set(o.map((a) => a[0])).size === 2 &&
+          best > length &&
+          best <= 7 &&
+          o.every((s) => new Set(s).size > 1)
+        );
+      },
+    ) || menus[level]
+  );
+}
 function createGame({
   ctx: c,
   rect,
@@ -42,6 +65,11 @@ function createGame({
   motion,
   look,
 }) {
+  const { track, variant } = directionKit(motion);
+  let lap = 0,
+    menu,
+    optimal,
+    turns = [];
   const ink = "#1e1739",
     white = "#fff2ce",
     palette = ["#fd684a", "#ffbf34", "#39d6bd"],
@@ -102,7 +130,10 @@ function createGame({
     c.restore();
   }
   function reset() {
-    orders = [...menus[stage]];
+    menu = remixMenu(stage, lap, variant);
+    optimal = chef(menu);
+    orders = [...menu];
+    turns = [];
     limit = chef(orders).length + (stage < 2 ? 1 : 0);
     state = "serve";
     served = "";
@@ -114,6 +145,7 @@ function createGame({
   reset();
   function feed(k) {
     if (state !== "serve") return;
+    turns.push({ orders, served });
     const next = serve(orders, k);
     happy = orders.map((s, i) => (s !== next[i] ? 1 : s ? -1 : 0));
     feedback = happy.filter((v) => v > 0).length;
@@ -126,7 +158,10 @@ function createGame({
     else if (served.length === limit) state = "lost";
   }
   function again() {
-    if (state === "won") stage = (stage + 1) % menus.length;
+    if (state === "won") {
+      stage = (stage + 1) % menus.length;
+      if (!stage) lap++;
+    }
     reset();
   }
   function action(type, key) {
@@ -140,6 +175,23 @@ function createGame({
     }
     if (key === "KeyR" || (!k && y < 68 && x > (compact ? 337 : 781))) {
       reset();
+      return;
+    }
+    if (
+      state === "lost" &&
+      age > 0.51 &&
+      (key === "Backspace" || (!k && x < (compact ? 240 : 480)))
+    ) {
+      const last = turns.findIndex(
+        (turn) => chef(turn.orders).length > limit - turn.served.length,
+      );
+      const back = Math.max(0, (last < 0 ? turns.length : last) - 1);
+      orders = turns[back].orders;
+      served = turns[back].served;
+      turns = turns.slice(0, back);
+      state = "serve";
+      age = 2;
+      hint = chef(orders)[0];
       return;
     }
     if (state !== "serve") {
@@ -228,6 +280,36 @@ function createGame({
     box(i * 0.52, 1.74, 1.8, 0.47, 0.035, 0.79, "a5cdcf");
   for (let i = -8; i <= 8; i++)
     box(i * 0.64, 0.21, 2.58, 0.4, 1.04, 0.11, i % 2 ? "fd8a45" : "ffd27a");
+  // Service pass, garnish jars, menu tabs, counter rails and the overhanging lamps.
+  for (const side of [-1, 1]) {
+    for (let k = 0; k < 3; k++) {
+      const x = side * (4.54 + k * 0.34);
+      box(
+        x,
+        1.67,
+        0.94,
+        0.284,
+        0.42,
+        0.284,
+        ["f14436", "ffc85b", "5dd3bd"][k],
+        9,
+      );
+      box(x, 2.07, 0.94, 0.242, 0.22, 0.242, "fff1ce", 8, 0.5);
+      box(x, 1.73, 0.94, 0.292, 0.11, 0.292, "fff3ce", 9);
+    }
+    for (let k = 0; k < 3; k++)
+      box(side * 5.12, 1.7 + k * 0.085, 1.58, 0.78, 0.069, 0.47, "fff7e0", 14);
+    box(side * 6.14, 1.43, -1.12, 1.61, 0.16, 1.83, "ffb848");
+    for (let k = 0; k < 4; k++) {
+      const z = -2 + k * 0.7;
+      box(side * 6.59, 1.23, z, 0.2, 0.94, 0.34, "c34e58", 8);
+    }
+  }
+  for (let i = 0; i < 6; i++) {
+    const x = -4.9 + 2 * i;
+    box(x, 0.63, 2.676, 0.74, 0.09, 0.09, "fff1bf");
+    box(x, 0.79, 2.676, 0.42, 0.09, 0.09, "fff1bf");
+  }
   const fixed = bake();
   const people = [
     ["fa8c67", "ff5342"],
@@ -240,12 +322,38 @@ function createGame({
     const [skin, suit] = people[index],
       happy = react > 0;
     const lift = m.reaction(t, age, react, index, motion);
-    const y = 2.63 + lift;
+    const beat = track(age, [
+      [0, 0],
+      [0.12, -0.07],
+      [0.3, 0.21],
+      [0.58, 0],
+      [0.74, 0.05],
+      [1, 0],
+    ]);
+    const glance = motion ? 0 : Math.sin(t * 1.8 + index * 4) * 0.052;
+    const y = 2.63 + lift + (happy ? beat : 0);
+    for (const side of [-1, 1]) {
+      ball(x + side * 0.263, 1.74, z + 0.42, 0.103, 0.124, 0.081, "fff6af", 8);
+      if (index === 0)
+        ball(
+          x + side * 0.176,
+          2.05,
+          z + 0.513,
+          0.19,
+          0.125,
+          0.077,
+          "269296",
+          8,
+        );
+    }
+    if (index === 0) ball(x, 2.05, z + 0.564, 0.094, 0.095, 0.057, "ffd84b", 8);
+    if (index === 1) box(x, 1.97, z + 0.47, 0.76, 0.12, 0.14, "ee6938");
+    if (index === 2) ball(x, 1.94, z + 0.518, 0.143, 0.141, 0.072, "fff2ac", 9);
     ball(x, 1.77 + lift * 0.46, z, 0.69, 0.73, 0.54, suit);
     box(x, 1.93, z + 0.4, 0.64, 0.22, 0.21, "fff0ba", 4);
     ball(x, y, z, 0.91, 0.8, 0.78, skin, 16);
     for (const side of [-1, 1]) {
-      const eyeX = x + side * 0.317;
+      const eyeX = x + side * 0.317 + glance;
       if (index === 0) {
         box(x + side * 0.54, y + 0.46, z, 0.52, 0.68, 0.54, skin, 5, 0.06);
         box(
@@ -262,13 +370,49 @@ function createGame({
       }
       if (index === 1) {
         box(x + side * 0.44, y + 0.54, z, 0.081, 0.53, 0.081, "27204e");
-        ball(x + side * 0.44, y + 1.09, z, 0.154, 0.154, 0.154, "ffb739", 9);
+        ball(
+          x + side * 0.44,
+          y + 1.09 + (happy ? beat : 0),
+          z,
+          0.154,
+          0.154,
+          0.154,
+          "ffb739",
+          9,
+        );
       }
       if (index === 2) {
         ball(x + side * 0.87, y + 0.02, z, 0.27, 0.47, 0.43, "253167");
         ball(x + side * 1.025, y + 0.02, z, 0.135, 0.32, 0.29, "f9b836");
       }
-      if ((!motion && Math.sin(t * 2 + index * 1.75) > 0.996) || happy) {
+      if (index === 0) {
+        for (let k = 0; k < 2; k++)
+          ball(
+            x + side * (0.57 + k * 0.06),
+            y - 0.182,
+            0.021,
+            0.02,
+            0.02,
+            0.028,
+            "602643",
+            6,
+          );
+      } else if (index === 2) {
+        ball(
+          x + side * 0.958,
+          y + 0.08,
+          z + 0.254,
+          0.132,
+          0.204,
+          0.118,
+          "fff1cb",
+          8,
+        );
+      }
+      if (react < 0) {
+        ball(eyeX, y + 0.21, z + 0.7, 0.142, 0.033, 0.06, "3c204c", 8);
+        ball(eyeX, y + 0.033, z + 0.72, 0.078, 0.111, 0.069, "25193a", 8);
+      } else if ((!motion && Math.sin(t * 2 + index * 1.75) > 0.993) || happy) {
         ball(eyeX, y + 0.015, z + 0.732, 0.15, 0.037, 0.054, "211b37", 9);
       } else {
         ball(eyeX, y + 0.043, z + 0.711, 0.134, 0.196, 0.094, "211b37", 10);
@@ -285,18 +429,32 @@ function createGame({
         9,
       );
       const handY = happy
-        ? 2.8 + 0.15 * Math.sin(t * 18) * Number(!motion)
+        ? 1.93 +
+          track(
+            age,
+            [
+              [0, 0],
+              [0.12, -0.12],
+              [0.32, 0.95],
+              [0.49, 0.74],
+              [0.6, 0.92],
+              [0.86, 0],
+            ],
+            0.87,
+          ) +
+          0.085 * Math.sin(t * 13 + index) * Number(!motion)
         : react < 0
           ? 1.77
           : 1.99 + lift;
-      const handX = x + side * (happy ? 1.13 : 0.68);
+      const handX =
+        x + side * (0.68 + (happy ? 0.43 * Math.max(0, handY - 1.92) : 0));
       ball(handX, handY, z + 0.54, 0.223, 0.251, 0.22, skin, 9);
       ball(
         x + side * (happy ? 0.9 : 0.631),
-        happy ? 2.26 : 1.83,
+        (1.75 + handY) / 2,
         z + 0.33,
         0.246,
-        happy ? 0.54 : 0.28,
+        Math.max(0.26, (handY - 1.7) * 0.5),
         0.2,
         suit,
         9,
@@ -311,7 +469,11 @@ function createGame({
       0.042,
       "331d42",
     );
-    if (index === 2) box(x, y + 0.57, z, 1.59, 0.21, 1.5, "31417a", 14, 0.8);
+    if (index === 2) {
+      box(x, y + 0.57, z, 1.59, 0.21, 1.5, "31417a", 14, 0.8);
+      box(x, y + 0.56, z + 0.55, 1.46, 0.073, 1.03, "fa7249", 12);
+      ball(x, y + 0.74, z, 0.145, 0.145, 0.145, "ffc85b", 9);
+    }
     return [x, y + 1.12, z];
   }
   function draw() {
@@ -329,6 +491,70 @@ function createGame({
       halfHeight: 3.69 - 0.3 * a,
     };
     const tags = [0, 1, 2].map((k) => guest(k, age < 0.86 ? happy[k] || 0 : 0));
+    // A real dish travels along the belt, then each matching guest reaches for their share.
+    if (age < 0.88 && served) {
+      const item = served.at(-1);
+      happy.forEach((v, k) => {
+        if (v !== 1) return;
+        const x =
+            (k - 1) * 3.32 +
+            track(
+              age,
+              [
+                [0, -3],
+                [0.25, 0],
+                [0.8, 0],
+              ],
+              0,
+            ),
+          y =
+            1.78 +
+            track(
+              age,
+              [
+                [0, 0],
+                [0.32, 0],
+                [0.64, 0.48],
+                [0.84, 0.44],
+              ],
+              0.06,
+            ),
+          z =
+            1.77 +
+            track(
+              age,
+              [
+                [0, 0],
+                [0.31, 0],
+                [0.76, -1.28],
+              ],
+              -0.4,
+            );
+        box(x, y, z, 1.17, 0.089, 0.91, "fff3cb", 14);
+        if (item === "0") {
+          box(x, y + 0.083, z, 0.69, 0.23, 0.36, "fff9d9");
+          box(x, y + 0.29, z, 0.83, 0.131, 0.408, "ff532e");
+          box(x, y + 0.081, z, 0.12, 0.37, 0.43, "243b41");
+        } else if (item === "1") {
+          for (let i = 0; i < 4; i++)
+            box(
+              x,
+              y + 0.09 + 0.11 * i,
+              z,
+              0.74,
+              0.115,
+              0.74,
+              ["ffac43", "7aca48", "6c3419", "ffc252"][i],
+              12,
+              i === 3 ? 0.68 : 1,
+            );
+        } else {
+          box(x, y + 0.08, z, 0.32, 0.52, 0.32, "64f8ce", 9, 1.33);
+          box(x, y + 0.58, z, 0.46, 0.09, 0.46, "fff2b9", 12);
+          box(x + 0.04, y + 0.64, z, 0.058, 0.27, 0.058, "e94441");
+        }
+      });
+    }
     const frame = m.draw(camera, fixed);
     rect(0, 0, W, H, ink);
     const scale = compact ? 0.57 : 0.8;
@@ -375,12 +601,6 @@ function createGame({
       } else tag("✓", center, y + 27, 28, "#008954");
       if (age < 0.8 && happy[k] > 0) {
         tag("♥", sx + 25, sy + 12 - (motion ? 0 : age * 42), 31, "#fe2f65");
-        dish(
-          served.at(-1),
-          sx,
-          top + scale * (461 - 100 * Math.min(1, age * 2)),
-          21,
-        );
       }
     }
     rect(0, 0, W, 65, ink);
@@ -392,7 +612,13 @@ function createGame({
       white,
       "left",
     );
-    tag(stage + 1 + "/4", compact ? 141 : 302, 33, 19, "#899cff");
+    tag(
+      (lap ? "+" + lap + " " : "") + (stage + 1) + "/4",
+      compact ? 141 : 302,
+      33,
+      19,
+      "#899cff",
+    );
     tag(
       tr("Plates ", "剩余 ") + (limit - served.length) + " / " + limit,
       compact ? 253 : 558,
@@ -479,7 +705,7 @@ function createGame({
         tr("Used ", "本轮 ") +
           served.length +
           tr("  /  Best possible ", " 盘 · 最优 ") +
-          chef(menus[stage]).length,
+          optimal.length,
         W / 2,
         H / 2 - 9,
         19,
@@ -487,9 +713,9 @@ function createGame({
       tag(
         state === "won"
           ? stage === menus.length - 1
-            ? tr("All shifts done · Play again", "四班完成 · 再来一轮")
+            ? tr("Tap for a new menu", "四班完成 · 换份新菜单")
             : tr("Tap for next shift →", "点一下继续 →")
-          : tr("Tap to retry ↻", "点一下重试 ↻"),
+          : tr("← Rewind     Retry →", "左侧撤回失误　右侧重开"),
         W / 2,
         H / 2 + 49,
         20,

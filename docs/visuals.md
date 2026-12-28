@@ -32,3 +32,13 @@ The following design studies reference Game-Anything at commit 5480b6f. The art,
 [Reusable API](../skills/playx-anything/references/visuals.md#production-tools) · [Print and pose helpers](../skills/playx-anything/assets/print.js) · [Toon renderer](../skills/playx-anything/assets/toon.js) · [Behavior tests](../tests/creative.test.js)
 
 **Reproduction.** Run npm ci and npm run build. Open out/grind.html, out/diner.html or out/cable.html. Run npm run verify in a Chrome-enabled environment. The three play plans cover 151 scripted steps across ten stages including retries. Browser simulation verifies the tested paths. Visual preference, hardware performance and real players' enjoyment require separate judgement.
+
+## Second review · 0.4
+
+| Reference detail | What 0.3 missed | What changed in PlayX and how to judge it |
+|---|---|---|
+| Warehouse separates the actor and its task from dense environmental texture. | The hoist moved against a static skyline. Learning three release times exhausted the challenge. | A signal worker waves after landing. Train, wind, birds and river move independently. Clear a run and compare the next crosswind and docking position. New jobs are filtered for a reachable timing window. |
+| Street Band assigns individual reactions and readable poses to performers and spectators. | Abrupt crouch, a rigid board flip, and an audience of near-identical dots. | Solar Grind blends compression and landing, bends the knee relative to ankle position, changes scarf and tail timing, and varies fans and reactions. A cleared circuit unlocks new obstacle sequences with a minimum gap. |
+| Objection! coordinates individual poses, props, camera and anchored dialogue. | Food appeared as a flat overlay. Missed opportunities were hard to recover from. | Orbit Diner uses actual dishes on the belt, hand trajectories, delayed head motion, glances and changing expressions. Losing players can return to the last solvable decision. A completed run unlocks remixed orders with a checked dish budget. |
+
+The original illustrations remain procedural. They do not use the reference games' character art, scripts or music. The printed skater is a jointed drawing, not a frame-by-frame illustrated sprite library. The restaurant uses a compact mesh stage and fixed camera choreography rather than a branching drama. Timing and replay tests are not evidence of retention or equivalence in artistic quality.

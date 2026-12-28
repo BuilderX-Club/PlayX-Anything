@@ -31,3 +31,11 @@ Invite a blind player to try without the solution. Ask what they thought would h
 For a full game or portfolio example, name the skill the player learns in the opening. Use it again under a changed constraint. A finale should force a choice the opening never required. If the request is a one-joke toy, prefer a compact payoff and contrasting replay instead of stretching the joke into levels.
 
 For a puzzle or economy with a small state space, enumerate legal decisions. Record whether every reachable state can recover or lose explicitly, the shortest valid solution, the range of outcomes and the performance of the obvious shortcut. If the shortcut also clears the hardest scene, decide whether that undermines the idea. For open play, save two meaningfully different outcomes from the same initial state. Explain one missed opportunity in terms of the player's last choice. Offer another attempt without reinstalling or reloading.
+
+## Replay beyond a fixed tutorial
+
+Keep the first encounter stable. Offer a remix or a harder constraint after the player understands it. Repeating the same seed on retry should reproduce the same challenge. Changing only names or colors is not a new challenge.
+
+Use `const {variant}=directionKit(motion)` with the canvas host, then `variant(seed, generate, accept, 48)`. Generate receives a seeded random function in [0,1) and the attempt number. Accept must measure a real property of the proposal, such as whether a solution fits the budget or a safe input window exists. Fall back to a known playable challenge on null. Never silently substitute the original rules when playing or grading the new variant.
+
+Before featuring a remix, replay a fixed seed batch. Check determinism, diversity, solvability, and whether the result really uses the new rule. Keep game-specific generators and tests with the game. For short decision sequences find the last state that still admitted a win. Let a player retry from that decision or explain it without spoiling the whole solution.

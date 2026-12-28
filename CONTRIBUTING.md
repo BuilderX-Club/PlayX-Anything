@@ -1,0 +1,45 @@
+# Contributing to PlayX-Anything / 参与贡献
+
+Start with [the roadmap](ROADMAP.md#tasks). Pick a PX code and check [existing issues](https://github.com/BuilderX-Club/PlayX-Anything/issues) for it. English and Chinese are welcome. One reproducible player observation is useful even if you never write code.
+
+先从路线图选一项任务，在同编号 Issue 下写下打算验证的事、交付物和预计复核时间。尚无人认领时可以建帖。没有开发经验也可以做翻译、首局试玩或美术评审。不要在公开帖子里放私聊、账号信息或未经同意的肖像。
+
+## A small first contribution / 第一份贡献
+
+1. Open the [arcade](examples/arcade.html) locally. Choose a game you have never seen. Record the first action you attempted and what you expected. Give the viewport, language and device.
+2. Test a contrasting action. Show the difference in a small clip or two frames. State the exact point of confusion. A failed run is valid evidence.
+3. Open an issue with those observations. For code, link a focused PR, include the old behavior, the new behavior and a way to repeat the test. Let another contributor review it.
+
+## Build and verify / 本地验证
+
+Use Node 22+ and Chrome. Run in the checkout, following any host-specific browser launch requirements.
+
+```sh
+npm ci
+npm run build
+npm test
+npm run smoke
+npm run verify
+```
+
+- **Games.** Keep game-specific content under examples. Include editable source, controls, an offline plan and an evidence-backed replay. No remote assets in the player. For a new style, show a real action at mobile and desktop sizes, a success and a failure. Run `npm run showcase -- grind` as an example of capturing live gameplay with Chrome and FFmpeg. Avoid changing other games' recordings.
+- **Skill.** Keep one discoverable entry. Demonstrate the same method with two unrelated prompts. Show how it handles a clear brief, a creative fork and an interrupted decision. Details belong in the existing references. Compare changes with [paired trials](ROADMAP.md#models).
+- **Hosts.** Test a new folder, an upgrade, removal and a user-edited install. Distinguish a written file from a host discovering the Skill and from a working model session.
+- **Art and communication.** Supply source or generation notes, asset permissions, contributor attribution and preferred credit. Grant permission separately for a showcase feature. A submission does not imply endorsement or permission for unrelated advertising.
+
+## Release and handover / 发布交接
+
+建议流程，具体权限仍由 BuilderX 仓库所有者配置。当前不在文档中指定未经确认的维护人。
+
+| Role / 角色 | What the next maintainer should receive / 交付 |
+|---|---|
+| Triage / 轮值 | 每周核对未认领、受阻和待复核条目，保留一个最小复现。标注优先级、负责人和下次复核日期 |
+| Review / 复核 | 独立拉取分支，验证声明的测试范围和失败路径。素材与署名单独复核。记录不同观点 |
+| Release / 发布 | 记录版本、提交、上一个可用提交、依赖锁、安装矩阵、已知问题、测试报告、回滚方法 |
+| Community / 运营 | 整理已授权的投稿、录像、说明和署名。明确哪些可以使用，哪些仅供内部测试 |
+
+Before publishing a version, confirm the [license status](NOTICE.md) and rights for contributions. Pause redistribution if scope is unclear. No global installs, platform submissions, repository admin changes or paid model jobs are implied by a PR.
+
+**Release drill.** From a clean workspace, install the candidate with `node cli.js init ../workspace --all` and check with doctor. Open the arcade offline. Test the supported hosts and one interrupted build. Confirm the package excludes private inputs. For rollback, check out the previous known good commit in a separate path and run its installer’s update command on the same workspace. Back up local edits and inspect any conflict. Recheck discovery and publish the rollback reason. Never force-push over contributors’ work.
+
+**Graduation.** A prospective maintainer shadows one release, handles a test failure and demonstrates rollback with a second reviewer. Repository owners confirm the role, limited permissions, backup and review date separately. Until then the roadmap and checklists are a handoff kit, not a claim that access has been transferred.

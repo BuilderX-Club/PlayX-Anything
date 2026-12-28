@@ -179,8 +179,11 @@ test("Print motion grammar: non-looping holds the pose, looping wraps with long 
 test("Runner: no input fails, pause freezes time and a correctly timed flip increases score", () => {
   const make = () =>
     vm.runInNewContext(
-      read("grind") + ";createGame({cue(){},input:{},ctx:{},motion:true})",
-      { location: { hash: "" }, inkStudio: () => ({ dots() {} }) },
+      fs.readFileSync("skills/playx-anything/assets/direction.js", "utf8") +
+        ";" +
+        read("grind") +
+        ";createGame({cue(){},input:{},ctx:{},motion:true})",
+      { location: { hash: "" }, inkStudio: () => ({ dots() {} }), directionKit: () => ({}) },
     );
   const init = () => {
     const game = make();
@@ -219,3 +222,40 @@ test("Visual layers are optional. Scene content stays in the game source", () =>
   assert(html("diner").includes("function toonStage"));
   assert(!html("diner").includes("function inkStudio"));
 });
+test('Shared direction controls reduce movement, preserve limb lengths and replay validated seeds',()=>{
+ const kit=vm.runInNewContext(fs.readFileSync('skills/playx-anything/assets/direction.js','utf8')+';directionKit')
+ const {track,bend,variant}=kit()
+ assert.equal(track(.5,[[0,1],[1,3]]),2)
+ assert.equal(kit(true).track(.5,[[0,1],[1,3]],7),7)
+ const [x,y]=bend([0,0],[6,0],5,5)
+ assert.equal(Math.hypot(x,y),5);assert.equal(Math.hypot(6-x,y),5)
+ assert.equal(variant(12,r=>r(),()=>false),null)
+})
+test('Replay 24 different seeds for every campaign. Remixes remain winnable and repeatable.',()=>{
+ const {variant}=vm.runInNewContext(fs.readFileSync('skills/playx-anything/assets/direction.js','utf8')+';directionKit()')
+ const {remixMenu,chef}=vm.runInNewContext(read('diner')+';({remixMenu,chef})')
+ const {runs,remixRun}=vm.runInNewContext(read('grind')+';({runs,remixRun})')
+ const {remixJob,hoist,dropPoint,dock}=vm.runInNewContext(read('cable')+';({remixJob,hoist,dropPoint,dock})')
+ const courses=new Set(),food=new Set(),dest=new Set()
+ for(let lap=1;lap<=24;lap++){
+  for(let k=0;k<4;k++){
+   const order=remixMenu(k,lap,variant)
+   assert.deepEqual(order,remixMenu(k,lap,variant))
+   assert(chef(order).length<=7);food.add(order.join(','))
+   if(k===3)continue
+   const route=remixRun(runs[k],lap,k,variant)
+   assert(route.beat>.81&&/jd/.test(route.pattern)&&/dj/.test(route.pattern))
+   courses.add(route.pattern)
+   const job=remixJob(k,lap,variant)
+   dest.add(job.x)
+   let good=0,best=0
+   for(let frame=1;frame<=540;frame++){
+     const t=frame/60
+     good=Math.abs(dropPoint(job,t)-dock(job,t+hoist(job,t).dt))<job.r-23?good+1:0
+     best=Math.max(best,good)
+   }
+   assert(best>=10)
+  }
+ }
+ assert(courses.size>20&&food.size>45&&dest.size>30)
+})

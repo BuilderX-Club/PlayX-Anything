@@ -6,11 +6,15 @@
 
 # PlayX-Anything
 
+BuilderX 社区游戏创作 Skill
+
 **把一个梗、一件小事、一个项目，变成能玩的游戏。**
 
 你选创意、玩法和画风。编程 Agent 负责建模、实现、试玩和打包。
 
 [**下载试玩馆 · 11 款游戏**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[安装教程](docs/install.md)　·　[创作流程](skills/playx-anything/SKILL.md)　·　[测试结果](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
+
+[社区路线图](ROADMAP.md)　·　[认领任务](ROADMAP.md#tasks)　·　[贡献指南](CONTRIBUTING.md)　·　[模型评测](ROADMAP.md#models)
 
 </div>
 
@@ -38,6 +42,8 @@
 </td>
 </tr>
 </table>
+
+**通关后再试一局。** 滑板路线、餐厅订单、江风和落点都会变化。遇到点单失误，结算时点左边可退到仍有解的那一步。新关卡用固定种子复验。[对照改进记录](docs/visuals.md#second-review--04)
 
 ## 安装到你的项目
 

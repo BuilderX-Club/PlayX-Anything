@@ -54,10 +54,39 @@ function hoist(j, t) {
     dt: Math.sqrt((2 * (j.y - y - 20)) / 710),
   };
 }
-const dock = (j, t) => j.x + (j === jobs[2] ? 115 * Math.sin(t * 1.6) : 0);
+const dock = (j, t) =>
+  j.x + (j.cn === jobs[2].cn ? 115 * Math.sin(t * 1.6) : 0);
 function dropPoint(j, t) {
   const h = hoist(j, t);
   return h.bob + h.vx * h.dt + j.wind * h.dt * h.dt * 0.5;
+}
+function remixJob(index, round, variant) {
+  const base = jobs[index];
+  if (!round) return base;
+  return (
+    variant(
+      round * 431 + index,
+      (r) => ({
+        ...base,
+        x: 260 + Math.floor(r() * 420),
+        wind: (r() < 0.5 ? -1 : 1) * (56 + Math.floor(110 * r())),
+        speed: 165 + Math.floor(85 * r()),
+        r: base.r - 4,
+      }),
+      (j) => {
+        let count = 0;
+        for (let frame = 1; frame <= 540; frame++) {
+          const t = frame / 60;
+          count =
+            Math.abs(dropPoint(j, t) - dock(j, t + hoist(j, t).dt)) < j.r - 23
+              ? count + 1
+              : 0;
+          if (count >= 14) return true;
+        }
+        return false;
+      },
+    ) || base
+  );
 }
 function createGame({
   ctx: c,
@@ -70,6 +99,12 @@ function createGame({
   cue,
   motion,
 }) {
+  const { track, variant } = directionKit(motion);
+  let round = 0,
+    job,
+    windTime = 0,
+    age = 0,
+    best = 0;
   const alt = look === "cyan",
     p = alt ? "#e2edec" : "#f6ead1",
     i = alt ? "#11346a" : "#24201c",
@@ -88,6 +123,8 @@ function createGame({
   const tr = (cn, eng) => (en ? eng : cn);
   function reset() {
     index = t = score = 0;
+    job = remixJob(0, round, variant);
+    age = 0;
     tries = 3;
     state = "ready";
     flight = null;
@@ -214,7 +251,7 @@ function createGame({
     c.restore();
   }
   function outcome() {
-    const j = jobs[index],
+    const j = job,
       v = flight;
     const diff = dropPoint(j, v.time) - dock(j, v.time + v.dt);
     const hit = Math.abs(diff) <= j.r - 23;
@@ -227,6 +264,7 @@ function createGame({
     if (hit) {
       const bonus = Math.round(100 * (1 - Math.abs(diff) / j.r));
       score += bonus;
+      if (index === 2) best = Math.max(best, score);
       state = index === 2 ? "won" : "cleared";
       cue(360, 1080, 190);
     } else {
@@ -235,11 +273,14 @@ function createGame({
     }
   }
   function tick(dt) {
+    if (!motion) windTime += dt;
+    age += dt;
     if (!["moving", "fall"].includes(state)) return;
     t += dt;
     if (state === "fall" && t >= flight.time + flight.dt) {
       t = flight.time + flight.dt;
       outcome();
+      age = 0;
     }
   }
   function action(e, key) {
@@ -253,15 +294,17 @@ function createGame({
     }
     if (e === "key" && !["Space", "Enter"].includes(key)) return;
     if (state === "moving") {
-      flight = { ...hoist(jobs[index], t), time: t };
+      flight = { ...hoist(job, t), time: t };
       state = "fall";
       cue(410, 90);
       return;
     }
     if (state === "fall") return;
+    if (state === "won") round++;
     if (state === "won" || state === "lost") reset();
     if (state === "cleared") {
       index++;
+      job = remixJob(index, round, variant);
       tries = 3;
       t = 0;
     }
@@ -269,8 +312,45 @@ function createGame({
     state = "moving";
     cue(220, 391);
   }
+  function porter(x, y, dir) {
+    const ok = state === "cleared" || state === "won";
+    const cheer = ok
+      ? track(
+          age,
+          [
+            [0, 0],
+            [0.22, 1],
+            [0.4, 0.66],
+            [0.59, 1],
+            [1.25, 0.7],
+          ],
+          1,
+        )
+      : 0;
+    const bob =
+      ok && !motion
+        ? Math.abs(Math.sin(10 * age)) * Math.exp(-1.5 * age) * 10
+        : 0;
+    c.save();
+    c.translate(x, y - bob);
+    c.scale(dir, 1);c.shadowColor=p;c.shadowBlur=5;
+    line(-6, 0, -7, -21, i, 6);
+    line(6, 0, 5, -21, i, 6);
+    mark(-11, -32, 23, 20, p);
+    line(-7, -31, 6, -14, i, 3);
+    line(8, -29, 20, -24 - cheer * 26, i, 5);
+    line(-10, -29, -19, -17 - cheer * 27, i, 5);
+    mark(-10, -48, 22, 19, p);
+    rect(4, -42, 3, 5, i);
+    rect(-14, -49, 32, 6, i);
+    rect(-9, -54, 19, 6, i);
+    rect(-2, -57, 4, 8, p);
+    line(19, -18 - cheer * 26, 24, -53 - cheer * 22, i, 3);
+    path("M24 " + (-51 - cheer * 22) + "l22 3 -23 11Z", red, i, 1.5);
+    c.restore();
+  }
   function draw() {
-    const j = jobs[index],
+    const j = job,
       a = hoist(j, t),
       x = dock(j, t);
     const W = compact ? 480 : 960,
@@ -285,6 +365,37 @@ function createGame({
       c.scale(0.5, 0.83);
     }
     c.drawImage(plate("river", 960, 492, backdrop), 0, 0);
+    // Atmospheric plates move slower than the rig.
+    for (let b = 0; b < 5; b++) {
+      const dx = 418 + ((b * 76 + windTime * 14) % 336),
+        dy = 136 + (b % 3) * 18 + Math.sin(b * 7) * 4;
+      const h = 3 + Math.sin(windTime * 4 + b) * 3;
+      path(
+        "M" + dx + " " + dy + "q6 " + -h + " 12 1q6 -6 12 " + -h,
+        null,
+        i,
+        2,
+      );
+    }
+    for (let n = 0; n < 26; n++) {
+      const v = (n * 36.8 + windTime * 25) % 960;
+      rect(v, 412 + ((n * 13) % 71), n % 2 ? 23 : 7, 2, n % 3 ? p : i);
+    }
+    const trainX = motion ? 470 : ((windTime * 51 + 310) % 1170) - 185;
+    for (let a = 0; a < 4; a++) {
+      const u = trainX + a * 46;
+      mark(u, 324, 45, 20, p, 2);
+      for (let w = 0; w < 5; w++) rect(u + 4 + 8 * w, 328, 5, 8, i);
+      rect(u + 1, 339, 42, 2, i);
+    }
+    if (j.wind) {
+      for (let n = 0; n < 5; n++) {
+        const wx = 300 + ((n * 113 + windTime * j.wind + 500000) % 467),
+          wy = 104 + 19 * n;
+        line(wx, wy, wx + Math.sign(j.wind) * 38, wy, i, 1.7);
+        line(wx, wy + 3, wx + Math.sign(j.wind) * 16, wy + 3, i, 1);
+      }
+    }
     // load and trolley follow the same catenary
     for (const sy of [0, 9])
       path(
@@ -340,6 +451,21 @@ function createGame({
       line(a, j.y - 44, a, j.y, i, 4);
       rect(sign < 0 ? a - 19 : a, j.y - 45, 19, 13, red);
     }
+    const signalX = x + (x > 480 ? -1 : 1) * (j.r + 30);
+    mark(signalX - 26, j.y, 52, index === 2 ? 15 : 100, pattern(0.48));
+    porter(signalX, j.y, x > 480 ? -1 : 1);
+    if ((state === "cleared" || state === "won") && age < 0.49 && !motion) {
+      for (let k = 0; k < 9; k++) {
+        const a = (k * Math.PI) / 8;
+        rect(
+          bx + Math.cos(a) * age * 177,
+          by - Math.sin(a) * age * 210 + age * age * 155,
+          4,
+          6,
+          red,
+        );
+      }
+    }
     crate(bx, by);
     if (!flight && (index === 0 || tries < 3)) {
       const aim = dropPoint(j, t);
@@ -365,7 +491,12 @@ function createGame({
       compact ? 28 : 36,
       compact ? 27 : 32,
     );
-    label("CQ / 0" + (index + 1), compact ? 20 : 270, compact ? 78 : 37, 18);
+    label(
+      (round ? "MIX " + round + " / " : "CQ / 0") + (index + 1),
+      compact ? 20 : 270,
+      compact ? 78 : 37,
+      18,
+    );
     label(
       tr(j.cn, j.en),
       compact ? 142 : 417,
@@ -405,7 +536,7 @@ function createGame({
       miss: tr("继续", "RETRY"),
       lost: tr("重新出发", "RESTART"),
       cleared: tr("下一单", "NEXT"),
-      won: tr("再跑一趟", "REPLAY"),
+      won: tr("新风向挑战", "REMIX"),
     }[state];
     const lx = compact ? 18 : 637,
       ly = compact ? 605 : 505;
@@ -442,7 +573,9 @@ function createGame({
         "center",
       );
       label(
-        state === "won" ? score + " / 300   ★" : report,
+        state === "won"
+          ? score + " / 300   " + tr("最佳 ", "BEST ") + best
+          : report,
         cx,
         compact ? 230 : 179,
         16,

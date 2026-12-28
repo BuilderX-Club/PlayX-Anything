@@ -16,6 +16,22 @@ const runs = [
   { name: ["Signal Hill", "信号山"], pattern: "djdjjdd", beat: 1.39 },
   { name: ["Solar Loop", "日冕环线"], pattern: "jdjddjjdj", beat: 1.23 },
 ];
+function remixRun(base, lap, level, variant) {
+  if (!lap) return base;
+  const pattern = variant(
+    911 * lap + level,
+    (rand) =>
+      Array.from({ length: base.pattern.length + 2 }, () =>
+        rand() > 0.45 ? "j" : "d",
+      ).join(""),
+    (s) => !/(.)\1\1/.test(s) && s.includes("jd") && s.includes("dj"),
+  );
+  return {
+    ...base,
+    pattern: pattern || base.pattern,
+    beat: Math.max(1.02, base.beat - 0.07 * Math.min(4, lap)),
+  };
+}
 function createGame({
   ctx: c,
   rect,
@@ -40,6 +56,10 @@ function createGame({
     paper: milk,
     seed: 219,
   });
+  const { track, bend, variant } = directionKit(motion);
+  let lap = 0,
+    flipAt = -10,
+    comboMax = 0;
   const stip = dots(ink + "6c", 7, 1.6),
     fine = dots(ink + "80", 4, 1),
     light = dots(milk + "a6", 6, 1.3);
@@ -91,7 +111,9 @@ function createGame({
     stars = 0;
   function reset() {
     if (state === "won") stars = Math.max(0, stars - score);
-    run = runs[level];
+    run = remixRun(runs[level], lap, level, variant);
+    comboMax = 0;
+    flipAt = -10;
     state = "ready";
     score = 0;
     hits = 3;
@@ -143,7 +165,10 @@ function createGame({
     if (state !== "ride") {
       if (state === "won") {
         level = (level + 1) % runs.length;
-        if (level === 0) stars = 0;
+        if (level === 0) {
+          stars = 0;
+          lap++;
+        }
         state = "next";
       }
       reset();
@@ -170,6 +195,7 @@ function createGame({
       cue(330, 730, 120);
     } else if (t - jump > 0.18 && t - jump < 0.53 && !flip) {
       flip = true;
+      flipAt = t;
       cue(610, 1090);
     }
   }
@@ -188,6 +214,7 @@ function createGame({
       const ok = high ? lift() > 74 : t - duck < 0.57;
       if (ok) {
         streak++;
+        comboMax = Math.max(comboMax, streak);
         score += 10 + streak * 2 + (flip && high ? 10 : 0);
         boost = 0.52;
         feedback = flip && high ? "FLIP +10" : "×" + streak + " NICE!";
@@ -283,7 +310,15 @@ function createGame({
     c.lineJoin = "round";
     c.lineCap = "round";
     c.save();
-    if (flip && air) c.rotate(Math.PI * 2 * Math.min(1, (t - jump - 0.18) * 2));
+    if (flip && air && !motion) {
+      const f = Math.min(
+        1,
+        (t - flipAt) / Math.max(0.2, 0.81 - (flipAt - jump)),
+      );
+      c.translate(0, 9 * Math.sin(f * Math.PI));
+      c.rotate(0.17 * Math.sin(f * Math.PI * 2));
+      c.scale(1, 0.12 + 0.88 * Math.abs(Math.cos(f * Math.PI)));
+    }
     for (const u of [-59, 52]) {
       dot(u, 0, 12, ink);
       dot(u, 0, 7, pink);
@@ -294,12 +329,51 @@ function createGame({
       lime,
     );
     c.restore();
-    const hip = crouch ? -47 : air ? -72 : -84;
-    arm([-8, hip], [-54, hip + 18], [-52, -26], 24, blue);
-    arm([6, hip], [53, hip + 10], [34, -24], 26, blue);
-    for (const x of [-51, 36]) {
+    for (let j = -1; j <= 1; j++) line("M" + (j * 22 - 9) + " -14l8 8", 3, ink);
+    const land = track(
+      t - jump,
+      [
+        [0.73, 0],
+        [0.84, 16],
+        [0.94, -3],
+        [1.14, 0],
+      ],
+      0,
+    );
+    const sweep = track(
+      t - duck,
+      [
+        [0, 0],
+        [0.1, 1],
+        [0.46, 1],
+        [0.63, 0],
+      ],
+      crouch ? 1 : 0,
+    );
+    const hip =
+      (air ? -72 : -84) +
+      land +
+      sweep * 32 +
+      (motion ? 0 : Math.sin(t * 12) * 2);
+    const knee = bend([6, hip], [34, -24], 51, 47, -1);
+    const tailWave = motion ? 0 : Math.sin(t * 7) * 0.13;
+    const spring = track(
+      t - flipAt,
+      [
+        [0, 0],
+        [0.13, 1],
+        [0.38, 0],
+      ],
+      0,
+    );
+    const footX = -52 - 23 * spring;
+    const footY = -26 - 16 * spring;
+    arm([-8, hip], [-54, hip + 18], [footX, footY], 24, blue);
+    arm([6, hip], knee, [34, -24], 26, blue);
+    line("M8 " + hip + "L" + knee.join(" ") + "L34 -26", 4, milk);
+    for (const x of [footX, 36]) {
       c.save();
-      c.translate(x, -25);
+      c.translate(x, x < 0 ? footY : -25);
       drawShape("M-15 -12L9 -12Q13 1 26 2Q32 3 31 11L-19 10Z", milk);
       line("M-17 5H30", 4, pink);
       line("M4 -6L11 -9M10 -1L16 -4", 2);
@@ -307,8 +381,14 @@ function createGame({
     }
     c.save();
     c.translate(0, hip);
-    c.rotate(crouch ? 0.86 : air ? -0.18 : stance === "push" ? 0.31 : 0.19);
-    if (crouch) c.scale(0.77, 0.68);
+    c.rotate(
+      (air ? -0.18 : stance === "push" ? 0.31 : 0.19) +
+        0.62 * sweep -
+        0.54 * flash,
+    );
+    c.scale(1 - 0.23 * sweep, 1 - 0.32 * sweep);
+    c.save();
+    c.rotate(tailWave);
     drawShape(
       "M-16 -4Q-78 45 -130 -5Q-110 -1 -110 -31Q-97 -78 -66 -67Q-90 -31 -53 -29Q-32 -31 -16 -4Z",
       skin,
@@ -319,6 +399,8 @@ function createGame({
       3,
     );
     drawShape("M-32 -22Q-82 12 -116 -5L-92 7Q-63 18 -33 -4Z", pink, 0, fine);
+    c.restore();
+    line("M-50 -17Q-76 -14 -89 -37", 4, milk);
     arm([22, -58], [63, -36], [air ? 93 : 87, air ? -85 : -50], 19, pink);
     dot(air ? 93 : 87, air ? -85 : -50, 15, ink);
     dot(air ? 93 : 87, air ? -85 : -50, 11, milk);
@@ -330,6 +412,10 @@ function createGame({
     dot(-103, fist, 17, ink);
     dot(-103, fist, 12, milk);
     line("M-113 " + fist + "h9", 3);
+    line("M-38 -28l11 8 -8 8M11 -9l19 -7", 3, ink);
+    drawShape("M-38 -38l11 3 -4 18 -10 -2Z", blue, 2);
+    c.save();
+    c.rotate(tailWave * 0.57);
     // scarf, ears, goggles and muzzle form independent animated layers
     drawShape(
       "M-33 -73 Q-70 -75 -101 -97 L-99 -111L-124 -120Q-83 -132 -30 -91Z",
@@ -337,6 +423,9 @@ function createGame({
       4,
       light,
     );
+    c.restore();
+    c.save();
+    c.rotate(spring * 0.14 + flash * 0.3);
     drawShape(
       "M-32 -89Q-53 -117 -39 -165L-6 -142L32 -168L42 -115L57 -105L39 -79Q13 -62 -32 -89Z",
       skin,
@@ -366,7 +455,60 @@ function createGame({
     dot(-33, -109, 17, ink);
     dot(-33, -109, 13, blue);
     dot(-33, -109, 8, lime);
+    line("M-34 -111l5 6M-27 -124q-10 4 -16 17", 2, milk);
+    line("M22 -94l-8 1M21 -98l-5 -1M-8 -148l5 6 9 -7", 2, ink);
+    dot(29, -101, 1.7, ink);
+    dot(35, -99, 1.7, ink);
     c.restore();
+    c.restore();
+    c.restore();
+  }
+  function fan(x, y, j) {
+    const excited = track(
+      0.52 - boost,
+      [
+        [0, 0],
+        [0.1, 1],
+        [0.28, 0.4],
+        [0.36, 0.64],
+        [0.52, 0],
+      ],
+      boost > 0 ? 0.4 : 0,
+    );
+    const wave = Math.sin(j * 4 + t * 8) * (motion ? 0 : 1);
+    c.save();
+    c.translate(x, y - excited * 11 + wave * 2 + flash * 11);
+    c.rotate(flash * (j % 2 ? 0.29 : -0.29));
+    const col = [pink, lime, milk, blue][j % 4],
+      coat = [blue, pink, ink, lime][j % 4];
+    drawShape("M-22 45L-16 16Q0 6 16 16L22 45Z", coat, 3);
+    for (const side of [-1, 1]) {
+      const lift = 7 - excited * 34 + (flash ? 17 : 0);
+      arm(
+        [side * 13, 21],
+        [side * 25, 22 + wave * 2],
+        [side * 32, lift],
+        6,
+        coat,
+      );
+      dot(side * 32, lift, 7, ink);
+      dot(side * 32, lift, 4, col);
+    }
+    if (j % 3 === 0) drawShape("M-17 -2L-20 -25L-6 -14L13 -21L19 0Z", col, 3);
+    dot(0, 0, 18, ink);
+    dot(0, 0, 15, col);
+    if (j % 3 === 1) {
+      for (let u = -1; u <= 1; u++) {
+        dot(u * 12, -13, 11, ink);
+        dot(u * 12, -13, 8, coat);
+      }
+    }
+    if (j % 3 === 2) {
+      drawShape("M-19 -7L-14 -22H8L15 -11L24 -7Z", coat, 3);
+      rect(-17, -5, 34, 7, ink);
+    } else for (const x of [-6, 6]) dot(x, 0, 2, ink);
+    if (boost > 0) dot(0, 7, 4, ink);
+    else line(flash ? "M-5 10Q0 4 5 10" : "M-5 6Q0 12 5 6", 2);
     c.restore();
   }
   function draw() {
@@ -392,13 +534,12 @@ function createGame({
     rect(0, floor - 83, W, 71, stip);
     for (let j = 0; j < 14; j++) {
       const x = ((((j * 100 - scroll * 0.54) % 1400) + 1400) % 1400) - 60;
-      const excite = boost > 0 ? 24 : 0,
-        y = floor - 53 + Math.cos(j * 8 + t * 4) * 4;
-      dot(x, y, 18, ink);
-      dot(x, y, 14, j % 2 ? pink : lime);
-      rect(x - 15, y - 6, 30, 6, ink);
-      rect(x - 15, y + 18, 30, 27, ink, 7);
-      line("M" + (x - 24) + " " + (y - excite + 9) + "l11 18h26l11 -18", 6);
+      if (Math.abs(x - runner) > 92) fan(x, floor - 46, j);
+    }
+    for (let i = 0; i < 6; i++) {
+      const x = (i * 171 + 1026 - ((scroll * 0.23) % 1026)) % 1026;
+      if (x > runner + 124 && x < W - 30)
+        print(burst(x, 185 + (i % 3) * 28, 9, 16, 4), milk, { weight: 1.4 });
     }
     rect(0, floor, W, H - floor, blue);
     rect(0, floor, W, H - floor, light);
@@ -502,7 +643,7 @@ function createGame({
       level +
         1 +
         "/3  " +
-        run.name[Number(cn)] +
+        (lap ? "MIX " + lap : run.name[Number(cn)]) +
         "  ·  " +
         checked +
         "/" +
@@ -560,6 +701,8 @@ function createGame({
       const hi = run.pattern[checked] === "j";
       rect(18 + (hi ? 0 : W / 2), bar + 57, W / 2 - 36, 6, ink, 2);
     }
+    if (!compact && state === "ride")
+      stamp("BEST ×" + comboMax, W - 166, 113, 20, milk, "left");
     if (state === "pause") {
       chip(W / 2 - 168, H / 2 - 52, 336, 104, milk);
       label(
@@ -595,7 +738,9 @@ function createGame({
       );
       label(
         state === "won"
-          ? dual("Tap to continue", "点一下继续")
+          ? level === 2
+            ? dual("Tap for a remix", "点一下挑战新路线")
+            : dual("Tap to continue", "点一下继续")
           : dual("Tap to retry", "点一下重试"),
         W / 2,
         H / 2 + 52,

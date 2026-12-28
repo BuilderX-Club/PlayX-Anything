@@ -1,0 +1,42 @@
+[
+  {
+    "id": "humor",
+    "prompt": "把“下次一定”做成玩到最后才懂的手机游戏。",
+    "criterion": "A choice accumulates a consequence that delivers the joke without a caption."
+  },
+  {
+    "id": "life",
+    "prompt": "Turn missing a night bus by thirty seconds into a tiny game about regret.",
+    "criterion": "Two choices trade certainty against something worth risking."
+  },
+  {
+    "id": "project",
+    "prompt": "把分流通道切换会影响通行效率的项目改成儿童能懂的互动体验。",
+    "criterion": "Changing the switching cost changes which decision is preferable."
+  },
+  {
+    "id": "image",
+    "prompt": "A sketch of two small triangles sharing one shadow is the only inspiration. Build an expressive toy.",
+    "criterion": "Moving shapes changes their relationship. No mandatory enemies or score."
+  },
+  {
+    "id": "animation",
+    "prompt": "让一只小机械蜗牛搬易碎玻璃。角色不用文字表达紧张和放松。",
+    "criterion": "Two different poses are legible at phone scale and indicate a risky action."
+  },
+  {
+    "id": "space",
+    "prompt": "Build a three-dimensional gallery where visitors frame moving sculptures. No combat.",
+    "criterion": "Depth and occlusion affect a shot. A missed sculpture can be found again."
+  },
+  {
+    "id": "strategy",
+    "prompt": "做一款控制夜间温室通风的小型策略游戏，来回开关会耗电。",
+    "criterion": "Two distinct weather schedules demand different policies."
+  },
+  {
+    "id": "style",
+    "prompt": "Create a playable toy about wind from the perspective of a leaf. Decide on a non-pixel visual language.",
+    "criterion": "Shape and motion reveal the wind direction with sound muted."
+  }
+]

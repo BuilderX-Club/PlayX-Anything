@@ -1,0 +1,85 @@
+# PlayX-Anything · Community roadmap / 社区路线图
+
+[领取任务 · Pick a task](#tasks) · [提交方式 · Contribute](CONTRIBUTING.md) · [模型对照实验 · Evaluation](#models) · [作品传播 · Showcase](#showcase) · [Issues](https://github.com/BuilderX-Club/PlayX-Anything/issues)
+
+**目标是让每个人都能把自己的经历、创意或项目变成游戏，并保留创作决定权。** BuilderX 维护一个入口、一套可替换的工具和一组可以复验的作品。贡献可以是一条失败录像、一张分镜、一条测试或一个小型可玩作品。
+
+**PlayX evolves through playable evidence.** Give a stronger agent room to invent. Keep contracts for authorship, inputs, offline delivery and testing. Compare outputs on matched tasks. Retire constraints that stop helping. Contributors can start with a playtest, translation or asset review. The phases below are proposals, not delivery promises.
+
+## 从哪里开始
+
+当前版本 0.4。试玩馆收录 11 款游戏和 2 个工具。前三款的演示来自浏览器实录。游戏与 Skill 源码分开，样例规则不决定下一款游戏的题材。现有自动检查覆盖可玩路径和特定输入，无法替代新人试玩。模型升级、品牌触达和用户增长仍需用后续数据验证。
+
+| 阶段 | 提议周期 | 社区交付 | 进入下一阶段的条件 |
+|---|---|---|---|
+| 交接与基线 | 0–30 天 | 确认授权、维护人、安装说明、设备清单、基准样本和首次试玩记录 | 至少两人分别从干净工作区安装并完成一次交付。确认主维护与备份，发布一次带失败案例的基线 |
+| 稳定创作 | 31–90 天 | 改进梗与项目改编、关卡递进、动作表演、触屏和无障碍体验 | 三种来源各有一个独立贡献者做出的可玩案例。每个案例经过首次试玩、修改和复测 |
+| 模型和工具可替换 | 第 3–6 个月 | 跑一次同题模型对照和一次删减规则实验。开放新引擎与美术工具的适配说明 | 给出升级、保留或回退结论。至少一个能力在两个不同项目中复用，离线与创作者决定权无损 |
+| 社区主导发布 | 第 6–12 个月 | 轮值发布、双语作品季、社区评审、独立平台适配 | 两位维护人分别完成一次发布与回滚演练。形成公开的版本记录、作品授权和传播复盘 |
+
+提议周期从维护团队确认接手起算。只有达到验收条件才进入下一阶段。每月调整优先级，不把版本号当作截止日期。
+
+<a id="tasks"></a>
+## 可认领任务 / Open work
+
+在 [Issues](https://github.com/BuilderX-Club/PlayX-Anything/issues) 搜索编号，已有任务先在原帖认领。没有时用表中的入口建帖。通过 PR 后更新此表，写出链接、负责人和验证日期。下列均待认领，未代表任何团队已承诺。
+
+| 编号与入口 | 适合谁 | 第一份交付物与验收 |
+|---|---|---|
+| [PX-01 授权与交接](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=PX-01%20Licensing%20and%20handover) | BuilderX 仓库所有者 | 确认代码、插画、字体、录屏、社区作品各自许可。公布两名自愿维护人和交接清单。先看 [NOTICE](NOTICE.md) |
+| [PX-02 新人盲测](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=PX-02%20First%20play) | 不写代码也可 | 让未看过解法的人试一关，记录第一次操作、误解、是否主动重玩。先交一条匿名观察即可 |
+| [PX-03 题材转换](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=PX-03%20Premise%20to%20mechanic) | 创作者、策划 | 为一句话做三种行动。去掉标题后玩家仍能说出原来的矛盾。用另一主题复验创作方法 |
+| [PX-04 插画与表演](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=PX-04%20Character%20acting) | 插画师、动画师 | 交角色轮廓、表情、动作节点和手机录屏。静音时能看出预备、得手和失误，保留素材来源 |
+| [PX-05 玩法与难度](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=PX-05%20Balance%20and%20replay) | 游戏设计、测试 | 找到一个无脑必胜或无解种子，提交重放、修复与同输入对照 |
+| [PX-06 模型评测](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=PX-06%20Model%20comparison) | 模型研究者 | 认领下方八题中的一题。记录三个独立生成结果及失败样本，维护者汇总完整对照 |
+| [PX-07 多宿主](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=PX-07%20Agent%20compatibility) | 工具开发者 | 选一个仅验证路径的客户端，记录版本、发现、生成和清理结果。更新 [安装矩阵](docs/install.md) |
+| [PX-08 真机与离线](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=PX-08%20Device%20coverage) | 移动端、QA | 一部真机上的冷启动、触控、切后台、恢复、重开以及弱 GPU 降级，按机型和浏览器记录 |
+| [PX-09 作品与传播](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=PX-09%20Playable%20showcase) | 视频、翻译、运营 | 一个可下载游戏、双语说明、实机动图、竖屏片段、署名和授权记录。交给另一人从链接完成试玩 |
+| [PX-10 平台适配](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=PX-10%20Platform%20adapter) | SDK 与社区伙伴 | 用模拟回执测试作者授权、草稿、拒审、重试、防重复和链接核验。真实平台联测另列证据，不将模拟写成已上线 |
+
+### 工程边界
+
+- 保持一个主 Skill。优先修复现有路径，游戏数据和美术角色留在 examples。新增工具先说明至少两类作品如何获益。生成式图片、3D、音效和第三方模型均可替换。
+- 让模型负责理解来源、发散创意、选风格、写代码和读图修正。创作者决定价值取舍。静态检查、构建、输入回放、资源预算、授权及错误恢复由明确的工具处理。
+- 把平台协议与离线游戏分开。导出物不含密钥、联网加载器或运营追踪。账号授权、投稿和查询结果发生在发布工具里。
+- 不把某个模型、商业 API、固定美术或专属平台设为默认前提。弱设备可选择降级，缺能力时说清限制。
+
+<a id="models"></a>
+## 如何跟上更强的模型 / Model evaluation
+
+新模型不自动接管默认流程。每次更换模型、宿主能力变更、出现重复失败或准备删减一条指令时，选一项变量复测。由人授权运行付费模型，比较脚本仅在本地整理证据。
+
+1. **固定条件。** 采用 [8 个公开任务](evals/briefs.json)，每题 3 次独立生成，每组 24 份。锁定宿主、工具、设备、时间预算、提示和素材。保留所有失败，额外留两道未公开题防止针对样例优化。
+2. **分别比较。** 固定 Skill 和模式比较新旧模型。再固定模型比较 guided（创作者逐步选择）、free（只给目标和约束）或 minimal（去掉某条具体引导）。每对只改变一个变量，不能混进新的素材预算。
+3. **记录结果。** 冷启动、完整一局与重开、原题规则是否真的改变结果、移动端能否读懂、是否尊重用户已做的选择、首次可玩时间。保存证据位置，不公开原始私聊、密钥或未经许可的素材。
+4. **匿名试玩。** 随机交换 A/B 展示顺序，至少 3 名非作者逐人独立试玩。先问第一次想做什么，再问哪个结果意外、愿不愿再玩。按题展示人数、平票、未完成、误操作和偏好原因。模型自评不能冒充玩家。
+5. **决定。** 出现离线失败或越过用户决定权时阻止升级。其他单项退步逐一复盘，修复后复测。若两轮新题中更短的引导没有降低成功率和盲测体验，就删掉多余限制并记录回退点。证据不足时保留为可选路线。
+
+```sh
+node evals/compare.mjs template > baseline.json
+node evals/compare.mjs template > candidate.json
+# Fill both files from actual runs. Keep them local.
+node evals/compare.mjs baseline.json candidate.json
+```
+
+填写 host、skillCommit、budget、device、model。每次记录 mode、offline、plays、creatorControl、sourceRule、visualRead、minutes 和 evidence。时间为首次可玩的分钟数，超时填预算上限并把 plays 记为 false。比较器验证配对和缺项，不能确认人工打分真伪。变强的标准是同样预算下更容易得到好玩的成品，而非生成更多代码。
+
+<a id="showcase"></a>
+## 从作品到品牌 / Showcase
+
+| 节奏建议 | 内容 | 目的与衡量 |
+|---|---|---|
+| 每周一次 | 从社区收一条真实问题或一个梗，选两种解法做短实机。保留作者落款 | 让人认出 PlayX 的创作方法，记录有效选题、首次贡献和试玩反馈 |
+| 每两周一次 | 公开一份从题目到玩法的复盘，含失败版、修改理由和 Agent 指令 | 用 GitHub、B 站、YouTube 展示过程，跟踪教程完成、复刻 PR 和提问 |
+| 每月一次 | 中英双语主题挑战，社区投票和无提示试玩分开。展示不同模型和美术解法 | 小红书、X、Reddit、开发者群按渠道规则发布。记录去重作者、有效作品与二次投稿 |
+| 每次版本发布 | README 轮换三个实机案例，选一款做 15 秒竖屏短片。展示贡献者和对应提交 | 对照上一版本下载、安装成功反馈、首次可玩、回访与贡献者留存 |
+
+**案例素材包。** 一句玩家能听懂的冲突、一段看得见结果的操作、可独立打开的游戏、源码与复现命令、横竖版画面、作者与授权。优先展示不同来源和玩法。避免全是同一模板。经作者单独确认再公开个人资料或二次传播。
+
+**复盘口径。** 页面曝光、访问、下载、安装、首次成功生成、首次投稿、次月再次贡献各有独立分母。GitHub Star 不等于安装。离线游戏不回传数据。安装和游玩依靠自愿报告或获授权的平台汇总，缺失写未知。按周汇总渠道，按 30 天追踪同批次。每次只试一个传播变量，保留失败内容及原因。未经同意不自动发帖。
+
+## 交接与治理
+
+每条任务由认领者和另一位复核者共同完成。建议维护组设置发布、体验、美术、生态四个职责，允许一人兼任，但不得单人审批自己的版本。轮值维护者每周整理新问题，每月核对一次兼容矩阵和展示页。两次轮值未响应时，由备份维护人接管并公开交接状态。
+
+[提交与维护清单](CONTRIBUTING.md) · [行为评测](evals/README.md) · [美术与原型依据](docs/visuals.md) · [提交新建议](https://github.com/BuilderX-Club/PlayX-Anything/issues/new)
