@@ -16,18 +16,27 @@ button{cursor:pointer;border:0;font:inherit;color:inherit;font-weight:700;backgr
 #plan span{flex:1;padding:8px 0;background:#f4e3b9;text-align:center;font:bold 12px/1.55 monospace;border-radius:5px}
 #plan .now{outline:2px solid #bf5125}#plan .past{opacity:.5}
 @media(max-height:730px){main{max-width:390px}header,footer{padding-block:8px}#plan{margin:9px 0}h2{font-size:22px}}
+nav{display:flex;gap:2px;padding:6px;background:#102339}nav button{flex:1;min-height:38px;border-radius:5px;color:#c4dbde;font-size:13px;padding:0 3px}
+nav button[aria-pressed=true]{background:#ffe7ab;color:#122738}
+nav button:disabled{opacity:.45}
+#scene canvas[hidden],h1[hidden],#tip[hidden]{display:none}
+#ink,#gl{image-rendering:auto}
+#tip{position:absolute;bottom:9px;left:10px;background:#102339dd;font-size:12px;color:white;padding:5px 9px;border-radius:5px;pointer-events:none}
+#scene[data-view="iso"],#scene[data-view="3d"]{background:#e8d1b0}
+@media(max-height:750px){header{display:none}nav button{min-height:32px}}
 </style>
 <main><header><span>DUO / ISLAND LINES</span><span>18:30 DEPARTURE</span></header>
-<div id="scene"><canvas width="240" height="154" aria-label="A ferry gliding through islands at sunset"></canvas><h1>Last Light</h1></div>
+<nav aria-label="Visual style"><button data-style="ink">2D · 插画</button><button data-style="iso">2.5D · 沙盘</button><button data-style="3d">3D · 环视</button><button data-style="pixel">像素</button></nav>
+<div id="scene"><canvas id="pixel" hidden width="240" height="154" aria-label="A ferry gliding through islands at sunset"></canvas><canvas id="ink" width="800" height="500" aria-label="A sailboat in cut-paper scenery"></canvas><canvas id="gl" hidden width="960" height="600" aria-label="Island diorama"></canvas><span id="tip" hidden>拖动画面旋转视角</span><h1 hidden>Last Light</h1></div>
 <article><div class="bar" aria-live="polite"><span id="clock"></span><span id="score"></span></div>
 <h2 id="heading"></h2><p id="hint"></p><div id="plan"></div><div class="row" id="actions"></div></article>
 <footer><span>LAST BOARDING · 18:30</span><button id="reset">↺ Restart</button></footer></main>
 <script>
 /*RULES*/
 const $=id=>document.getElementById(id)
-let route=[],changed=0
-function move(scenic){if(route.length<legs.length){route.push(scenic);changed=performance.now();render()}}
-function reset(){route=[];changed=0;render()}
+let route=[],changed=0,from=0
+function move(scenic){if(route.length<legs.length){from=progress(performance.now());route.push(scenic);changed=performance.now();render()}}
+function reset(){route=[];changed=0;from=0;render()}
 $('reset').addEventListener('click',reset)
 function button(label,detail,go){
  const b=document.createElement('button'),s=document.createElement('small')
@@ -59,7 +68,7 @@ spark.src='data:image/png;base64,GLOW_DATA'
 function box(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
 function circle(x,y,r,c){for(let j=-r;j<=r;j++){const d=Math.floor(Math.sqrt(r*r-j*j));box(x-d,y+j,2*d+1,1,c)}}
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches
-function scene(ms){
+function sunset(ms){
  const t=still?0:ms/1000
  const sky=ctx.createLinearGradient(0,0,0,98)
  sky.addColorStop(0,'#8a578d');sky.addColorStop(.55,'#f38963');sky.addColorStop(1,'#ffe190')
@@ -98,7 +107,41 @@ function scene(ms){
  if(spark.naturalWidth)for(const [sx,sy] of [[171,103],[158,132],[185,115],[220,55]]){
   ctx.drawImage(spark,(Math.floor(t*5+sx)%4)*7,0,7,7,sx-3,sy-3,7,7)
  }
- requestAnimationFrame(scene)
+ }
+/*SCENES*/
+const poster=coast($('ink'))
+const world=islands($('gl'))
+const styles=[...document.querySelectorAll('nav button')]
+let mode
+function selectView(v){
+ mode=v; $('scene').dataset.view=v
+ $('pixel').hidden=v!=='pixel';$('ink').hidden=v!=='ink'
+ $('gl').hidden=v!=='iso'&&v!=='3d'
+ $('gl').dataset.mode=v
+ $('tip').hidden=v!=='3d'
+ document.querySelector('h1').hidden=v!=='pixel'
+ for(const el of styles)el.setAttribute('aria-pressed',String(el.dataset.style===v))
 }
-requestAnimationFrame(scene)
+for(const el of styles){
+ const v=el.dataset.style
+ if(!world&&['iso','3d'].includes(v)){el.disabled=true;el.title='WebGL 2 unavailable'}
+ el.addEventListener('click',()=>selectView(v))
+}
+selectView(location.hash==='#pixel'?'pixel':world&&['#3d','#iso'].includes(location.hash)?location.hash.slice(1):'ink')
+let previous=-1,stage=-1,previousMode
+function progress(ms){
+ const k=still?1:Math.min(1,(ms-changed)/650)
+ return from+(route.length-from)*k*k*(3-2*k)
+}
+function frame(ms){
+ const t=still?0:ms/1000
+ if(stage!==route.length||previousMode!==mode||ms-previous>=33){
+  if(mode==='pixel')sunset(ms)
+  else if(mode==='ink')poster(t,progress(ms))
+  else world(t,progress(ms),mode==='iso')
+  previous=ms;stage=route.length;previousMode=mode
+ }
+ requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
 </script></html>

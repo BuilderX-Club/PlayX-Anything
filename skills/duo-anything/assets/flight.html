@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunbeam · Duo-Anything</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#122334;color:#fff9df;font:16px system-ui;min-height:100svh;display:grid;place-items:center}
+main{width:min(900px,100%)}header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 15px}
+h1{margin:0;font:italic bold clamp(23px,5vw,35px) Georgia}
+button{background:#304659;color:inherit;border:none;border-radius:24px;font-weight:bold;padding:11px 14px;cursor:pointer}
+button[aria-pressed=true],#start{background:#ffce62;color:#2f2640}
+section{position:relative}canvas{width:100%;display:block;touch-action:none}
+article{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);background:#112e42ed;padding:12px 16px;border-radius:14px;text-align:center;min-width:min(350px,94%)}
+p{margin:0 0 10px}strong{position:absolute;top:4%;left:4%;color:#2f2640;background:#fff6deed;padding:7px 14px;border-radius:16px;font:700 14px monospace}
+footer{font-size:14px}#note{max-width:80%}
+</style>
+<main>
+<header><h1>Sunbeam</h1><nav><button id="flat">2.5D</button> <button id="free">3D</button></nav></header>
+<section><canvas width="1080" height="700" aria-label="Fly through five golden rings"></canvas><strong id="score"></strong>
+<article><p id="message"></p><button id="start">Take off</button></article></section>
+<footer><span id="note"></span><button id="reset">Reset</button></footer>
+</main>
+<script>
+/*RENDERER*/
+/*FLIGHT*/
+</script></html>

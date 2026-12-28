@@ -1,6 +1,6 @@
 # Art direction and asset production
 
-For a game or standalone asset, infer the camera, display size, animation purpose, palette, silhouette, ground contact and interaction state. Ask only what would change the direction. Offer two small visual proofs if taste is undecided. Work at intended scale before producing a set. A rejected draft should change the recipe, not overwrite an accepted file.
+Choose the [dimension and style](visuals.md) first. For a game or standalone asset, infer the camera, display size, animation purpose, palette, silhouette, ground contact and interaction state. Ask only what would change the direction. Offer two small visual proofs if taste is undecided. Work at intended scale before producing a set. A rejected draft should change the recipe, not overwrite an accepted file.
 
 ## Choose the lowest-cost tool for the need
 
@@ -14,7 +14,7 @@ For a game or standalone asset, infer the camera, display size, animation purpos
 |Interface|Draw default, pressed and unavailable states at target size. Keep text live, outside the image|Verify long labels, touch bounds and non-colour feedback|
 |Full 3D or painted keyframes|Use the host's available authorized art tools, then export usable files|Do not claim rendering or send references to another provider without access and consent|
 
-## Built-in renderer
+## Pixel renderer (optional)
 
 With the repo installed via npm ci, call node "<skill directory>/scripts/art.mjs" recipe.json new-output. If only the Skill folder was installed, the renderer needs ply2d 0.1.1 resolvable from scripts/art.mjs. Use the complete repo for reproducibility. Local trusted files only. Paths are relative to the recipe. No paid model is required. The agent designs each recipe, the renderer turns it into assets.
 

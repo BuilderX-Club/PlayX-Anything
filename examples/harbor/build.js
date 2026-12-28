@@ -21,4 +21,11 @@ for (const [file, token] of [
   mkdirSync("out", { recursive: true });
   write("out/" + file + ".html", preview);
 }
+code = code.replace("/*SCENES*/", () =>
+  [
+    load("landscape.js"),
+    load("../../skills/duo-anything/assets/miniature.js"),
+    load("islands.js"),
+  ].join("\n"),
+);
 write(path.join(dir, "index.html"), code);

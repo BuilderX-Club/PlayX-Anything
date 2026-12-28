@@ -8,6 +8,20 @@
 
 Bring a sentence, a drawing or a project from another hackathon track. Duo-Anything is a Skill for a coding agent. It helps the agent explore genuinely different moves, turn a real constraint into a playable decision, and show you something you can try before committing to a direction.
 
+## Game dimensions and art styles
+
+<p>
+  <img src="docs/images/ink.png" width="32%" alt="Canvas illustration">
+  <img src="docs/images/iso.png" width="32%" alt="Orthographic diorama">
+  <img src="docs/images/start3d.png" width="32%" alt="Perspective view">
+</p>
+
+[Compare four looks](examples/harbor/index.html) on the same itinerary. Choose a 2D cut-paper illustration, a fixed 2.5D diorama, a 3D orbit camera or pixel art. Progress carries across views.
+
+<img src="docs/images/free.png" width="50%" alt="Sunbeam">
+
+[Sunbeam](examples/flight/index.html) changes the rules as well. Steer sideways in 2.5D or align both position and altitude in 3D. Use arrow keys or drag. Both spatial modes require WebGL 2. [Visual guide](skills/duo-anything/references/visuals.md) · [Source review](docs/visuals.md)
+
 ## Play Last Light
 
 [Download the self-contained HTML](https://github.com/BuilderX-Club/Duo-Anything/raw/refs/heads/main/examples/harbor/index.html) and open it in a browser. No account, server or API key required.

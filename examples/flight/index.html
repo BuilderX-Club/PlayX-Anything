@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunbeam · Duo-Anything</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#122334;color:#fff9df;font:16px system-ui;min-height:100svh;display:grid;place-items:center}
+main{width:min(900px,100%)}header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 15px}
+h1{margin:0;font:italic bold clamp(23px,5vw,35px) Georgia}
+button{background:#304659;color:inherit;border:none;border-radius:24px;font-weight:bold;padding:11px 14px;cursor:pointer}
+button[aria-pressed=true],#start{background:#ffce62;color:#2f2640}
+section{position:relative}canvas{width:100%;display:block;touch-action:none}
+article{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);background:#112e42ed;padding:12px 16px;border-radius:14px;text-align:center;min-width:min(350px,94%)}
+p{margin:0 0 10px}strong{position:absolute;top:4%;left:4%;color:#2f2640;background:#fff6deed;padding:7px 14px;border-radius:16px;font:700 14px monospace}
+footer{font-size:14px}#note{max-width:80%}
+</style>
+<main>
+<header><h1>Sunbeam</h1><nav><button id="flat">2.5D</button> <button id="free">3D</button></nav></header>
+<section><canvas width="1080" height="700" aria-label="Fly through five golden rings"></canvas><strong id="score"></strong>
+<article><p id="message"></p><button id="start">Take off</button></article></section>
+<footer><span id="note"></span><button id="reset">Reset</button></footer>
+</main>
+<script>
+// Tiny mesh builder. Coordinates are X right, Y up, Z toward the camera.
+// Upright boxes and tapered rings are sufficient for a blockout and a small diorama.
+function miniature(canvas) {
+  const gl = canvas.getContext("webgl2", {
+    alpha: false,
+    antialias: true,
+    preserveDrawingBuffer: true,
+  });
+  if (!gl) return null;
+  const program = gl.createProgram();
+  function shader(type, source) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, "#version 300 es\n" + source);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
+      throw Error(gl.getShaderInfoLog(s));
+    gl.attachShader(program, s);
+  }
+  shader(
+    gl.VERTEX_SHADER,
+    `
+ in vec3 position,normal,tint;
+ uniform vec4 orbit;
+ uniform vec3 target;
+ uniform float scale, perspective, aspect;
+ out vec3 color;
+ void main(){
+  vec3 v=position-target;
+  float x=v.x*orbit.x-v.z*orbit.y;
+  float z=v.x*orbit.y+v.z*orbit.x;
+  float y=v.y*orbit.z-z*orbit.w;
+  float depth=z*orbit.z+v.y*orbit.w;
+  float w=1.-depth*perspective;
+  gl_Position=vec4(x*scale/aspect,y*scale,-depth*.026,w);
+  float diffuse=max(dot(normal,normalize(vec3(-.65,1.,.42))),0.);
+  color=tint*(vec3(.59,.65,.77)+vec3(.56,.47,.33)*diffuse);
+  color=mix(color,vec3(.92,.81,.70),clamp(-depth*.012,0.,.34)*step(.001,perspective));
+ }`,
+  );
+  shader(
+    gl.FRAGMENT_SHADER,
+    `precision highp float;
+ in vec3 color;out vec4 result;
+ void main(){result=vec4(color,1.);}`,
+  );
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS))
+    throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  ["position", "normal", "tint"].forEach((key, i) => {
+    const attr = gl.getAttribLocation(program, key);
+    gl.enableVertexAttribArray(attr);
+    gl.vertexAttribPointer(attr, 3, gl.FLOAT, false, 36, i * 12);
+  });
+  const loc = (name) => gl.getUniformLocation(program, name);
+  const uniforms = Object.fromEntries(
+    ["orbit", "target", "scale", "perspective", "aspect"].map((k) => [
+      k,
+      loc(k),
+    ]),
+  );
+  gl.enable(gl.DEPTH_TEST);
+  gl.clearColor(0.91, 0.82, 0.69, 1);
+  const colors = new Map();
+  let coords = [];
+  function triangle(a, b, c, hex) {
+    const u = b.map((v, i) => v - a[i]),
+      v = c.map((val, i) => val - a[i]);
+    const n = [
+      u[1] * v[2] - u[2] * v[1],
+      u[2] * v[0] - u[0] * v[2],
+      u[0] * v[1] - u[1] * v[0],
+    ];
+    const len = Math.hypot(...n);
+    if (!len) return;
+    if (!colors.has(hex))
+      colors.set(
+        hex,
+        hex.match(/../g).map((x) => parseInt(x, 16) / 255),
+      );
+    const normal = n.map((x) => x / len);
+    for (const p of [a, b, c]) coords.push(...p, ...normal, ...colors.get(hex));
+  }
+  function quad(a, b, c, d, tint) {
+    triangle(a, b, c, tint);
+    triangle(a, c, d, tint);
+  }
+  // Dimensions are full width and depth. Bottom and top share the same centre axis.
+  function solid(x, y, z, w, h, d, tint, sides = 4, top = 1, turn = 0) {
+    const ring = (i, f, dy) => {
+      const angle = ((i + (sides === 4 ? 0.5 : 0)) * Math.PI * 2) / sides;
+      const r = f * (sides === 4 ? Math.SQRT1_2 : 0.5);
+      const a = w * r * Math.cos(angle),
+        b = d * r * Math.sin(angle);
+      return [
+        x + a * Math.cos(turn) - b * Math.sin(turn),
+        y + dy,
+        z + b * Math.cos(turn) + a * Math.sin(turn),
+      ];
+    };
+    for (let i = 0; i < sides; i++) {
+      const a = ring(i, 1, 0),
+        b = ring(i + 1, 1, 0),
+        c = ring(i + 1, top, h),
+        d1 = ring(i, top, h);
+      quad(a, d1, c, b, tint);
+      triangle([x, y + h, z], c, d1, tint);
+      triangle([x, y, z], a, b, tint);
+    }
+  }
+  function bake() {
+    const result = new Float32Array(coords);
+    coords = [];
+    return result;
+  }
+  function draw(scene, { yaw, tilt, target, halfHeight, distance = Infinity }) {
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniform4f(
+      uniforms.orbit,
+      Math.cos(yaw),
+      Math.sin(yaw),
+      Math.cos(tilt),
+      Math.sin(tilt),
+    );
+    gl.uniform3fv(uniforms.target, target);
+    gl.uniform1f(uniforms.scale, 1 / halfHeight);
+    gl.uniform1f(uniforms.aspect, canvas.width / canvas.height);
+    gl.uniform1f(uniforms.perspective, 1 / distance);
+    gl.bufferData(gl.ARRAY_BUFFER, scene, gl.DYNAMIC_DRAW);
+    gl.drawArrays(gl.TRIANGLES, 0, scene.length / 9);
+  }
+  return { solid, triangle, quad, bake, draw };
+}
+
+// Flight moves toward -Z. Test at the precise moment the plane crosses a gate.
+const gates = [
+  [0, 0],
+  [-1.6, 1.14],
+  [1.55, -0.82],
+  [1.1, 1.15],
+  [-1.05, -0.48],
+];
+function hits(x, y, gate, flat) {
+  return Math.hypot(x - gate[0], flat ? 0 : y - gate[1]) <= 0.97;
+}
+function flight() {
+  const canvas = document.querySelector("canvas"),
+    mesh = miniature(canvas);
+  const el = (id) => document.getElementById(id),
+    card = document.querySelector("article");
+  if (!mesh) {
+    el("message").textContent = "WebGL 2 is required for this flight.";
+    document.querySelectorAll("button").forEach((b) => (b.disabled = true));
+    return;
+  }
+  const { solid, triangle, quad, bake, draw } = mesh;
+  const keys = new Set();
+  let x,
+    y,
+    tx,
+    ty,
+    time,
+    total,
+    crossed,
+    flat = false,
+    playing = false,
+    feedback = "";
+  function show() {
+    el("score").textContent = total + " / 5  " + feedback;
+    el("note").textContent = flat
+      ? "← → or drag sideways · Fixed altitude"
+      : "Arrow keys or drag · Left / right and up / down";
+  }
+  function ready(mode) {
+    flat = mode;
+    playing = false;
+    keys.clear();
+    x = y = tx = ty = time = total = crossed = 0;
+    feedback = "";
+    card.hidden = false;
+    el("flat").setAttribute("aria-pressed", String(flat));
+    el("free").setAttribute("aria-pressed", String(!flat));
+    el("message").textContent = flat
+      ? "Steer through the gold rings."
+      : "Line up your wings with the rings. Match the height too!";
+    el("start").textContent = "Take off";
+    show();
+    paint();
+  }
+  function go() {
+    ready(flat);
+    playing = true;
+    card.hidden = true;
+  }
+  el("flat").onclick = () => ready(true);
+  el("free").onclick = () => ready(false);
+  el("start").onclick = go;
+  el("reset").onclick = () => ready(flat);
+  addEventListener("keydown", (e) => {
+    if (e.key.startsWith("Arrow")) {
+      e.preventDefault();
+      keys.add(e.key);
+    }
+  });
+  addEventListener("keyup", (e) => keys.delete(e.key));
+  addEventListener("blur", () => keys.clear());
+  let origin;
+  canvas.onpointerdown = (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    origin = [e.clientX, e.clientY, x, y];
+  };
+  canvas.onlostpointercapture = () => (origin = null);
+  canvas.onpointermove = (e) => {
+    if (!origin || !playing) return;
+    tx = origin[2] + ((e.clientX - origin[0]) * 11) / canvas.clientWidth;
+    ty = origin[3] - ((e.clientY - origin[1]) * 8) / canvas.clientHeight;
+  };
+  function tick(dt) {
+    if (!playing) return;
+    const dx = keys.has("ArrowRight") - keys.has("ArrowLeft"),
+      dy = keys.has("ArrowUp") - keys.has("ArrowDown");
+    if (dx) tx = x + dx * dt * 3.5;
+    if (dy) ty = y + dy * dt * 3.5;
+    const px = x,
+      py = y;
+    const approach = (p, q, lim) =>
+      Math.max(
+        -lim,
+        Math.min(lim, p + Math.max(-dt * 6, Math.min(dt * 6, q - p))),
+      );
+    x = approach(x, tx, 2.7);
+    y = flat ? 0 : approach(y, ty, 1.6);
+    const before = time;
+    time += dt;
+    const crossing = (crossed + 1) * 2.4;
+    if (time >= crossing) {
+      const k = (crossing - before) / dt;
+      const hit = hits(
+        px + (x - px) * k,
+        py + (y - py) * k,
+        gates[crossed],
+        flat,
+      );
+      if (hit) total++;
+      feedback = hit ? "· HIT" : "· MISS";
+      crossed++;
+      show();
+      if (crossed === gates.length) {
+        playing = false;
+        card.hidden = false;
+        el("message").textContent =
+          total +
+          " of 5 rings · " +
+          (total === 5 ? "Perfect flight!" : "Try another line.");
+        el("start").textContent = "Fly again";
+      }
+    }
+  }
+  function ring(cx, cy, z) {
+    const point = (a, r, d) => [
+      cx + r * Math.cos(a),
+      cy + r * Math.sin(a),
+      z + d,
+    ];
+    for (let i = 0; i < 20; i++) {
+      const a = (i * Math.PI) / 10,
+        b = a + Math.PI / 10;
+      quad(
+        point(a, 1.25, 0),
+        point(b, 1.25, 0),
+        point(b, 1, 0),
+        point(a, 1, 0),
+        i % 5 ? "ffac18" : "fff6c5",
+      );
+      quad(
+        point(a, 1, 0),
+        point(b, 1, 0),
+        point(b, 1, -0.23),
+        point(a, 1, -0.23),
+        "e36723",
+      );
+    }
+  }
+  function paint() {
+    solid(0, -3.2, -5, 36, 0.1, 36, "70bed0");
+    for (let i = 0; i < 10; i++) {
+      const z = ((i * 3.3 + time * 3) % 33) - 23;
+      for (const side of [-1, 1]) {
+        const px = side * (5.5 + 1.35 * Math.sin(i * 37 + side)),
+          h = 2.1 + Math.cos(i * 52 + side);
+        solid(px, -3.1, z, 3.4, h, 3.8, "99607b", 7, 0.67);
+        solid(px, h - 3.11, z, 2.29, 0.19, 2.58, "ffb576", 7, 0.93);
+        solid(
+          px,
+          h - 2.95,
+          z,
+          1.14,
+          1 + (i % 3) * 0.51,
+          1.24,
+          "42777a",
+          6,
+          0.05,
+        );
+      }
+    }
+    for (let i = 0; i < 18; i++) {
+      const z = ((i * 3.1 + time * 3) % 24) - 17;
+      const xx = Math.sin(i * 36) * 3.1;
+      solid(xx, -3.09, z, 0.14, 0.01, 0.84, "c3f6eb");
+    }
+    gates.forEach(([cx, cy], i) => {
+      const z = 3 * (time - 2.4 * (i + 1));
+      if (i >= crossed && z >= -18) ring(cx, flat ? 0 : cy, z);
+    });
+    // Tapered wings bank toward the turn.
+    const roll = Math.max(
+      -0.36,
+      Math.min(
+        0.36,
+        (x - tx) * 0.32 +
+          (keys.has("ArrowLeft") - keys.has("ArrowRight")) * 0.22,
+      ),
+    );
+    for (const s of [-1, 1]) {
+      triangle(
+        [x, y, -0.51],
+        [x + s * 1.02, y + s * roll, 0.25],
+        [x, y, 0.1],
+        s > 0 ? "ff6338" : "ff8454",
+      );
+      triangle(
+        [x, y, 0.4],
+        [x + s * 0.42, y + s * roll * 0.4, 0.67],
+        [x, y, 0.72],
+        "ff6338",
+      );
+      triangle(
+        [x + s * 0.04, y + 0.04, 0.69],
+        [x, y + 0.4, 0.67],
+        [x, y, 0.21],
+        "c6372e",
+      );
+    }
+    solid(x, y - 0.08, 0, 0.24, 0.21, 1.41, "fff4cf", 6, 0.75);
+    solid(x, y + 0.1, -0.18, 0.2, 0.12, 0.44, "265576", 6, 0.65);
+    draw(
+      bake(),
+      flat
+        ? { yaw: 0, tilt: 0.43, target: [0, 0, -3.2], halfHeight: 3.22 }
+        : {
+            yaw: 0,
+            tilt: 0.21,
+            target: [x * 0.25, y * 0.24, -2.45],
+            halfHeight: 3.96,
+            distance: 10,
+          },
+    );
+  }
+  let prev = 0;
+  function loop(ms) {
+    const dt = Math.min((ms - prev) / 1000, 0.05);
+    prev = ms;
+    if (playing) {
+      tick(dt);
+      paint();
+    }
+    requestAnimationFrame(loop);
+  }
+  ready(false);
+  requestAnimationFrame(loop);
+}
+flight();
+
+</script></html>

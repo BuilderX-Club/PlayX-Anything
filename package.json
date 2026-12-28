@@ -9,7 +9,7 @@
   "scripts": {
     "build": "node examples/harbor/build.js",
     "test": "node --test tests/*.test.js",
-    "smoke": "node tests/smoke.js",
+    "smoke": "node tests/smoke.js && node tests/flight.js",
     "art": "node skills/duo-anything/scripts/art.mjs",
     "session": "node skills/duo-anything/scripts/session.mjs",
     "showcase": "node tests/showcase.js"

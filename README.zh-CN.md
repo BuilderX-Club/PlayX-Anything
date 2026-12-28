@@ -8,6 +8,20 @@
 
 把一句话、一幅画，或者黑客松其他赛道的项目交给你的编程 Agent。它会先帮你找到玩家值得做的选择，做出能试的一局，再按你的反馈继续。
 
+## 选择空间与画风
+
+<p>
+  <img src="docs/images/ink.png" width="32%" alt="Canvas illustration">
+  <img src="docs/images/iso.png" width="32%" alt="Orthographic diorama">
+  <img src="docs/images/start3d.png" width="32%" alt="Perspective view">
+</p>
+
+[《末班渡轮》](examples/harbor/index.html) 可在 2D 剪纸插画、2.5D 微缩沙盘、3D 环视和像素画面之间切换，保留当前进度。3D 支持拖动环视和滚轮缩放。
+
+<img src="docs/images/free.png" width="50%" alt="Sunbeam">
+
+[《Sunbeam》](examples/flight/index.html) 让维度直接改变玩法。用方向键或拖动驾驶，2.5D 只需左右对准圆环，3D 还要掌握飞行高度。空间模式需要 WebGL 2。[视觉创作指南](skills/duo-anything/references/visuals.md) · [调研记录](docs/visuals.md)
+
 ## 从一份行程表到《末班渡轮》
 
 [下载可离线玩的 Last Light](https://github.com/BuilderX-Club/Duo-Anything/raw/refs/heads/main/examples/harbor/index.html)，用浏览器打开即可。游戏界面为英文。
