@@ -101,6 +101,22 @@ export function workspace(catalog) {
           );
         }
         entry.rig = { clip, duration, radius, frames, parts };
+        if (rig.meshFrames !== undefined) {
+          const rows = rig.meshFrames;
+          check(Array.isArray(rows) && rows.length === frames.length);
+          for (const row of rows) {
+            check(Array.isArray(row) && row.length <= 256);
+            for (const t of row)
+              check(
+                Array.isArray(t) &&
+                  t.length === 2 &&
+                  typeof t[0] === "string" &&
+                  /^#[0-9a-f]{8}$/i.test(t[0]) &&
+                  numbers(t[1], 6),
+              );
+          }
+          entry.rig.meshFrames = rows;
+        }
       }
       check(entry.sound || entry.rig);
       output[event] = entry;
@@ -137,6 +153,19 @@ export function workspace(catalog) {
     p.title = raw.title.trim();
     p.look = raw.look;
     p.brief = raw.brief;
+    if (raw.artDirection !== undefined) {
+      if (
+        typeof raw.artDirection !== "string" ||
+        !/^[a-z0-9-]{1,48}$/.test(raw.artDirection)
+      )
+        throw Error("Invalid art direction");
+      p.artDirection = raw.artDirection;
+    }
+    if (raw.selectedEvent !== undefined) {
+      if (!t.events[["action", "success", "miss"].indexOf(raw.selectedEvent)])
+        throw Error("Invalid selected event");
+      p.selectedEvent = raw.selectedEvent;
+    }
     if (raw.media !== undefined) {
       p.media = validateMedia(raw.media);
       for (const event of Object.keys(p.media))

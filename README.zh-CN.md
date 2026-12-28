@@ -47,6 +47,12 @@ BuilderX 社区共建的 AI 原生游戏制作平台
 
 **通关后再试一局。** 滑板路线、餐厅订单、江风和落点都会变化。遇到点单失误，结算时点左边可退到仍有解的那一步。新关卡用固定种子复验。[对照改进记录](docs/visuals.md#second-review--04)
 
+## 美术风格库与制作工具
+
+[美术分类与实机样张](docs/art-direction.md) · [Rigby2D、Earshot 与本地 MCP](studio/README.md#connections)
+
+在仓库运行 `node cli.js stylebook looks.html` 可生成离线图库。按空间、视角、媒介和关键词筛选七个方向，下载制作说明。把选定的风格写入 Studio 任务单，再由 Agent 修改游戏。当前游戏画面保留原样，方便做前后对照。
+
 ## PlayX Studio · 从试玩到改编
 
 [保存工作台 HTML](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)，用浏览器打开即可。选《Solar Grind》《Orbit Diner》或《换乘潮》，动手改一个参数，切换画风，和原作做对照。

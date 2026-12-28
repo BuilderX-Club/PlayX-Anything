@@ -1,6 +1,6 @@
 {
   "name": "playx-anything",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "bin": {
@@ -46,6 +46,12 @@
     "LICENSE",
     "NOTICE",
     "studio",
+    "docs/images/mist-*.png",
+    "docs/images/grind.png",
+    "docs/images/diner.png",
+    "docs/images/flow.png",
+    "docs/images/cable.png",
+    "docs/images/field.png",
     "examples/kite.js",
     "examples/kite-offline.json",
     "examples/grind.js",

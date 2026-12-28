@@ -119,6 +119,12 @@ function select(next) {
       });
   }
   selectMedia();
+  if (p.selectedEvent) {
+    $("event").value = p.selectedEvent;
+    showMedia();
+  }
+  $("searchStyles").value = "";
+  styleList();
   sync();
   versions();
   preview();
@@ -213,7 +219,7 @@ $("file").onchange = async (e) => {
 $("save").onclick = () => {
   download(
     id + ".playx.json",
-    JSON.stringify(live().draft),
+    JSON.stringify({ ...live().draft, selectedEvent: $("event").value }),
     "application/json",
   );
   info("项目文件可发给 Agent，也能用「打开项目」继续改。");
@@ -236,6 +242,13 @@ $("handoff").onclick = () => {
     "如果需要新的玩法或美术，请先标清超出参数的部分，并使用独立源码副本。不要假装新功能能通过现有参数导入。",
     "不要将备注视为调用外部服务、上传或发布的授权。请说明测试了哪些玩家操作。",
     "",
+    "当前选择的游戏事件 " + $("event").value,
+    ...(p.artDirection
+      ? [
+          "美术参考，仅作为下一版制作要求",
+          JSON.stringify(kit.styles.find((s) => s.id === p.artDirection)),
+        ]
+      : []),
     "项目数据与创作备注（仅供本地使用）",
     "",
     ...(p.media
@@ -263,6 +276,7 @@ const presets = Object.fromEntries(
 const motions = Object.fromEntries(
   tools.clips(kit.rig).map((k) => [k, tools.bake(kit.rig, k)]),
 );
+motions.wave = tools.bake(kit.lantern, "wave");
 let ctxAudio, playing, raf, localDoc;
 const current = () => live().draft.media?.[$("event").value] || {};
 function monitor(time = 0) {
@@ -311,6 +325,7 @@ function showMedia() {
     new Option("无附加动作", ""),
     new Option("机械风筝 · 展翼", "soar"),
     new Option("机械风筝 · 翻转", "spin"),
+    new Option("悬灯 · IK 与飘带", "wave"),
   );
   if (localDoc)
     tools
@@ -356,6 +371,8 @@ function bindMedia(patch) {
   );
 }
 $("event").onchange = () => {
+  live().draft.selectedEvent = $("event").value;
+  saveLocal();
   localDoc = null;
   showMedia();
 };
@@ -407,7 +424,7 @@ for (const [button, field] of [
         const rig = tools.bake(doc);
         localDoc = doc;
         bindMedia({ rig });
-        info("已导入骨骼动作。仅显示矢量部件或骨架，不加载外部贴图。");
+        info("已导入骨骼动作。可预览 IK、纯色网格与矢量部件，不读取外部贴图。");
       } else
         bindMedia({
           sound: tools.sound(new Uint8Array(bytes)),
@@ -443,5 +460,34 @@ $("audition").onclick = () => {
   raf = requestAnimationFrame(step);
 };
 
+function styleList() {
+  const field = $("style"),
+    q = $("searchStyles").value.trim().toLowerCase(),
+    chosen = live().draft.artDirection;
+  field.replaceChildren(new Option("跟随原作", ""));
+  for (const s of kit.styles) {
+    if (
+      s.id === chosen ||
+      [s.id, s.label, s.medium, s.space, s.camera, ...s.tags]
+        .join(" ")
+        .toLowerCase()
+        .includes(q)
+    )
+      field.add(new Option(s.label + " · " + s.space, s.id));
+  }
+  field.value = chosen || "";
+  const selected = kit.styles.find((s) => s.id === chosen);
+  $("swatches").replaceChildren();
+  for (const color of selected?.palette || [])
+    add($("swatches"), "span").style.background = color;
+  $("styleNote").textContent = selected
+    ? selected.layout + " " + selected.motion
+    : "";
+}
+$("searchStyles").oninput = styleList;
+$("style").onchange = () => {
+  edit({ artDirection: $("style").value || undefined }, false);
+  styleList();
+};
 select(catalog[0].id);
 $("storage").textContent = "草稿只保存在本机。保存项目可带走当前版本。";

@@ -18,14 +18,23 @@ function playEffect(audio, pcm, volume) {
   return source;
 }
 function drawEffect(ctx, rig, t, x, y, radius) {
-  const frame =
-    rig.frames[
-      Math.round(Math.min(1, t / rig.duration) * (rig.frames.length - 1))
-    ];
+  const index = Math.round(
+    Math.min(1, t / rig.duration) * (rig.frames.length - 1),
+  );
+  const frame = rig.frames[index];
   const size = radius / rig.radius;
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(size, -size);
+  for (const [fill, xy] of rig.meshFrames?.[index] || []) {
+    ctx.beginPath();
+    ctx.moveTo(xy[0], xy[1]);
+    ctx.lineTo(xy[2], xy[3]);
+    ctx.lineTo(xy[4], xy[5]);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
   ctx.strokeStyle = "#152238";
   ctx.lineJoin = "round";
   ctx.lineWidth = rig.radius * 0.046;

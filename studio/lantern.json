@@ -1,0 +1,12 @@
+{
+ "skeleton":{"spine":"3.8.0"},
+ "bones":[{"name":"base"},{"name":"arm","parent":"base","length":25},{"name":"hand","parent":"arm","x":25,"length":22},{"name":"target","parent":"base","x":32,"y":10}],
+ "ik":[{"name":"reach","bones":["arm","hand"],"target":"target","mix":1}],
+ "slots":[{"name":"ribbon","bone":"hand","attachment":"flag"}],
+ "skins":[{"name":"default","attachments":{"ribbon":{"flag":{"type":"mesh","color":"fb8142ff","uvs":[0,0,1,0,1,1,0,1],"triangles":[0,1,2,2,3,0],"vertices":[19,1,23,1,24,-29,17,-32],"hull":4}}}}],
+ "animations":{"wave":{
+   "bones":{"target":{"translate":[{"y":0},{"time":0.45,"x":-15,"y":24},{"time":0.9,"y":0}]}},
+   "deform":{"default":{"ribbon":{"flag":[{"time":0},{"time":0.45,"vertices":[0,0,0,0,15,7,19,8]},{"time":0.9}]}}}
+ }},
+ "playxParts":[["arm","#79cfca",[0,-3,25,-3,25,3,0,3]],["hand","#fff7d2",[0,-2,22,-2,22,2,0,2]],["hand","#ffce42",[22,-7,15,0,22,7,29,0]]]
+}

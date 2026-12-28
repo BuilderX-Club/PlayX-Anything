@@ -44,6 +44,8 @@ export function studioBuild() {
     "\nconst kit=" +
     JSON.stringify({
       rig: JSON.parse(read("kite.json")),
+      lantern: JSON.parse(read("lantern.json")),
+      styles: JSON.parse(read("../skills/playx-anything/assets/styles.json")),
       wing: read("wing.wav", "base64"),
       pop: read("pop.wav", "base64"),
     }).replaceAll("<", "\\u003c") +

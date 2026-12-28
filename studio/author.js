@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { ear } from "./tools.js";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { mediaTools } from "./media.js";
@@ -40,7 +41,7 @@ export function author(op, args) {
     try {
       const wav = path.join(tmp, "effect.wav");
       const run = spawnSync(
-        process.env.PLAYX_EARSHOT || "earshot",
+        ear(),
         ["make", input, "--seed", String(seed), "--mono", "-o", wav],
         { cwd: tmp, timeout: 120000, encoding: "utf8" },
       );

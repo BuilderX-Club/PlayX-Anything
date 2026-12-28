@@ -26,12 +26,20 @@ export function mediaTools({ readSkeletonJson, Pose }) {
       )
     )
       throw Error("骨骼名称或父子顺序无效");
+    if (
+      (doc.slots?.length || 0) > 128 ||
+      (doc.ik?.length || 0) > 64 ||
+      (doc.constraints?.length || 0) > 64
+    )
+      throw Error("Too many slots or IK constraints");
     const { skeleton: s } = readSkeletonJson({
       skeleton: { spine: doc.skeleton.spine },
       bones: doc.bones,
-      slots: [],
-      skins: [],
-      animations: { [clip]: { bones: doc.animations[clip].bones } },
+      slots: doc.slots || [],
+      skins: doc.skins || [],
+      ik: doc.ik || [],
+      constraints: doc.constraints?.filter((c) => c.type === "ik"),
+      animations: { [clip]: doc.animations[clip] },
     });
     const anim = s.animations[0],
       pose = new Pose(s);
@@ -54,6 +62,7 @@ export function mediaTools({ readSkeletonJson, Pose }) {
         [0, 4, b.length || 8, 0, 0, -4, -3, 0],
       ]);
     const frames = [],
+      meshFrames = [],
       count = Math.ceil(anim.duration * 30);
     let radius = 0;
     for (let n = 0; n <= count; n++) {
@@ -64,6 +73,35 @@ export function mediaTools({ readSkeletonJson, Pose }) {
         [a, b, c, d, tx, ty].map((v) => Math.round(v * 10000) / 10000),
       );
       frames.push(frame);
+      const surfaces = [];
+      for (const item of pose.quads(s)) {
+        if (item.kind !== "mesh") continue;
+        const { triangles, positions, color } = item;
+        if (
+          triangles.length % 3 ||
+          surfaces.length + triangles.length / 3 > 256
+        )
+          throw Error("Limit of 256 mesh triangles per frame");
+        const tint =
+          "#" +
+          color
+            .map((x) =>
+              Math.round(Math.max(0, Math.min(x, 1)) * 255)
+                .toString(16)
+                .padStart(2, "0"),
+            )
+            .join("");
+        for (let j = 0; j < triangles.length; j += 3) {
+          const xy = [];
+          for (const idx of triangles.slice(j, j + 3)) {
+            const [x, y] = positions[idx];
+            radius = Math.max(radius, Math.hypot(x, y));
+            xy.push(Math.round(x * 100) / 100, Math.round(y * 100) / 100);
+          }
+          surfaces.push([tint, xy]);
+        }
+      }
+      meshFrames.push(surfaces);
       for (const [i, , xy] of parts) {
         if (!frame[i] || !Array.isArray(xy) || xy.length > 128)
           throw Error("无效骨骼绘制部件");
@@ -84,6 +122,7 @@ export function mediaTools({ readSkeletonJson, Pose }) {
       radius: Math.ceil(radius),
       frames,
       parts,
+      ...(meshFrames.some((row) => row.length) ? { meshFrames } : {}),
     };
   }
   function sound(bytes) {

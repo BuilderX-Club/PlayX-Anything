@@ -19,7 +19,7 @@ PlayX Studio is an optional local editor for three playable examples. Pick a tem
 | Orbit Diner | 起始班次 1–4、原有盘数外再加 0–2 盘 | 薄荷或紫色餐厅，需 WebGL 2 |
 | 换乘潮 | 初始时段 1–3、额外排队空间 0–4 人 | 午后或夜间，末班始终入夜 |
 
-作品名称改变浏览器标题。游戏内已有的角色、关卡和品牌字样由样例源码控制。首版只导入 PlayX 工程参数，不执行来历不明的项目脚本。导出游戏与平台上传相互独立。
+作品名称改变浏览器标题。游戏内已有的角色、关卡和品牌字样由样例源码控制。工作台导入 PlayX 模板项目、骨骼 JSON 与 PCM WAV，不执行来历不明的项目脚本。导出游戏与平台上传相互独立。
 
 ## Use with a coding agent
 
@@ -91,7 +91,7 @@ Open kite.html, hold Space or touch to climb, release to glide, collect mail. Th
 - Studio project `playx/1` supports the events in the table. Use `starter grind`, `bind`, then `remix` to edit it. `perform` can also reuse its media in your own Canvas source.
 - CLI media bank `playx/media/1` supports custom keys such as double-jump or door-open. Use lowercase ASCII names starting with a letter, up to 40 letters, digits, underscores or hyphens. This format has no template, and cannot be opened as a Studio game.
 - In your trusted createGame(api) source use `api.actor(event, seconds, x, y, radius, loop)` in draw, and `api.sound(event)` on the transition. For a short overlay with fallback oscillator call `api.cue(350, 150, 80, event, x, y)` instead. Bindings travel in the player, never the authoring engine. Prefer a non-audio success or error cue too.
-- [Rigby2D](https://github.com/jaisurya-dev-art/rigby2d) JS core samples local bone transforms at 30 fps. Input is skeleton JSON with a skeleton header, ordered bones and animation bone timelines. Up to 64 bones and 4 seconds per clip, 1 MB input. The [example](kite.json) shows the optional PlayX extension playxParts, a draw-ordered list of bone name, six-digit hex color and flat XY polygon coordinates in local Y-up space. Up to 128 polygons, 64 vertices each. Unstyled bones draw as guides. Source textures, weighted meshes, IK, physics, skinning and editor projects are outside this adapter.
+- [Rigby2D](https://github.com/jaisurya-dev-art/rigby2d) JS core samples local bone transforms at 30 fps. Input is skeleton JSON with a skeleton header, ordered bones and animation bone timelines. Up to 64 bones and 4 seconds per clip, 1 MB input. The [example](kite.json) shows the optional PlayX extension playxParts, a draw-ordered list of bone name, six-digit hex color and flat XY polygon coordinates in local Y-up space. Up to 128 polygons, 64 vertices each. Unstyled bones draw as guides. IK and deform timelines are evaluated by Rigby2D at authoring time. Flat-tinted mesh triangles are baked behind vector parts, limited to 256 triangles per frame within the same total budget. No texture atlas or source editor is embedded in a game. Keep the .rigby source separately.
 - WAV input accepts mono or stereo PCM, 16/24-bit, 8–96 kHz, up to 4 seconds and 2.4 MB. The player uses embedded mono 22.05 kHz signed PCM. Total normalized bindings are capped at 1.2 million JSON characters. Save to disk if storage is full.
 
 ### Optional Earshot synthesis
@@ -107,3 +107,46 @@ node cli.js sound "a soft bubble pop" pop.wav 21
 ```
 
 The two prompts and seeds above produced studio/wing.wav and studio/pop.wav. The adapter uses local make in mono mode. It does not run recording search or speech synthesis. Check which words matched, audition the result and keep the approved WAV with your source. On Windows set PLAYX_EARSHOT to the absolute path of Scripts/earshot.exe.
+
+<a id="connections"></a>
+## 可选制作工具与 MCP
+
+单文件 Studio 和玩家包都不需要下列服务。仓库的 `node cli.js styles` 可以查制作说明，`node cli.js stylebook gallery.html` 生成带实机图的[本地风格库](../docs/art-direction.md)。工作台会把参考方向和选中的事件保存到项目。美术要求进入 Agent 任务单，不写进玩家包。
+
+### Rigby2D
+
+本机使用独立的上游编辑器。将 PLAYX_RIGBY 指向已安装依赖的 [Rigby2D 0.6.2 工作区](https://github.com/jaisurya-dev-art/rigby2d/tree/60bbd6a070858fc81e3883ea8d541e40a32a5591)。在该工作区按上游说明安装依赖。回到 PlayX 项目运行以下命令。
+
+```sh
+node cli.js editor 14321
+```
+
+进入终端所示的本机地址，打开自有工程或导入 studio/lantern.json。动画工具在独立页面操作。保留 .rigby 源工程，导出骨骼 JSON 后在 Studio 导入。也可在工作台选「悬灯」直接检查两节 IK 和网格飘带。部分编辑器扩展及示例可能需要下载。PlayX 不分发上游编辑器和示例角色。已测试本机编辑器启动、JSON 采样、矢量骨骼与纯色网格，尚未验证图集还原、所有第三方文件及编辑器全套功能。
+
+### Earshot
+
+以下命令用于新的本地环境。选择自己的 Python 路径。安装和首次获取听感模型需要联网，按上游估计模型占用约 2.2 GB。执行 listen 时要求本地权重。不要在玩家端安装这些依赖。
+
+```sh
+uv venv --python 3.12 .cache/audio
+uv pip install --python .cache/audio/bin/python 'earshot[measure,listen,mcp] @ git+https://github.com/Leonxlnx/earshot.git@613c86743cc912c1dbbbf7a8c54ac472184b5b05'
+export PLAYX_PYTHON="$PWD/.cache/audio/bin/python"
+export PLAYX_EARSHOT="$PWD/.cache/audio/bin/earshot"
+export EARSHOT_HOME="$PWD/.cache/audio/models"
+"$PLAYX_EARSHOT" doctor --fetch
+node cli.js listen studio/wing.wav
+node cli.js listen studio/wing.wav 'airy whoosh'
+```
+
+第一条分析用于查看响度、峰值、削波和起音。第二条用于检查文字与听感的匹配。实际混音仍需在游戏中试听，特别是连续和重叠触发时。
+
+### MCP 可选接入
+
+```sh
+node cli.js mcp-config /absolute/path/to/saved-projects
+node cli.js mcp-config /absolute/path/to/saved-projects --upstream
+```
+
+命令只打印配置，不会注册客户端。默认使用本地 Python MCP SDK 2.x，仅读取指定文件夹顶层已保存的 .playx.json 项目。find_styles 查风格，inspect_project 查看选中事件及素材摘要，preview_volume 预览修改前后的数值，不会写盘。重新保存后才会看到最新选择。浏览器中未保存内容不会传输。
+
+加 --upstream 之前先设置 PLAYX_RIGBY、PLAYX_PYTHON 和 PLAYX_EARSHOT。上游 [Rigby2D MCP](https://rigby2d.com/docs/mcp.html) 可读写指定项目文件并支持脚本， [Earshot MCP](https://github.com/Leonxlnx/earshot) 有独立的文件及模型能力。PlayX 的只读范围不适用于这两个服务。只在自己信任的环境下按需启用。测试覆盖三个服务的 stdio 初始化和工具枚举，以及 PlayX 的三个工具调用。

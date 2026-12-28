@@ -39,6 +39,11 @@ export const usage = `PlayX-Anything ${version} · Node 22+
   playx doctor [workspace] [--agent name | --all] [--require-browser]
   playx update|remove [workspace] [--agent name | --all] [--dry-run]
   playx studio <new-studio.html>
+  playx styles [tag or name ...]
+  playx stylebook <new-gallery.html>
+  playx editor [localhost-port]
+  playx listen <local.wav> [description]
+  playx mcp-config <project-directory> [--upstream]
   playx starter <grind|diner|rush|media> <new.playx.json>
   playx remix <input.playx.json> <new-game.html>
   playx sound "a short airy whoosh" <new.wav> [seed]

@@ -42,6 +42,7 @@ output{font-variant-numeric:tabular-nums;color:var(--mint)}
 #mode{color:var(--warm);font-size:12px}#commit,#handoff{width:100%;margin-top:8px}#handoff{background:transparent;color:var(--mint)}
 #history{margin-top:10px}
 #storage{display:block;margin-top:10px}
+#directions{margin-top:15px}#directions summary{cursor:pointer;color:var(--mint)}#directions input,#directions select{display:block;width:100%;margin:8px 0}#swatches{display:flex;height:16px}#swatches span{flex:1}
 #media{border-block:1px solid var(--line);margin:16px 0;padding:14px 0}
 #media .field{flex-wrap:wrap}#media select{font-size:13px;padding:6px;max-width:100%}
 #assets{display:grid;grid-template-columns:124px 1fr 1fr;gap:14px;margin-top:12px}
@@ -101,6 +102,10 @@ output{font-variant-numeric:tabular-nums;color:var(--mint)}
  <label for="title">作品名称（浏览器标题）</label><input id="title" maxlength="64" autocomplete="off">
  <div class="field"><label for="language">游戏语言</label><select id="language"><option value="zh">中文</option><option value="en">English</option></select></div>
  <hr><h2>美术方向</h2><div id="art"></div>
+ <details id="directions"><summary>美术风格库 · 给 Agent</summary>
+ <input id="searchStyles" placeholder="搜索像素、夜景、3D…" aria-label="筛选风格">
+ <select id="style" aria-label="给 Agent 的美术风格"></select><div id="swatches"></div>
+ <p id="styleNote" class="dim"></p><small>记录下一版的画面要求，不改变当前游戏。</small></details>
  <hr><h2>玩法</h2><div id="rules"></div>
  <label for="brief">给 Agent 的改编说明</label><textarea id="brief" placeholder="希望玩家做什么决定？哪些细节必须保留？" maxlength="2000"></textarea>
  <small>只存入项目文件，不会随游戏发布。</small>

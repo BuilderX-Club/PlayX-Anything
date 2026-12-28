@@ -39,6 +39,12 @@ function load(file, readInput) {
   return entries;
 }
 async function run() {
+  if (
+    ["styles", "stylebook", "editor", "listen", "mcp-config"].includes(command)
+  ) {
+    const { studioTool } = await import("./studio/tools.js");
+    return studioTool(command, process.argv.slice(3));
+  }
   if (["-v", "--version"].includes(command))
     return console.log(usage.split(" · ")[0]);
   if (["sound", "bind", "perform"].includes(command)) {

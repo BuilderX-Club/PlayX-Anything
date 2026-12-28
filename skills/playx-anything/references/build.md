@@ -100,6 +100,8 @@ Use the PlayX 0.6+ CLI for this optional path. A standalone Skill installation d
 3. Run `playx bind base.json next.json pickup --rig hero.json --clip cheer --wav pop.wav --volume 40`. For Studio use supported action, success or miss events, then remix. For custom games use `playx perform next.json game.js playable.html` and the same key in the game. In draw, call `api.actor("pickup", elapsedSeconds, x, y, radius, false)`. In the actual transition call `api.sound("pickup")` once. Use the built-in cue helper for a transient overlay instead. Keep a fallback silhouette if actor returns false.
 4. Compare on/off in the same encounter. Check the hit frame, missed input, repeated triggers, no autoplay, low motion, mute and reset in an offline player. Return the source, project, asset credits and an immutable playable export. The main checkout includes studio/kite.json and examples/kite.js as format examples. Check studio/README.md for limits.
 
+For local tooling in the full 0.7 checkout see studio/README.md. Use `playx editor` to launch a configured Rigby2D editor on localhost. Keep the .rigby original, and bind a fresh JSON export. For IK and deform animation see studio/lantern.json. Run `playx listen sound.wav` for peak, clipping and onset, then `playx listen sound.wav "desired effect"` only with local listening weights. Review the actual recording. A match score alone cannot judge a mix.
+
 ## Offline delivery
 
 Use the full repo's CLI on trusted builds. Keep the play plan outside the submitted files.

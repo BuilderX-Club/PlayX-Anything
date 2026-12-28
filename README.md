@@ -47,6 +47,12 @@ Deliver across Chongqing. Release early to compensate for swing, then land on a 
 
 **After your first clear**, try new obstacle sequences, customer orders and crosswinds. In Orbit Diner, rewind a failed shift to the last recoverable choice. [See the second review](docs/visuals.md#second-review--04).
 
+## Art direction and connected tools
+
+[Browse the style guide](docs/art-direction.md) · [Rigby2D, Earshot and optional local MCP](studio/README.md#connections)
+
+Run `node cli.js stylebook looks.html` to browse seven illustrated production directions offline. Search by medium, camera and space. Choose a reference for your agent in Studio. The choice travels with the project and task note, and does not repaint the current game.
+
 ## PlayX Studio · Remix a playable example
 
 [Save Studio as HTML](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html) and open it in a browser. Adjust the timing in Solar Grind, the dish budget in Orbit Diner or the queue limits in Flow. Switch looks and compare the original.
