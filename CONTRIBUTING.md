@@ -4,6 +4,12 @@ Start with [the roadmap](ROADMAP.md#tasks). Pick a PX code and check [existing i
 
 先从路线图选一项任务，在同编号 Issue 下写下打算验证的事、交付物和预计复核时间。尚无人认领时可以建帖。没有开发经验也可以做翻译、首局试玩或美术评审。不要在公开帖子里放私聊、账号信息或未经同意的肖像。
 
+## Contribution terms / 贡献许可
+
+Unless you explicitly state otherwise, contributions intentionally submitted for inclusion are under [Apache-2.0](LICENSE), subject to section 5 and any separate agreement. Only submit work you are entitled to contribute. Identify third-party content and its terms. Showcase and marketing permissions are separate.
+
+除非明确另作声明，主动提交以纳入本项目的贡献按 Apache-2.0 第五条及适用的单独协议处理。请确认你有权提交，并注明外部素材的授权条款。投稿授权与对外宣传许可分别确认。
+
 ## A small first contribution / 第一份贡献
 
 1. Open the [arcade](examples/arcade.html) locally. Choose a game you have never seen. Record the first action you attempted and what you expected. Give the viewport, language and device.

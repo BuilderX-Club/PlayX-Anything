@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { withLicense } from "./attribution.mjs";
 import { realpathSync } from "node:fs";
 import fs from "node:fs";
 import path from "node:path";
@@ -137,7 +138,7 @@ export function compile(spec, { review = false, model, style } = {}) {
   const names = ["forms", "light"];
   if (spec.scene) names.push("world", "display");
   const page = spec.scene
-    ? load("spatial.html").replace(
+    ? withLicense(load("spatial.html")).replace(
         "/*MODULES*/",
         () => [...names, "control"].map(source).join("") + "/*START*/",
       )
@@ -157,7 +158,7 @@ export function compile(spec, { review = false, model, style } = {}) {
       "," +
       data(page) +
       ",finish)";
-    return load("review.html").replace("/*MODULES*/", () => app);
+    return withLicense(load("review.html")).replace("/*MODULES*/", () => app);
   }
   if (!spec.scene)
     throw Error("This file contains models only. Use review or model.");

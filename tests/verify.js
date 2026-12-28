@@ -97,6 +97,8 @@ try {
       0x46546c67,
     );
     const exportGame = await download("game", "export.html");
+    assert(exportGame.includes(fs.readFileSync("LICENSE")));
+    assert(exportGame.includes(fs.readFileSync("NOTICE")));
     assert(inspect([["index.html", exportGame]]).archive);
     await p.click("#undo");
     await p.locator("#recipeFile").setInputFiles(path.join(dir, "test.json"));

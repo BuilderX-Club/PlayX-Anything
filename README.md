@@ -6,6 +6,8 @@
 
 # PlayX-Anything
 
+[Apache-2.0](LICENSE) · [Game rights and third-party notices](NOTICE.md)
+
 A game creation Skill by the BuilderX community
 
 **Turn a joke, a moment or a project into a game you can play.**

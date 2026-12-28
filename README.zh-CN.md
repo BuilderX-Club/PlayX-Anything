@@ -6,6 +6,8 @@
 
 # PlayX-Anything
 
+[Apache-2.0](LICENSE) · [作品权益与第三方声明](NOTICE.md)
+
 BuilderX 社区游戏创作 Skill
 
 **把一个梗、一件小事、一个项目，变成能玩的游戏。**

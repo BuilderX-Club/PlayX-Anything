@@ -8,7 +8,7 @@
 
 ## 从哪里开始
 
-当前版本 0.4。试玩馆收录 11 款游戏和 2 个工具。前三款的演示来自浏览器实录。游戏与 Skill 源码分开，样例规则不决定下一款游戏的题材。现有自动检查覆盖可玩路径和特定输入，无法替代新人试玩。模型升级、品牌触达和用户增长仍需用后续数据验证。
+当前版本 0.4，项目采用 [Apache-2.0](LICENSE)。试玩馆收录 11 款游戏和 2 个工具。前三款的演示来自浏览器实录。游戏与 Skill 源码分开，样例规则不决定下一款游戏的题材。现有自动检查覆盖可玩路径和特定输入，无法替代新人试玩。模型升级、品牌触达和用户增长仍需用后续数据验证。
 
 | 阶段 | 提议周期 | 社区交付 | 进入下一阶段的条件 |
 |---|---|---|---|
@@ -26,7 +26,7 @@
 
 | 编号与入口 | 适合谁 | 第一份交付物与验收 |
 |---|---|---|
-| [PX-01 授权与交接](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=PX-01%20Licensing%20and%20handover) | BuilderX 仓库所有者 | 确认代码、插画、字体、录屏、社区作品各自许可。公布两名自愿维护人和交接清单。先看 [NOTICE](NOTICE.md) |
+| [PX-01 授权与交接](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=PX-01%20Licensing%20and%20handover) | BuilderX 仓库所有者 | 代码许可已选 Apache-2.0。核对插画、字体、录屏、社区作品各自许可。公布两名自愿维护人和交接清单。先看 [NOTICE](NOTICE.md) |
 | [PX-02 新人盲测](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=PX-02%20First%20play) | 不写代码也可 | 让未看过解法的人试一关，记录第一次操作、误解、是否主动重玩。先交一条匿名观察即可 |
 | [PX-03 题材转换](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=PX-03%20Premise%20to%20mechanic) | 创作者、策划 | 为一句话做三种行动。去掉标题后玩家仍能说出原来的矛盾。用另一主题复验创作方法 |
 | [PX-04 插画与表演](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=PX-04%20Character%20acting) | 插画师、动画师 | 交角色轮廓、表情、动作节点和手机录屏。静音时能看出预备、得手和失误，保留素材来源 |

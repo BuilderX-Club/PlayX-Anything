@@ -1,3 +1,4 @@
+import { withLicense } from "./attribution.mjs";
 import { realpathSync } from "node:fs";
 import { createVolume, encodeStrip } from "ply2d";
 import {
@@ -271,7 +272,7 @@ export async function generate(spec, dir = ".") {
  let n=0,run=true;function paint(){ctx.clearRect(0,0,${w},${h});ctx.drawImage(img,n*${w},0,${w},${h},0,0,${w},${h});slider.value=n;document.querySelector('output').value=' '+(n+1)+' / '+ms.length}
  function tick(){if(run){paint();n=(n+1)%ms.length}setTimeout(tick,ms[(n+ms.length-1)%ms.length])}
  slider.oninput=()=>{run=false;n=+slider.value;paint()};document.querySelector('button').onclick=()=>run=!run;img.decode().then(tick)</script>`;
-  return { manifest, png, strip, preview };
+  return { manifest, png, strip, preview: withLicense(preview) };
 }
 if (
   process.argv[1] &&

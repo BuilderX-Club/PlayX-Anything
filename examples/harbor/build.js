@@ -1,3 +1,4 @@
+import { withLicense } from "../../skills/playx-anything/scripts/attribution.mjs";
 import { generate } from "../../skills/playx-anything/scripts/art.mjs";
 import {
   readFileSync as read,
@@ -28,4 +29,4 @@ code = code.replace("/*SCENES*/", () =>
     load("islands.js"),
   ].join("\n"),
 );
-write(path.join(dir, "index.html"), code);
+write(path.join(dir, "index.html"), withLicense(code));

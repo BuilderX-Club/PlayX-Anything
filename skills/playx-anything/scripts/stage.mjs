@@ -1,3 +1,4 @@
+import { withLicense } from "./attribution.mjs";
 import { realpathSync } from "node:fs";
 import fs from "node:fs";
 import path from "node:path";
@@ -36,7 +37,7 @@ export function canvasGame(code, id = "default", proofs = false) {
   stage(canvas,createGame,look.id,true)
  }`
     : `stage(document.querySelector('canvas'),createGame,${JSON.stringify(id).replaceAll("<", "\\u003c")})`;
-  return asset("stage.html").replace(
+  return withLicense(asset("stage.html")).replace(
     "/*MODULES*/",
     () =>
       asset("stage.js").replace("export function stage", "function stage") +

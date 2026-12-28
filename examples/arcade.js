@@ -1,4 +1,5 @@
 // A single offline shelf for distribution. Individual games never load the shelf.
+import { withLicense } from "../skills/playx-anything/scripts/attribution.mjs";
 import fs from "node:fs";
 const cards = [
   [
@@ -147,7 +148,7 @@ const data = cards.map(([id, img, ...copy]) => ({
 }));
 fs.writeFileSync(
   "examples/arcade.html",
-  `<!doctype html>
+  withLicense(`<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
 <title>PlayX-Anything · Arcade</title><style>
@@ -190,5 +191,5 @@ function render(){
  }
 }
 document.getElementById('lang').onclick=()=>{en=1-en;render()};render()
-</script></html>`,
+</script></html>`),
 );
