@@ -3,6 +3,16 @@ import { withLicense } from "../skills/playx-anything/scripts/attribution.mjs";
 import fs from "node:fs";
 const cards = [
   [
+    "jialing",
+    "jialing",
+    "嘉陵夜驰",
+    "Jialing Rush",
+    "重庆 · 3D 竞速 · WebGL 2",
+    "Chongqing • Racing • WebGL 2",
+    "穿过千厮门大桥，在洪崖洞前漂移，攒下氮气冲过终点。",
+    "Race four rivals across the river. Drift by Hongya Cave and save a boost for the final straight.",
+  ],
+  [
     "mistweaver",
     "mist-garden",
     "雾海织星",
@@ -148,16 +158,18 @@ function base(file) {
 }
 const tools = new Set(["firefly", "board"]);
 const games = cards.length - tools.size;
+function cover(name) {
+ const suffix=fs.existsSync("docs/images/"+name+".jpg")?".jpg":".png";
+ const en="docs/images/"+name+"-en"+suffix;
+ return {mime:suffix===".jpg"?"jpeg":"png",img:base("docs/images/"+name+suffix),imgEn:fs.existsSync(en)?base(en):undefined};
+}
 const data = cards.map(([id, img, ...copy]) => ({
   id,
   tool: tools.has(id),
   copy,
-  img: base("docs/images/" + img + ".png"),
-  imgEn: fs.existsSync("docs/images/" + img + "-en.png")
-    ? base("docs/images/" + img + "-en.png")
-    : undefined,
+  ...cover(img),
   file: base(
-    ["harbor", "flight", "mistweaver"].includes(id)
+    ["harbor", "flight", "mistweaver", "jialing"].includes(id)
       ? "examples/" + id + "/index.html"
       : "out/" + id + ".html",
   ),
@@ -204,7 +216,7 @@ function render(){
   const a=document.createElement('article')
   a.dataset.id=item.id
   a.innerHTML='<a target="_blank" rel="noopener"><img></a><small></small><h2></h2><p></p><footer><a target="_blank" rel="noopener"></a><a download></a></footer>'
-  const img=a.querySelector('img');img.src='data:image/png;base64,'+(en&&item.imgEn||item.img);img.alt=item.copy[en]
+  const img=a.querySelector('img');img.src='data:image/'+item.mime+';base64,'+(en&&item.imgEn||item.img);img.alt=item.copy[en]
   a.querySelector('small').textContent=item.copy[2+en]
   a.querySelector('h2').textContent=item.copy[en]
   a.querySelector('p').textContent=item.copy[4+en]

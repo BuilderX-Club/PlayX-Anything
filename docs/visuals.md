@@ -11,6 +11,10 @@ These are optional references, inspected on GitHub. PlayX's Canvas and miniature
 |Custom shaders|[shader-glsl](https://github.com/iart-ai/webgl-animation-skills/tree/main/skills/shader-glsl)|Useful for light, stylized water and graphic effects. Independent of input and collision.|
 |Painted characters and animation|[AI game art pipeline](https://github.com/ybuild-ai/ai-game-art-pipeline-skill)|Lock character landmarks, separate keyframes and real-time feedback. Model services and editable artwork must be available separately.|
 
+## Compare the player decision
+
+Use the [visual diagnosis guide](../skills/playx-anything/references/visual-polish.md) to isolate a problem, keep action and camera matched, and review the cheaper fallback. [Jialing Rush](../examples/jialing/) and Solar Grind exercise this workflow in 3D and 2D. See [the visual study](visual-polish.md) for source attribution and a Chinese walkthrough.
+
 ## Reproduce
 
 Run npm ci, npm run build, npm test and npm run smoke. Chrome with WebGL 2 is needed for browser tests. Open examples/harbor/index.html and choose an art direction without losing progress. On 3D, drag to orbit or use the mouse wheel to zoom.

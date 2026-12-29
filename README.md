@@ -14,13 +14,29 @@ An AI-native game creation platform by the BuilderX community
 
 You direct the idea, gameplay and art. Your coding agent builds, tests and packages it.
 
-[**Get Studio**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)　·　[**Get the arcade · 12 games**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[**Get the style library**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html)　·　[Install guide](docs/install.md)　·　[Creator workflow](skills/playx-anything/SKILL.md)　·　[Checks](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
+[**Get Studio**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)　·　[**Get the arcade · 13 games**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[**Get the style library**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html)　·　[Install guide](docs/install.md)　·　[Creator workflow](skills/playx-anything/SKILL.md)　·　[Checks](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
 
 [Tide Lantern · Interactive model](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/tide-lantern.html)　·　[Roadmap](ROADMAP.md)　·　[Pick a task](ROADMAP.md#tasks)　·　[Contribute](CONTRIBUTING.md)　·　[Model evaluation](ROADMAP.md#models)
 
 </div>
 
 Open the downloaded `arcade.html` in a browser. Click a cover to play, or save an individual game. Everything is in one file. No developer setup needed.
+
+## Jialing Rush · A wet street sprint through Chongqing
+
+**Spend your boost on the bridge or save it for the exit at Hongya Cave?** Race four rivals over a 2.88 km fictional closed course, from Qiansimen Bridge to the riverfront and a final set of switchbacks.
+
+[![Jialing Rush gameplay, crossing the bridge, drifting by Hongya Cave and entering the tunnel](docs/images/jialing.gif)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/jialing/index.html)
+
+[**Download the standalone game**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/jialing/index.html) · [Controls and source](examples/jialing/) · [Full input replay](tests/jialing.js) · [Map extract](examples/jialing/geo.json)
+
+Open in a WebGL 2 browser. Use **W / S** for gas and brakes, **A / D** to steer, **Space** while steering to drift, **Shift** for boost and **V** to switch cameras. On touch screens the car accelerates automatically. Roads and buildings draw on [OpenStreetMap](https://www.openstreetmap.org/copyright), with custom ramps, elevation and turns for racing.
+
+### Improve what the player needs to see
+
+On a wet road, separate brake lights from reflections and lane edges. In a pixel roguelike, keep hostile shots distinct from spell effects. The [Skill’s visual review guide](skills/playx-anything/references/visual-polish.md) starts with the player decision, tests a targeted change and checks the fallback on a smaller screen.
+
+Run `node cli.js compare before.png after.png review.html` to inspect two PNGs offline with a reveal slider, grayscale and a 320 px view. The race replay freezes simulation time at the same spot for three quality presets. [See the cross-genre case study](docs/visual-polish.md).
 
 ## Mistweaver · A pixel roguelike
 
@@ -178,6 +194,7 @@ npm run build
 npm test
 npm run smoke
 npm run verify
+npm run verify:jialing
 ```
 
 Browser checks use installed Chrome. Spatial examples require WebGL 2. Open `examples/arcade.html` after building. Individual pages, models and recipes are in `out/`.

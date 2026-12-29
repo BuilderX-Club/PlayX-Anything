@@ -59,6 +59,10 @@ An example compare.json, with an illustrative budget chosen for this asset only:
 - Preview settings use local CPU count, free disk, threads and timeoutSeconds. Work sequentially on a shared machine unless measured headroom justifies overlap. Disk checks are lower bounds and do not cover arbitrary external simulation caches. A timeout or failure can leave partial diagnostics. Never remove user work. Request only the missing frames in a fresh folder.
 - For a full sequence, first validate a motion proxy, a representative detail crop and a short contiguous range. Measure elapsed time and bytes against actual hardware. Respect the source rate, units, color management, seed and cache continuity. Estimate costs with queue and transfer overhead. Recheck for missing frames, mismatched settings and temporal flicker. This preview tool never sends a farm job.
 
+## Transfer to play
+
+After the geometry check, inspect the asset in the actual game camera with its collision proxy, lighting and effects. Use [visual diagnosis](visual-polish.md) for matched in-game frames. Blender sample counts, offline file size and preview simulation ticks cannot tell you the real-time rendering budget.
+
 ## Translate feedback into experiments
 
 Keep the creator's words in the brief. Change one cause at a time, render the same evidence and explain the tradeoff.

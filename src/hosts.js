@@ -74,6 +74,7 @@ ${t("Offline play and delivery", "离线试玩与交付")}
   playx release <${t("trusted-input", "可信输入")}> <${t("new-folder", "新目录")}> <${t("play-plan.json", "操作计划.json")}>
 
 ${t("Creation and review", "创作与评审")}
+  playx compare <a.png> <b.png> <${t("new.html", "新文件.html")}> [${t("brief.json","要求.json")}]
   playx blender <${t("input.glb|input.blend", "模型.glb|工程.blend")}> <${t("new-folder", "新目录")}> [${t("brief.json", "要求.json")}]
   playx play|review <${t("recipe.json", "配方.json")}> <${t("new.html", "新文件.html")}> [${t("direction or review model", "方向或评审模型")}]
   playx model <${t("recipe.json", "配方.json")}> <${t("new.glb", "新模型.glb")}> <${t("model", "模型")}> [${t("direction", "方向")}] [--instances]
@@ -348,6 +349,7 @@ export function runStudio(action, args, lang = "en") {
     session: "session",
     flight: "flight",
     blender: "blender",
+    compare: "compare",
   };
   const file = Object.hasOwn(scripts, action) ? scripts[action] : "playx";
   const cmd = file === "playx" ? [action, ...args] : args;

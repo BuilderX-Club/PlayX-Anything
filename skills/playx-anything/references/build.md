@@ -104,6 +104,10 @@ Use the PlayX 0.6+ CLI for this optional path. A standalone Skill installation d
 
 For local tooling in the full 0.7 checkout see studio/README.md. Use `playx editor` to launch a configured Rigby2D editor on localhost. Keep the .rigby original, and bind a fresh JSON export. For IK and deform animation see studio/lantern.json. Run `playx listen sound.wav` for peak, clipping and onset, then `playx listen sound.wav "desired effect"` only with local listening weights. Review the actual recording. A match score alone cannot judge a mix.
 
+## Compare visuals across builds
+
+Replay the same actions in both games and save a PNG for the same simulation tick, camera and viewport. With the CLI installed, use `playx compare before.png after.png change.html`. A standalone Skill can run `node "$S/scripts/compare.mjs" before.png after.png change.html` with no extra packages. Read [visual diagnosis](visual-polish.md) for optional evidence fields, real-time measurement rules and cross-genre alternatives. Keep this page outside the player ZIP.
+
 ## Offline delivery
 
 Use the full repo's CLI on trusted builds. Keep the play plan outside the submitted files.

@@ -83,6 +83,7 @@ async function run({ lang, args: [command, ...args] }) {
       "review",
       "model",
       "blender",
+      "compare",
       "flight",
       "session",
       "canvas",

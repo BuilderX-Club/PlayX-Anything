@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'none';img-src data:;media-src 'none';">
+<meta name="description" content="An original offline PlayX race through a fictional closed course inspired by Chongqing. © OpenStreetMap contributors, ODbL 1.0."><title>嘉陵夜驰 · Jialing Rush</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;overflow:hidden;background:#0c1322;color:#fff;font:15px/1.4 system-ui,sans-serif;--a:#ff6335;--b:#60fbea}
+canvas#sim,#fog,#menu,#hud,#splash,#center{position:absolute;inset:0;width:100%;height:100%}
+[hidden]{display:none!important}#fog{pointer-events:none;background:radial-gradient(ellipse at center,transparent 44%,#03071242 93%),linear-gradient(#02081b70,transparent 21%,transparent 71%,#0208188c)}
+button{font:inherit;background:#111d2dc9;color:inherit;border:none;border-radius:4px;min-height:40px;padding:8px 15px;cursor:pointer;backdrop-filter:blur(8px);font-weight:650}button:active,button:focus-visible,button:hover{background:#37485e}
+#nav{position:absolute;top:max(18px,env(safe-area-inset-top));right:max(3.2vw,env(safe-area-inset-right));display:flex;gap:6px;z-index:5;font-size:13px}
+#menu{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:3vw 6.2%;background:linear-gradient(90deg,#040913ed,#06101f99 24%,#06112433 48%,transparent 75%);text-shadow:0 2px 15px #090b24}
+.brand{position:absolute;left:6.2%;top:4.4%;font:bold italic 20px Arial;letter-spacing:-.04em}.brand span{color:var(--a);letter-spacing:-.08em}.small{font:800 12px/1.3 Arial,sans-serif;letter-spacing:.17em}
+.tag{display:flex;align-items:center;gap:12px;color:#ffb484}.tag:before{content:'';width:39px;height:3px;background:var(--a)}
+h1{font-size:clamp(52px,7.1vw,125px);font-weight:1000;line-height:1.12;letter-spacing:-.067em;margin:.18em 0 .05em;transform:skewX(-10deg);white-space:pre-line}
+#english{font:900 italic clamp(23px,3.4vw,53px)/1 Arial,sans-serif;color:#ff6c36;letter-spacing:-.05em}
+#route{font-size:clamp(13px,1.16vw,22px);margin:3.5vh 0 4px;font-weight:700;color:#ffeadb}
+#spec{font-size:13px;color:#cddce6;letter-spacing:.065em}
+#start{margin:4.2vh 10px 0 4px;min-width:236px;padding:14px 22px;font-size:19px;font-weight:900;text-align:left;background:var(--a);color:#180f10;border-radius:2px;transform:skewX(-9deg)}
+#start:hover{background:#ff895c}
+#start b{float:right;letter-spacing:-3px;font:italic 900 24px/.98 Arial}
+#best{font-size:13px;margin:12px 0;min-height:1.4em;color:var(--b)}
+#help{position:absolute;bottom:7%;left:6.2%;max-width:90%;display:flex;flex-wrap:wrap;gap:9px 19px;align-items:center;font-size:13px;color:#d7e2ee}
+kbd{font:800 12px/1.3 system-ui;display:inline-block;text-align:center;min-width:21px;padding:2px 6px;margin-right:4px;color:white;background:#a7c8ec1c;border:1px solid #c4d7df80;border-radius:3px}
+#credit{position:absolute;bottom:1.8%;left:6.2%;font-size:10px;color:#cad5e1b8}
+#hud,#center,#splash{pointer-events:none;text-shadow:0 1px 10px #020512}
+#rank{position:absolute;left:3.3vw;top:3.5vh;font:900 italic clamp(34px,4.4vw,80px)/1 Arial}
+#rank i{font-size:.46em;color:#d4d9e1}#rank small{display:block;font-size:12px;color:var(--a);letter-spacing:.13em;margin-bottom:7px}
+#telemetry{position:absolute;left:50%;top:3%;transform:translateX(-50%);width:27%;text-align:center}
+#time{font:800 italic clamp(20px,2.2vw,34px)/1.2 Arial;font-variant-numeric:tabular-nums}
+.track{height:4px;background:#bdccdb62;transform:skewX(-19deg);margin:9px 0;overflow:hidden}.track i{display:block;height:100%;width:0;background:#ff6730}
+#sector{font-weight:750;font-size:14px}
+#meter{position:absolute;right:4%;bottom:6%;text-align:right;width:clamp(182px,21vw,330px)}
+#speed{font:1000 italic clamp(48px,6.6vw,106px)/.88 Arial;letter-spacing:-.065em}
+#gear{font:italic 900 28px Arial;color:var(--a);margin-right:10px}
+#nitro{height:9px}#nitro i{background:var(--b)}
+#map{position:absolute;width:22%;max-width:320px;left:3.5vw;bottom:6%;filter:drop-shadow(0 0 5px #000)}
+#info,#turn{position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;font-weight:800}
+#info{bottom:10%;color:var(--b);font-size:18px}#turn{top:20%;background:#0f193ac9;padding:6px 15px;border-left:4px solid var(--a)}
+#turn:empty{display:none}
+#center{display:grid;place-items:center;font:900 italic 12vw system-ui;letter-spacing:-.05em}
+#splash{background:radial-gradient(ellipse at center,transparent 62%,#ff3919b0);opacity:0}
+#pads{display:none;position:absolute;bottom:max(4%,env(safe-area-inset-bottom));left:4%;width:92%;justify-content:space-between;pointer-events:none}
+#pads button{pointer-events:auto;height:clamp(54px,10vw,86px);min-width:clamp(52px,9vw,90px);border:1px solid #e3f6ff64;font-size:18px;background:#10182f8a;margin:0 3px;backdrop-filter:none}
+#pads button.on{background:#fa5027}#pads button[data-key=ShiftLeft]{color:var(--b)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#0d1224;color:#ffa87e;z-index:10;padding:10vw}
+@media(pointer:coarse),(max-width:760px){#pads{display:flex}#meter{bottom:27%;width:138px}#map{bottom:26%}#nav button{min-height:32px;font-size:11px;padding:6px 9px}#info{bottom:9%;font-size:13px}.small{font-size:10px}#sector{font-size:12px}#telemetry{width:30%}}
+@media(max-height:530px){#menu{padding-top:12px}h1{font-size:50px}#english{font-size:22px}.brand{top:4%;font-size:15px}#start{margin-top:14px;padding:8px 16px;font-size:16px;min-width:180px}#best{margin-top:6px}#route{margin-top:14px}#help{bottom:7%;font-size:11px}#credit{font-size:8px}.tag{margin-top:18px}#meter{bottom:28%;width:146px}#speed{font-size:46px}#turn{top:24%;font-size:12px}#info{font-size:13px}#rank{font-size:36px}#nav{top:10px}#nav button{padding:5px 8px;font-size:11px;min-height:32px}#map{bottom:24%}}
+@media(max-aspect-ratio:1/1){#menu{justify-content:flex-start;padding-top:17vh;background:linear-gradient(#050c21c4,transparent 64%,#050c21ca)}#help{bottom:8%;font-size:12px}#meter{bottom:19%;right:6%}#map{bottom:19%;width:35%}#pads button{font-size:14px;min-width:45px;padding:5px 9px}#turn{top:23%;font-size:13px}#nav{right:4%;top:3%}#rank{top:4%;font-size:28px}#rank small{font-size:10px}#telemetry{top:10%;width:60%}#info{bottom:13%;font-size:14px}#start{margin-top:20px;min-width:200px;font-size:17px;padding:12px 18px}#route{margin-top:18px}.brand{font-size:14px}#center{font-size:19vw}#nav button{padding:6px 7px;font-size:10px}#spec{font-size:11px}#help{gap:6px}#pads button{margin:0 1px}}
+</style>
+<body>
+<canvas id="sim"></canvas><div id="fog"></div><div id="splash"></div>
+<div id="menu">
+<div class="brand"><span>///</span> PLAYX</div>
+<div class="tag small" id="tag">CHONGQING  /  01</div>
+<h1 id="title">嘉陵夜驰</h1><div id="english">JIALING RUSH</div>
+<div id="route"></div><div id="spec"></div>
+<div><button id="start"></button><button id="again" hidden></button></div>
+<div id="best"></div><div id="help"></div>
+<div id="credit">© OpenStreetMap contributors · ODbL 1.0 · openstreetmap.org/copyright</div>
+</div>
+<div id="hud" hidden>
+<div id="rank"><small id="posname">POSITION</small><span id="pos">5</span><i> / 5</i></div>
+<div id="telemetry"><div id="time"></div><div class="track"><i id="progress"></i></div><div id="sector"></div></div>
+<canvas id="map" width="540" height="332"></canvas>
+<div id="meter"><span id="gear" aria-label="gear">1</span> <span id="speed" aria-label="speed">000</span>　<b class="small">KM/H</b><div class="track" id="nitro"><i></i></div><b class="small">N₂O　<span id="fuel">65%</span></b></div><div id="info"></div><div id="turn"></div>
+<div id="pads"><div><button data-key="ArrowLeft">◀</button><button data-key="ArrowRight">▶</button></div><div><button data-key="Space" id="padSlide">甩尾</button><button data-key="ArrowDown" id="padBrake">刹车</button><button data-key="ShiftLeft">N₂O</button></div></div>
+</div>
+<div id="nav"><button id="lang">EN</button><button id="audio">声音</button><button id="quality">画质</button><button id="cam">视角</button><button id="pause" hidden>Ⅱ</button></div><div id="center"></div>
+<div id="loading">渝　/　PLAYX</div>
+<script>window.addEventListener("error",e=>{let el=document.getElementById('loading');el.hidden=false;el.textContent=e.message||"WebGL 2 required"})</script>
+<script>/*ENGINE*/</script></body></html>

@@ -14,13 +14,31 @@ BuilderX 社区共建的 AI 原生游戏制作平台
 
 你选创意、玩法和画风。编程 Agent 负责建模、实现、试玩和打包。
 
-[**下载工作台**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)　·　[**下载试玩馆 · 12 款游戏**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[**下载美术风格库**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html)　·　[安装教程](docs/install.md)　·　[创作流程](skills/playx-anything/SKILL.md)　·　[测试结果](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
+[**下载工作台**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)　·　[**下载试玩馆 · 13 款游戏**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[**下载美术风格库**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html)　·　[安装教程](docs/install.md)　·　[创作流程](skills/playx-anything/SKILL.md)　·　[测试结果](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
 
 [八方潮灯 · 交互模型](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/tide-lantern.html)　·　[社区路线图](ROADMAP.md)　·　[认领任务](ROADMAP.md#tasks)　·　[贡献指南](CONTRIBUTING.md)　·　[模型评测](ROADMAP.md#models)
 
 </div>
 
 下载后在浏览器打开 `arcade.html`，点击封面试玩或单独保存游戏。全部收在一个文件里，无需安装开发工具。
+
+## 嘉陵夜驰 · 重庆雨后竞速
+
+**冲上千厮门大桥，还是留点氮气给洪崖洞前的急弯？** 从江北出发，和四辆对手车争夺 2.88 公里封闭赛道的第一名。沿江段能看见吊脚楼的灯火映在路面上，出隧道后还有一组连续弯。
+
+[![嘉陵夜驰实机回放，跨桥、过弯和穿越隧道](docs/images/jialing.gif)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/jialing/index.html)
+
+[**下载单文件游戏**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/jialing/index.html) · [赛道与源码](examples/jialing/) · [全程输入回放](tests/jialing.js) · [地理数据](examples/jialing/geo.json)
+
+用支持 WebGL 2 的浏览器打开。按 **W / S** 加速和制动，**A / D** 转向，转向时按 **空格** 漂移蓄能，出弯按 **Shift** 加速。**V** 切换三个机位。手机横屏自动给油。道路和建筑参考 [OpenStreetMap](https://www.openstreetmap.org/copyright)，匝道、高差和部分弯道为玩法改编。
+
+### 画面优化从玩家要看清的东西开始
+
+在雨夜赛道上，玩家要分清尾灯、倒影和车道边界。在像素肉鸽里，玩家需要从粒子中认出敌弹。Skill 会先定位视觉问题，再选材质、接地、景深层次或动作反馈，并检查低画质下是否仍能判断。
+
+[画面诊断与调校方法](docs/visual-polish.md) · [Skill 英文指南](skills/playx-anything/references/visual-polish.md)
+
+用 `node cli.js compare before.png after.png review.html --lang zh` 生成离线对照页。拖动分隔线，切到灰度或 320 像素宽度检查。完整比赛回放会在同一位置冻结模拟，采集三个画质档位，方便复核倒影与提示是否冲突。
 
 ## 雾海织星 · 像素肉鸽
 
@@ -178,6 +196,7 @@ npm run build
 npm test
 npm run smoke
 npm run verify
+npm run verify:jialing
 ```
 
 浏览器测试需要 Chrome，立体场景需要 WebGL 2。构建后打开 `examples/arcade.html`。在 `out/` 找到单款游戏、模型和选稿页。

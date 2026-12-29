@@ -94,6 +94,7 @@ The installer refuses to replace unmanaged folders, local edits or symbolic link
 
 ### What can run offline? · 离线范围
 
+- **Jialing Rush / 嘉陵夜驰** — [Download the offline sprint](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/jialing/index.html). Requires WebGL 2. Three.js is bundled. [Controls and OSM attribution](../examples/jialing/).
 - **Mistweaver / 雾海织星** — [Download the game](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/mistweaver/index.html) or open the first card in the arcade. [Controls and source](../examples/mistweaver/).
 - **Style library / 风格库** — [Download the standalone gallery](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html) to inspect all seven examples and save their production briefs.
 - **Player / 玩家** — save [arcade.html](../examples/arcade.html) and open it locally. No npm, credentials or server. Spatial games need WebGL 2. On mobile, a chat file preview may block scripts. Open the file in a browser.

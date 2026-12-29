@@ -22,6 +22,8 @@ Try doing nothing, repeating one action, always taking the largest reward and fo
 
 ## Verify the actual game
 
+For a visual change, replay the same decision with effects reduced. Compare progress, score, outcomes and cue visibility. Check that switching quality while paused or in play does not advance the simulation, change collision or clear input. Capture the final state before hiding the interface. Follow [the matched comparison workflow](visual-polish.md) for evidence.
+
 Use a trusted local build. Play with real keyboard, pointer or touch input. Capture first screen, a meaningful transition, ending and restart. Verify an observable change in game state as well as the rendered view. Inspect errors, unexpected remote requests, clipping and overlap. Test at intended mobile and desktop sizes. Re-run after changes. Keep helpers out of exports.
 
 Invite a blind player to try without the solution. Ask what they thought would happen before a move and what convinced them afterward. Record observations separately from interpretation. A browser test cannot tell whether the player wanted another round. If testing is unavailable, list exactly which actions were not run.

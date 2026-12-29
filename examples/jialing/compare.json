@@ -1,0 +1,10 @@
+{
+  "title": "Jialing Rush · Bridge approach",
+  "a": "Low",
+  "b": "High",
+  "action": "Read the next gap between rivals and the lane edge.",
+  "change": "Quality preset. Resolution, reflected scene, peripheral motion treatment and highlights change together.",
+  "controls": "Same course, camera, time, lane, speed, rival positions, input history and browser viewport. No simulation step between captures.",
+  "risk": "Can a reflection be mistaken for a vehicle or a change in the road?",
+  "fallback": "Keep lane contrast, opponent outlines and steering cues without the second scene pass."
+}

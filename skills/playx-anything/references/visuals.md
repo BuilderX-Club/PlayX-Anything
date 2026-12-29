@@ -37,6 +37,10 @@ Start with the same input and objective. Hold the game state constant and vary s
 
 For painted animation, photorealistic environments or complex rigs, explicitly check authorized tools and source availability before making claims. Record live 3D and pre-rendered imagery separately.
 
+## Improve a specific moment
+
+Use [visual diagnosis and matched evidence](visual-polish.md) to convert a reference into hypotheses about form, contact, surface, depth, motion and camera treatment. Name the cue that should survive a simpler rendering tier. A useful change for a wet reflective street can obscure a tiny projectile or a puzzle target. Keep the effect's purpose and adapt the implementation to the medium.
+
 ## Run a check
 
 Test mobile touch and desktop input, a transition, reset, camera extremes, depth order, reachability and a missing WebGL context. Offer a deliberate 2D alternative if the same interaction survives. Otherwise report the graphics requirement before starting. Keep visual variants on one shared simulation. Only bundle the needed assets in a production export. Static file checks do not establish device or platform compatibility.

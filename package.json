@@ -7,13 +7,14 @@
     "playx": "./cli.js"
   },
   "scripts": {
-    "build": "node examples/harbor/build.js && node examples/build.js && node examples/mistweaver/build.js && node examples/arcade.js && npm run studio",
+    "build": "node examples/harbor/build.js && node examples/build.js && node examples/mistweaver/build.js && node examples/jialing/build.mjs && node examples/arcade.js && npm run studio",
     "test": "node --test tests/*.test.js",
     "smoke": "node tests/smoke.js && node tests/flight.js",
     "art": "node skills/playx-anything/scripts/art.mjs",
     "session": "node skills/playx-anything/scripts/session.mjs",
     "showcase": "node tests/media.js",
     "verify": "node tests/verify.js",
+    "verify:jialing": "node tests/jialing.js",
     "spatial": "node skills/playx-anything/scripts/playx.mjs",
     "canvas": "node skills/playx-anything/scripts/stage.mjs",
     "studio": "node studio/build.js",
@@ -28,7 +29,9 @@
     "ply2d": "^0.1.1"
   },
   "devDependencies": {
-    "prettier": "^3.10.3"
+    "esbuild": "0.25.12",
+    "prettier": "^3.10.3",
+    "three": "0.172.0"
   },
   "engines": {
     "node": ">=22"
@@ -44,6 +47,7 @@
     "README.zh-CN.md",
     "examples/arcade.html",
     "examples/mistweaver",
+    "examples/jialing",
     "examples/stylebook.html",
     "LICENSE",
     "NOTICE",

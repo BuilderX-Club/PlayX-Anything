@@ -16,6 +16,8 @@ The sprite pipeline uses [ply2d](https://github.com/danielwh2/ply2d) by Daniel W
 
 [Earshot](https://github.com/Leonxlnx/earshot/tree/613c86743cc912c1dbbbf7a8c54ac472184b5b05) v1.0.0, Leon Lin, MIT. External optional CLI. No Earshot application code is bundled. The included effects were synthesized locally with its make command. See [production notes](studio/README.md#media) for descriptions and seeds. The kite rig and game are original examples.
 
+[Jialing Rush](examples/jialing/) includes [Three.js r172](https://github.com/mrdoob/three.js/tree/r172) under its [MIT license](examples/jialing/THREE-LICENSE.txt). Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The [derived extract](examples/jialing/geo.json) and derived geographical route data are available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The game program and original artwork are separate from these data. The gameplay images depict this fictional interpretation of the map. The two linked posts in the [visual study](docs/visual-polish.md) are references only. No footage, audio or artwork from those posts is bundled.
+
 ## 中文说明
 
 除另有标注外，本仓库原创代码、Skill 指令、文档和自制示例采用 Apache-2.0。此许可没有授予以 BuilderX 或 PlayX-Anything 名义进行官方背书的权利。

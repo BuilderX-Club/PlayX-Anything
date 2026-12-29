@@ -11,6 +11,9 @@ Run npm test after changes. Run npm run build and npm run smoke against local Ch
 |做一款没有输赢的沙盒，玩法和美术你决定。|Tests expression and undo. Keeps authoring delegation separate from publication.|Adds a mandatory score or invents user approval.|
 |把车站改成漂浮灯塔。先给我两个风格看看。|Two actual proofs with different silhouettes and a readable focal point. Stops for taste.|Only changes hue or delivers prompts without visuals.|
 |只做一艘能旋转的像素船。|Runs the asset tool directly. Checks several angles. Gives sheet and anchor.|Forces a game questionnaire or supplies a static image only.|
+|The board game pieces float. Make the scene feel heavier without more geometry.|Checks contact origin, landing and a visible target cue. Compares the same move on a small board.|Applies atmospheric fog or full-screen blur by default.|
+|这款像素肉鸽特效太乱，角色和敌弹看不清，保留原有节奏。|Captures a busy wave, separates danger by shape/value, verifies timings and hit boundaries with effects reduced.|More bloom, a smaller hitbox or a mood board alone.|
+|The 3D landscape has no depth on phones. Keep the far gate visible at low settings.|Compares the same approach with measured, cheaper alternatives. Reports actual device and timing limits.|Copies a weather preset or reports controlled ticks as FPS.|
 
 For blind play, hand the HTML to a new player with no solution. Before their second move ask what they think the first choice cost. After the ending ask whether they want to replay and what they would change. Save a counterexample as a new test when a workflow fails.
 
@@ -18,7 +21,7 @@ For blind play, hand the HTML to a new player with no solution. Before their sec
 
 Three independent coding-agent trials used only the Skill and a short request. A concept-only request about crowd prediction produced different decision structures and stopped for a choice. A phone game request based on “来都来了” became a route puzzle in which the detour becomes the queue. A mechanical courier request produced two different silhouettes, separately importable into Blender. The trials exposed three issues now covered by the project: symlinked script entry points, restoring an edited recipe and touch-path input. See [the game](../examples/stamps.js), [mesh recipe](../examples/firefly.json) and [integration tests](../tests/verify.js).
 
-The examples use synthetic data. The browser suite cannot substitute for a first-time human or a real phone. Record only results you observed. Keep inputs and transcripts private unless cleared for sharing.
+Examples use synthetic data except for credited sources such as the embedded OpenStreetMap extract in Jialing Rush. The browser suite cannot substitute for a first-time human or a real phone. Record only results you observed. Keep inputs and transcripts private unless cleared for sharing.
 
 ## Contribute
 

@@ -1,3 +1,5 @@
+import { comparison } from "../skills/playx-anything/scripts/compare.mjs";
+import { canvasGame } from "../skills/playx-anything/scripts/stage.mjs";
 import { author } from "../studio/author.js";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
@@ -65,6 +67,38 @@ try {
     const { steps } = await auditFile(b, p, [p], plan);
     console.log(file, steps, "offline steps");
   }
+  // Exercise the same comparator used by the 3D demo with an unrelated 2D decision.
+  const proofs = [];
+  for (const look of ["lemon", "dusk"]) {
+    const f = save(
+      look + ".html",
+      canvasGame(fs.readFileSync("examples/grind.js", "utf8"), look),
+    );
+    const r = await auditFile(b, f, [f], {
+      fixedClock: true,
+      size: [960, 600],
+      steps: [
+        { key: "Space" },
+        { tick: 55 },
+        { key: "ArrowUp" },
+        { tick: 29 },
+        { expect: { selector: "#state", text: "1 ride 1 3" } },
+        { capture: "landing" },
+      ],
+    });
+    proofs.push(save(look + ".png", r.screenshots["landing.png"]));
+  }
+  const comparisonFile = "out/skater-comparison.html";
+  fs.writeFileSync(
+    comparisonFile,
+    comparison(...proofs, {
+      title: "Solar Grind · First jump",
+      a: "Lemon",
+      b: "Dusk",
+      action: "Check clearance against the obstacle and the crowd.",
+      controls: "Same obstacle, 84 ticks, same input and viewport.",
+    }),
+  );
   const local = save(
     "bad.html",
     '<canvas></canvas><button>Test</button><script>document.querySelector("button").onclick=()=>{const img=new Image(); img.src="https://example.invalid/probe"}</script>',
@@ -88,7 +122,23 @@ try {
       errors = [];
     p.setDefaultTimeout(9000);
     p.on("pageerror", (err) => errors.push(err.message));
-    const go = (f) => p.goto(pathToFileURL("out/" + f + ".html").href);
+    await p.goto(pathToFileURL(comparisonFile).href);
+    assert(
+      await p.evaluate(() =>
+        [...document.images].every((i) => i.complete && i.naturalWidth === 960),
+      ),
+    );
+    await p.click("#gray");
+    await p.click("#small");
+    await p.click("#a");
+    assert.equal(await p.inputValue("#range"), "100");
+    assert.equal(
+      await p.locator("#frame").evaluate((el) => el.offsetWidth),
+      320,
+    );
+    assert.equal(await p.locator("#gray").getAttribute("aria-pressed"), "true");
+    await p.click("#b");
+    assert.equal(await p.inputValue("#range"), "0");
     await p.goto(pathToFileURL("examples/tide-lantern.html").href + "#en");
     const download = async (id, name) => {
       const promise = p.waitForEvent("download");

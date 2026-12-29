@@ -1,0 +1,32 @@
+{
+  "size": [960, 540],
+  "fixedClock": true,
+  "steps": [
+    { "expect": { "selector": "#tag", "text": "SPRINT" } },
+    { "click": "#lang" },
+    { "expect": { "selector": "#english", "text": "RUSH" } },
+    { "click": "#lang" },
+    { "click": "#audio" },
+    { "click": "#quality" },
+    { "click": "#cam" },
+    { "click": "#start" },
+    { "down": "w" },
+    { "tick": 235 },
+    { "expect": { "selector": "#sector", "text": " m" } },
+    { "down": "ArrowLeft" },
+    { "tick": 12 },
+    { "up": "ArrowLeft" },
+    { "down": "Shift" },
+    { "tick": 24 },
+    { "up": "Shift" },
+    { "up": "w" },
+    { "capture": "bridge" },
+    { "key": "p" },
+    { "expect": { "selector": "#english", "text": "00:" } },
+    { "key": "p" },
+    { "tick": 2 },
+    { "key": "r" },
+    { "tick": 4 },
+    { "expect": { "selector": "#center", "text": "3" } }
+  ]
+}

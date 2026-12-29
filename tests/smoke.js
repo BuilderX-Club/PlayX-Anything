@@ -28,18 +28,47 @@ try {
       });
       await p.goto(pathToFileURL("examples/arcade.html").href);
       assert.equal(await p.locator("html").getAttribute("lang"), "zh-CN");
+      const race = p.locator('article[data-id="jialing"]');
+      assert.equal(await race.locator("h2").innerText(), "嘉陵夜驰");
       const arcade = p.locator('article[data-id="mistweaver"]');
       assert.equal(await arcade.locator("h2").innerText(), "雾海织星");
       await p.click("#lang");
       assert.equal(await arcade.locator("h2").innerText(), "Mistweaver");
       assert.equal(
         await p.locator("footer a").filter({ hasText: "Play ↗" }).count(),
-        12,
+        13,
       );
       assert.equal(
         await p.locator("footer a").filter({ hasText: "Open ↗" }).count(),
         2,
       );
+      assert.equal(await race.locator("h2").innerText(), "Jialing Rush");
+      const racingFile = p.waitForEvent("download", { timeout: 9000 });
+      await race.locator("a[download]").click();
+      const d = await racingFile;
+      assert.equal(d.suggestedFilename(), "jialing.html");
+      assert(
+        readFileSync(await d.path()).equals(
+          readFileSync("examples/jialing/index.html"),
+        ),
+      );
+      if (!mobile) {
+        const starting = ctx.waitForEvent("page", { timeout: 12000 });
+        await race.locator("footer a").first().click();
+        const raceTab = await starting;
+        try {
+          raceTab.setDefaultTimeout(25000);
+          raceTab.on("pageerror", (e) => errors.push(String(e)));
+          await raceTab.locator("#loading").waitFor({ state: "hidden" });
+          assert.equal(await raceTab.title(), "Jialing Rush");
+          await raceTab.click("#lang");
+          assert.equal(await raceTab.title(), "嘉陵夜驰");
+          await raceTab.click("#start");
+          await raceTab.locator("#hud").waitFor({ state: "visible" });
+        } finally {
+          await raceTab.close();
+        }
+      }
       const next = ctx.waitForEvent("page", { timeout: 9000 });
       await arcade.locator("footer a").first().click();
       const tab = await next;
