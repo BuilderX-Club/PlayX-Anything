@@ -81,11 +81,13 @@ Deliver across Chongqing. Release early to compensate for swing, then land on a 
 
 Compare Mistweaver’s two arenas. Bright diamond tiles make incoming shots stand out in the garden. Muted stonework lets spells glow against the night sky at the harbor.
 
-[![PlayX art library with seven in-game examples, camera and medium filters, and a color palette](docs/images/stylebook-en.png)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html)
+[![PlayX art library with eight in-game examples, camera and medium filters, and a color palette](docs/images/stylebook-en.png)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html)
 
 [**Download the offline style library**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html) · [Art studies](docs/art-direction.md) · [Contribute a style card](skills/playx-anything/assets/styles.json)
 
-**Seven directions** cover the island garden, moonlit harbor, risograph, monochrome dither, toon diorama, layered cutaway and low-poly space. Filter by dimension, camera or medium. Download a JSON brief with palette, composition, silhouettes, motion, effects and review criteria. Studio saves the direction in your project and agent brief, keeping the original game available for comparison.
+**Eight directions** cover the island garden, moonlit harbor, risograph, monochrome dither, toon diorama, layered cutaway, low-poly space and mascot cartoon illustration. Filter by dimension, camera or medium. Download a JSON brief with palette, composition, silhouettes, motion, effects and review criteria. Studio saves the direction in your project and agent brief, keeping the original game available for comparison.
+
+[Token Feast](examples/token-feast.md) turns a quota reset joke into a timing game. Try the illustrated characters, delayed reactions and double-bite window in a standalone offline build.
 
 | Creative task | What PlayX 0.7 supports |
 |---|---|

@@ -181,7 +181,19 @@ try {
     assert.equal(JSON.parse(await download("save")).label, "Moonlit harbor");
     assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth));
     await p.click("#reset");
-    assert.equal(await p.locator("#strip button").count(), 7);
+    assert.equal(
+      await p.locator("#strip button").count(),
+      JSON.parse(fs.readFileSync("skills/playx-anything/assets/styles.json"))
+        .length,
+    );
+    await p.setViewportSize({ width: 390, height: 844 });
+    assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth));
+    await p.fill("#q", "萌系");
+    assert.equal(await p.textContent("#name"), "Mascot cartoon");
+    await p.click("#uiLang");
+    assert.equal(await p.textContent("#name"), "萌系卡通插画");
+    await p.click("#uiLang");
+    await p.click("#reset");
     await p.setViewportSize({ width: 1350, height: 846 });
     await p.evaluate(() =>
       Promise.all([...document.images].map((im) => im.decode())),

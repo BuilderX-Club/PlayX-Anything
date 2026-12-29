@@ -4,6 +4,18 @@ Choose the [dimension and style](visuals.md) first. For a game or standalone ass
 
 For editable models and environments, use the [Blender workflow](blender.md) to compare the simplest working geometry and a detailed version through a common camera. Keep source, play representation and review lights independent.
 
+## Commercial cartoon illustration
+
+Start with an original silhouette and a shared physical action. Establish proportions with a neutral pose, an extreme pose and a phone-sized silhouette. Borrow the reference's visual grammar. Invent the costumes, character combination and setting.
+
+1. **Silhouette.** Give each role a different dominant mass and line of action. A hat, asymmetrical ear, tool or tail should identify the character even without the face. Keep background edges away from eyes and hands.
+2. **Ink and color.** Use a deliberate outer contour, quieter interior seams, grounded shadows and one key light. Design large cel-shadow shapes before gradients. Reserve small specular accents for glossy materials, focal eyes and props.
+3. **Expression.** Construct iris, gaze, lids, brow, cheek and mouth as controllable features. Give the mouth an interior with teeth or tongue when appropriate. Eyelids change the opening while gaze follows a target. Establish a neutral read, anticipation, success, warning, mistake and recovery. Preserve anatomy across poses. Avoid stretching one flattened illustration.
+4. **Acting.** Lay out shoulder, elbow, wrist and prop target. Solve reach, then draw the sleeve behind the hand. Animate the other actor on arrival. Follow the torso with a delayed braid, hat, scarf or antenna. Use a visibly different gesture when the player should stop. Check that resetting interrupts secondary motion cleanly.
+5. **Delivery.** At thumbnail size check shape contrast and gaze. At full size inspect seams, hand contact, line joins and clipping. Recompose for portrait around the input target. Cache only truly static layers. Keep independent editable paths, or use authorized layered art or sprite frames.
+
+For Canvas, call `mascotKit(ctx,{ink,line})` inside createGame to include the optional drawing helper. It provides `part(x,y,angle,sx,sy,draw)` for nested poses, `clip(path,draw)`, `shade(y0,y1,...colors)`, `paint(path,fill,stroke,width)`, `oval`, `star` and `eye(x,y,radius,{open,lookX,lookY,tilt,ratio,iris,lashes,side,squint})`. Angles are radians. Gaze is normalized to −1…1, aperture to 0…1. Author hair, hands, limbs and clothing in the project. Use [feedback timing](play.md#game-juice) to drive them.
+
 ## Choose the lowest-cost tool for the need
 
 |Need|Method|Review|

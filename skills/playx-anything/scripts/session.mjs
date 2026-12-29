@@ -39,10 +39,18 @@ function validate(s, p) {
   need(p.stage === stage, "Expected " + stage);
   const rows = p.options;
   need(Array.isArray(rows) && rows.length, "Provide options");
-  if (stage === "idea" && s.mode === "source") {
+  if (stage === "idea" && ["source", "meme"].includes(s.mode)) {
     fields(p.mapping, "anchor tension payoff");
     for (const row of rows) fields(row, "binding");
     distinct(rows, "binding");
+  }
+  if (s.mode === "meme") {
+    if (stage === "idea") {
+      fields(p.mapping, "context expectation reversal");
+      for (const row of rows) fields(row, "withoutCaption");
+    }
+    if (stage === "rules")
+      for (const row of rows) fields(row, "temptation counterplay");
   }
   if (stage === "idea" && s.mode === "project") {
     fields(p.mapping, "source rule boundary keep simulate omit");
@@ -101,8 +109,8 @@ export function transition(previous, [op, a, b, c], proposal) {
   if (op === "init") {
     need(!previous, "Journal already exists");
     need(
-      ["idea", "project", "remix", "source"].includes(a) && line(b),
-      'init idea|project|remix|source "brief"',
+      ["idea", "project", "remix", "source", "meme"].includes(a) && line(b),
+      'init idea|project|remix|source|meme "brief"',
     );
     return {
       version: 1,

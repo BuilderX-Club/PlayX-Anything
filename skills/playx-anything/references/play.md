@@ -20,6 +20,18 @@ Derive one falsifiable question. Build the smallest real input and feedback need
 
 Try doing nothing, repeating one action, always taking the largest reward and following the cue. If the same blind policy always wins a decision game, change a consequence or remove the false choice. Where feasible enumerate short runs against the same code as the game. For an expressive toy test agency instead. Do not add arbitrary points or timers to force a win condition.
 
+## Game juice
+
+Start from a semantic event. Define the input edge, acceptance rule, physical contact, state change, reaction, recovery and cancellation. Keep these clocks independent. A mouse click and a touch should yield the same result, with one press accepted once. Ignore OS key repeat unless holding is the mechanic.
+
+- **Input.** On press, move the control or pose in the first draw. Use brief tactile sound only after the gesture. A rate-limited press can still acknowledge input without granting a score.
+- **Contact.** Use an impact pose, localized response or brief accent at the actual hit. A traveling object should not make its recipient flinch before arrival. Align sound onset with contact. Let a weak, strong and invalid action differ by more than amplitude.
+- **Recovery.** Return through a bounded overshoot. Allow another legal action while secondary motion finishes. A fast repeat should retrigger cleanly. Keep routine events small so major ones stand out. Limit simultaneous particles, voices and shake. Avoid rapid full-screen flashes.
+- **Decision.** Test idle, repeated presses, waiting for a signal, cancellation and immediate retry. In one-button play add a readable reason to wait or vary timing when skill matters. In a quiet puzzle try a settling tile, a shadow and a crisp state change.
+- **Access.** Preserve the informative part under mute and reduced motion. Pause must freeze gameplay and feedback timers. Reset clears active effects and stale input. Verify portrait, desktop, touch and keyboard. Measure real play separately from deterministic playback.
+
+Use the optional Canvas helper `feedbackKit({reduced,capacity,random})`. After a semantic event call `pulse(id,durationSeconds,strength)`. Sample the same event independently from actors and props with `sample(id,"impact"|"swell"|"spring")`. The first and last respond immediately, the middle builds to a peak. A new pulse replaces its own channel. `emit(x,y,{count,angle,cone,speed,life,gravity,size,kind,palette})` adds bounded particles in local units. Render them with the project's own shapes. Call `tick(dt)` only while active and `clear()` on reset. Reduced motion suppresses decorative channels. Keep rule state and hit tests independent of this helper.
+
 ## Verify the actual game
 
 For a visual change, replay the same decision with effects reduced. Compare progress, score, outcomes and cue visibility. Check that switching quality while paused or in play does not advance the simulation, change collision or clear input. Capture the final state before hiding the interface. Follow [the matched comparison workflow](visual-polish.md) for evidence.

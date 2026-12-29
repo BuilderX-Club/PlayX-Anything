@@ -1,0 +1,17 @@
+{
+  "fixedClock":true,
+  "mobile":true,
+  "size":[390,844],
+  "steps":[
+    {"expect":{"selector":"#state","text":"ready 1 13"}},
+    {"touch":[193,694]},{"tick":14},{"expect":{"selector":"#state","text":"play 1 12 1"}},
+    {"key":"Space"},{"tick":14},{"key":"Space"},{"tick":14},{"key":"Space"},{"tick":14},
+    {"key":"Space"},{"tick":16},{"expect":{"selector":"#state","text":"play 1 8 5 burp"}},
+    {"touch":[193,694]},{"tick":2},{"expect":{"selector":"#state","text":"play 1 8 0 burp 60 1"}},
+    {"tick":32},{"expect":{"selector":"#state","text":"play 1 8 0 double"}},
+    {"touch":[193,694]},{"tick":4},{"expect":{"selector":"#state","text":"play 1 6 1 eat 80 1 1"}},
+    {"key":"p"},{"tick":80},{"expect":{"selector":"#state","text":"pause 1 6"}},
+    {"key":"p"},{"tick":500},{"expect":{"selector":"#state","text":"over 1 6"}},
+    {"key":"r"},{"expect":{"selector":"#state","text":"ready 1 13 0 eat 0 0 0"}}
+  ]
+}

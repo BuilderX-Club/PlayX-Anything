@@ -83,11 +83,13 @@ BuilderX 社区共建的 AI 原生游戏制作平台
 
 同一款《雾海织星》，林地用明亮的菱形草地衬出敌弹，夜港用低对比石砖突出法术光芯。把两张实机图放在一起，就能看出换场景后哪些细节需要调整。
 
-[![PlayX 游戏美术风格库，可按空间、镜头和媒介筛选七种实机风格](docs/images/stylebook.png)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html)
+[![PlayX 游戏美术风格库，可按空间、镜头和媒介筛选八种实机风格](docs/images/stylebook.png)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html)
 
 [**下载离线风格库**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html) · [美术分类和实机对照](docs/art-direction.md) · [贡献风格数据](skills/playx-anything/assets/styles.json)
 
-**七种方向**包括海岛林地、月港星台、套色海报、单色版画、玩具微缩景、分层剖景和低多边形空间。按空间、视角和媒介筛选，下载包含色板、构图、造型、动作、特效与验收要求的 JSON。Studio 会把选择写入项目和 Agent 任务单，原画面保留作对照。
+**八种方向**包括海岛林地、月港星台、套色海报、单色版画、玩具微缩景、分层剖景、低多边形空间和萌系卡通插画。按空间、视角和媒介筛选，下载包含色板、构图、造型、动作、特效与验收要求的 JSON。Studio 会把选择写入项目和 Agent 任务单，原画面保留作对照。
+
+[《Token 大胃王》](examples/token-feast.md)把额度重置的梗做成了单键节奏游戏。跟着角色表情判断何时连按、何时停手，再抓住双倍投喂的机会。
 
 | 创作任务 | PlayX 0.7 能做什么 |
 |---|---|

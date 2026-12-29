@@ -8,7 +8,7 @@ Run Node 22+ with S pointing at the absolute path of scripts/session.mjs beside 
     node "$S" choose 1 ferry "Use the ferry and keep the low tide window"
     node "$S" rewind idea "Try something without a timer"
 
-Modes are idea, source, project and remix. For a meme, everyday event or media use source. Its idea offer includes mapping with three short strings: anchor (recognizable detail), tension (competing forces), payoff (what the player discovers). Each option also needs its own binding: how a decision reveals the tension. Use a fresh directory per project. Offer a JSON object with stage and options. Each option has a unique string id and the following non-empty string fields.
+Modes are idea, source, meme, project and remix. Use source for everyday events and media. For a meme that depends on a cultural reversal, use meme. It extends source with context, expectation and reversal in the idea mapping, withoutCaption on each idea (the gesture that reads when the text is hidden), and temptation and counterplay on the rules option. See [meme adaptation](explore.md#turn-a-running-joke-into-a-rule). Existing source journals still work. The base source and meme modes work as follows. Its idea offer includes mapping with three short strings: anchor (recognizable detail), tension (competing forces), payoff (what the player discovers). Each option also needs its own binding: how a decision reveals the tension. Use a fresh directory per project. Offer a JSON object with stage and options. Each option has a unique string id and the following non-empty string fields.
 
 |stage|fields|quantity|
 |---|---|---|

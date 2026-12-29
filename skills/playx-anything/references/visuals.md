@@ -45,6 +45,8 @@ Use [visual diagnosis and matched evidence](visual-polish.md) to convert a refer
 
 Test mobile touch and desktop input, a transition, reset, camera extremes, depth order, reachability and a missing WebGL context. Offer a deliberate 2D alternative if the same interaction survives. Otherwise report the graphics requirement before starting. Keep visual variants on one shared simulation. Only bundle the needed assets in a production export. Static file checks do not establish device or platform compatibility.
 
+For a character-led game, use the [commercial cartoon guide](art.md#commercial-cartoon-illustration) for poses and [game juice](play.md#game-juice) for timing. Prefer a reaction at the point of action to additional camera movement.
+
 ## Production tools
 
 Choose based on what the player must notice. Use these from an authored createGame function in [the canvas builder](build.md). Calling inkStudio(...) or toonStage(...) by that literal name includes only the corresponding local helpers. No server, font download or external assets are required. Use imaginative subjects and rules of your own. A technique is not a game template.

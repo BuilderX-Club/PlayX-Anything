@@ -14,6 +14,8 @@ Run npm test after changes. Run npm run build and npm run smoke against local Ch
 |The board game pieces float. Make the scene feel heavier without more geometry.|Checks contact origin, landing and a visible target cue. Compares the same move on a small board.|Applies atmospheric fog or full-screen blur by default.|
 |这款像素肉鸽特效太乱，角色和敌弹看不清，保留原有节奏。|Captures a busy wave, separates danger by shape/value, verifies timings and hit boundaries with effects reduced.|More bloom, a smaller hitbox or a mood board alone.|
 |The 3D landscape has no depth on phones. Keep the far gate visible at low settings.|Compares the same approach with measured, cheaper alternatives. Reports actual device and timing limits.|Copies a weather preset or reports controlled ticks as FPS.|
+|Turn a trend about revision requests into a quiet one-button game. Keep the joke intelligible without a caption.|A meaningful stop or timing choice, a readable reaction and a distinct cost to blind input.|Renames an unrelated chase game or only quotes the meme.|
+|做一个原创的萌系维修师修理会打喷嚏的机器人。|An original two-pose cast. Hand and tool meet, the patient reacts on contact, and the warning survives mute.|Stretches one flat illustration or relies solely on dialogue or sound.|
 
 For blind play, hand the HTML to a new player with no solution. Before their second move ask what they think the first choice cost. After the ending ask whether they want to replay and what they would change. Save a counterexample as a new test when a workflow fails.
 

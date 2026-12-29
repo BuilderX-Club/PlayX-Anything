@@ -40,6 +40,7 @@ try {
   author("perform", [score, "examples/kite.js", kite]);
   for (const [file, scenario, testPlan] of [
     [kite, "kite"],
+    ["out/token-feast.html", "token-feast"],
     [
       "examples/mistweaver/index.html",
       "mistweaver",

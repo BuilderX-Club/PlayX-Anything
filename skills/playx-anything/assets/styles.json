@@ -193,5 +193,57 @@
       "check": "移动中检查深度、接触阴影和相机近裁面。",
       "tags": ["立体", "低多边形", "飞行", "透视", "多边形"]
     }
+  },
+  {
+    "id": "mascot-cartoon",
+    "label": "Mascot cartoon",
+    "medium": "cartoon",
+    "camera": "front",
+    "space": "2D",
+    "tags": [
+      "chibi",
+      "cute",
+      "kawaii",
+      "sticker",
+      "casual",
+      "large expressions",
+      "character",
+      "illustration"
+    ],
+    "canvas": [1200, 700],
+    "palette": [
+      "#14264c",
+      "#fff8df",
+      "#ffb62b",
+      "#ff5834",
+      "#22d5bd",
+      "#2bbaff",
+      "#f43450"
+    ],
+    "layout": "Let gaze, limbs and a shared prop guide the eye along the action. Keep high contrast on the actors and reserve a clear zone for controls.",
+    "shape": "Chunky outer contour, thinner details, large readable eyes, compact limbs and one identifying silhouette per role. Use grouped shadows and a consistent highlight direction.",
+    "motion": "Rig the body, face, hands and loose accessories independently. Show preparation, contact and recovery. React to the other character on arrival, not at launch.",
+    "fx": "Confirm input immediately. Put sparks at contact and let volume, scale and a distinct pose show the result. Keep essential cues when muted or motion is reduced.",
+    "check": "Read who wants what from a silent phone-sized frame. Check fingertips against the prop during rapid reversal, both portrait and landscape.",
+    "proof": "feast",
+    "zh": {
+      "label": "萌系卡通插画",
+      "tags": [
+        "卡通",
+        "萌系",
+        "大头",
+        "贴纸",
+        "休闲",
+        "大表情",
+        "角色",
+        "插画",
+        "正视"
+      ],
+      "layout": "让视线、肢体和共同道具指向同一动作。角色与背景拉开明暗，留出操作区。",
+      "shape": "外轮廓粗，内部线条细。用大眼睛、短肢体和独特剪影区分角色，统一阴影和高光方向。",
+      "motion": "身体、表情、手掌和配饰独立运动。动作有预备、接触和恢复。道具实际到达时，对方才做出反应。",
+      "fx": "按下立即反馈，接触才出现碎屑。静音和减少动态效果时，仍能从姿态与标识判断结果。",
+      "check": "无声小屏上看清谁想做什么。横竖屏分别检查连续操作时手掌和道具是否对齐。"
+    }
   }
 ]

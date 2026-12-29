@@ -11,12 +11,12 @@ small,p,span{color:#adb5bb}button,input,select,a{background:#202428;color:#edece
 button,select,a{cursor:pointer}button:hover,button[aria-pressed=true]{border-color:#99edcd;color:#99edcd}a{background:#99edcd;color:#101514;text-decoration:none;font-weight:700}
 main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(330px,1fr);gap:32px;margin-top:23px}
 img{width:100%;display:block;border-radius:6px;aspect-ratio:1.6;object-fit:contain;background:#090a0a}
-#strip{display:flex;gap:8px;margin:14px 0;overflow:auto;padding-bottom:8px}#strip button{padding:3px;width:calc((100% - 48px)/7);min-width:82px;flex-shrink:0;font-size:13px}
+#strip{display:flex;gap:8px;margin:14px 0;overflow:auto;padding-bottom:8px}#strip button{padding:3px;width:auto;min-width:82px;flex:1 0 82px;font-size:13px}
 #strip img{height:auto;margin-bottom:4px;object-fit:cover}#strip button{display:flex;flex-direction:column;gap:3px;align-items:center;overflow-wrap:anywhere;line-height:1.2}#uiLang{padding:5px 12px;color:#9befc8}
 section{justify-content:space-between}aside{margin:10px 0 18px;gap:0}aside b{height:26px;flex:1}h2{font-size:24px;margin:0}
 article{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:11px 10px}article b{color:#a6c4b7}p{margin:6px 0 14px}
 input{min-width:0;max-width:100%}#q{width:min(240px,100%)}#count{margin-left:auto}#empty{padding:80px 0}
-[hidden]{display:none!important}@media(max-width:850px){main{grid-template-columns:1fr;gap:10px}body{padding:16px}h1{font-size:25px}header em{display:none}input{width:100%}}
+[hidden]{display:none!important}@media(max-width:850px){main{grid-template-columns:minmax(0,1fr);gap:10px}body{padding:16px}h1{font-size:25px}header em{display:none}input{width:100%}}
 </style>
 <header><strong><i>▶</i> PlayX <span>Studio</span></strong><nav><em>ART DIRECTION LIBRARY</em><button id="uiLang" type="button">中文</button></nav></header>
 <h1 data-zh="游戏美术风格库">Game art styles</h1>
@@ -40,14 +40,14 @@ const labels={
   en:{
     space:"All dimensions", medium:"All media", camera:"All cameras",
     oblique:"Oblique", front:"Front", perspective:"Perspective", side:"Side",
-    pixel:"Pixel", print:"Print", toon:"Toon", vector:"Vector", faceted:"Faceted",
+    cartoon:"Cartoon", pixel:"Pixel", print:"Print", toon:"Toon", vector:"Vector", faceted:"Faceted",
     grid:"Grid", search:"Search styles", count:" styles",
     headings:{layout:"Layout",shape:"Shape",motion:"Motion",fx:"Effects",check:"Review"}
   },
   zh:{
     space:"全部空间", medium:"全部媒介", camera:"全部镜头",
     oblique:"斜俯视", front:"正视", perspective:"透视", side:"侧视",
-    pixel:"像素", print:"印刷", toon:"卡通", vector:"矢量", faceted:"多边形",
+    cartoon:"卡通插画", pixel:"像素", print:"印刷", toon:"卡通", vector:"矢量", faceted:"多边形",
     grid:"网格", search:"风格搜索", count:" 种风格",
     headings:{layout:"构图",shape:"造型",motion:"动作",fx:"特效",check:"验收"}
   }

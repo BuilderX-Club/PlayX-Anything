@@ -90,7 +90,7 @@ node evals/compare.mjs baseline.json candidate.json
 <a id="languages-blender"></a>
 ### 国际化与 Blender · Languages and Blender
 
-**已完成 / Shipped**　创作者可以用中文编辑并交付英文游戏。Studio 的界面语言、游戏语言和 Agent 任务说明各自保留。试玩馆向作品传递语言选择，七张风格卡可用中英文检索。CLI 支持 `--lang zh`、`--lang en` 和 `PLAYX_LANG`。项目标识、作者署名和自定义原文保持不变。
+**已完成 / Shipped**　创作者可以用中文编辑并交付英文游戏。Studio 的界面语言、游戏语言和 Agent 任务说明各自保留。试玩馆向作品传递语言选择，八张风格卡可用中英文检索。CLI 支持 `--lang zh`、`--lang en` 和 `PLAYX_LANG`。项目标识、作者署名和自定义原文保持不变。
 
 Studio separates editor and game languages. The arcade, style library and model viewer support English and Simplified Chinese. [CLI language settings](docs/install.md) · [Bilingual Studio tests](tests/studio.js) · [Style card tests](tests/studio-i18n.test.js)
 

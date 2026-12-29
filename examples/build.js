@@ -1,4 +1,5 @@
 import { field } from "./field.js";
+import { author } from "../studio/author.js";
 import {
   compile,
   linkedForm,
@@ -17,6 +18,18 @@ for (const [name, data] of [
     const html = compile(data, { style: look.id });
     fs.writeFileSync("out/" + name + "-" + look.id + ".html", html);
   }
+}
+// Keep the sound bank editable, and use the same event validator as other custom games.
+const study = fs.mkdtempSync("out/feast-build-");
+try {
+  author("perform", [
+    "examples/token-feast-media.json",
+    "examples/token-feast.js",
+    study + "/feast.html",
+  ]);
+  fs.copyFileSync(study + "/feast.html", "out/token-feast.html");
+} finally {
+  fs.rmSync(study, { recursive: true, force: true });
 }
 const data = field();
 fs.writeFileSync("out/board.html", compile(data, { review: true }));

@@ -17,6 +17,18 @@ First find **the detail the creator wants someone else to feel**. A good pitch i
 
 Keep identities, account names, private messages and real photos out of public examples. For a sensitive event, preserve the tension with invented roles and objects. Offer context before turning real pain into comedy. Do not invent facts about an unfamiliar cultural reference. When there are two reasonable readings, give one game moment for each and ask which matches.
 
+## Turn a running joke into a rule
+
+Recover the change between setup and punchline. Separate what the source shows, what the community is joking about and what you invented. Verify a recent event from a dated public example. A few posts show a joke exists, not its reach. Preserve the contradiction even if a service, catchphrase or news cycle disappears. Use an original cast, props and setting.
+
+- Pick who acts and what they expect. Find a concrete verb in the joke. Ask what happens when that otherwise sensible action is repeated at the wrong time.
+- Try a literal gesture, an inversion of who benefits, and a version driven by deliberate inaction. Use the simplest input that allows a meaningful difference. A social bluff, a routing puzzle or a rhythm task may express the same joke better than a chase.
+- Bind the setup to an observable state and the punchline to a rule change, including its cost and recovery. Make it recognizable in a silent clip before naming the meme. Test whether incorrect play is funny and teaches something on retry.
+- **Transfer test.** Remove the label and replay. If the reason for acting vanishes, reinforce the cue. Swap in an unrelated trend. If nothing about the decision needs changing, the connection is still cosmetic. Give a newcomer a fair route to success.
+- Keep ephemeral references in the example. With the optional [journal](session.md), use meme mode to retain the reading, reversal and competing strategies.
+
+An endless meeting can turn each accepted invite into two simultaneous obligations. One tiny revision can make a label grow until it covers another mandatory label. A helpful courier might shorten a path by removing bridges the next player needs. Each case calls for a different action and failure signal.
+
 ## Generate genuinely different directions
 
 Work privately from three starting angles: play the obvious role, invert the role, then remove a familiar action. Vary the source of uncertainty, not only the verb. Examples of structural differences include timing with partial information, physically arranging competing constraints, or changing a relationship with irreversible promises. These are prompts, not a genre list.
