@@ -1,4 +1,10 @@
 {
+ "promo": {
+  "lang": "zh",
+  "title": "山城搬运工",
+  "hook": "货箱晃过山城，什么时候松手才能落进红区？",
+  "shots": ["delivery0", "delivery1", "delivery2"]
+ },
  "mobile": true,
  "size": [
   480,

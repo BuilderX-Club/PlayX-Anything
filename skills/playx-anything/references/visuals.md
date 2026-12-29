@@ -10,6 +10,28 @@ For a visual reference record observable traits at the scale of play. Separate c
 
 Use [the Blender workflow](blender.md) if the decision hinges on a 3D silhouette, material, hinge, camera path or repeated scene. Establish a world-space control and a fixed player-space shot before comparison.
 
+## Playable style studies
+
+For a card with `sample.collection` equal to `dispatch`, build the offline anthology from the installed skill folder using `node scripts/dispatch.mjs new-book.html`. Open the file at a given station by appending a language and card ID, such as `#zh/pressed-petals`. The 16 stations are short interactions sharing one delivery route. They demonstrate a look, not a required genre. The miniature and perspective plates are painted camera views. Interactive actors, joint chains, instruments and moving scenery are authored separately. See [animation and contact](motion.md) for a new scene. These views do not support free 3D camera movement.
+
+When adapting a reference, identify the visual cue that carries information, the material response to a player action, and which part must stay clear on a phone. Borrow those relationships and replace the subject. For example, the two-pot watering tradeoff can become two connected habitats sharing a resource, without retaining a greenhouse. Preserve the user's direction if they already chose a different action.
+
+For a fixed environment with moving subjects, place a local original or licensed WebP in `assets/landscapes/<id>.webp` (lowercase letters, digits and hyphens). Create `const plate = backdropKit("marsh")` once with a literal ID and expose `ready: plate.ready` on the game. Draw `plate.paint(ctx, x, y, width, height, focusX, focusY)` before the actors. The two optional fractions anchor the crop from 0 to 1. Verify the focal area at both aspect ratios. Keep moving silhouettes, contact shadows and objects the player changes out of the plate. The same technique works behind a close-up specimen or a panoramic habitat. Only explicitly referenced plates ship.
+
+If the supplied background suits the new game, the local Canvas builder accepts an explicit literal `const scene = sceneKit("pressed-petals")` inside `createGame`. Call `scene.paint(ctx,0,0,960,540)` before drawing actors and controls. Use `scene.palette` for ink, paper, accent, secondary and highlight. Return `ready: scene.ready` for still proofs. Compile with `node scripts/stage.mjs source.js new-game.html`. Only used 2×2 WebP sheets travel with the game. A different setting needs its own composition. Avoid stretching the plate to fit a phone, treating painted props as interactive without a visible cue or promising camera rotation.
+
+The checkout’s offline style library offers editable JS starters. The walker and three-point interaction demonstrate a rig and a path. Replace the rule, anchors, status and replay path, then test intended and failed decisions and reset. Never call a static illustration a gameplay test.
+
+## Playable landscapes
+
+Decide what changes as the player waits, moves or intervenes. Give them one landmark to judge that change against. A distant light can signal a departing ferry, a gap in a canopy can reveal a migrating flock. A missed moment needs a way back. Give an unhurried scene a reversible control or a short recurring cycle.
+
+Separate stable terrain, changing actors, reflected or scattered light, and near framing. Cache expensive surfaces such as cloud density and window patterns. Seed their variation once. Derive moving highlights and shadows from the actors and the same scene clock, including when the player reverses time. Keep the approach, crossing and exit visible even after portrait cropping. Compare one still at each stage on both aspect ratios.
+
+For Canvas water, optionally inline [water.js](../assets/water.js). Call `reflectionBand(canvas, {horizon, depth, tint})` once after setting backing dimensions. Supply a positive integer shoreline height below the top and above the bottom, a source depth no greater than that height, and a CSS color. Call the returned function with elapsed seconds after drawing the shore and moving subjects, before foreground props and UI. Recreate after changing backing dimensions. This stylized strip reflection fits a fixed camera. Use projected geometry for a moving perspective view.
+
+When the result is a keepsake, capture the actual player frame without controls. Check that two different choices produce different images and that the exported image reopens. Never upload automatically.
+
 ## Spatial contract
 
 |Player's main decision|Implementation|Proof to show|
@@ -107,3 +129,19 @@ Call `directionKit(motion)` from createGame. The canvas builder includes [direct
 - Use `bend([hipX,hipY],[footX,footY],upper,lower,side)` to place a joint between two target points. Switch side between +1 and -1 to reverse the bend. Keep target separation within the lengths. This is a two-segment 2D placement helper, not a full skeleton.
 - Separate physical state, pose time and interface time. When the player acts, let the world react first. A result screen should never hide the moment that explained the outcome. Watch a real frame sequence, not just the opening artwork.
 - Plan detail by scale. Check one large story landmark, medium repeated features, and a small set of asymmetric details up close. At phone size remove noise competing with the primary signal. Cache the still artwork and inspect the live composite against the reference pose.
+
+## Variable-width paths
+
+When a wing edge, wake or brush stroke breaks into dots, sample a centerline by distance. The Canvas builder bundles `const ribbon = ribbonKit(ctx)` on demand. Supply points in the current local coordinates. Draw after simulation and keep the original positions for collision, distance cost and replay.
+
+```js
+const strand = ribbon.sample(points, 3, 256)
+const profile = u => 10 * Math.sin(Math.PI * u)
+ribbon.paint(strand, shadow, profile)
+ribbon.paint(strand, highlight, u => profile(u) * 0.14, u => -0.22 * profile(u))
+```
+
+- Spacing is in local units. The last parameter caps samples, including both ends. Cache a static path and bound the history of a moving one.
+- Width is the full section. Offset travels along the local normal. Both accept a number or a function of normalized arc length. Use a changing offset for bristles or a highlight along a jointed silhouette. Wrap drawing in save/restore if later code depends on fill style.
+- Pin the hand, foot or mouthpiece to its contact first. Move the other joints around it. Sample from the *moving joints* for a body, from the *history* for a trail and from the *input path* for ink. A trail alone cannot replace articulated action.
+- Split a path at tight reversals if the edges fold. This is a flat band with no occlusion solver or pressure sensor. Test uneven sample density, repeated points, resize and reduced motion.

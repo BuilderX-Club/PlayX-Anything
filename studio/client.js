@@ -594,8 +594,17 @@ function styleList() {
   $("swatches").replaceChildren();
   for (const color of selected?.palette || [])
     add($("swatches"), "span").style.background = color;
+  $("playStyle").hidden = !selected?.sample;
+  $("playStyle").onclick = () =>
+    previewStyle(selected, lang, (id) => {
+      edit({ artDirection: id }, false);
+      $("searchStyles").value = "";
+      styleList();
+    });
   $("styleNote").textContent = selected
-    ? selected.layout + " " + selected.motion
+    ? [selected.character, selected.layout, selected.motion]
+        .filter(Boolean)
+        .join(" ")
     : "";
 }
 $("searchStyles").oninput = styleList;

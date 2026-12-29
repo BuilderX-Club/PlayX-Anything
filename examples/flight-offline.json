@@ -1,0 +1,11 @@
+{
+  "size": [780,780],
+  "fixedClock": true,
+  "steps": [
+    {"click":"#free"},{"click":"#start"},{"tick":145},
+    {"expect":{"selector":"#score","text":"1 /"}},
+    {"down":"ArrowLeft"},{"tick":27},{"up":"ArrowLeft"},{"tick":117},
+    {"expect":{"selector":"#score","text":"1 /"}},{"capture":"turn"},
+    {"tick":460},{"click":"#start"},{"expect":{"selector":"#score","text":"0 /"}}
+  ]
+}

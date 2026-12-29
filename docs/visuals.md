@@ -46,3 +46,21 @@ The following design studies reference Game-Anything at commit 5480b6f. The art,
 | Objection! coordinates individual poses, props, camera and anchored dialogue. | Food appeared as a flat overlay. Missed opportunities were hard to recover from. | Orbit Diner uses actual dishes on the belt, hand trajectories, delayed head motion, glances and changing expressions. Losing players can return to the last solvable decision. A completed run unlocks remixed orders with a checked dish budget. |
 
 The original illustrations remain procedural. They do not use the reference games' character art, scripts or music. The printed skater is a jointed drawing, not a frame-by-frame illustrated sprite library. The restaurant uses a compact mesh stage and fixed camera choreography rather than a branching drama. Timing and replay tests are not evidence of retention or equivalence in artistic quality.
+
+## Light Post · 借景邮局
+
+[Source](../examples/post.html) · [Offline path](../examples/post-offline.json) · [Canvas reflections](../skills/playx-anything/assets/water.js)
+
+The five scene studies in Game-Anything informed visual decisions. PlayX draws its own locations, actors, effects and postcard layouts with Canvas 2D. No footage, scene code, audio, textures or models were imported.
+
+|Study|What we looked at|Light Post decision|
+|---|---|---|
+|[Autumn at the Vermilion Gate](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/harness/tools/art-kits/studio/gallery/library/films/raincourt/main.js)|Layered openings, branches and near detail|Keep foliage outside the subject’s crossing. Check the portrait crop.|
+|[Late Summer Tram](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/harness/tools/art-kits/studio/gallery/library/cinema/sunset.js)|Backlit travel and layered clouds|A moving cable car briefly carries the sun in its windows.|
+|[Lujiazui](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/harness/tools/art-kits/studio/gallery/library/films/lujiazui-v3/main.js)|Water highlights and moving reflections|The hull and light of a passing boat feed the water band in the same frame.|
+|[Forest Cascade](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/harness/tools/art-kits/studio/gallery/library/films/cascade-v6/main.js)|Separate spray, ledges and falling water|Mist catches a rainbow when the bird crosses the waterfall.|
+|[Lanterns on the Canal](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/harness/tools/art-kits/studio/gallery/library/films/watertown-v6/main.js)|Window bays, layered roofs, reflected lights|A bridge aligns the moon and bow light. The player can rewind the approach.|
+
+Run `npm run build` and open `out/post.html` offline. Drag horizontally to shift time. Tap or press Space when the frame turns green. An early, centered or late successful exposure changes the line printed beneath the image. Save a print before starting a fresh roll. The in-memory album disappears on reload.
+
+Run `npm run release:example -- post out/light-post` with a fresh destination to produce a sealed game archive, captures and launch media. The offline suite also tests a portrait retake and decodes three PNG prints. A browser check cannot confirm the native photo-saving gesture on every phone.

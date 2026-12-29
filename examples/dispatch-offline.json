@@ -1,0 +1,435 @@
+{
+  "fixedClock": true,
+  "mobile": true,
+  "size": [
+    960,
+    540
+  ],
+  "promo": {
+    "title": "万物邮局",
+    "lang": "zh",
+    "hook": "给星球送信，给一条街送光。十六站，十六种投递方法。",
+    "controls": "点邮路任选一站，轻触选项或按数字键操作。",
+    "shots": [
+      "ink",
+      "neon",
+      "plush"
+    ]
+  },
+  "steps": [
+    {
+      "tap": "#choice0"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=miss]",
+        "text": "01 / 16"
+      }
+    },
+    {
+      "tap": "#retry"
+    },
+    {
+      "tap": "#list"
+    },
+    {
+      "tap": "#station0"
+    },
+    {
+      "tap": "#choice2"
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=sent]",
+        "text": "01 / 16"
+      }
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "tap": "#choice2"
+    },
+    {
+      "tap": "#choice2"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=sent]",
+        "text": "02 / 16"
+      }
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tick": 32
+    },
+    {
+      "capture": "ink"
+    },
+    {
+      "tick": 24
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tick": 24
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "tick": 24
+    },
+    {
+      "tap": "#choice2"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=sent]",
+        "text": "03 / 16"
+      }
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=sent]",
+        "text": "04 / 16"
+      }
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=sent]",
+        "text": "05 / 16"
+      }
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=sent]",
+        "text": "06 / 16"
+      }
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "tap": "#choice2"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=sent]",
+        "text": "07 / 16"
+      }
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "tap": "#choice3"
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "tap": "#choice2"
+    },
+    {
+      "tap": "#choice3"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=sent]",
+        "text": "08 / 16"
+      }
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=sent]",
+        "text": "09 / 16"
+      }
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tick": 32
+    },
+    {
+      "capture": "neon"
+    },
+    {
+      "tick": 24
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tick": 24
+    },
+    {
+      "tap": "#choice2"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=sent]",
+        "text": "10 / 16"
+      }
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tick": 14
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tick": 58
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=sent]",
+        "text": "11 / 16"
+      }
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=sent]",
+        "text": "12 / 16"
+      }
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice2"
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice2"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=sent]",
+        "text": "13 / 16"
+      }
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice2"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "tap": "#choice2"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=sent]",
+        "text": "14 / 16"
+      }
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=sent]",
+        "text": "15 / 16"
+      }
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tick": 32
+    },
+    {
+      "capture": "plush"
+    },
+    {
+      "tick": 24
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "tick": 24
+    },
+    {
+      "tap": "#choice1"
+    },
+    {
+      "tick": 24
+    },
+    {
+      "tap": "#choice0"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=sent]",
+        "text": "16 / 16"
+      }
+    },
+    {
+      "tap": "#list"
+    },
+    {
+      "expect": {
+        "selector": "#heading",
+        "text": "16 / 16"
+      }
+    },
+    {
+      "capture": "map"
+    },
+    {
+      "tap": "#book"
+    },
+    {
+      "expect": {
+        "selector": "#heading",
+        "text": "16 / 16"
+      }
+    },
+    {
+      "capture": "stamps"
+    },
+    {
+      "tap": "#book"
+    },
+    {
+      "tap": "#station0"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-result=play]",
+        "text": "01 / 16"
+      }
+    }
+  ]
+}

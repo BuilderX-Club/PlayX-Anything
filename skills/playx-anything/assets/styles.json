@@ -5,7 +5,12 @@
     "medium": "pixel",
     "camera": "oblique",
     "space": "2D",
-    "tags": ["forest", "fantasy", "grass", "day"],
+    "tags": [
+      "forest",
+      "fantasy",
+      "grass",
+      "day"
+    ],
     "palette": [
       "#203342",
       "#27544d",
@@ -16,8 +21,14 @@
       "#f3ee98",
       "#f89149"
     ],
-    "canvas": [480, 300],
-    "grid": [32, 16],
+    "canvas": [
+      480,
+      300
+    ],
+    "grid": [
+      32,
+      16
+    ],
     "layout": "Leave a clear path over low-contrast grass diamonds. Cluster trees, flowers and stone lamps at the edges. Sort objects by the height of their ground contact.",
     "shape": "Use dark teal outlines, cool shadows and three tones for foliage. Keep the hat and weapon legible in silhouette.",
     "motion": "Anchor the feet. Add a subtle idle sway, a moving trail and a flash at the hand before casting.",
@@ -31,7 +42,14 @@
       "motion": "以脚底为锚点。待机轻摆，移动时拖尾，施法前手部亮起。",
       "fx": "友方用亮芯加色尾，敌弹用深红描边和外圈。地面预警保留净空。",
       "check": "在手机宽度、灰度和混战中检查脚底、敌弹和落点。避免地面花纹与弹幕同亮。",
-      "tags": ["林地", "奇幻", "草地", "白天", "像素", "斜俯视"]
+      "tags": [
+        "林地",
+        "奇幻",
+        "草地",
+        "白天",
+        "像素",
+        "斜俯视"
+      ]
     }
   },
   {
@@ -40,7 +58,12 @@
     "medium": "pixel",
     "camera": "oblique",
     "space": "2D",
-    "tags": ["harbour", "night", "fantasy", "water"],
+    "tags": [
+      "harbour",
+      "night",
+      "fantasy",
+      "water"
+    ],
     "palette": [
       "#0a1434",
       "#22204a",
@@ -51,8 +74,14 @@
       "#ffdda0",
       "#84ffda"
     ],
-    "canvas": [480, 300],
-    "grid": [21, 12],
+    "canvas": [
+      480,
+      300
+    ],
+    "grid": [
+      21,
+      12
+    ],
     "layout": "Place the sea and distant shore along the upper edge, cool gray bricks in the arena and warm lights around the sides.",
     "shape": "Backlight the tower and step its roofline. Add warm rim light to the dark character silhouette.",
     "motion": "Hold the horizon still. Drift embers in the foreground. Time attacks, hits and movement independently.",
@@ -66,7 +95,14 @@
       "motion": "远景稳定，近处火星慢漂。攻击、受击与移动按独立时间推进。",
       "fx": "法阵压低明度。闪白只落在命中角色，危险用实心边界。",
       "check": "在亮屏和低亮度下核查点光源不会盖住血条与预警。",
-      "tags": ["港湾", "夜景", "奇幻", "海面", "像素", "斜俯视"]
+      "tags": [
+        "港湾",
+        "夜景",
+        "奇幻",
+        "海面",
+        "像素",
+        "斜俯视"
+      ]
     }
   },
   {
@@ -75,9 +111,21 @@
     "medium": "print",
     "camera": "side",
     "space": "2D",
-    "tags": ["halftone", "comic"],
-    "palette": ["#261741", "#ffce28", "#fc5186", "#4267c9", "#fff2c8"],
-    "canvas": [1080, 675],
+    "tags": [
+      "halftone",
+      "comic"
+    ],
+    "palette": [
+      "#261741",
+      "#ffce28",
+      "#fc5186",
+      "#4267c9",
+      "#fff2c8"
+    ],
+    "canvas": [
+      1080,
+      675
+    ],
     "layout": "Keep the foreground silhouette clear. Reduce contrast on spectators and leave room for the action in the middle.",
     "shape": "Use bold ink contours and a small set of halftone colors. Restrict print misalignment to decoration.",
     "motion": "Hold key poses briefly. Let fabric follow the body and keep contact points planted.",
@@ -91,7 +139,12 @@
       "motion": "关键姿势短暂停留，衣料跟随，接触点稳定。",
       "fx": "冲击星芒沿碰撞法线展开。",
       "check": "缩小后检查网纹、按钮文字和障碍轮廓。",
-      "tags": ["网点", "漫画", "印刷", "侧视"]
+      "tags": [
+        "网点",
+        "漫画",
+        "印刷",
+        "侧视"
+      ]
     }
   },
   {
@@ -100,9 +153,19 @@
     "medium": "print",
     "camera": "front",
     "space": "2D",
-    "tags": ["monochrome", "dither"],
-    "palette": ["#201c20", "#e9ddc4", "#e95c29"],
-    "canvas": [960, 600],
+    "tags": [
+      "monochrome",
+      "dither"
+    ],
+    "palette": [
+      "#201c20",
+      "#e9ddc4",
+      "#e95c29"
+    ],
+    "canvas": [
+      960,
+      600
+    ],
     "layout": "Group information into columns by priority. Separate interactive targets from notes with white space.",
     "shape": "Draw solid silhouettes, crosshatching and ordered dithering on a fixed grid.",
     "motion": "Anchor textures to local object coordinates during movement.",
@@ -116,7 +179,12 @@
       "motion": "移动时纹理锚定局部坐标。",
       "fx": "仅当前选择与结果用强调色。",
       "check": "在 50% 缩放下核查线宽、材质闪烁和焦点。",
-      "tags": ["单色", "抖动", "印刷", "正视"]
+      "tags": [
+        "单色",
+        "抖动",
+        "印刷",
+        "正视"
+      ]
     }
   },
   {
@@ -125,9 +193,21 @@
     "medium": "toon",
     "camera": "oblique",
     "space": "3D",
-    "tags": ["isometric", "miniature"],
-    "palette": ["#272842", "#76cfc9", "#fc8368", "#ffdfa9", "#fdf5e2"],
-    "canvas": [960, 600],
+    "tags": [
+      "isometric",
+      "miniature"
+    ],
+    "palette": [
+      "#272842",
+      "#76cfc9",
+      "#fc8368",
+      "#ffdfa9",
+      "#fdf5e2"
+    ],
+    "canvas": [
+      960,
+      600
+    ],
     "layout": "Use a fixed oblique camera. Arrange characters around the action and keep labels out of sight lines.",
     "shape": "Use subtle bevels, toy proportions, two or three bands of lighting and contact shadows.",
     "motion": "Lead with a pose before moving. Plant the feet and let the head follow.",
@@ -141,7 +221,12 @@
       "motion": "姿态领先于位移，脚底锁定，头部跟随。",
       "fx": "反馈贴在对象附近，标注绘制于投影后。",
       "check": "前排角色不得遮住后排交互点，验证手机与 WebGL。",
-      "tags": ["等距", "卡通", "微缩", "斜俯视"]
+      "tags": [
+        "等距",
+        "卡通",
+        "微缩",
+        "斜俯视"
+      ]
     }
   },
   {
@@ -150,9 +235,20 @@
     "medium": "vector",
     "camera": "oblique",
     "space": "2.5D",
-    "tags": ["diagram", "crowd"],
-    "palette": ["#152742", "#45848a", "#ffbb65", "#edf6e3"],
-    "canvas": [960, 600],
+    "tags": [
+      "diagram",
+      "crowd"
+    ],
+    "palette": [
+      "#152742",
+      "#45848a",
+      "#ffbb65",
+      "#edf6e3"
+    ],
+    "canvas": [
+      960,
+      600
+    ],
     "layout": "Separate foreground, middle and back layers. Give each group a dedicated path.",
     "shape": "Repeat simple geometric shapes. Use arrows and alignment to reinforce direction.",
     "motion": "Vary strides in a crowd. Keep key silhouettes visible even when movement stops.",
@@ -166,7 +262,13 @@
       "motion": "在人群拥挤时保留步幅差异，关键对象停止时保留轮廓。",
       "fx": "优先显示流向与阻塞点。",
       "check": "隐藏文字后仍能认出方向变化和拥堵。",
-      "tags": ["剖面", "模拟", "人群", "矢量", "斜俯视"]
+      "tags": [
+        "剖面",
+        "模拟",
+        "人群",
+        "矢量",
+        "斜俯视"
+      ]
     }
   },
   {
@@ -175,9 +277,21 @@
     "medium": "faceted",
     "camera": "perspective",
     "space": "3D",
-    "tags": ["3d", "low-poly", "flight"],
-    "palette": ["#142c46", "#4c8491", "#9ecbc3", "#ffa459"],
-    "canvas": [960, 600],
+    "tags": [
+      "3d",
+      "low-poly",
+      "flight"
+    ],
+    "palette": [
+      "#142c46",
+      "#4c8491",
+      "#9ecbc3",
+      "#ffa459"
+    ],
+    "canvas": [
+      960,
+      600
+    ],
     "layout": "Set near, middle and distant landmarks in perspective. Leave clear flight paths and turning space.",
     "shape": "Describe volume with broad planes. Concentrate high-contrast edges on interactive targets.",
     "motion": "Bank into turns and ease back to level. Smooth the camera follow.",
@@ -191,7 +305,13 @@
       "motion": "转向先倾斜再回正，镜头平滑跟随。",
       "fx": "速度线不穿过目标轮廓。",
       "check": "移动中检查深度、接触阴影和相机近裁面。",
-      "tags": ["立体", "低多边形", "飞行", "透视", "多边形"]
+      "tags": [
+        "立体",
+        "低多边形",
+        "飞行",
+        "透视",
+        "多边形"
+      ]
     }
   },
   {
@@ -210,7 +330,10 @@
       "character",
       "illustration"
     ],
-    "canvas": [1200, 700],
+    "canvas": [
+      1200,
+      700
+    ],
     "palette": [
       "#14264c",
       "#fff8df",
@@ -245,5 +368,2433 @@
       "fx": "按下立即反馈，接触才出现碎屑。静音和减少动态效果时，仍能从姿态与标识判断结果。",
       "check": "无声小屏上看清谁想做什么。横竖屏分别检查连续操作时手掌和道具是否对齐。"
     }
+  },
+  {
+    "id": "maple-counter",
+    "medium": "miniature",
+    "camera": "oblique",
+    "space": "2.5D",
+    "palette": [
+      "#38261f",
+      "#fff0cd",
+      "#e96842",
+      "#27867b",
+      "#eeb357"
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "proof": "maple-counter",
+    "sample": {
+      "collection": "dispatch",
+      "station": 1
+    },
+    "zh": {
+      "label": "枫糖玩具店",
+      "tags": [
+        "木玩具",
+        "柜台",
+        "排队",
+        "经营",
+        "微缩"
+      ],
+      "layout": "沿柜台排出服务动线，两列队伍之间留一格空地。",
+      "shape": "枫木块倒大圆角，围裙缝线细，人物头大。包裹下落一层椭圆软影。",
+      "motion": "包裹滑过一格后，队伍才向前补位。脚底始终贴地。",
+      "fx": "暖顶光下，分拣正确时盒盖弹起，放错则沿原路退回。",
+      "check": "高个顾客挡住柜台时仍能认出下一单，用图形和颜色双重编码。",
+      "character": "蘑菇帽比肩宽，木纹短臂和围裙贴着柜沿，眨眼时保持木偶的克制。"
+    },
+    "label": "Maple counter",
+    "tags": [
+      "toy",
+      "cafe",
+      "rounded",
+      "queue",
+      "diorama"
+    ],
+    "layout": "Place the service lane along the counter. Leave a tile of clear floor between queues.",
+    "shape": "Round maple blocks with thick bevels, tiny apron seams and large heads. Ground each parcel with a soft ellipse.",
+    "motion": "Slide a parcel one bay, then compress the next gap. Keep feet on the floor.",
+    "fx": "Warm overhead light. A lid bounces on a correct sort, an incorrect one slides back.",
+    "check": "Read the next item even behind a tall customer. Use icons as well as color.",
+    "figure": {
+      "portrait": "maple",
+      "paint": "wood",
+      "headHeight": 48,
+      "body": 0.95,
+      "legs": [
+        16,
+        16
+      ],
+      "arms": [
+        17,
+        17
+      ],
+      "shoulder": 15,
+      "waist": 15,
+      "hem": 16,
+      "skirt": 3,
+      "sleeve": 7,
+      "cuff": 6,
+      "trouser": 7,
+      "stride": 23,
+      "lift": 5,
+      "breath": 0.67,
+      "edge": 0.45,
+      "collar": "ring",
+      "cadence": 16,
+      "ink": "#6a351c",
+      "coat": "#216e63",
+      "trim": "#ffeabe",
+      "pants": "#663820",
+      "skin": "#eeb571",
+      "shoes": "#71321c",
+      "details": [
+        "apron"
+      ],
+      "anchor": [
+        0.48,
+        0.94
+      ],
+      "lids": [
+        [
+          0.665,
+          0.625,
+          0.044,
+          "#edb877"
+        ],
+        [
+          0.83,
+          0.608,
+          0.025,
+          "#e3a65a"
+        ]
+      ],
+      "rest": [
+        [
+          11,
+          10
+        ],
+        [
+          14,
+          12
+        ]
+      ],
+      "acting": {
+        "turn": 0.49,
+        "weight": 0.71,
+        "swing": 0.24,
+        "stiffness": 18,
+        "damping": 0.84,
+        "expression": 0.78,
+        "rate": 0.8,
+        "reaction": 0.74,
+        "delay": 0.485,
+        "breeze": 0
+      },
+      "face": {
+        "mouth": [
+          0.777,
+          0.78,
+          0.044,
+          "#562715"
+        ]
+      },
+      "frontFace": {
+        "mouth": [
+          0.5,
+          0.82,
+          0.05,
+          "#532010"
+        ],
+        "eyes": [
+          [
+            0.375,
+            0.63,
+            0.043,
+            "#e5ac71"
+          ],
+          [
+            0.625,
+            0.63,
+            0.043,
+            "#e5ac71"
+          ]
+        ],
+        "brow": "#6a351c"
+      },
+      "frontScale": 1.02
+    },
+    "character": "A broad mushroom cap, maple limbs and a canvas bib. Keep the gesture compact at counter height."
+  },
+  {
+    "id": "terrace-port",
+    "medium": "faceted",
+    "camera": "oblique",
+    "space": "2.5D",
+    "palette": [
+      "#183e49",
+      "#fff1cc",
+      "#d95436",
+      "#25949b",
+      "#d4ac54"
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "proof": "terrace-port",
+    "sample": {
+      "collection": "dispatch",
+      "station": 2
+    },
+    "zh": {
+      "label": "折面水埠",
+      "tags": [
+        "水埠",
+        "交通",
+        "城市",
+        "低多边形",
+        "调度"
+      ],
+      "layout": "给航道留出连续斜线或横线，路口避开屋顶遮挡。",
+      "shape": "用明度分开屋顶和墙面，台阶与码头切成大块折面。",
+      "motion": "船头先转，再让船身移动，尾迹与漂浮物随水流同向。",
+      "fx": "闸门升降与水位线一起提示下一轮通行条件。",
+      "check": "遮住界面后能否判断方向、净空和水深？",
+      "character": "渔夫的方下巴和斗篷切出硬折面。站在码头上时双脚分开，向水面挥手。"
+    },
+    "label": "Terrace port",
+    "tags": [
+      "canal",
+      "transport",
+      "town",
+      "polygon",
+      "traffic"
+    ],
+    "layout": "Reserve a continuous diagonal or horizontal channel. Keep junctions free of roofs.",
+    "shape": "Separate block roofs from walls by value. Cut stairs and quays into large facets.",
+    "motion": "Turn the hull before translation. Trails and floating debris follow the current.",
+    "fx": "Show the next lock state with a lifting gate and a moving waterline.",
+    "check": "Can the player read direction, clearance and depth without the HUD?",
+    "figure": {
+      "portrait": "harbor",
+      "paint": "facet",
+      "headHeight": 29,
+      "body": 1.15,
+      "legs": [
+        21,
+        21
+      ],
+      "arms": [
+        18,
+        18
+      ],
+      "shoulder": 14,
+      "waist": 10,
+      "hem": 12,
+      "skirt": 2,
+      "sleeve": 6,
+      "cuff": 4,
+      "trouser": 6,
+      "stride": 35,
+      "lift": 6,
+      "breath": 0.48,
+      "edge": 0.34,
+      "collar": "fold",
+      "cadence": 18,
+      "ink": "#182f47",
+      "coat": "#195074",
+      "trim": "#ebc247",
+      "pants": "#192e46",
+      "skin": "#c98159",
+      "shoes": "#552e26",
+      "details": [
+        "buttons"
+      ],
+      "anchor": [
+        0.42,
+        0.85
+      ],
+      "lids": [
+        [
+          0.68,
+          0.47,
+          0.062,
+          "#e7995c"
+        ]
+      ],
+      "rest": [
+        [
+          2,
+          30
+        ],
+        [
+          14,
+          19
+        ]
+      ],
+      "acting": {
+        "turn": 0.57,
+        "weight": 0.93,
+        "swing": 0.33,
+        "stiffness": 14,
+        "damping": 0.93,
+        "expression": 0.55,
+        "rate": 0.73,
+        "reaction": 0.28,
+        "delay": 0.619,
+        "breeze": 0.76
+      },
+      "face": {
+        "mouth": [
+          0.795,
+          0.7,
+          0.055,
+          "#492414"
+        ]
+      },
+      "frontFace": {
+        "mouth": [
+          0.5,
+          0.736,
+          0.061,
+          "#54280f"
+        ],
+        "eyes": [
+          [
+            0.373,
+            0.486,
+            0.063,
+            "#dd955c"
+          ],
+          [
+            0.627,
+            0.486,
+            0.063,
+            "#dd955c"
+          ]
+        ],
+        "brow": "#182f47"
+      }
+    },
+    "character": "Square beard and hard planes across a sailor coat. Brace on the dock and signal toward the water."
+  },
+  {
+    "id": "cinnabar-scroll",
+    "medium": "ink",
+    "camera": "front",
+    "space": "2D",
+    "palette": [
+      "#39281b",
+      "#ffefd0",
+      "#a83927",
+      "#836b4a",
+      "#d8a665"
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "proof": "cinnabar-scroll",
+    "sample": {
+      "collection": "dispatch",
+      "station": 3
+    },
+    "zh": {
+      "label": "朱砂行卷",
+      "tags": [
+        "古风",
+        "宣纸",
+        "汉字",
+        "水墨",
+        "书法"
+      ],
+      "layout": "远山浅染，街巷灰线，近处柜台留白供落笔。",
+      "shape": "转角积墨，收笔飞白，用一枚朱砂印提色。",
+      "motion": "按字形位置合拢部件，接触之后墨色再洇开。",
+      "fx": "只让笔画外沿扩散，保留字内空隙。",
+      "check": "用系统字体与替代字体在小屏检查复杂字形。",
+      "character": "高冠、胡须与交领长衫连成纵向轮廓。提笔时宽袖下坠，衣褶跟随手肘。"
+    },
+    "label": "Cinnabar scroll",
+    "tags": [
+      "rice-paper",
+      "brush",
+      "glyph",
+      "folktale",
+      "calligraphy"
+    ],
+    "layout": "Build a pale mountain wash, a street in grey linework, then an empty counter for composing marks.",
+    "shape": "Pool soot at corners and dry the ends of strokes. Use one vermilion seal as the strong accent.",
+    "motion": "Bring components together from their written positions. Let ink settle after contact.",
+    "fx": "Bleed only the outer rim of a stroke. Keep all counters open.",
+    "check": "Test complex characters on a small screen with native fonts and a fallback.",
+    "figure": {
+      "portrait": "scholar",
+      "paint": "ink",
+      "headHeight": 40,
+      "body": 1.13,
+      "legs": [
+        18,
+        18
+      ],
+      "arms": [
+        20,
+        20
+      ],
+      "shoulder": 11,
+      "waist": 10,
+      "hem": 19,
+      "skirt": 23,
+      "sleeve": 6.23,
+      "cuff": 9.459999999999999,
+      "trouser": 5,
+      "stride": 28,
+      "lift": 5,
+      "breath": 0.43,
+      "edge": 0.76,
+      "collar": "wrap",
+      "cadence": 20,
+      "ink": "#362016",
+      "coat": "#992e20",
+      "trim": "#e9c986",
+      "pants": "#54362a",
+      "skin": "#f1bf8d",
+      "shoes": "#34272a",
+      "details": [
+        "bag"
+      ],
+      "anchor": [
+        0.45,
+        0.88
+      ],
+      "rest": [
+        [
+          -6,
+          24
+        ],
+        [
+          28,
+          9
+        ]
+      ],
+      "acting": {
+        "turn": 0.6,
+        "weight": 0.79,
+        "swing": 1.04,
+        "stiffness": 9.2,
+        "damping": 0.68,
+        "expression": 0.91,
+        "rate": 0.79,
+        "reaction": 0.67,
+        "delay": 0.506,
+        "breeze": 0.27
+      },
+      "face": {
+        "mouth": [
+          0.795,
+          0.815,
+          0.062,
+          "#632923"
+        ]
+      },
+      "frontFace": {
+        "mouth": [
+          0.5,
+          0.677,
+          0.065,
+          "#642518"
+        ]
+      },
+      "frontAnchor": [
+        0.5,
+        0.845
+      ]
+    },
+    "character": "An elongated cap and beard over a belted robe. Ink folds hang under the wrist as the pen rises."
+  },
+  {
+    "id": "orbit-press",
+    "medium": "print",
+    "camera": "front",
+    "space": "2D",
+    "palette": [
+      "#112f43",
+      "#ffe6a3",
+      "#e36b46",
+      "#368b86",
+      "#ebad41"
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "proof": "orbit-press",
+    "sample": {
+      "collection": "dispatch",
+      "station": 4
+    },
+    "zh": {
+      "label": "星际套印",
+      "tags": [
+        "航天",
+        "复古海报",
+        "行星",
+        "套印",
+        "轨道"
+      ],
+      "layout": "星球居中，外圈留给航标与目的地。",
+      "shape": "海陆双色平涂，用细黄铜线描边，颗粒只落在色块内。",
+      "motion": "沿圆弧逐段推进，目的地保持固定方位。",
+      "fx": "转移路线用虚线，终点实心，运动时仅留短尾迹。",
+      "check": "星球纹理不可与可行驶的轨道混淆。",
+      "character": "球形面罩压在厚肩环内，手套和靴子用大块套色。漂浮时四肢略滞后。"
+    },
+    "label": "Orbit press",
+    "tags": [
+      "travel",
+      "astronomy",
+      "retro",
+      "poster",
+      "orbit"
+    ],
+    "layout": "Keep the globe centered. Leave a ring of negative space for moving markers and destination slots.",
+    "shape": "Print flat oceans and islands in two inks with a narrow brass keyline. Restrict speckles to solids.",
+    "motion": "Advance in discrete arcs and anchor the destination to a fixed bearing.",
+    "fx": "Use dashed transfer paths, solid destination marks and a short comet tail.",
+    "check": "The planet texture must not look like an extra set of routes.",
+    "figure": {
+      "portrait": "orbiter",
+      "paint": "press",
+      "headHeight": 40,
+      "body": 1.02,
+      "legs": [
+        18,
+        18
+      ],
+      "arms": [
+        17,
+        17
+      ],
+      "shoulder": 16,
+      "waist": 14,
+      "hem": 14,
+      "skirt": 1,
+      "sleeve": 8,
+      "cuff": 6,
+      "trouser": 8,
+      "stride": 38,
+      "lift": 9,
+      "breath": 0.8,
+      "edge": 1.2,
+      "collar": "ring",
+      "cadence": 16,
+      "ink": "#112f43",
+      "coat": "#eec373",
+      "trim": "#1f6972",
+      "pants": "#d68132",
+      "skin": "#f1bb6d",
+      "shoes": "#226c70",
+      "details": [
+        "harness"
+      ],
+      "anchor": [
+        0.46,
+        0.93
+      ],
+      "rest": [
+        [
+          -9,
+          29
+        ],
+        [
+          30,
+          3
+        ]
+      ],
+      "acting": {
+        "turn": 0.81,
+        "weight": 0.86,
+        "swing": 0.31,
+        "stiffness": 8.7,
+        "damping": 0.74,
+        "expression": 0.59,
+        "rate": 0.68,
+        "reaction": 0.22,
+        "delay": 0.636,
+        "breeze": 0.07
+      },
+      "face": {
+        "mouth": [
+          0.819,
+          0.66,
+          0.033,
+          "#162d43"
+        ]
+      },
+      "frontFace": {
+        "mouth": [
+          0.51,
+          0.707,
+          0.044,
+          "#182c38"
+        ],
+        "eyes": [
+          [
+            0.401,
+            0.55,
+            0.05,
+            "#f4c885"
+          ],
+          [
+            0.599,
+            0.55,
+            0.05,
+            "#f4c885"
+          ]
+        ]
+      }
+    },
+    "character": "A glass dome sits inside a bulky collar. Printed glove and boot blocks hang behind the floating body."
+  },
+  {
+    "id": "pressed-petals",
+    "medium": "watercolor",
+    "camera": "front",
+    "space": "2D",
+    "palette": [
+      "#38492d",
+      "#fff7db",
+      "#be5946",
+      "#6b8951",
+      "#d4a264"
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "proof": "pressed-petals",
+    "sample": {
+      "collection": "dispatch",
+      "station": 5
+    },
+    "zh": {
+      "label": "花笺水彩",
+      "tags": [
+        "花房",
+        "植物",
+        "水彩",
+        "养成",
+        "标本"
+      ],
+      "layout": "高花架分列浅色台面两端，中央留给生长轮廓。",
+      "shape": "细叶脉外叠透明水色，花瓣尖留纸白。",
+      "motion": "从茎节向外展开叶片，生长时固定盆底。",
+      "fx": "水迹从盆底扩散，新叶边缘保留清晰高光。",
+      "check": "用灰度画面确认萎蔫、花苞和开花轮廓不同。",
+      "character": "银发细丝、薄镜片与围裙花纹都顺着玻璃房的侧光。肩略前倾，浇水动作收在肘部。"
+    },
+    "label": "Pressed petals",
+    "tags": [
+      "botanical",
+      "greenhouse",
+      "watercolor",
+      "flowers",
+      "growth"
+    ],
+    "layout": "Flank a pale bench with tall trellises. Reserve the center for growing silhouettes.",
+    "shape": "Layer transparent washes around fine veins and leave unpainted paper at petal tips.",
+    "motion": "Unfurl leaves from a stem node. Keep pot bases fixed through growth.",
+    "fx": "Water stains spread beneath a pot while the newest leaf catches a sharp highlight.",
+    "check": "Wilt, bud and bloom need different silhouettes in grayscale.",
+    "figure": {
+      "portrait": "gardener",
+      "paint": "wash",
+      "headHeight": 37,
+      "body": 1.13,
+      "legs": [
+        17,
+        17
+      ],
+      "arms": [
+        19,
+        19
+      ],
+      "shoulder": 12,
+      "waist": 11,
+      "hem": 18,
+      "skirt": 17,
+      "sleeve": 5.785,
+      "cuff": 4.644,
+      "trouser": 6,
+      "stride": 22,
+      "lift": 4,
+      "breath": 0.42,
+      "edge": 0.38,
+      "collar": "fold",
+      "cadence": 24,
+      "ink": "#614538",
+      "coat": "#815669",
+      "trim": "#d3b68b",
+      "pants": "#586749",
+      "skin": "#e9ac83",
+      "shoes": "#704837",
+      "details": [
+        "apron",
+        "floral"
+      ],
+      "anchor": [
+        0.54,
+        0.94
+      ],
+      "lids": [
+        [
+          0.728,
+          0.57,
+          0.049,
+          "#eeb08a",
+          -0.08
+        ],
+        [
+          0.85,
+          0.56,
+          0.032,
+          "#e0ad8e",
+          -0.14
+        ]
+      ],
+      "rest": [
+        [
+          5,
+          28
+        ],
+        [
+          26,
+          17
+        ]
+      ],
+      "light": [
+        "#fffde6",
+        "#5d3328",
+        "#ffef9c"
+      ],
+      "acting": {
+        "turn": 0.65,
+        "weight": 0.76,
+        "swing": 0.72,
+        "stiffness": 9.3,
+        "damping": 0.84,
+        "expression": 0.62,
+        "rate": 0.71,
+        "reaction": 0.37,
+        "delay": 0.593,
+        "breeze": 0.08
+      },
+      "face": {
+        "mouth": [
+          0.778,
+          0.748,
+          0.058,
+          "#843932",
+          0.06
+        ]
+      },
+      "frontFace": {
+        "mouth": [
+          0.575,
+          0.792,
+          0.058,
+          "#762f25"
+        ],
+        "eyes": [
+          [
+            0.46,
+            0.595,
+            0.047,
+            "#e3a578"
+          ],
+          [
+            0.69,
+            0.595,
+            0.047,
+            "#e8b589"
+          ]
+        ]
+      }
+    },
+    "character": "Fine silver flyaways, wire glasses and a floral apron pick up the side light. Lean from the shoulder to pour."
+  },
+  {
+    "id": "violet-air",
+    "medium": "cel",
+    "camera": "side",
+    "space": "2D",
+    "palette": [
+      "#281d3c",
+      "#ffe4ae",
+      "#f5ab40",
+      "#92529a",
+      "#ec6b64"
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "proof": "violet-air",
+    "sample": {
+      "collection": "dispatch",
+      "station": 6
+    },
+    "zh": {
+      "label": "紫夜赛璐璐",
+      "tags": [
+        "广播",
+        "叙事",
+        "夜班",
+        "对话",
+        "动画描线"
+      ],
+      "layout": "人物侧脸占据一边，另一边留给操作仪器。",
+      "shape": "茄紫轮廓，阴影分成两级硬边，暖色主光映衬紫色房间。",
+      "motion": "指针跟随旋钮，调准后扬声器再给一次回应。",
+      "fx": "固定目标频带，用噪点疏密表示偏离程度。",
+      "check": "长字幕换行后仍能看到旋钮和表情。",
+      "character": "用大块卷发剪影和琥珀耳机识别侧脸。服装分两级硬阴影，读稿时轻点头。"
+    },
+    "label": "Violet air",
+    "tags": [
+      "comic",
+      "radio",
+      "broadcast",
+      "dialogue",
+      "studio",
+      "cel"
+    ],
+    "layout": "Hold a profile at one edge and place the working instrument on the opposite side.",
+    "shape": "Use aubergine contours and two hard shadow values. Warm key light against a violet room.",
+    "motion": "Move the needle with the dial, then queue a single reaction in the speaker.",
+    "fx": "Keep the target band fixed. Modulate noise density with signal distance.",
+    "check": "Do not mask the dial or face when a long subtitle wraps.",
+    "figure": {
+      "portrait": "presenter",
+      "paint": "cel",
+      "headHeight": 37,
+      "body": 1.3,
+      "legs": [
+        17,
+        17
+      ],
+      "arms": [
+        19,
+        19
+      ],
+      "shoulder": 12,
+      "waist": 9,
+      "hem": 13,
+      "skirt": 4,
+      "sleeve": 4.806,
+      "cuff": 3.7840000000000003,
+      "trouser": 6,
+      "stride": 29,
+      "lift": 6,
+      "breath": 0.42,
+      "edge": 0.82,
+      "collar": "fold",
+      "cadence": 18,
+      "ink": "#251331",
+      "coat": "#8a356a",
+      "trim": "#f9bc51",
+      "pants": "#25193d",
+      "skin": "#994729",
+      "shoes": "#1c1735",
+      "details": [
+        "buttons"
+      ],
+      "anchor": [
+        0.68,
+        0.91
+      ],
+      "lids": [
+        [
+          0.78,
+          0.578,
+          0.069,
+          "#98442a",
+          0.04
+        ],
+        [
+          0.942,
+          0.61,
+          0.028,
+          "#aa5633",
+          0.14
+        ]
+      ],
+      "rest": [
+        [
+          4,
+          32
+        ],
+        [
+          23,
+          13
+        ]
+      ],
+      "light": [
+        "#ffe598",
+        "#1f0b3e",
+        "#eb6d42"
+      ],
+      "acting": {
+        "turn": 0.39,
+        "weight": 0.49,
+        "swing": 0.36,
+        "stiffness": 16,
+        "damping": 0.86,
+        "expression": 1,
+        "rate": 0.96,
+        "reaction": 0.82,
+        "delay": 0.462,
+        "breeze": 0
+      },
+      "face": {
+        "mouth": [
+          0.932,
+          0.771,
+          0.068,
+          "#441125"
+        ]
+      },
+      "frontFace": {
+        "mouth": [
+          0.52,
+          0.806,
+          0.08,
+          "#3d0918"
+        ],
+        "eyes": [
+          [
+            0.402,
+            0.633,
+            0.077,
+            "#9f4d2d"
+          ],
+          [
+            0.632,
+            0.633,
+            0.077,
+            "#9f4d2d"
+          ]
+        ],
+        "brow": "#251331"
+      },
+      "frontScale": 0.96
+    },
+    "character": "A profile with a sculpted puff and amber headphones. Use two hard shadow planes on a slim jacket and a small reading nod."
+  },
+  {
+    "id": "ravine-tile",
+    "medium": "pixel",
+    "camera": "oblique",
+    "space": "2D",
+    "palette": [
+      "#342139",
+      "#fff1be",
+      "#d56836",
+      "#70a554",
+      "#d6a456"
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "proof": "ravine-tile",
+    "sample": {
+      "collection": "dispatch",
+      "station": 7
+    },
+    "zh": {
+      "label": "峡谷像素砖",
+      "tags": [
+        "峡谷",
+        "像素",
+        "建造",
+        "方格",
+        "工程"
+      ],
+      "layout": "两处崖台之间留出空跨，支点沿同一斜视地面网格对齐。",
+      "shape": "岩石像素归成三层明暗，木梁端面用反向纹理标出。",
+      "motion": "逐段伸出构件，试行前让荷载沿节点传递。",
+      "fx": "只闪烁受压节点，用短箭头标出受力方向。",
+      "check": "检查整数缩放，确认缺段能一眼看出空隙。",
+      "character": "头灯与红胡子形成两块亮色像素，短粗工装裤和靴子一格格踏上横梁。"
+    },
+    "label": "Ravine tiles",
+    "tags": [
+      "pixel",
+      "bridge",
+      "building",
+      "terrain",
+      "toolkit"
+    ],
+    "layout": "Put an open span between two ledges. Snap every support to the same isometric ground grid.",
+    "shape": "Cluster stone pixels into three value bands. Mark timber ends with contrasting grain.",
+    "motion": "Extend one piece at a time. Transfer load from joint to joint before a test crossing.",
+    "fx": "Blink only the stressed joint and show the load direction with a short arrow.",
+    "check": "Check integer pixel scaling and whether a missing segment reads as a gap.",
+    "figure": {
+      "portrait": "builder",
+      "paint": "pixel",
+      "headHeight": 36,
+      "body": 1,
+      "legs": [
+        19,
+        19
+      ],
+      "arms": [
+        16,
+        16
+      ],
+      "shoulder": 14,
+      "waist": 13,
+      "hem": 14,
+      "skirt": 2,
+      "sleeve": 7,
+      "cuff": 5,
+      "trouser": 6,
+      "stride": 31,
+      "lift": 8,
+      "breath": 0.65,
+      "edge": 1.7,
+      "collar": "fold",
+      "cadence": 12,
+      "ink": "#281929",
+      "coat": "#ae402a",
+      "trim": "#fbc14a",
+      "pants": "#364765",
+      "skin": "#f3b36a",
+      "shoes": "#422137",
+      "details": [
+        "harness"
+      ],
+      "pixel": 2.5,
+      "anchor": [
+        0.46,
+        0.9
+      ],
+      "rest": [
+        [
+          -5,
+          23
+        ],
+        [
+          12,
+          17
+        ]
+      ],
+      "acting": {
+        "turn": 0.36,
+        "weight": 0.72,
+        "swing": 0.15,
+        "stiffness": 21,
+        "damping": 0.93,
+        "expression": 0.64,
+        "rate": 1.12,
+        "reaction": 0.44,
+        "delay": 0.572,
+        "breeze": 0.19
+      },
+      "face": {
+        "mouth": [
+          0.851,
+          0.725,
+          0.057,
+          "#502017"
+        ]
+      },
+      "frontFace": {
+        "mouth": [
+          0.52,
+          0.72,
+          0.064,
+          "#56242a"
+        ],
+        "eyes": [
+          [
+            0.39,
+            0.5,
+            0.069,
+            "#fca052"
+          ],
+          [
+            0.61,
+            0.5,
+            0.069,
+            "#fca052"
+          ]
+        ]
+      }
+    },
+    "character": "A lamp and red beard form separate pixel clusters. Heavy boots land on the beam in stepped poses."
+  },
+  {
+    "id": "felt-horizon",
+    "medium": "gouache",
+    "camera": "side",
+    "space": "2.5D",
+    "palette": [
+      "#343d32",
+      "#fff0cd",
+      "#bd5132",
+      "#658b65",
+      "#d7a75c"
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "proof": "felt-horizon",
+    "sample": {
+      "collection": "dispatch",
+      "station": 8
+    },
+    "zh": {
+      "label": "叠纸牧原",
+      "tags": [
+        "牧场",
+        "拼贴",
+        "水粉",
+        "远山",
+        "迁徙"
+      ],
+      "layout": "浅色远山、可通行草甸和低矮前景植物错层排列。",
+      "shape": "大轮廓保留毛边，每层纸下只压一线阴影。",
+      "motion": "群体错开步态，给末尾动物留出追赶时间。",
+      "fx": "草叶顺行进方向弯折，风先吹动旗子再到达队伍。",
+      "check": "黄昏和前后遮挡时，路线仍应连续。",
+      "character": "几何针织帽衬出辫子，短披肩和包带压出剪纸层次。重心跟随山路起伏。"
+    },
+    "label": "Layered highlands",
+    "tags": [
+      "gouache",
+      "pasture",
+      "mountain",
+      "paper",
+      "landscape"
+    ],
+    "layout": "Stagger pale distant ridges, a traversable meadow and low cutout plants.",
+    "shape": "Cut broad silhouettes with slightly rough edges. Add a shadow one paper thickness below each layer.",
+    "motion": "Offset walking cycles within a herd and give the rear animal time to catch up.",
+    "fx": "Bend grass in the direction of travel. Wind affects flags before it reaches the herd.",
+    "check": "Check that the route stays visible through overlap and at dusk.",
+    "figure": {
+      "portrait": "herder",
+      "paint": "cut",
+      "headHeight": 38,
+      "body": 1.04,
+      "legs": [
+        19,
+        19
+      ],
+      "arms": [
+        16,
+        16
+      ],
+      "shoulder": 11,
+      "waist": 11,
+      "hem": 16,
+      "skirt": 9,
+      "sleeve": 6,
+      "cuff": 5,
+      "trouser": 6,
+      "stride": 30,
+      "lift": 7,
+      "breath": 0.8,
+      "edge": 0.65,
+      "collar": "wrap",
+      "cadence": 14,
+      "ink": "#512838",
+      "coat": "#b33425",
+      "trim": "#f3bb56",
+      "pants": "#502c27",
+      "skin": "#c48151",
+      "shoes": "#4c2724",
+      "details": [
+        "bag",
+        "scarf"
+      ],
+      "anchor": [
+        0.51,
+        0.86
+      ],
+      "lids": [
+        [
+          0.69,
+          0.471,
+          0.061,
+          "#ee9f70"
+        ],
+        [
+          0.866,
+          0.48,
+          0.027,
+          "#eb9b60"
+        ]
+      ],
+      "rest": [
+        [
+          -4,
+          24
+        ],
+        [
+          24,
+          12
+        ]
+      ],
+      "acting": {
+        "turn": 0.46,
+        "weight": 0.59,
+        "swing": 1.12,
+        "stiffness": 11,
+        "damping": 0.65,
+        "expression": 0.87,
+        "rate": 1.16,
+        "reaction": 0.39,
+        "delay": 0.587,
+        "breeze": -0.66
+      },
+      "face": {
+        "mouth": [
+          0.802,
+          0.651,
+          0.058,
+          "#762c1c"
+        ]
+      },
+      "frontFace": {
+        "mouth": [
+          0.532,
+          0.667,
+          0.064,
+          "#762c1c"
+        ],
+        "eyes": [
+          [
+            0.406,
+            0.51,
+            0.052,
+            "#f6b36c"
+          ],
+          [
+            0.647,
+            0.51,
+            0.052,
+            "#f6b36c"
+          ]
+        ]
+      },
+      "frontAnchor": [
+        0.5,
+        0.818
+      ]
+    },
+    "character": "Braids silhouette against the patterned cap. Layer a short mantle and satchel like paper cutouts."
+  },
+  {
+    "id": "gazette",
+    "medium": "print",
+    "camera": "front",
+    "space": "2D",
+    "palette": [
+      "#29212b",
+      "#fff0c7",
+      "#b63c32",
+      "#337d77",
+      "#efb24f"
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "proof": "gazette",
+    "sample": {
+      "collection": "dispatch",
+      "station": 9
+    },
+    "zh": {
+      "label": "报刊连环画",
+      "tags": [
+        "报刊",
+        "讽刺",
+        "辩论",
+        "漫画",
+        "网点"
+      ],
+      "layout": "隔桌布置相向人物，关键证据落在两人之间。",
+      "shape": "夸张眉形与双手，米黄新闻纸上用粗细有别的墨线。",
+      "motion": "文件先出现，人物随后反应，在笑点停一拍。",
+      "fx": "文字背后挖空网点，只用一处红色批注强调。",
+      "check": "双语检查阅读顺序，确认气泡指向正确的人。",
+      "character": "卷发、上挑眉和收腰红西装用粗墨边与报纸网点。对手用长喙和条纹制服，避免两人共用脸型。"
+    },
+    "label": "Gazette comics",
+    "tags": [
+      "newspaper",
+      "satire",
+      "debate",
+      "speech",
+      "editorial"
+    ],
+    "layout": "Stage opposing profiles across an open desk. Decisive evidence belongs in the gap.",
+    "shape": "Exaggerate brows and hands. Use confident tapered ink lines on cream newsprint.",
+    "motion": "Let a document arrive before a reaction. Stop the motion at the punchline.",
+    "fx": "Separate text from halftones with a pale knockout and use one red correction mark.",
+    "check": "Check reading order and attachment of speech bubbles in both languages.",
+    "figure": {
+      "portrait": "traveler",
+      "paint": "dots",
+      "headHeight": 34,
+      "body": 1.22,
+      "legs": [
+        18.5,
+        18.5
+      ],
+      "arms": [
+        20,
+        20
+      ],
+      "shoulder": 13,
+      "waist": 8,
+      "hem": 15,
+      "skirt": 7,
+      "sleeve": 5.874,
+      "cuff": 3.7840000000000003,
+      "trouser": 5.6,
+      "stride": 34,
+      "lift": 8,
+      "breath": 0.7,
+      "edge": 0.97,
+      "collar": "lapel",
+      "cadence": 16,
+      "ink": "#281f20",
+      "coat": "#cd392d",
+      "trim": "#fce7b0",
+      "pants": "#212f3b",
+      "skin": "#eca572",
+      "shoes": "#372126",
+      "details": [
+        "buttons",
+        "bag"
+      ],
+      "anchor": [
+        0.58,
+        0.92
+      ],
+      "lids": [
+        [
+          0.674,
+          0.49,
+          0.082,
+          "#ffc790",
+          -0.16
+        ],
+        [
+          0.9,
+          0.467,
+          0.051,
+          "#ffbd82",
+          -0.16
+        ]
+      ],
+      "rest": [
+        [
+          -5,
+          32
+        ],
+        [
+          32,
+          8
+        ]
+      ],
+      "acting": {
+        "turn": 0.37,
+        "weight": 0.6,
+        "swing": 0.64,
+        "stiffness": 13,
+        "damping": 0.7,
+        "expression": 1.12,
+        "rate": 1.1,
+        "reaction": 0.92,
+        "delay": 0.433,
+        "breeze": 0.02
+      },
+      "face": {
+        "mouth": [
+          0.872,
+          0.697,
+          0.065,
+          "#661228"
+        ]
+      },
+      "frontFace": {
+        "mouth": [
+          0.552,
+          0.754,
+          0.081,
+          "#721428"
+        ],
+        "eyes": [
+          [
+            0.423,
+            0.5,
+            0.072,
+            "#ffc383"
+          ],
+          [
+            0.673,
+            0.5,
+            0.072,
+            "#ffc383"
+          ]
+        ],
+        "brow": "#281f20"
+      }
+    },
+    "character": "Brush contours around curls, arched brows and a tailored red jacket. Oppose them with a bill and striped uniform."
+  },
+  {
+    "id": "indigo-grid",
+    "medium": "pixel",
+    "camera": "side",
+    "space": "2D",
+    "palette": [
+      "#181631",
+      "#d8faff",
+      "#fd6598",
+      "#42d9fa",
+      "#ffce5e"
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "proof": "indigo-grid",
+    "sample": {
+      "collection": "dispatch",
+      "station": 10
+    },
+    "zh": {
+      "label": "靛蓝霓虹街",
+      "tags": [
+        "夜景",
+        "霓虹",
+        "像素",
+        "电路",
+        "街景"
+      ],
+      "layout": "每个电力节点对应独立建筑，线路背后保留暗色通道。",
+      "shape": "深蓝剪影上用少量青色、玫红发光像素簇。",
+      "motion": "先亮电源，再传到相邻负载，最后映入积水。",
+      "fx": "通电点保留一颗硬白芯，泛光只出现在外圈。",
+      "check": "未通电与通电窗格在形状和明度上都要不同。",
+      "character": "压暗雨衣下摆。青色像素沿兜帽与伞柄亮起，移动时保持清楚的轮廓。"
+    },
+    "label": "Indigo circuits",
+    "tags": [
+      "night",
+      "neon",
+      "pixel",
+      "power",
+      "circuits"
+    ],
+    "layout": "Line the power nodes up with distinct buildings. Keep a dark lane behind wires.",
+    "shape": "Use navy silhouettes and restrained cyan or rose emissive clusters on the pixel grid.",
+    "motion": "Light the source before neighboring loads, then send reflections down into puddles.",
+    "fx": "Protect one hard white pixel at each live node. Bloom only outside the core.",
+    "check": "An unpowered window must differ from a powered one in shape and value.",
+    "figure": {
+      "portrait": "rain",
+      "paint": "pixel",
+      "headHeight": 31,
+      "body": 1.02,
+      "legs": [
+        20,
+        20
+      ],
+      "arms": [
+        16,
+        16
+      ],
+      "shoulder": 12,
+      "waist": 10,
+      "hem": 14,
+      "skirt": 8,
+      "sleeve": 6,
+      "cuff": 4,
+      "trouser": 6,
+      "stride": 31,
+      "lift": 7,
+      "breath": 0.64,
+      "edge": 1.4,
+      "collar": "fold",
+      "cadence": 12,
+      "ink": "#161534",
+      "coat": "#60368b",
+      "trim": "#55dcfd",
+      "pants": "#242140",
+      "skin": "#db789e",
+      "shoes": "#fb709d",
+      "details": [
+        "bag"
+      ],
+      "pixel": 2,
+      "anchor": [
+        0.5,
+        0.91
+      ],
+      "rest": [
+        [
+          -8,
+          24
+        ],
+        [
+          17,
+          3
+        ]
+      ],
+      "acting": {
+        "turn": 0.38,
+        "weight": 0.52,
+        "swing": 0.59,
+        "stiffness": 12,
+        "damping": 0.82,
+        "expression": 0.86,
+        "rate": 1,
+        "reaction": 0.29,
+        "delay": 0.616,
+        "breeze": 0.37
+      },
+      "face": {
+        "mouth": [
+          0.727,
+          0.744,
+          0.038,
+          "#552342"
+        ]
+      },
+      "frontFace": {
+        "mouth": [
+          0.523,
+          0.758,
+          0.048,
+          "#562144"
+        ],
+        "eyes": [
+          [
+            0.395,
+            0.544,
+            0.065,
+            "#f4aa99"
+          ],
+          [
+            0.621,
+            0.544,
+            0.065,
+            "#f4aa99"
+          ]
+        ]
+      }
+    },
+    "character": "Dark raincoat hem and a cyan pixel rim on hood and handle. Keep the walking silhouette readable."
+  },
+  {
+    "id": "jam-print",
+    "medium": "print",
+    "camera": "side",
+    "space": "2D",
+    "palette": [
+      "#2b1956",
+      "#ffe6b5",
+      "#f24c80",
+      "#3e70d1",
+      "#ffe14c"
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "proof": "jam-print",
+    "sample": {
+      "collection": "dispatch",
+      "station": 11
+    },
+    "zh": {
+      "label": "撞色动感印花",
+      "tags": [
+        "波普",
+        "街头",
+        "轮滑",
+        "接力",
+        "叠色"
+      ],
+      "layout": "动作走对角线，时机判定始终保留一条水平基准线。",
+      "shape": "钴蓝粗轮廓，黄与品红错版，手脚之间留出明确负形。",
+      "motion": "传递前身体前倾，物件先飞出，再做收势。",
+      "fx": "放射线从交接处发出，判定区置于特效上层。",
+      "check": "关闭特效、降低动态后，轨道仍能读懂。",
+      "character": "长腿低重心，马尾与护目镜拉出速度方向。运动服上保留洋红错版和钴蓝网点。"
+    },
+    "label": "Jam print",
+    "tags": [
+      "pop-art",
+      "motion",
+      "roller",
+      "relay",
+      "overprint"
+    ],
+    "layout": "Set the action on a diagonal. Keep a straight baseline for the timing track.",
+    "shape": "Use thick cobalt contours and offset yellow and magenta plates. Hands and feet need clean negative shapes.",
+    "motion": "Anticipate a pass with a lean. Send the object ahead of the follow-through.",
+    "fx": "Burst rays originate at the transfer point. Keep the target window above them.",
+    "check": "The track stays legible with motion reduced and effects hidden.",
+    "figure": {
+      "portrait": "sprinter",
+      "paint": "pop",
+      "headHeight": 32,
+      "body": 0.99,
+      "legs": [
+        21,
+        21
+      ],
+      "arms": [
+        16,
+        16
+      ],
+      "shoulder": 11,
+      "waist": 8,
+      "hem": 11,
+      "skirt": 1,
+      "sleeve": 5,
+      "cuff": 3.8,
+      "trouser": 6,
+      "stride": 41,
+      "lift": 11,
+      "breath": 1,
+      "edge": 1.12,
+      "collar": "fold",
+      "cadence": 24,
+      "ink": "#2e2061",
+      "coat": "#f5c534",
+      "trim": "#f33585",
+      "pants": "#4730a1",
+      "skin": "#e99e6f",
+      "shoes": "#ffc748",
+      "details": [
+        "scarf",
+        "harness"
+      ],
+      "anchor": [
+        0.61,
+        0.91
+      ],
+      "rest": [
+        [
+          -21,
+          15
+        ],
+        [
+          22,
+          3
+        ]
+      ],
+      "acting": {
+        "turn": 0.36,
+        "weight": 0.44,
+        "swing": 1.26,
+        "stiffness": 10.6,
+        "damping": 0.61,
+        "expression": 1.2,
+        "rate": 1.24,
+        "reaction": 0.72,
+        "delay": 0.491,
+        "breeze": -0.42
+      },
+      "face": {
+        "glint": [
+          0.67,
+          0.215,
+          0.037,
+          "#ffe498"
+        ]
+      },
+      "frontFace": {
+        "glint": [
+          0.35,
+          0.215,
+          0.033,
+          "#ffe480"
+        ]
+      }
+    },
+    "character": "Lean low on long legs with a trailing ponytail. Keep magenta registration and cobalt dots across the jersey."
+  },
+  {
+    "id": "brass-oil",
+    "medium": "oil",
+    "camera": "front",
+    "space": "2D",
+    "palette": [
+      "#341f23",
+      "#ffe4ab",
+      "#ad4523",
+      "#638f80",
+      "#efa945"
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "proof": "brass-oil",
+    "sample": {
+      "collection": "dispatch",
+      "station": 12
+    },
+    "zh": {
+      "label": "黄铜油彩",
+      "tags": [
+        "工坊",
+        "油画",
+        "齿轮",
+        "黄铜",
+        "奇幻"
+      ],
+      "layout": "把工具与人物放在工作台光池两边，中间留给装配。",
+      "shape": "黄铜分暗边、琥珀色体积和一线白光，皮革保持哑光。",
+      "motion": "啮合齿轮反向转动，指针咬住一个齿位。",
+      "fx": "只有部件转动时才让高光划过凸起边缘。",
+      "check": "最小操作尺寸下要能分辨刻口和指针。",
+      "character": "铜红发髻、护目镜与皮革围裙共享暖边光。工具压低时，亮点在金属包边上移动。"
+    },
+    "label": "Brass and oil",
+    "tags": [
+      "workbench",
+      "gears",
+      "oil",
+      "clockwork",
+      "fantasy"
+    ],
+    "layout": "Keep tools and portraits at the edges of a pool of light on the workbench.",
+    "shape": "Build brass from a dark rim, amber body and narrow white edge. Keep leather matte.",
+    "motion": "Turn engaged wheels in opposite directions and lock the pointer to a tooth.",
+    "fx": "Move a small glint across raised edges only when a part turns.",
+    "check": "Make the notch and pointer readable at the smallest working scale.",
+    "figure": {
+      "portrait": "inventor",
+      "paint": "oil",
+      "headHeight": 38,
+      "body": 1.17,
+      "legs": [
+        17,
+        17
+      ],
+      "arms": [
+        18,
+        18
+      ],
+      "shoulder": 12,
+      "waist": 9.4,
+      "hem": 14,
+      "skirt": 9,
+      "sleeve": 5.785,
+      "cuff": 3.44,
+      "trouser": 6,
+      "stride": 31,
+      "lift": 6,
+      "breath": 0.46,
+      "edge": 0.35,
+      "collar": "lapel",
+      "cadence": 30,
+      "ink": "#382323",
+      "coat": "#476863",
+      "trim": "#b87835",
+      "pants": "#663627",
+      "skin": "#d18b64",
+      "shoes": "#492d25",
+      "details": [
+        "apron",
+        "buttons"
+      ],
+      "anchor": [
+        0.56,
+        0.91
+      ],
+      "lids": [
+        [
+          0.674,
+          0.516,
+          0.059,
+          "#bd6943",
+          -0.09
+        ],
+        [
+          0.87,
+          0.5,
+          0.047,
+          "#d48656",
+          -0.12
+        ]
+      ],
+      "rest": [
+        [
+          7,
+          29
+        ],
+        [
+          29,
+          11
+        ]
+      ],
+      "light": [
+        "#ffe8a3",
+        "#311926",
+        "#ffd680"
+      ],
+      "acting": {
+        "turn": 0.61,
+        "weight": 0.88,
+        "swing": 0.41,
+        "stiffness": 13,
+        "damping": 0.91,
+        "expression": 0.54,
+        "rate": 0.74,
+        "reaction": 0.38,
+        "delay": 0.59,
+        "breeze": 0
+      },
+      "face": {
+        "mouth": [
+          0.802,
+          0.734,
+          0.067,
+          "#712721",
+          -0.02
+        ]
+      },
+      "frontFace": {
+        "mouth": [
+          0.53,
+          0.76,
+          0.075,
+          "#6f291b"
+        ],
+        "eyes": [
+          [
+            0.403,
+            0.532,
+            0.063,
+            "#cc8458"
+          ],
+          [
+            0.663,
+            0.532,
+            0.063,
+            "#cc8458"
+          ]
+        ],
+        "brow": "#382323"
+      }
+    },
+    "character": "Warm rim light unites copper hair, brass goggles and leather bib. Lead the tool with a controlled wrist."
+  },
+  {
+    "id": "pastel-lift",
+    "medium": "pastel",
+    "camera": "perspective",
+    "space": "2D",
+    "palette": [
+      "#343855",
+      "#fff0da",
+      "#cf5747",
+      "#76acaa",
+      "#ebb280"
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "proof": "pastel-lift",
+    "sample": {
+      "collection": "dispatch",
+      "station": 13
+    },
+    "zh": {
+      "label": "粉彩升流",
+      "tags": [
+        "滑翔",
+        "热气流",
+        "粉彩",
+        "天空",
+        "山谷"
+      ],
+      "layout": "地平线下露出飞行通道，飞行器周围留出整片天空。",
+      "shape": "淡紫山脊使用断续粉笔边，滑翔翼保留锋利折角。",
+      "motion": "抬升前先改变俯仰角，热气流中的碎屑向上飘。",
+      "fx": "透明柱表示升流，实线轮廓标出安全着陆区。",
+      "check": "分别以云和山地为背景检查飞行标记。",
+      "character": "皮帽、围巾和低饱和粉笔边。小尺寸下先读到飞行员与机翼的合影。"
+    },
+    "label": "Pastel lift",
+    "tags": [
+      "glider",
+      "valley",
+      "clouds",
+      "chalk",
+      "pastel"
+    ],
+    "layout": "Keep the horizon high enough to reveal the flight corridor below. Leave open sky around the craft.",
+    "shape": "Layer lavender ridges with broken chalk edges. Give the glider a sharp folded silhouette.",
+    "motion": "Pitch before climbing. Float small flecks upward through rising air.",
+    "fx": "Use a transparent column for lift and a solid contour for a safe landing.",
+    "check": "Check that the flight marker remains visible against both clouds and land.",
+    "figure": {
+      "portrait": "aviator",
+      "paint": "chalk",
+      "headHeight": 32,
+      "body": 1,
+      "legs": [
+        19,
+        19
+      ],
+      "arms": [
+        18,
+        18
+      ],
+      "shoulder": 12,
+      "waist": 9,
+      "hem": 12,
+      "skirt": 3,
+      "sleeve": 6,
+      "cuff": 4,
+      "trouser": 6,
+      "stride": 35,
+      "lift": 6,
+      "breath": 0.42,
+      "edge": 0.35,
+      "collar": "ring",
+      "cadence": 20,
+      "ink": "#47415f",
+      "coat": "#a24b50",
+      "trim": "#fbd8a4",
+      "pants": "#6c5266",
+      "skin": "#d69273",
+      "shoes": "#774f47",
+      "details": [
+        "scarf"
+      ],
+      "anchor": [
+        0.51,
+        0.89
+      ],
+      "rest": [
+        [
+          0,
+          21
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      "acting": {
+        "turn": 0.7,
+        "weight": 0.72,
+        "swing": 1.33,
+        "stiffness": 9,
+        "damping": 0.62,
+        "expression": 0.64,
+        "rate": 0.68,
+        "reaction": 0.23,
+        "delay": 0.633,
+        "breeze": -0.67
+      },
+      "face": {
+        "mouth": [
+          0.706,
+          0.653,
+          0.058,
+          "#733931"
+        ]
+      },
+      "frontFace": {
+        "mouth": [
+          0.52,
+          0.736,
+          0.089,
+          "#713433"
+        ],
+        "eyes": [
+          [
+            0.382,
+            0.481,
+            0.059,
+            "#cb876b"
+          ],
+          [
+            0.618,
+            0.481,
+            0.059,
+            "#cb876b"
+          ]
+        ]
+      }
+    },
+    "character": "A leather cap and scarf in muted chalk edges. At distance, keep pilot and wing legible as a single silhouette."
+  },
+  {
+    "id": "cumulus-story",
+    "medium": "gouache",
+    "camera": "perspective",
+    "space": "2D",
+    "palette": [
+      "#123b52",
+      "#fff6da",
+      "#d95539",
+      "#389aa7",
+      "#f9c148"
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "proof": "cumulus-story",
+    "sample": {
+      "collection": "dispatch",
+      "station": 14
+    },
+    "zh": {
+      "label": "晴云绘本",
+      "tags": [
+        "海岸",
+        "天气",
+        "绘本",
+        "云层",
+        "预测"
+      ],
+      "layout": "近景仪器、明亮村落和高耸积云分成三层。",
+      "shape": "云团用密集暖白团块和蓝色底面，风向袋画交替条纹。",
+      "motion": "先改变风向提示，再移动邮件，让玩家能预判延迟。",
+      "fx": "预测用短点线，实际结果用实线轨迹。",
+      "check": "确保预测方向与实际方向不会混淆。",
+      "character": "白色水手帽接住海岸阳光，头发与短领巾指向风的下游，衣褶清爽。"
+    },
+    "label": "Cumulus story",
+    "tags": [
+      "coast",
+      "weather",
+      "painted",
+      "sky",
+      "forecast"
+    ],
+    "layout": "Separate near instruments from a sunlit village and a broad bank of towering clouds.",
+    "shape": "Use dense warm-white cloud lobes with blue undersides. Mark the windsock with alternating bands.",
+    "motion": "Change the wind cue before moving a parcel. Make the delay easy to anticipate.",
+    "fx": "Use a short dotted forecast and a solid trail for the observed result.",
+    "check": "Ensure the forecast and observed direction cannot be mistaken for each other.",
+    "figure": {
+      "portrait": "observer",
+      "paint": "cut",
+      "headHeight": 31,
+      "body": 1.15,
+      "legs": [
+        20,
+        20
+      ],
+      "arms": [
+        18,
+        18
+      ],
+      "shoulder": 11,
+      "waist": 9,
+      "hem": 13,
+      "skirt": 6,
+      "sleeve": 5,
+      "cuff": 4,
+      "trouser": 5.5,
+      "stride": 34,
+      "lift": 7,
+      "breath": 0.82,
+      "edge": 0.52,
+      "collar": "lapel",
+      "cadence": 24,
+      "ink": "#163851",
+      "coat": "#245080",
+      "trim": "#fff0d1",
+      "pants": "#295b6c",
+      "skin": "#f1b480",
+      "shoes": "#613c28",
+      "details": [
+        "bag",
+        "scarf"
+      ],
+      "anchor": [
+        0.58,
+        0.91
+      ],
+      "lids": [
+        [
+          0.704,
+          0.468,
+          0.06,
+          "#f4986f",
+          0.17
+        ],
+        [
+          0.863,
+          0.515,
+          0.03,
+          "#ef996e",
+          0.28
+        ]
+      ],
+      "rest": [
+        [
+          -4,
+          27
+        ],
+        [
+          24,
+          14
+        ]
+      ],
+      "acting": {
+        "turn": 0.42,
+        "weight": 0.46,
+        "swing": 1.07,
+        "stiffness": 11.3,
+        "damping": 0.66,
+        "expression": 0.89,
+        "rate": 1.01,
+        "reaction": 0.57,
+        "delay": 0.535,
+        "breeze": 0.83
+      },
+      "face": {
+        "mouth": [
+          0.821,
+          0.703,
+          0.055,
+          "#721e20"
+        ]
+      },
+      "frontFace": {
+        "mouth": [
+          0.54,
+          0.75,
+          0.066,
+          "#7d2d26"
+        ],
+        "eyes": [
+          [
+            0.423,
+            0.521,
+            0.052,
+            "#ffb97c"
+          ],
+          [
+            0.65,
+            0.521,
+            0.052,
+            "#ffb97c"
+          ]
+        ]
+      }
+    },
+    "character": "A white sailor cap catches coastal light. Shape windblown hair and a short scarf with clear bright edges."
+  },
+  {
+    "id": "carbon-yard",
+    "medium": "print",
+    "camera": "front",
+    "space": "2D",
+    "palette": [
+      "#1f2120",
+      "#eee8d6",
+      "#d54926",
+      "#858675",
+      "#f5bd3e"
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "proof": "carbon-yard",
+    "sample": {
+      "collection": "dispatch",
+      "station": 15
+    },
+    "zh": {
+      "label": "炭黑工程图",
+      "tags": [
+        "工厂",
+        "分拣",
+        "工程图",
+        "抖色",
+        "仓库"
+      ],
+      "layout": "分拣机构对齐标准仓格，每条通道标独立编号。",
+      "shape": "方形排线、铆钉和实心条搭出机械，朱红只给运转件。",
+      "motion": "包裹落下前先扳动道岔，在节点停一拍。",
+      "fx": "接触边缘少量白屑，货物轮廓不能被遮住。",
+      "check": "关掉颜色后仍可沿轨道追到对应出口。",
+      "character": "工业相机头、铆钉关节与红色信号眼。用硬折角与粗细排线代替圆脸和柔光。"
+    },
+    "label": "Carbon yard",
+    "tags": [
+      "factory",
+      "sorting",
+      "blueprint",
+      "dither",
+      "industrial"
+    ],
+    "layout": "Align the sorting mechanism with modular bays. Give each lane a distinct number.",
+    "shape": "Build machinery from square hatching, rivets and alternating solid bars. Reserve vermilion for live parts.",
+    "motion": "Engage the switch before a parcel drops. Pause a beat at each junction.",
+    "fx": "Use sparse white chips at the contact edge. Protect the silhouette of the payload.",
+    "check": "Trace each exit by eye with color disabled.",
+    "figure": {
+      "portrait": "machine",
+      "paint": "brass",
+      "headHeight": 34,
+      "body": 1.2,
+      "legs": [
+        20,
+        20
+      ],
+      "arms": [
+        19,
+        19
+      ],
+      "shoulder": 16,
+      "waist": 11,
+      "hem": 14,
+      "skirt": 1,
+      "sleeve": 7,
+      "cuff": 5,
+      "trouser": 6,
+      "stride": 31,
+      "lift": 6,
+      "breath": 0.18,
+      "edge": 1.17,
+      "collar": "ring",
+      "cadence": 10,
+      "ink": "#201e20",
+      "coat": "#b6b1a2",
+      "trim": "#dd4429",
+      "pants": "#5a564e",
+      "skin": "#d9cea7",
+      "shoes": "#2a2726",
+      "details": [
+        "harness"
+      ],
+      "anchor": [
+        0.42,
+        0.91
+      ],
+      "rest": [
+        [
+          -9,
+          28
+        ],
+        [
+          17,
+          19
+        ]
+      ],
+      "acting": {
+        "turn": 0.66,
+        "weight": 1.21,
+        "swing": 0,
+        "stiffness": 27,
+        "damping": 1.14,
+        "expression": 0.36,
+        "rate": 0.67,
+        "reaction": 0.34,
+        "delay": 0.601,
+        "breeze": 0
+      },
+      "face": {
+        "glint": [
+          0.86,
+          0.411,
+          0.048,
+          "#ffdb86"
+        ]
+      },
+      "frontFace": {
+        "glint": [
+          0.51,
+          0.425,
+          0.063,
+          "#ffc565"
+        ]
+      }
+    },
+    "character": "A camera head, riveted joints and a signal-red eye. Angular plates and engraving replace soft highlight bands."
+  },
+  {
+    "id": "plush-carriage",
+    "medium": "miniature",
+    "camera": "front",
+    "space": "2.5D",
+    "palette": [
+      "#3e3140",
+      "#fff2dd",
+      "#c96d5f",
+      "#799f8c",
+      "#e6b059"
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "proof": "plush-carriage",
+    "sample": {
+      "collection": "dispatch",
+      "station": 16
+    },
+    "zh": {
+      "label": "毛毡车厢",
+      "tags": [
+        "毛毡",
+        "定格",
+        "列车",
+        "剖面",
+        "玩偶"
+      ],
+      "layout": "正面剖开车厢，窗格与座位对应，过道保持畅通。",
+      "shape": "沿纤维方向区分编织羊毛、丝绒坐垫和缎面木材，用宽软影压住底部。",
+      "motion": "道具按定格小步移动，落座时让坐垫受压。",
+      "fx": "暖黄光池跟着阅读灯走，睡着的脸保留冷色阴影。",
+      "check": "确认有人、熟睡和目的地三种座位状态不会混淆。",
+      "character": "针织熊与长耳兔采用不同头身比。织纹沿袖管走向，毛绒轮廓用暖边光，动作按定格节拍。"
+    },
+    "label": "Plush carriage",
+    "tags": [
+      "felt",
+      "plush",
+      "train",
+      "stop-motion",
+      "cutaway"
+    ],
+    "layout": "Frame a straight-on cutaway. Repeat window bays above the seats and keep the aisle unobstructed.",
+    "shape": "Contrast woven wool, velvet cushions and satin wood using fiber direction and broad soft shadows.",
+    "motion": "Move props in short stop-motion increments. Compress a cushion on arrival.",
+    "fx": "Let a pool of yellow light travel with the reading lamp. Keep sleeping faces in cool shade.",
+    "check": "Confirm that occupied seats, sleeping passengers and destinations remain distinct.",
+    "figure": {
+      "portrait": "conductor",
+      "paint": "wool",
+      "headHeight": 44,
+      "body": 0.96,
+      "legs": [
+        15,
+        15
+      ],
+      "arms": [
+        15,
+        15
+      ],
+      "shoulder": 14,
+      "waist": 14,
+      "hem": 16,
+      "skirt": 4,
+      "sleeve": 7,
+      "cuff": 5.7,
+      "trouser": 7,
+      "stride": 22,
+      "lift": 4,
+      "breath": 0.74,
+      "edge": 0.24,
+      "collar": "fold",
+      "cadence": 12,
+      "ink": "#472d22",
+      "coat": "#355745",
+      "trim": "#e0a952",
+      "pants": "#9f6635",
+      "skin": "#ca9157",
+      "shoes": "#985d35",
+      "details": [
+        "bag",
+        "buttons"
+      ],
+      "anchor": [
+        0.44,
+        0.91
+      ],
+      "lids": [
+        [
+          0.669,
+          0.533,
+          0.046,
+          "#b27d4b"
+        ],
+        [
+          0.895,
+          0.514,
+          0.035,
+          "#a77646"
+        ]
+      ],
+      "rest": [
+        [
+          4,
+          20
+        ],
+        [
+          17,
+          8
+        ]
+      ],
+      "acting": {
+        "turn": 0.64,
+        "weight": 1.04,
+        "swing": 0.42,
+        "stiffness": 13.7,
+        "damping": 0.94,
+        "expression": 0.74,
+        "rate": 0.72,
+        "reaction": 0.71,
+        "delay": 0.494,
+        "breeze": 0.03
+      },
+      "face": {},
+      "frontFace": {
+        "mouth": [
+          0.524,
+          0.815,
+          0.065,
+          "#7e4536"
+        ],
+        "eyes": [
+          [
+            0.373,
+            0.528,
+            0.046,
+            "#b3845a"
+          ],
+          [
+            0.665,
+            0.528,
+            0.046,
+            "#b3845a"
+          ]
+        ]
+      },
+      "frontScale": 1.02
+    },
+    "character": "Separate the bear’s stocky torso from the long-eared rabbit. Knit along the sleeve, then light the wool with a soft warm edge."
   }
 ]

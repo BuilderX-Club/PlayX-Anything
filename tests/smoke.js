@@ -1,8 +1,16 @@
+const catalogStyles = JSON.parse(
+  readFileSync("skills/playx-anything/assets/styles.json"),
+);
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
+import { catalog } from "../examples/catalog.js";
 mkdirSync("out", { recursive: true });
+const shelf = readFileSync("examples/arcade.html", "utf8");
+for (const { id, entry, card } of catalog) {
+  if (card) assert(shelf.includes(readFileSync(entry).toString("base64")), id);
+}
 const browser = await chromium.launch({
   channel: "chrome",
   headless: true,
@@ -113,7 +121,10 @@ try {
       );
       await p.goto(pathToFileURL("examples/stylebook.html").href);
       await p.selectOption("#medium", "pixel");
-      assert.equal(await p.locator("#strip button").count(), 2);
+      assert.equal(
+        await p.locator("#strip button").count(),
+        catalogStyles.filter((s) => s.medium === "pixel").length,
+      );
       await p.waitForFunction(
         () => document.querySelector("#proof").naturalWidth > 0,
       );

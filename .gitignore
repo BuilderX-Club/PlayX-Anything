@@ -1,5 +1,8 @@
 node_modules/
 .cache/
+__pycache__/
+*.py[cod]
+.ruff_cache/
 dist/
 out/
 .DS_Store

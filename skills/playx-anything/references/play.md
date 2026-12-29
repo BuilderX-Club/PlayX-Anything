@@ -53,3 +53,14 @@ Keep the first encounter stable. Offer a remix or a harder constraint after the 
 Use `const {variant}=directionKit(motion)` with the canvas host, then `variant(seed, generate, accept, 48)`. Generate receives a seeded random function in [0,1) and the attempt number. Accept must measure a real property of the proposal, such as whether a solution fits the budget or a safe input window exists. Fall back to a known playable challenge on null. Never silently substitute the original rules when playing or grading the new variant.
 
 Before featuring a remix, replay a fixed seed batch. Check determinism, diversity, solvability, and whether the result really uses the new rule. Keep game-specific generators and tests with the game. For short decision sequences find the last state that still admitted a win. Let a player retry from that decision or explain it without spoiling the whole solution.
+
+## Deepening an existing decision
+
+Find the shortest input sequence that exposes the old rule. Keep it as a control. Change one condition the player can see and influence, then run the same sequence. A different result should be explainable from the screen. Show the player where to try the change and let them recover without guessing.
+
+- **Timing**. Show both the cost paid now and when the effect will arrive. Test early, late and never. Rewind across the boundary and verify pending effects.
+- **Scarcity**. Check local and shared limits separately. Find a case where an efficient choice for one participant harms the group or a different participant.
+- **Alternative strategies**. Compare the same input with both strategies and look for a reversal. For short finite games check reachability. Include remaining abilities, storage, active commitments and turn counters in the search state. Minimize steps only when each move costs the same.
+- **Presentation**. Choose an actor or object whose behavior shows that condition. Capture anticipation, commitment and recovery. Use a different visual language in the second game. Promote the tested relationship and its counterexample to shared guidance only after it transfers.
+
+Choose the smallest applicable change. Avoid attaching an extra mode, currency or universal upgrade tree when the existing controls can carry the decision.

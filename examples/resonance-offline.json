@@ -1,0 +1,317 @@
+{
+  "size": [
+    468,
+    862
+  ],
+  "mobile": true,
+  "fixedClock": true,
+  "promo": {
+    "lang": "zh",
+    "title": "和弦渡船",
+    "hook": "三个乐手，五枚和弦。你能在最后一拍回到主和弦吗？",
+    "shots": [
+      "band0",
+      "band1",
+      "band2"
+    ]
+  },
+  "steps": [
+    {
+      "key": "KeyM"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 12
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "miss 1 0 early"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 75
+    },
+    {
+      "touch": [
+        57,
+        641
+      ]
+    },
+    {
+      "tick": 75
+    },
+    {
+      "capture": "band0"
+    },
+    {
+      "touch": [
+        233,
+        641
+      ]
+    },
+    {
+      "tick": 75
+    },
+    {
+      "touch": [
+        321,
+        641
+      ]
+    },
+    {
+      "tick": 75
+    },
+    {
+      "touch": [
+        57,
+        641
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "clear 1 4"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 62
+    },
+    {
+      "touch": [
+        409,
+        641
+      ]
+    },
+    {
+      "tick": 62
+    },
+    {
+      "capture": "band1"
+    },
+    {
+      "touch": [
+        145,
+        641
+      ]
+    },
+    {
+      "tick": 62
+    },
+    {
+      "touch": [
+        233,
+        641
+      ]
+    },
+    {
+      "tick": 62
+    },
+    {
+      "touch": [
+        321,
+        641
+      ]
+    },
+    {
+      "tick": 62
+    },
+    {
+      "touch": [
+        57,
+        641
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "clear 2 5"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 56
+    },
+    {
+      "touch": [
+        57,
+        641
+      ]
+    },
+    {
+      "tick": 56
+    },
+    {
+      "capture": "band2"
+    },
+    {
+      "touch": [
+        409,
+        641
+      ]
+    },
+    {
+      "tick": 56
+    },
+    {
+      "touch": [
+        145,
+        641
+      ]
+    },
+    {
+      "tick": 56
+    },
+    {
+      "touch": [
+        145,
+        641
+      ]
+    },
+    {
+      "tick": 56
+    },
+    {
+      "touch": [
+        321,
+        641
+      ]
+    },
+    {
+      "tick": 56
+    },
+    {
+      "touch": [
+        57,
+        641
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "clear 3 6"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "study 1"
+      }
+    },
+    {
+      "touch": [
+        127,
+        355
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "study 1 0 - -1 voices 0"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 75
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "tick": 75
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "miss 1 1 parallel"
+      }
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "tick": 75
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "touch": [
+        345,
+        355
+      ]
+    },
+    {
+      "tick": 75
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "run 1 2 hit"
+      }
+    },
+    {
+      "capture": "newplay"
+    },
+    {
+      "key": "KeyI"
+    },
+    {
+      "tick": 75
+    },
+    {
+      "key": "Digit4"
+    },
+    {
+      "key": "KeyI"
+    },
+    {
+      "tick": 75
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "clear 1 4"
+      }
+    }
+  ]
+}

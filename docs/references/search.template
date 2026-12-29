@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';media-src 'self' file:">
+<title>PlayX · 研发参考库</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1030px;background:#f9f7f1;color:#24363d;font:16px/1.65 system-ui;padding:36px 24px}a{color:#00645e;text-underline-offset:4px}b,small{color:#516664}h1{font-size:clamp(26px,5vw,40px);letter-spacing:-1px;margin:8px 0}header{display:flex;justify-content:space-between;border-top:3px solid;padding:13px 0;font:bold 14px monospace}nav{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:16px 0}input,select{color:inherit;background:white;padding:12px;border:1px solid #a5b0ac;border-radius:7px;min-width:0;font:inherit}input{flex:1 1 260px}article{padding:14px 0;border-top:1px solid #c2cdc6;overflow-wrap:anywhere}h2{font-size:18px;margin:1px 0}p{margin:6px 0}summary{cursor:pointer}video{max-width:100%;max-height:55vh;display:block;margin:9px 0}section{background:#e6efea;padding:12px 18px;border-radius:9px;margin:22px 0}#count{font:600 14px monospace}small{display:block}
+</style>
+<header><span>PLAYX / FIELD NOTES</span><a href="README.md">目录 ↗</a></header>
+<h1>研发参考库</h1>
+<p>在本机检索方法、来源和项目笔记。原始网页需要联网打开。历史记录未逐条重新核验。</p>
+<section>
+<a href="game-anything-coverage.md">Game-Anything · 24 项玩法覆盖核对</a>
+<details><summary>前后对比　轮滑交错与交接</summary><video src="relay-comparison.mp4" controls playsinline preload="none"></video><a href="relay-motion.md">查看采用依据和验证范围</a></details>
+<details><summary>动作复查　握持、交接与支撑脚</summary><video src="contact-review.mp4" controls playsinline preload="none"></video><a href="prop-contact.md">查看测试条件和采用依据</a></details>
+<details><summary>前后对比　木偶步态与自然摆臂</summary><video src="walk-comparison.mp4" controls playsinline preload="none"></video><a href="walk-cycle.md">查看摆臂笔记</a></details>
+</section>
+<nav><input id="q" type="search" placeholder="搜索项目、方法或问题，例如 摆臂、Godot、场景" aria-label="检索资料"><select aria-label="来源类型" id="kind"><option value="">全部来源</option></select><span role="status" id="count"></span></nav>
+<main id="results"></main>
+<script>
+const sources=/*DATA*/;
+const el=id=>document.getElementById(id);
+function add(parent,tag,copy){const node=document.createElement(tag);node.textContent=copy;parent.append(node);return node}
+for(const kind of new Set(sources.map(s=>s.kind)))el('kind').add(new Option(kind,kind))
+function render(){
+ const terms=el('q').value.toLowerCase().trim().split(/\s+/);
+ const rows=sources.filter(s=>(!el('kind').value||s.kind===el('kind').value)&&terms.every(w=>JSON.stringify(s).toLowerCase().includes(w)))
+ const root=el('results');root.replaceChildren()
+ el('count').textContent=rows.length+' / '+sources.length
+ if(!rows.length)add(root,'p','没有匹配记录。试试更短的词或选择全部来源。')
+ for(const source of rows){
+  const a=add(root,'article','')
+  const top=add(a,'h2','')
+  const link=add(top,'a',source.title+' ↗');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer'
+  add(a,'small',source.kind+' · '+new URL(source.url).hostname+(source.revision?' · '+source.revision.slice(0,10):''))
+  for(const note of source.notes){
+   const text=note.context.split('|').map(v=>v.trim()).filter(Boolean)
+   add(a,'p',text.length>1?text.slice(1).join(' · '):text.join(''))
+   const local=add(a,'a',(note.source.startsWith('docs/references/')?note.topic:note.section)+' · '+note.source.split('/').pop()+' L'+note.line)
+   local.href='../../'+note.source
+  }
+ }
+}
+el('q').oninput=render;el('kind').onchange=render;render()
+</script></html>

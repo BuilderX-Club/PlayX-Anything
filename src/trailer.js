@@ -1,0 +1,88 @@
+import { spawnSync } from "node:child_process";
+
+// A checkpoint can only end a clip after a player action and an animation.
+// Use the tested timeline, not elapsed screenshot time, for playback.
+export function edits(steps) {
+  let tick = 0,
+    input = false,
+    start = 0;
+  const cuts = [];
+  for (const [i, action] of steps.entries()) {
+    if (action.tick) tick += action.tick;
+    else if (action.expect) {
+      if (/\bpause(d)?\b|暂停/i.test(action.expect.text)) start = tick;
+      else if (input && tick > start) {
+        const last = cuts.at(-1);
+        if (last && tick - last.from <= 180 && last.to === start) {
+          last.to = tick;
+          last.step = i + 1;
+        } else if (tick - start < 30) continue;
+        else
+          cuts.push({
+            from: Math.max(start, tick - 180),
+            to: tick,
+            step: i + 1,
+          });
+        start = tick;
+        input = false;
+      }
+    } else if (!action.capture && !action.wait) input = true;
+  }
+  if (cuts.length <= 3) return cuts;
+  // Keep opening, a substantial middle action, and the last tested payoff.
+  const middle = cuts
+    .slice(1, -1)
+    .sort((a, b) => b.to - b.from - (a.to - a.from))[0];
+  return [cuts[0], middle, cuts.at(-1)];
+}
+
+export function recorder(plan) {
+  if (!plan.fixedClock || plan.promo?.trailer === false) return;
+  const cuts = edits(plan.steps);
+  if (
+    !cuts.length ||
+    spawnSync("ffmpeg", ["-version"], { stdio: "ignore", timeout: 3000 })
+      .status !== 0
+  )
+    return;
+  const samples = new Map();
+  for (const cut of cuts) {
+    for (let i = cut.to; i > cut.from; i -= 3)
+      samples.set(i, i === cut.to ? 9 : 1);
+  }
+  const frames = [];
+  // A grainy landscape compresses very differently from a flat sprite.
+  // Adapt JPEG quality while retaining the original capture dimensions.
+  let quality = 90;
+  const budget = 48 * 1024 * 1024;
+  const perFrame = budget / (samples.size + 8 * cuts.length);
+  let tick = 0,
+    bytes = 0;
+  return {
+    cuts,
+    frames,
+    async advance(n, run, page) {
+      const end = tick + n;
+      while (tick < end) {
+        let next = tick + 1;
+        while (next < end && !samples.has(next)) next++;
+        await run(next - tick);
+        tick = next;
+        if (!samples.has(tick)) continue;
+        let img = await page.screenshot({ type: "jpeg", quality });
+        while (img.length > perFrame && quality > 65) {
+          quality = Math.max(65, quality - 8);
+          img = await page.screenshot({ type: "jpeg", quality });
+        }
+        const count = samples.get(tick);
+        bytes += img.length * count;
+        if (bytes > budget) {
+          samples.clear();
+          frames.length = 0;
+          continue;
+        }
+        for (let i = 0; i < count; i++) frames.push(img);
+      }
+    },
+  };
+}

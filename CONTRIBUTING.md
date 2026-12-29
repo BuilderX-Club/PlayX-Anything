@@ -53,3 +53,7 @@ Before publishing a version, confirm the [license status](NOTICE.md) and rights 
 **Release drill.** From a clean workspace, install the candidate with `node cli.js init ../workspace --all` and check with doctor. Open the arcade offline. Test the supported hosts and one interrupted build. Confirm the package excludes private inputs. For rollback, check out the previous known good commit in a separate path and run its installer’s update command on the same workspace. Back up local edits and inspect any conflict. Recheck discovery and publish the rollback reason. Never force-push over contributors’ work.
 
 **Graduation.** A prospective maintainer shadows one release, handles a test failure and demonstrates rollback with a second reviewer. Repository owners confirm the role, limited permissions, backup and review date separately. Until then the roadmap and checklists are a handoff kit, not a claim that access has been transferred.
+
+## Example inventory
+
+Add a unique id, kind, source, entry and game plan to [the catalog](examples/catalog.json). Set canvas to true for a standard Canvas build. For a custom builder, generate its entry before the arcade step. A card opts an entry into the shelf and requires a cover stem and both language tuples in title, genre, hook order. Leave the card out for development samples. Every game runs in the offline suite. Smoke checks compare the exact gallery payload against each built file. Try `npm run release:example -- cable out/my-release` with a new destination.

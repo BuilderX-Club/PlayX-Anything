@@ -1,0 +1,176 @@
+{
+  "fixedClock": true,
+  "mobile": true,
+  "size": [
+    960,
+    600
+  ],
+  "promo": {
+    "lang": "zh",
+    "title": "风中纸翼",
+    "hook": "海峡的风会在中途转向。下一架纸翼能落在绿圈里吗？",
+    "shots": [
+      "compare",
+      "gust",
+      "land"
+    ]
+  },
+  "steps": [
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 34
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 18
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "brake"
+      }
+    },
+    {
+      "capture": "brake"
+    },
+    {
+      "key": "r"
+    },
+    {
+      "touch": [
+        855,
+        552
+      ]
+    },
+    {
+      "tick": 180
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "miss 1"
+      }
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "capture": "compare"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 180
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hit 1"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 160
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hit 2"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "key": "ArrowUp"
+    },
+    {
+      "key": "ArrowUp"
+    },
+    {
+      "key": "ArrowUp"
+    },
+    {
+      "key": "ArrowUp"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 67
+    },
+    {
+      "capture": "gust"
+    },
+    {
+      "tick": 150
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hit 3"
+      }
+    },
+    {
+      "capture": "land"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "l"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "aim 1 32 0 0 en"
+      }
+    },
+    {
+      "capture": "english"
+    }
+  ]
+}

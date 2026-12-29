@@ -1,0 +1,245 @@
+{
+  "mobile": true,
+  "fixedClock": true,
+  "size": [
+    960,
+    600
+  ],
+  "promo": {
+    "title": "雾岭试车局",
+    "lang": "zh",
+    "hook": "让一列山间小火车穿越三座峡谷。钢梁有限，哪一根该换？",
+    "controls": "点编号更换杆件，拖动滑轨观察受力，空格发车。",
+    "shots": [
+      "gate",
+      "rail1",
+      "rail2"
+    ]
+  },
+  "steps": [
+    {
+      "key": "t"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "tall"
+      }
+    },
+    {
+      "capture": "truss"
+    },
+    {
+      "key": "r"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "edit 1 0"
+      }
+    },
+    {
+      "capture": "gate"
+    },
+    {
+      "drag": [
+        480,
+        458,
+        320,
+        458
+      ]
+    },
+    {
+      "capture": "test-point"
+    },
+    {
+      "touch": [
+        816,
+        553
+      ]
+    },
+    {
+      "tick": 150
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "fail 1 0 buckle"
+      }
+    },
+    {
+      "capture": "fail"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "touch": [
+        364,
+        163
+      ]
+    },
+    {
+      "touch": [
+        605,
+        163
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "edit 1 2"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 70
+    },
+    {
+      "capture": "rail0"
+    },
+    {
+      "tick": 175
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "done 1"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "key": "Digit5"
+    },
+    {
+      "key": "Digit6"
+    },
+    {
+      "key": "Digit7"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "edit 2 5"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 70
+    },
+    {
+      "capture": "rail1"
+    },
+    {
+      "tick": 175
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "done 2"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "key": "Digit4"
+    },
+    {
+      "key": "Digit6"
+    },
+    {
+      "key": "Digit7"
+    },
+    {
+      "key": "Digit8"
+    },
+    {
+      "key": "Digit9"
+    },
+    {
+      "key": "KeyA"
+    },
+    {
+      "key": "KeyB"
+    },
+    {
+      "key": "KeyC"
+    },
+    {
+      "key": "KeyH"
+    },
+    {
+      "key": "KeyI"
+    },
+    {
+      "key": "KeyJ"
+    },
+    {
+      "key": "KeyG"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "edit 3 14"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 70
+    },
+    {
+      "capture": "rail2"
+    },
+    {
+      "tick": 175
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "done 3"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "edit 1 0"
+      }
+    },
+    {
+      "key": "l"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "en"
+      }
+    },
+    {
+      "capture": "english"
+    }
+  ]
+}

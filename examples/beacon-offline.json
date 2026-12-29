@@ -1,0 +1,653 @@
+{
+  "mobile": true,
+  "fixedClock": true,
+  "size": [
+    430,
+    788
+  ],
+  "promo": {
+    "title": "雾岬灯语",
+    "lang": "zh",
+    "hook": "在夜航的海上，读出灯塔闪过的字母，送回一封长短消息。",
+    "controls": "看完闪光后点选字母，再按点划回信。空格重播。",
+    "shots": [
+      "light",
+      "chart",
+      "pink"
+    ]
+  },
+  "steps": [
+    {"touch":[234,89]},
+    {"touch":[230,710]},
+    {"tick":155},
+    {"touch":[301,580]},
+    {"expect":{"selector":"#state","text":"key 1"}},
+    {"key":"Digit2"},
+    {"touch":[130,462]},
+    {"expect":{"selector":"#state","text":"key 1 -."}},
+    {"key":"Digit4"},
+    {"tick":265},
+    {"expect":{"selector":"#state","text":"pick 2"}},
+    {"key":"Digit4"},
+    {"key":"Digit2"},
+    {"key":"Digit1"},
+    {"key":"Digit4"},
+    {"expect":{"selector":"#state","text":"cross 2"}},
+    {"key":"r"},
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "ready 1"
+      }
+    },
+    {
+      "capture": "welcome"
+    },
+    {
+      "touch": [
+        107,
+        700
+      ]
+    },
+    {
+      "tick": 58
+    },
+    {
+      "capture": "light"
+    },
+    {
+      "key": "p"
+    },
+    {
+      "tick": 162
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "listen 1 _ 0 pause"
+      }
+    },
+    {
+      "key": "p"
+    },
+    {
+      "tick": 78
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pick 1"
+      }
+    },
+    {
+      "capture": "chart"
+    },
+    {
+      "touch": [
+        323,
+        589
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "fault 1 _ 1"
+      }
+    },
+    {
+      "touch": [
+        323,
+        700
+      ]
+    },
+    {
+      "tick": 142
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pick 1"
+      }
+    },
+    {
+      "touch": [
+        107,
+        589
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 1"
+      }
+    },
+    {
+      "touch": [
+        323,
+        589
+      ]
+    },
+    {
+      "touch": [
+        107,
+        700
+      ]
+    },
+    {
+      "touch": [
+        107,
+        589
+      ]
+    },
+    {
+      "touch": [
+        323,
+        589
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 1 .-"
+      }
+    },
+    {
+      "touch": [
+        323,
+        700
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "cross 1"
+      }
+    },
+    {
+      "tick": 292
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pick 2"
+      }
+    },
+    {
+      "touch": [
+        323,
+        589
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 2"
+      }
+    },
+    {
+      "touch": [
+        323,
+        589
+      ]
+    },
+    {
+      "touch": [
+        107,
+        589
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 2 -."
+      }
+    },
+    {
+      "touch": [
+        323,
+        700
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "cross 2"
+      }
+    },
+    {
+      "tick": 292
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pick 3"
+      }
+    },
+    {
+      "touch": [
+        323,
+        700
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 3"
+      }
+    },
+    {
+      "touch": [
+        323,
+        589
+      ]
+    },
+    {
+      "touch": [
+        323,
+        589
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 3 --"
+      }
+    },
+    {
+      "touch": [
+        323,
+        700
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "cross 3"
+      }
+    },
+    {
+      "tick": 292
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pick 4"
+      }
+    },
+    {
+      "touch": [
+        323,
+        589
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 4"
+      }
+    },
+    {
+      "touch": [
+        107,
+        589
+      ]
+    },
+    {
+      "touch": [
+        107,
+        589
+      ]
+    },
+    {
+      "touch": [
+        323,
+        589
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 4 ..-"
+      }
+    },
+    {
+      "touch": [
+        323,
+        700
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "cross 4"
+      }
+    },
+    {
+      "tick": 292
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pick 5"
+      }
+    },
+    {
+      "touch": [
+        323,
+        700
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 5"
+      }
+    },
+    {
+      "touch": [
+        107,
+        589
+      ]
+    },
+    {
+      "touch": [
+        323,
+        589
+      ]
+    },
+    {
+      "touch": [
+        107,
+        589
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 5 .-."
+      }
+    },
+    {
+      "touch": [
+        323,
+        700
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "cross 5"
+      }
+    },
+    {
+      "tick": 292
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pick 6"
+      }
+    },
+    {
+      "touch": [
+        107,
+        700
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 6"
+      }
+    },
+    {
+      "touch": [
+        323,
+        589
+      ]
+    },
+    {
+      "touch": [
+        107,
+        589
+      ]
+    },
+    {
+      "touch": [
+        323,
+        589
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 6 -.-"
+      }
+    },
+    {
+      "touch": [
+        323,
+        700
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "cross 6"
+      }
+    },
+    {
+      "tick": 292
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pick 7"
+      }
+    },
+    {
+      "capture": "pink"
+    },
+    {
+      "touch": [
+        107,
+        700
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 7"
+      }
+    },
+    {
+      "touch": [
+        107,
+        589
+      ]
+    },
+    {
+      "touch": [
+        323,
+        589
+      ]
+    },
+    {
+      "touch": [
+        323,
+        589
+      ]
+    },
+    {
+      "touch": [
+        107,
+        589
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 7 .--."
+      }
+    },
+    {
+      "touch": [
+        323,
+        700
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "cross 7"
+      }
+    },
+    {
+      "tick": 292
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pick 8"
+      }
+    },
+    {
+      "touch": [
+        107,
+        589
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 8"
+      }
+    },
+    {
+      "touch": [
+        107,
+        589
+      ]
+    },
+    {
+      "touch": [
+        107,
+        589
+      ]
+    },
+    {
+      "touch": [
+        323,
+        589
+      ]
+    },
+    {
+      "touch": [
+        107,
+        589
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 8 ..-."
+      }
+    },
+    {
+      "touch": [
+        323,
+        700
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "cross 8"
+      }
+    },
+    {
+      "tick": 292
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pick 9"
+      }
+    },
+    {
+      "touch": [
+        323,
+        589
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 9"
+      }
+    },
+    {
+      "touch": [
+        107,
+        589
+      ]
+    },
+    {
+      "touch": [
+        323,
+        589
+      ]
+    },
+    {
+      "touch": [
+        107,
+        589
+      ]
+    },
+    {
+      "touch": [
+        107,
+        589
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "key 9 .-.."
+      }
+    },
+    {
+      "touch": [
+        323,
+        700
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "cross 9"
+      }
+    },
+    {
+      "tick": 101
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "done 9"
+      }
+    },
+    {
+      "capture": "end"
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "ready 1"
+      }
+    }
+  ]
+}

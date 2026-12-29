@@ -28,3 +28,15 @@ Examples use synthetic data except for credited sources such as the embedded Ope
 ## Contribute
 
 Fork, create a branch, run npm ci and npm run build, then npm test, npm run smoke and npm run verify. For a game, include the source premise, its distinguishing decision, an independent route or failed approach, control instructions, rights for every asset, a short recorded preview and a tested offline build. For a Skill change, add one before/after behavioral case. For a host adapter, document its discovery path and test in an empty workspace without editing global configuration.
+
+## Protocol 2
+
+Generate a blank ledger with `node evals/compare.mjs template`. Repeat each of the eight briefs three times. Keep old protocol 1 ledgers paired with protocol 1. Never fill unobserved fields by copying another run.
+
+| Check | Evidence to record |
+|---|---|
+| artDirection | In observations.art describe whether characters, scenery and UI share a deliberate visual language. Judge separately from readability. |
+| inputFeedback | In observations.action name a specific input, immediate perceptible response and resulting change. Include a missed or rejected input when relevant. |
+| replayChoice | In observations.replay record the result of a second, different decision. For a sandbox try another construction or reversal. Restart alone does not pass. |
+
+Record a failed build and its cause, mark plays, inputFeedback and replayChoice false and document the blocked observations. Leave unobserved trials incomplete. The report pairs changed outcomes with evidence from both runs. A mechanical replay check cannot establish a player's desire to replay. Keep that judgment in the blind play study.

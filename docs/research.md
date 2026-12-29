@@ -1,5 +1,7 @@
 # Design notes · reference implementations
 
+[本地研发参考库](references/README.md) · [离线搜索](references/index.html) · [摆臂反折的定位、来源与验证](references/walk-cycle.md)
+
 Read-only source review, December 2026. Links to the exact creative workflow snapshots are pinned below. Third-party instructions were studied as examples. The runtime uses the published ply2d package for rasterization. No template game, proprietary project or asset library is bundled.
 
 ## From practice to a test
@@ -48,3 +50,20 @@ The [README](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebf
 | [Guided creation](https://github.com/HKUDS/Game-Anything/tree/5480b6f9c67433d12b86ebfa988332752b3763cc/modes/guided) | A creator can direct each fork or request one local build. The journal records evidence and invalidates dependent decisions. | A changed artifact or stale revision cannot be silently accepted. A human still has to judge taste, clarity and replay appeal. |
 
 These are design references, not borrowed assets, training data or certification. No independent comparative play study has established parity with a third-party catalogue.
+
+## Release engineering and launch media
+
+- [a7s-builder deployment](https://github.com/A7s-AI/a7s-builder/blob/main/template/scripts/deploy.mjs) and its [cf client](https://github.com/A7s-AI/a7s-builder/blob/main/template/scripts/cloudflare.mjs) separate dry runs, identity checks, pending receipts and verified activation. PlayX uses the same official cf 1.0.0 for dedicated static Workers. A game has no server version API, so we verify the active tag and compare the served homepage with the tested ZIP. No commerce, secrets, migrations or container infrastructure is provisioned.
+- [Game-Anything store marketing](https://github.com/HKUDS/Game-Anything/blob/main/integrations/roles/roles/store-marketing.md) ties copy and screenshots to a reviewed build. [OpenGame trailer generation](https://github.com/nexu-io/opengame/blob/main/gateway/cloud/game-trailer.ts) separates trailer storage from playable files. Our local manifest uses the game archive digest and names the selected moments. Controlled replays can also produce a silent gameplay edit. The timeline records the exact checkpoints and held frames. Fallback slideshows are labeled separately.
+
+### Engineering follow-up
+
+1. Local release files now move into place together after a successful write. Extend failure testing to Windows, concurrent invocations and external volume disconnection.
+2. The gallery, canvas builds, release command and offline suite read examples/catalog.json. Special builds still have their own entry points. Extend the inventory to cover licensing checks and distributable source lists before adding more custom builders.
+3. A dedicated test Worker still needs an authorized end-to-end trial. Record initial publication, a second version, an interrupted upload, restoring the original ZIP and a mobile playthrough. Keep live credentials away from pull-request workflows.
+
+## Motion transfer study
+
+References examined at Game-Anything revision e6ae8918 include the [traffic cast](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/traffic/game/life/cast.js), [court staging](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/objection/game/court.js), [performance cues](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/harmony/game/main.js) and [stepped character motion](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/pharma/game/ward.js). These illustrate actor intent, pose changes, event timing and deliberate frame cadence. No third-party art, code or audio was added from these projects.
+
+PlayX uses original two-link constraints, sampled action tracks and a separate optional Canvas performer. The sample-specific casting and blocking are confined to the anthology. The [transfer example](../examples/reef.js) instead draws machinery and branching coral on its own procedural field. For a new project, start from the [motion guide](../skills/playx-anything/references/motion.md). Review grip error, contact, stance, reaction, recovery and a second use with a different silhouette. A passing geometry test does not establish artistic parity or audience preference.

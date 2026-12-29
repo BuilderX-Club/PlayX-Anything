@@ -2,7 +2,23 @@
 
 [English README](../README.md) · [中文首页](../README.zh-CN.md) · [Skill](../skills/playx-anything/SKILL.md)
 
-## Quick path · 工作区安装
+## Quick start · 快速开始
+
+Use Node.js 22.20+ and npm in the project folder. Choose your coding agent and confirm the project location when prompted. Reopen your workspace after installation.
+
+使用 Node.js 22.20 或更高版本和 npm。在项目目录运行命令，按提示选择客户端，确认安装到当前项目，随后重新打开工作区。
+
+```sh
+npx skills add BuilderX-Club/PlayX-Anything
+```
+
+This uses the [Vercel skills CLI](https://github.com/vercel-labs/skills). Keep using the same installer for updates. The PlayX CLI below is an alternative for managing host directories. Do not mix them in one destination.
+
+使用同一种安装工具管理后续更新。下面的 PlayX 安装器适合自行指定客户端目录，已用上面的命令安装时可跳过。
+
+[Creator guide](guide.md) · [创作指南](guide.zh-CN.md)
+
+## Alternative installer · 可选安装方式
 
 Open a terminal in an existing game workspace. The command uses Node.js 22+ and npm. The first download uses the network. The exported games run locally. The coding agent still uses whatever model access you configure separately.
 
@@ -96,7 +112,7 @@ The installer refuses to replace unmanaged folders, local edits or symbolic link
 
 - **Jialing Rush / 嘉陵夜驰** — [Download the offline sprint](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/jialing/index.html). Requires WebGL 2. Three.js is bundled. [Controls and OSM attribution](../examples/jialing/).
 - **Mistweaver / 雾海织星** — [Download the game](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/mistweaver/index.html) or open the first card in the arcade. [Controls and source](../examples/mistweaver/).
-- **Style library / 风格库** — [Download the standalone gallery](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html) to inspect all eight examples and save their production briefs.
+- **Style library / 风格库** — [Download the standalone gallery](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html) to inspect 24 directions, play 16 interactive studies and save their production briefs.
 - **Player / 玩家** — save [arcade.html](../examples/arcade.html) and open it locally. No npm, credentials or server. Spatial games need WebGL 2. On mobile, a chat file preview may block scripts. Open the file in a browser.
 - **Skill / 创作** — the Canvas, model and first-person builders need only Node 22+ and the Skill folder. AI reasoning depends on the host. The optional pixel pipeline uses ply2d. Run it from a full checkout with npm ci.
 - **Delivery / 交付** — run npm ci in the checkout, then `node cli.js doctor ../my-game --agent codex --require-browser` to check local Chrome. The command launches and closes headless Chrome. Use your environment's browser launcher where required. An offline test runs only trusted code.

@@ -1,3 +1,8 @@
+import { actingKit } from "../assets/acting.js";
+import { figureKit } from "../assets/figure.js";
+import { motionKit } from "../assets/motion.js";
+import { puppetKit } from "../assets/puppet.js";
+import { dispatchKit } from "./dispatch.mjs";
 import { withLicense } from "./attribution.mjs";
 import { realpathSync } from "node:fs";
 import fs from "node:fs";
@@ -18,7 +23,57 @@ export function canvasGame(
     !code.includes("function createGame(")
   )
     throw Error("Supply a local createGame(api) function with no HTML scripts");
+  const plates = [
+    ...new Set(
+      [...code.matchAll(/\bbackdropKit\s*\(\s*(["'])([a-z0-9-]+)\1\s*\)/g)].map(
+        (m) => m[2],
+      ),
+    ),
+  ];
+  const scenery = plates.length
+    ? "const backdropAssets=" +
+      JSON.stringify(
+        Object.fromEntries(
+          plates.map((name) => [
+            name,
+            "data:image/webp;base64," +
+              fs.readFileSync(
+                new URL(
+                  "../assets/landscapes/" + name + ".webp",
+                  import.meta.url,
+                ),
+                "base64",
+              ),
+          ]),
+        ),
+      ) +
+      ";\n" +
+      asset("backdrop.js") +
+      "\n"
+    : "";
+  const scenes = [
+    ...code.matchAll(/\bsceneKit\s*\(\s*(["'])([a-z0-9-]+)\1\s*\)/g),
+  ].map((m) => m[2]);
+  const art = /\bsceneKit\s*\(/.test(code)
+    ? "const sceneAssets=" +
+      JSON.stringify(dispatchKit(new Set(scenes))).replaceAll("<", "\\u003c") +
+      ";\n" +
+      asset("scene.js") +
+      "\n"
+    : "";
+  const styled = /\bfigureKit\s*\(/.test(code);
+  const cast = styled || /\bpuppetKit\s*\(/.test(code);
+  const motion =
+    (cast || /\bmotionKit\s*\(/.test(code) ? motionKit.toString() + "\n" : "") +
+    (cast ? puppetKit.toString() + "\n" : "") +
+    (styled ? actingKit.toString() + "\n" + figureKit.toString() + "\n" : "");
   const extras = [
+    ...(/\bclipKit\s*\(/.test(code) ? ["clip.js"] : []),
+    ...(/\btrackKit\s*\(/.test(code) ? ["tracks.js"] : []),
+    ...(/\bskeletonKit\s*\(/.test(code) ? ["skeleton.js"] : []),
+    ...(/\b(?:tweenKit|trackKit)\s*\(/.test(code) ? ["tween.js"] : []),
+    ...(/\b(?:poseKit|clipKit)\s*\(/.test(code) ? ["pose.js"] : []),
+    ...(/\bribbonKit\s*\(/.test(code) ? ["ribbon.js"] : []),
     ...(/\bmascotKit\s*\(/.test(code) ? ["mascot.js"] : []),
     ...(/\bfeedbackKit\s*\(/.test(code) ? ["feedback.js"] : []),
     ...(studio ? ["performance.js"] : []),
@@ -44,7 +99,7 @@ export function canvasGame(
   title.textContent=look.title;caption.textContent=look.note
   panel.append(canvas,title,caption)
   holder.append(panel)
-  stage(canvas,createGame,look.id,true)
+  const view=stage(canvas,createGame,look.id,true);view.game.ready?.then(view.draw)
  }`
       : `stage(document.querySelector('canvas'),createGame,${JSON.stringify(id).replaceAll("<", "\\u003c")})`;
   return withLicense(asset("stage.html")).replace(
@@ -52,6 +107,9 @@ export function canvasGame(
     () =>
       asset("stage.js").replace("export function stage", "function stage") +
       "\n" +
+      motion +
+      scenery +
+      art +
       extras +
       "\n" +
       code +
@@ -61,6 +119,7 @@ export function canvasGame(
 }
 if (
   process.argv[1] &&
+  fs.existsSync(process.argv[1]) &&
   import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href
 ) {
   const [file, out, variant] = process.argv.slice(2);

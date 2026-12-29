@@ -52,3 +52,61 @@ test("Cannot publish a comparison with cherry-picked runs or confounded settings
   free.runs.forEach((row) => (row.mode = "free"));
   assert.equal(compare(a, free).changed, "mode");
 });
+test("V2 reports paired play evidence and refuses inferred or missing observations", () => {
+  function trial(model) {
+    const set = sample(model);
+    set.protocol = 2;
+    for (const row of set.runs)
+      Object.assign(row, {
+        artDirection: true,
+        inputFeedback: true,
+        replayChoice: true,
+        observations: {
+          art: "synthetic silhouette",
+          action: "synthetic cue",
+          replay: "synthetic second move",
+        },
+      });
+    return set;
+  }
+  const a = trial("one"),
+    b = trial("two");
+  b.runs[0].inputFeedback = false;
+  b.runs[1].replayChoice = false;
+  b.runs[2].artDirection = false;
+  const report = compare(a, b);
+  assert.equal(report.decision, "investigate");
+  assert.equal(report.review.length, 3);
+  assert.deepEqual(report.metrics.replayChoice.losses, ["humor#2"]);
+  assert.throws(() => compare(sample("one"), b), /protocol/);
+  b.runs[0].plays = false;
+  assert.throws(() => compare(a, b), /Unplayable/);
+  b.runs[0].replayChoice = false;
+  b.runs[0].observations.art = " ";
+  assert.throws(() => compare(a, b), /observation/);
+  assert.equal(template(2).runs[0].replayChoice, null);
+});
+
+test("Motion reviews escape labels, keep both recordings inline, and reject invalid frame rates", async () => {
+  const { motionReview } =
+    await import("../skills/playx-anything/scripts/compare.mjs");
+  const clip = Buffer.from("000000206674797069736f6d00000000", "hex");
+  const rows = [
+    { name: "</script><em>Injected</em>", before: clip, after: clip },
+  ];
+  const page = motionReview(rows, {
+    fps: 20,
+    lang: "zh",
+    title: "Light & shadow",
+  });
+  assert.ok(page.includes("Light &amp; shadow"));
+  assert.ok(!page.includes("<em>Injected"));
+  assert.ok(page.includes("media-src data:"));
+  assert.equal(page.split(clip.toString("base64")).length, 3);
+  for (const fps of [-1, 0, Infinity, undefined])
+    assert.throws(() => motionReview(rows, { fps }));
+  assert.throws(
+    () => motionReview([{ ...rows[0], before: "file.mp4" }], { fps: 24 }),
+    /MP4/,
+  );
+});

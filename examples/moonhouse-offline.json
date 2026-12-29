@@ -1,0 +1,458 @@
+{
+  "fixedClock": true,
+  "mobile": true,
+  "size": [
+    420,
+    826
+  ],
+  "promo": {
+    "lang": "zh",
+    "title": "月翅标本室",
+    "hook": "留下一只蓝蝶，还是一只红蝶？你能让下一代都长出紫色的翅膀吗？",
+    "shots": [
+      "stock0",
+      "squares",
+      "win3"
+    ]
+  },
+  "steps": [
+    {
+      "touch": [
+        76,
+        519
+      ]
+    },
+    {
+      "touch": [
+        338,
+        519
+      ]
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "fail 1"
+      }
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "touch": [
+        76,
+        519
+      ]
+    },
+    {
+      "touch": [
+        207,
+        519
+      ]
+    },
+    {
+      "tick": 32
+    },
+    {
+      "capture": "stock0"
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "win 1"
+      }
+    },
+    {
+      "capture": "win0"
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "touch": [
+        207,
+        519
+      ]
+    },
+    {
+      "touch": [
+        338,
+        519
+      ]
+    },
+    {
+      "tick": 32
+    },
+    {
+      "capture": "stock1"
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "result 2"
+      }
+    },
+    {
+      "touch": [
+        76,
+        519
+      ]
+    },
+    {
+      "tick": 30
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "touch": [
+        207,
+        519
+      ]
+    },
+    {
+      "touch": [
+        207,
+        581
+      ]
+    },
+    {
+      "tick": 32
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "win 2"
+      }
+    },
+    {
+      "capture": "win1"
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "touch": [
+        76,
+        519
+      ]
+    },
+    {
+      "touch": [
+        207,
+        519
+      ]
+    },
+    {
+      "tick": 32
+    },
+    {
+      "capture": "stock2"
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "result 3"
+      }
+    },
+    {
+      "touch": [
+        76,
+        519
+      ]
+    },
+    {
+      "tick": 30
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "touch": [
+        207,
+        519
+      ]
+    },
+    {
+      "touch": [
+        207,
+        581
+      ]
+    },
+    {
+      "tick": 32
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "result 3"
+      }
+    },
+    {
+      "touch": [
+        338,
+        519
+      ]
+    },
+    {
+      "tick": 30
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "touch": [
+        207,
+        519
+      ]
+    },
+    {
+      "touch": [
+        338,
+        581
+      ]
+    },
+    {
+      "tick": 32
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "win 3"
+      }
+    },
+    {
+      "capture": "win2"
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "touch": [
+        76,
+        519
+      ]
+    },
+    {
+      "touch": [
+        207,
+        519
+      ]
+    },
+    {
+      "tick": 32
+    },
+    {
+      "capture": "stock3"
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "result 4"
+      }
+    },
+    {
+      "touch": [
+        76,
+        519
+      ]
+    },
+    {
+      "tick": 30
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "touch": [
+        76,
+        519
+      ]
+    },
+    {
+      "touch": [
+        207,
+        519
+      ]
+    },
+    {
+      "tick": 32
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "result 4"
+      }
+    },
+    {
+      "touch": [
+        76,
+        643
+      ]
+    },
+    {
+      "tick": 30
+    },
+    {
+      "capture": "squares"
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "touch": [
+        207,
+        581
+      ]
+    },
+    {
+      "touch": [
+        338,
+        581
+      ]
+    },
+    {
+      "tick": 32
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "win 4"
+      }
+    },
+    {
+      "capture": "win3"
+    },
+    {
+      "touch": [
+        205,
+        788
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "choose 1 1"
+      }
+    },
+    {
+      "touch": [
+        285,
+        34
+      ]
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "key": "Digit4"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "choose 1 1 23 8 dual 8"
+      }
+    },
+    {
+      "tick": 16
+    },
+    {
+      "capture": "newplay"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "win 1"
+      }
+    }
+  ]
+}

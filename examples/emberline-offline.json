@@ -1,0 +1,354 @@
+{
+  "fixedClock": true,
+  "mobile": true,
+  "size": [
+    1120,
+    630
+  ],
+  "promo": {
+    "lang": "zh",
+    "title": "雾都灯行",
+    "hook": "从洪崖灯火出发，沿嘉陵江的屋脊把光传下去。",
+    "controls": "空格跳跃，K 点灯。触屏左跳右点，收集金鲤补充空中跳跃。",
+    "shots": [
+      "cover",
+      "spark1",
+      "leap3"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "ready 1"
+      }
+    },
+    {
+      "capture": "cover"
+    },
+    {
+      "touch": [
+        550,
+        535
+      ]
+    },
+    {
+      "tick": 33
+    },
+    {
+      "key": "KeyP"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pause 1"
+      }
+    },
+    {
+      "key": "KeyP"
+    },
+    {
+      "tick": 198
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "fall 1"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 85
+    },
+    {
+      "touch": [
+        949,
+        577
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "run 1 1"
+      }
+    },
+    {
+      "tick": 17
+    },
+    {
+      "capture": "spark1"
+    },
+    {
+      "tick": 21
+    },
+    {
+      "touch": [
+        132,
+        577
+      ]
+    },
+    {
+      "tick": 21
+    },
+    {
+      "capture": "leap1"
+    },
+    {
+      "tick": 94
+    },
+    {
+      "touch": [
+        949,
+        577
+      ]
+    },
+    {
+      "tick": 38
+    },
+    {
+      "touch": [
+        132,
+        577
+      ]
+    },
+    {
+      "tick": 116
+    },
+    {
+      "touch": [
+        949,
+        577
+      ]
+    },
+    {
+      "tick": 39
+    },
+    {
+      "touch": [
+        132,
+        577
+      ]
+    },
+    {
+      "tick": 115
+    },
+    {
+      "touch": [
+        949,
+        577
+      ]
+    },
+    {
+      "tick": 60
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "win 1 4"
+      }
+    },
+    {
+      "capture": "arrive1"
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "tick": 53
+    },
+    {
+      "key": "KeyK"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "run 2 1"
+      }
+    },
+    {
+      "tick": 17
+    },
+    {
+      "capture": "spark2"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 21
+    },
+    {
+      "capture": "leap2"
+    },
+    {
+      "tick": 79
+    },
+    {
+      "key": "KeyK"
+    },
+    {
+      "tick": 34
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 102
+    },
+    {
+      "key": "KeyK"
+    },
+    {
+      "tick": 33
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 90
+    },
+    {
+      "key": "KeyK"
+    },
+    {
+      "tick": 33
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 103
+    },
+    {
+      "key": "KeyK"
+    },
+    {
+      "tick": 60
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "win 2 5"
+      }
+    },
+    {
+      "capture": "arrive2"
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "tick": 42
+    },
+    {
+      "key": "KeyK"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "run 3 1"
+      }
+    },
+    {
+      "tick": 17
+    },
+    {
+      "capture": "spark3"
+    },
+    {
+      "tick": 13
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 21
+    },
+    {
+      "capture": "leap3"
+    },
+    {
+      "tick": 58
+    },
+    {
+      "key": "KeyK"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 89
+    },
+    {
+      "key": "KeyK"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 88
+    },
+    {
+      "key": "KeyK"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 84
+    },
+    {
+      "key": "KeyK"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 99
+    },
+    {
+      "key": "KeyK"
+    },
+    {
+      "tick": 60
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "win 3 6"
+      }
+    },
+    {
+      "capture": "arrive3"
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "ready 1"
+      }
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { testPostcards } from "./post.js";
+import { catalog } from "../examples/catalog.js";
 import { comparison } from "../skills/playx-anything/scripts/compare.mjs";
 import { canvasGame } from "../skills/playx-anything/scripts/stage.mjs";
 import { author } from "../studio/author.js";
@@ -38,34 +40,18 @@ try {
   ]);
   author("bind", [launch, score, "success", "--wav", "studio/pop.wav"]);
   author("perform", [score, "examples/kite.js", kite]);
-  for (const [file, scenario, testPlan] of [
-    [kite, "kite"],
-    ["out/token-feast.html", "token-feast"],
-    [
-      "examples/mistweaver/index.html",
-      "mistweaver",
-      "examples/mistweaver/offline.json",
-    ],
-    ["out/cable.html", "cable"],
-    ["out/grind.html", "grind"],
-    ["out/diner.html", "diner"],
-    ["out/drift-sol.html", "field"],
-    ["examples/harbor/index.html", "harbor"],
-    ["out/revision.html", "revision"],
-    ["out/nap.html", "nap"],
-    ["out/rush.html", "rush"],
-    ["out/stamps.html", "stamps"],
-    ["out/chongqing.html", "chongqing"],
+  for (const { id, entry: file, plan: testPlan } of [
+    { entry: kite, plan: "examples/kite-offline.json" },
+    ...catalog.filter((item) => item.kind === "game"),
   ]) {
     const result = seal(inspect(readInput(file, fs.readFileSync(file))));
     assert(result.archive, JSON.stringify(result.report.issues));
     const [[, buf]] = readInput("game.zip", result.archive);
     assert.match(text(buf), /connect-src 'none'/);
     const p = save("index.html", buf);
-    const plan = JSON.parse(
-      fs.readFileSync(testPlan ?? "examples/" + scenario + "-offline.json"),
-    );
+    const plan = JSON.parse(fs.readFileSync(testPlan));
     const { steps } = await auditFile(b, p, [p], plan);
+    if (id === "post") await testPostcards(b, p);
     console.log(file, steps, "offline steps");
   }
   // Exercise the same comparator used by the 3D demo with an unrelated 2D decision.

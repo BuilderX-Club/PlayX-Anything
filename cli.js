@@ -67,6 +67,10 @@ async function run({ lang, args: [command, ...args] }) {
     const { studioCommand } = await import("./studio/build.js");
     return studioCommand(command, input, dest, lang);
   }
+  if (command === "cloudflare") {
+    const { cloudflare } = await import("./src/cloudflare.js");
+    return console.log(JSON.stringify(await cloudflare(args, lang), null, 2));
+  }
   if (command === "demo") return demo(input, lang);
   if (
     !command ||
@@ -84,6 +88,7 @@ async function run({ lang, args: [command, ...args] }) {
       "model",
       "blender",
       "compare",
+      "motion",
       "flight",
       "session",
       "canvas",
@@ -122,14 +127,8 @@ async function run({ lang, args: [command, ...args] }) {
           : { report: { offline: "not-tested" }, screenshots: {} };
       Object.assign(r.report, proof.report);
       const draft = prepare(r, path.parse(input).name);
-      fs.mkdirSync(dest);
-      for (const [n, data] of Object.entries({
-        "game.zip": draft.archive,
-        "report.json": JSON.stringify(r.report, null, 2),
-        "draft.json": JSON.stringify(draft.manifest, null, 2),
-        ...proof.screenshots,
-      }))
-        fs.writeFileSync(path.join(dest, n), data, { flag: "wx" });
+      const { writeRelease } = await import("./src/release.js");
+      writeRelease(dest, draft, r.report, proof);
     }
   }
   console.log(JSON.stringify(r.report, null, 2));

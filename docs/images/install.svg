@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="548" height="68" viewBox="0 0 548 68" role="img" aria-labelledby="name">
+  <title id="name">npx skills add BuilderX-Club/PlayX-Anything</title>
+  <style>
+    .cursor { animation: blink 1.1s step-end infinite }
+    @keyframes blink { 50% { opacity:0 } }
+    @media (prefers-reduced-motion: reduce) { .cursor { animation:none } }
+  </style>
+  <rect x="1" y="1" width="546" height="66" rx="16" fill="#11192b" stroke="#34435b" stroke-width="1.5"/>
+  <path d="m21 26 9 8-9 8m13 0h10" stroke="#ff734d" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
+  <text x="58" y="40" fill="#f5f8ff" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17" font-weight="600" textLength="457" lengthAdjust="spacingAndGlyphs"><tspan fill="#97e9d4">npx skills add </tspan>BuilderX-Club/<tspan fill="#ffdb77">PlayX-Anything</tspan></text>
+  <rect class="cursor" x="519" y="23" width="2" height="22" fill="#97e9d4"/>
+</svg>

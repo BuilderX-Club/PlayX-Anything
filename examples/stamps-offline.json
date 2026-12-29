@@ -5,5 +5,8 @@
  {"swipe":[293,155,180,155]},{"expect":{"selector":"#state","text":"crowd 4/4"}},{"tick":95},{"capture":"finish"},
  {"touch":[180,614]},{"expect":{"selector":"#state","text":"hiking 0/4 13"}},{"capture":"reset"},
  {"swipe":[180,483,180,155]},{"expect":{"selector":"#state","text":"crowd 0/4"}},{"tick":60},{"capture":"short"},
+ {"touch":[180,614]},{"expect":{"selector":"#state","text":"hiking 0/4 13"}},
+ {"trail":[[180,483],[67,483],[67,401],[293,401],[293,319],[67,319],[67,237],[293,237],[293,155],[180,155]]},
+ {"expect":{"selector":"#state","text":"crowd 4/4"}},{"tick":42},
  {"touch":[180,614]},{"expect":{"selector":"#state","text":"hiking 0/4 13"}}
 ]}

@@ -65,3 +65,13 @@ The optional UTF-8 JSON note accepts title, a, b, action, change, controls, risk
 - **Side-scrolling platformer:** Test anticipation, obstacle approach, landing and recovery. Parallax should make depth legible without shifting the collision edge.
 - **Exploration and flight:** Landmark scale, horizon and distance contrast establish depth. Check that haze never hides the next usable gate. Compare a turn, an approach and a close pass.
 - **Character dialogue:** Preserve face silhouettes, eyelines and subtitle contrast. Bind secondary motion to the speaker's reaction. A small expression change can carry more information than particles.
+
+### Compare the performance
+
+When a still hides the issue, record both builds with matching inputs, activation time, motion preference, seed, aspect ratio and capture rate. Include an idle beat, anticipation, contact and release. In the local Node workflow, import `motionReview` from `scripts/compare.mjs`. Give it authorized silent MP4 buffers at one constant frame rate. Provide one row per action or game, with its own observation prompt.
+
+```js
+const html = motionReview([{name, note, detail, before, after}], {fps, title, lang})
+```
+
+The offline page supports paired playback, half speed, seeking and frame steps. Playback follows the shorter recording. Verify frame zero and one late contact manually. Browser playback can drift during decode. Pause and step both clips to compare a specific point. Captures cannot prove latency on another device. For important actions verify normal movement separately from motion reduction.

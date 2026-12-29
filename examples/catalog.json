@@ -1,0 +1,919 @@
+[
+  {
+    "id": "jialing",
+    "kind": "game",
+    "source": "examples/jialing/build.mjs",
+    "entry": "examples/jialing/index.html",
+    "plan": "examples/jialing/offline.json",
+    "card": {
+      "cover": "jialing",
+      "zh": [
+        "嘉陵夜驰",
+        "重庆 · 3D 竞速 · WebGL 2",
+        "穿过千厮门大桥，在洪崖洞前漂移，攒下氮气冲过终点。"
+      ],
+      "en": [
+        "Jialing Rush",
+        "Chongqing • Racing • WebGL 2",
+        "Race four rivals across the river. Drift by Hongya Cave and save a boost for the final straight."
+      ]
+    }
+  },
+  {
+    "id": "mistweaver",
+    "kind": "game",
+    "source": "examples/mistweaver/build.js",
+    "entry": "examples/mistweaver/index.html",
+    "plan": "examples/mistweaver/offline.json",
+    "card": {
+      "cover": "mist-garden",
+      "zh": [
+        "雾海织星",
+        "像素肉鸽 · 法术构筑",
+        "拼出 64 种法术。敌人会偷学你的招式，及时换咒反击。"
+      ],
+      "en": [
+        "Mistweaver",
+        "Pixel roguelike • EN / 中文",
+        "Weave 64 spells. Switch spells before enemies learn your attack."
+      ]
+    }
+  },
+  {
+    "id": "grind",
+    "kind": "game",
+    "source": "examples/grind.js",
+    "entry": "out/grind.html",
+    "plan": "examples/grind-offline.json",
+    "canvas": true,
+    "card": {
+      "cover": "grind",
+      "zh": [
+        "日冕滑板",
+        "孔版漫画 · 极限运动",
+        "跳过路障，滑过招牌，在空中二次点按翻板。"
+      ],
+      "en": [
+        "Solar Grind",
+        "Riso • Arcade",
+        "Jump the barriers, duck the signs and flip for extra points."
+      ]
+    }
+  },
+  {
+    "id": "diner",
+    "kind": "game",
+    "source": "examples/diner.js",
+    "entry": "out/diner.html",
+    "plan": "examples/diner-offline.json",
+    "canvas": true,
+    "card": {
+      "cover": "diner",
+      "zh": [
+        "星际餐厅",
+        "卡通餐厅 · WebGL 2",
+        "决定上菜顺序，一盘满足多位外星客人。"
+      ],
+      "en": [
+        "Orbit Diner",
+        "Toon • WebGL 2",
+        "Serve the leftmost dish. One tray can feed several guests."
+      ]
+    }
+  },
+  {
+    "id": "cable",
+    "kind": "game",
+    "source": "examples/cable.js",
+    "entry": "out/cable.html",
+    "plan": "examples/cable-offline.json",
+    "canvas": true,
+    "card": {
+      "cover": "cable",
+      "zh": [
+        "山城搬运工",
+        "重庆 · 单色印刷",
+        "看风向，算惯性，给移动驳船送货。"
+      ],
+      "en": [
+        "Cable Shift",
+        "Chongqing • Timing",
+        "Time the release. Account for crosswinds and moving targets."
+      ]
+    }
+  },
+  {
+    "id": "rush",
+    "kind": "game",
+    "source": "examples/rush.js",
+    "entry": "out/rush.html",
+    "plan": "examples/rush-offline.json",
+    "canvas": true,
+    "card": {
+      "cover": "flow",
+      "zh": [
+        "换乘潮",
+        "客流预测 · 调度",
+        "看两波预报，在加开和换向之间做决定。"
+      ],
+      "en": [
+        "Flow",
+        "Forecast • Strategy",
+        "Read two waves ahead. Reversing a gate costs a full turn."
+      ]
+    }
+  },
+  {
+    "id": "drift-violet",
+    "kind": "game",
+    "source": "examples/field.js",
+    "entry": "out/drift-violet.html",
+    "plan": "examples/field-offline.json",
+    "card": {
+      "cover": "field",
+      "zh": [
+        "日蚀之前",
+        "第一人称 · WebGL 2",
+        "避开巡游机，给棱镜充能，抵达传送门。"
+      ],
+      "en": [
+        "Before Eclipse",
+        "Mission • WebGL 2",
+        "Activate the prism and get to the gate. You can evade the drones."
+      ]
+    }
+  },
+  {
+    "id": "stamps",
+    "kind": "game",
+    "source": "examples/stamps.js",
+    "entry": "out/stamps.html",
+    "plan": "examples/stamps-offline.json",
+    "canvas": true,
+    "card": {
+      "cover": "stamps",
+      "zh": [
+        "来都来了",
+        "网络梗 · 一笔画",
+        "拖动黄旗，看看登顶时会遇到谁。"
+      ],
+      "en": [
+        "While we’re here",
+        "Meme • Path drawing",
+        "Drag the yellow flag. Who else followed you up here?"
+      ]
+    }
+  },
+  {
+    "id": "revision",
+    "kind": "game",
+    "source": "examples/revision.js",
+    "entry": "out/revision.html",
+    "plan": "examples/revision-offline.json",
+    "canvas": true,
+    "card": {
+      "cover": "revision",
+      "zh": [
+        "再改最后一版",
+        "职场 · 设计谜题",
+        "把月亮放大，油墨却得更少。"
+      ],
+      "en": [
+        "One last revision",
+        "Studio • Design puzzle",
+        "Make the moon bigger. Use less ink."
+      ]
+    }
+  },
+  {
+    "id": "nap",
+    "kind": "game",
+    "source": "examples/nap.js",
+    "entry": "out/nap.html",
+    "plan": "examples/nap-offline.json",
+    "canvas": true,
+    "card": {
+      "cover": "nap",
+      "zh": [
+        "就眯五分钟",
+        "通勤 · 时机",
+        "按住睡觉，松开睁眼。第三站该下车了。"
+      ],
+      "en": [
+        "Five more minutes",
+        "Commute • Timing",
+        "Hold to sleep. Release your grip and exit at stop three."
+      ]
+    }
+  },
+  {
+    "id": "harbor",
+    "kind": "game",
+    "source": "examples/harbor/build.js",
+    "entry": "examples/harbor/index.html",
+    "plan": "examples/harbor-offline.json",
+    "card": {
+      "cover": "ink",
+      "zh": [
+        "末班渡轮",
+        "行程规划 · 四种视角",
+        "四站，十四分钟余量。选风景还是赶末班船？"
+      ],
+      "en": [
+        "Last Light",
+        "Route planning • Four looks",
+        "Spend 14 extra minutes across four stops and catch your ferry."
+      ]
+    }
+  },
+  {
+    "id": "flight",
+    "kind": "game",
+    "source": "examples/flight/index.html",
+    "entry": "examples/flight/index.html",
+    "plan": "examples/flight-offline.json",
+    "card": {
+      "cover": "free",
+      "zh": [
+        "穿越云环",
+        "飞行 · WebGL 2",
+        "方向键或拖动驾驶。试试高度对命中的影响。"
+      ],
+      "en": [
+        "Sunbeam",
+        "Flight • WebGL 2",
+        "Fly through five rings in 2.5D or 3D."
+      ]
+    }
+  },
+  {
+    "id": "album-reed",
+    "kind": "game",
+    "source": "examples/field.js",
+    "entry": "out/album-reed.html",
+    "plan": "examples/album-offline.json",
+    "card": {
+      "cover": "board",
+      "zh": [
+        "风的图鉴",
+        "观察 · WebGL 2",
+        "不用战斗，寻找三种造物，按住记录。"
+      ],
+      "en": [
+        "Wind journal",
+        "Observation • WebGL 2",
+        "Bring three objects into focus. No combat required."
+      ]
+    }
+  },
+  {
+    "id": "firefly",
+    "kind": "tool",
+    "source": "examples/firefly.json",
+    "entry": "out/firefly.html",
+    "card": {
+      "cover": "firefly",
+      "zh": [
+        "萤火虫邮差",
+        "造型工坊 · WebGL 2",
+        "选一款造型，转一圈，导出可编辑 GLB。"
+      ],
+      "en": [
+        "Firefly post",
+        "Model studio • WebGL 2",
+        "Edit a mechanical courier, orbit it and export a GLB."
+      ]
+    }
+  },
+  {
+    "id": "board",
+    "kind": "tool",
+    "source": "examples/field.js",
+    "entry": "out/board.html",
+    "card": {
+      "cover": "workshop",
+      "zh": [
+        "选稿与建模",
+        "选稿台 · WebGL 2",
+        "在三套造型中选一套，调整部件并导出游戏。"
+      ],
+      "en": [
+        "Art direction",
+        "Art review • WebGL 2",
+        "Select a treatment, edit components and export a playable file."
+      ]
+    }
+  },
+  {
+    "id": "token-feast",
+    "kind": "game",
+    "source": "examples/token-feast.js",
+    "entry": "out/token-feast.html",
+    "plan": "examples/token-feast-offline.json"
+  },
+  {
+    "id": "chongqing",
+    "kind": "game",
+    "source": "examples/chongqing.js",
+    "entry": "out/chongqing.html",
+    "plan": "examples/chongqing-offline.json",
+    "canvas": true
+  },
+  {
+    "id": "drift-sol",
+    "kind": "game",
+    "source": "examples/field.js",
+    "entry": "out/drift-sol.html",
+    "plan": "examples/field-offline.json"
+  },
+  {
+    "id": "post",
+    "kind": "game",
+    "source": "examples/post.html",
+    "entry": "out/post.html",
+    "plan": "examples/post-offline.json"
+  },
+  {
+    "id": "dispatch",
+    "kind": "game",
+    "source": "examples/dispatch.js",
+    "entry": "out/dispatch.html",
+    "plan": "examples/dispatch-offline.json"
+  },
+  {
+    "id": "reef",
+    "kind": "game",
+    "source": "examples/reef.js",
+    "entry": "out/reef.html",
+    "plan": "examples/reef-offline.json",
+    "canvas": true
+  },
+  {
+    "id": "skywatch",
+    "kind": "game",
+    "source": "examples/skywatch.js",
+    "entry": "out/skywatch.html",
+    "plan": "examples/skywatch-offline.json",
+    "canvas": true
+  },
+  {
+    "id": "hearing",
+    "kind": "game",
+    "source": "examples/hearing.js",
+    "entry": "out/hearing.html",
+    "plan": "examples/hearing-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "mind",
+      "en": [
+        "Clocktower Council",
+        "Hear the witnesses. Challenge a contradiction before the bell rings."
+      ],
+      "zh": [
+        "钟楼听证会",
+        "钟响前分清亲历与转述。发现矛盾时，找出对应的底账。"
+      ],
+      "tip": {
+        "zh": "S · 密封章程只许启封一次",
+        "en": "S · One seal per testimony"
+      }
+    }
+  },
+  {
+    "id": "offset",
+    "kind": "game",
+    "source": "examples/offset.js",
+    "entry": "out/offset.html",
+    "plan": "examples/offset-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "system",
+      "en": [
+        "Citrus Avenue",
+        "Align three lights without starving the side streets."
+      ],
+      "zh": [
+        "海橙大道",
+        "主街放得越久，小巷就等得越久。试试让三处路口接住同一波车。"
+      ],
+      "tip": {
+        "zh": "B · 选发车时刻，让公交少等红灯",
+        "en": "B · Pick a departure beat for the bus"
+      }
+    }
+  },
+  {
+    "id": "radicals",
+    "kind": "game",
+    "source": "examples/radicals.js",
+    "entry": "out/radicals.html",
+    "plan": "examples/radicals-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "mind",
+      "en": [
+        "Crane Press",
+        "Swap the parts of a character to match its meaning and sound."
+      ],
+      "zh": [
+        "纸鹤字坊",
+        "把字拆成两排活字。交换偏旁，印好六张订单。"
+      ],
+      "tip": {
+        "zh": "B · 联印同时交换两行活字",
+        "en": "B · Swap two rows in one move"
+      }
+    }
+  },
+  {
+    "id": "periapsis",
+    "kind": "game",
+    "source": "examples/periapsis.js",
+    "entry": "out/periapsis.html",
+    "plan": "examples/periapsis-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "motion",
+      "en": [
+        "Lightkeeper",
+        "Spend fuel on a faster orbit or wait for a better launch window."
+      ],
+      "zh": [
+        "巡星灯塔",
+        "你追的是灯塔抵达时的位置。四次变轨，给夜空续上灯火。"
+      ],
+      "tip": {
+        "zh": "F · 接货运单，点载货栏调整重量",
+        "en": "F · Take a contract and adjust cargo"
+      }
+    }
+  },
+  {
+    "id": "moonhouse",
+    "kind": "game",
+    "source": "examples/moonhouse.js",
+    "entry": "out/moonhouse.html",
+    "plan": "examples/moonhouse-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "nature",
+      "en": [
+        "Moonwing Atelier",
+        "Pick a butterfly and forecast the next generation of wings."
+      ],
+      "zh": [
+        "月翅标本室",
+        "留下一只蓝蝶，还是一只红蝶？你能让下一代都长出紫色的翅膀吗？"
+      ],
+      "tip": {
+        "zh": "双委托 · 同一对满足两项概率",
+        "en": "Dual orders · Meet both quotas at once"
+      }
+    }
+  },
+  {
+    "id": "queuecare",
+    "kind": "game",
+    "source": "examples/queuecare.js",
+    "entry": "out/queuecare.html",
+    "plan": "examples/queuecare-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "system",
+      "en": [
+        "Starport Repairs",
+        "One workbench. Repair each robot before its battery runs out."
+      ],
+      "zh": [
+        "星港修理铺",
+        "只有一台工位。先修耗电最快的，还是留出时间接下一班？"
+      ],
+      "tip": {
+        "zh": "X · 拆修一拍，把工位让给急单",
+        "en": "X · Split a repair to free the bench"
+      }
+    }
+  },
+  {
+    "id": "span",
+    "kind": "game",
+    "source": "examples/span.js",
+    "entry": "out/span.html",
+    "plan": "examples/span-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "motion",
+      "en": [
+        "Cloudline Works",
+        "Reinforce a truss before a train crosses the ravine."
+      ],
+      "zh": [
+        "雾岭试车局",
+        "让一列山间小火车穿越三座峡谷。钢梁有限，哪一根该换？"
+      ],
+      "tip": {
+        "zh": "T · 切换桁高，观察哪根杆先失稳",
+        "en": "T · Change the truss height under load"
+      }
+    }
+  },
+  {
+    "id": "lagoon",
+    "kind": "game",
+    "source": "examples/lagoon.js",
+    "entry": "out/lagoon.html",
+    "plan": "examples/lagoon-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "nature",
+      "en": [
+        "Eight Tides",
+        "Balance fish, egrets and grassland through eight seasons."
+      ],
+      "zh": [
+        "潮间八季",
+        "守住三片湿地。鱼群、白鹭和草滩，哪一个先撑不住？"
+      ],
+      "tip": {
+        "zh": "5 · 围滩育苗，等第三季再收效",
+        "en": "5 · Plant a nursery for a delayed gain"
+      }
+    }
+  },
+  {
+    "id": "ledger",
+    "kind": "game",
+    "source": "examples/ledger.js",
+    "entry": "out/ledger.html",
+    "plan": "examples/ledger-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "system",
+      "en": [
+        "Harbor Council",
+        "Vote on rates today. See the consequences next season."
+      ],
+      "zh": [
+        "海港议息会",
+        "今天投下的票，下期才生效。"
+      ],
+      "tip": {
+        "zh": "G · 先表态，再决定是否兑现承诺",
+        "en": "G · Signal a policy before the vote"
+      }
+    }
+  },
+  {
+    "id": "gridlight",
+    "kind": "game",
+    "source": "examples/gridlight.js",
+    "entry": "out/gridlight.html",
+    "plan": "examples/gridlight-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "system",
+      "en": [
+        "Tideglass",
+        "Wire the islands and protect the fuse when the tide rises."
+      ],
+      "zh": [
+        "潮汐灯塔",
+        "让每座岛的灯都亮起来。涨潮之后，保险丝还能撑住吗？"
+      ],
+      "tip": {
+        "zh": "B · 让救援船接入不同支路",
+        "en": "B · Move the rescue boat between lines"
+      }
+    }
+  },
+  {
+    "id": "resonance",
+    "kind": "game",
+    "source": "examples/resonance.js",
+    "entry": "out/resonance.html",
+    "plan": "examples/resonance-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "art",
+      "en": [
+        "Chord Ferry",
+        "Choose a chord and land on the beat to bring the ferry home."
+      ],
+      "zh": [
+        "和弦渡船",
+        "三个乐手，五枚和弦。你能在最后一拍回到主和弦吗？"
+      ],
+      "tip": {
+        "zh": "V · 声部挑战，按 I 转位避开平行五度",
+        "en": "V · Voice leading, I to invert"
+      }
+    }
+  },
+  {
+    "id": "stoich",
+    "kind": "game",
+    "source": "examples/stoich.js",
+    "entry": "out/stoich.html",
+    "plan": "examples/stoich-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "mind",
+      "en": [
+        "Stardust Foundry",
+        "Balance the ingredients before the last hopper runs dry."
+      ],
+      "zh": [
+        "星砂铸造局",
+        "两台料斗，只剩一次补料机会。给哪边，才够铸出最后一枚星章？"
+      ],
+      "tip": {
+        "zh": "M · 接副单，两份订单共用原料",
+        "en": "M · Share stock across two orders"
+      }
+    }
+  },
+  {
+    "id": "lift",
+    "kind": "game",
+    "source": "examples/lift.js",
+    "entry": "out/lift.html",
+    "plan": "examples/lift-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "motion",
+      "en": [
+        "Whalewind",
+        "Circle in the lift or push on against the wind."
+      ],
+      "zh": [
+        "风鲸航线",
+        "逆风飞过鲸群。下一股气流，值得你停下来盘旋吗？"
+      ],
+      "tip": {
+        "zh": "B · 起飞前加水，中途可卸一次",
+        "en": "B · Take on ballast, then release it once"
+      }
+    }
+  },
+  {
+    "id": "fronts",
+    "kind": "game",
+    "source": "examples/fronts.js",
+    "entry": "out/fronts.html",
+    "plan": "examples/fronts-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "nature",
+      "en": [
+        "Brine Bay",
+        "Read the clouds. Collect the salt before the rain."
+      ],
+      "zh": [
+        "晒盐湾值班簿",
+        "一袋盐换一次观测。风暴前，还要多等六小时吗？"
+      ],
+      "tip": {
+        "zh": "B · 预留卤水，押下一次晴天",
+        "en": "B · Save brine for the next clear day"
+      }
+    }
+  },
+  {
+    "id": "sequence",
+    "kind": "game",
+    "source": "examples/sequence.js",
+    "entry": "out/sequence.html",
+    "plan": "examples/sequence-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "system",
+      "en": [
+        "Sail Order",
+        "Watch three sorts compete on the same fleet."
+      ],
+      "zh": [
+        "潮汐编队",
+        "同一队船，比较和搬移的价格一变，哪种排序还最省？"
+      ],
+      "tip": {
+        "zh": "B · 二分查位，对比查找和搬移成本",
+        "en": "B · Compare binary search and moves"
+      }
+    }
+  },
+  {
+    "id": "reserve",
+    "kind": "game",
+    "source": "examples/reserve.js",
+    "entry": "out/reserve.html",
+    "plan": "examples/reserve-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "nature",
+      "en": [
+        "Glowkeeper",
+        "Time the light pulses to keep a jellyfish glowing all night."
+      ],
+      "zh": [
+        "浮光守夜",
+        "太暗会迷航，太亮会烧白海面。给水母安排八拍补光。"
+      ],
+      "tip": {
+        "zh": "D · 双灯模式，每拍只能补一盏",
+        "en": "D · Two lights, one pulse per beat"
+      }
+    }
+  },
+  {
+    "id": "pigment",
+    "kind": "game",
+    "source": "examples/pigment.js",
+    "entry": "out/pigment.html",
+    "plan": "examples/pigment-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "art",
+      "en": [
+        "Ink in the Wind",
+        "Draw a single gust across three landscapes with limited ink."
+      ],
+      "zh": [
+        "风的留白",
+        "按住第一颗星，不抬笔，给山谷添一道风。"
+      ],
+      "tip": {
+        "zh": "调色 · 每段先沾指定颜料再飞向星点",
+        "en": "Mix · Fly through the requested dye"
+      }
+    }
+  },
+  {
+    "id": "echobells",
+    "kind": "game",
+    "source": "examples/echobells.js",
+    "entry": "out/echobells.html",
+    "plan": "examples/echobells-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "art",
+      "en": [
+        "Star Chimes",
+        "Listen twice. Which bell changed its pitch?"
+      ],
+      "zh": [
+        "星钟回廊",
+        "五口星钟敲了两遍，哪一声变了？"
+      ],
+      "tip": {
+        "zh": "E · 复敲挑战，辨出位置后再敲钟",
+        "en": "E · Find the change and tap its bell"
+      }
+    }
+  },
+  {
+    "id": "gust",
+    "kind": "game",
+    "source": "examples/gust.js",
+    "entry": "out/gust.html",
+    "plan": "examples/gust-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "motion",
+      "en": [
+        "Folded Tides",
+        "Aim a paper wing through changing crosswinds."
+      ],
+      "zh": [
+        "风中纸翼",
+        "海峡的风会在中途转向。下一架纸翼能落在绿圈里吗？"
+      ],
+      "tip": {
+        "zh": "投出后再按一次发射，打开阻力伞",
+        "en": "Launch again in flight to deploy the chute"
+      }
+    }
+  },
+  {
+    "id": "pour",
+    "kind": "game",
+    "source": "examples/pour.js",
+    "entry": "out/pour.html",
+    "plan": "examples/pour-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "mind",
+      "en": [
+        "Cloud Tea",
+        "Pour the right measure in the fewest moves."
+      ],
+      "zh": [
+        "云雾茶坊",
+        "没有量杯，四盏茶怎么分得刚好？"
+      ],
+      "tip": {
+        "zh": "T · 热茶单，试试怎样少损失热量",
+        "en": "T · Keep the tea hot with cheaper pours"
+      }
+    }
+  },
+  {
+    "id": "beacon",
+    "kind": "game",
+    "source": "examples/beacon.js",
+    "entry": "out/beacon.html",
+    "plan": "examples/beacon-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "mind",
+      "en": [
+        "Fogline",
+        "Read the flashes and guide a ship through the channel."
+      ],
+      "zh": [
+        "雾岬灯语",
+        "在夜航的海上，读出灯塔闪过的字母，送回一封长短消息。"
+      ],
+      "tip": {
+        "zh": "D · 记住上一段灯号，延迟回信",
+        "en": "D · Remember the previous signal"
+      }
+    }
+  },
+  {
+    "id": "balance",
+    "kind": "game",
+    "source": "examples/balance.js",
+    "entry": "out/balance.html",
+    "plan": "examples/balance-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "motion",
+      "en": [
+        "Pocket Circus",
+        "Remove the candy blocks without toppling the cat."
+      ],
+      "zh": [
+        "猫咪抽抽乐",
+        "橘猫镇场，抽走几块积木才能稳住三层舞台？"
+      ],
+      "tip": {
+        "zh": "方向键 · 猫跳一次，改变上层重心",
+        "en": "Arrows · Shift the cat’s weight once"
+      }
+    }
+  },
+  {
+    "id": "scheduler",
+    "kind": "game",
+    "source": "examples/scheduler.js",
+    "entry": "out/scheduler.html",
+    "plan": "examples/scheduler-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "system",
+      "en": [
+        "Starport CPU",
+        "Schedule jobs through interruptions and blocked turns."
+      ],
+      "zh": [
+        "单核星港",
+        "四艘飞船共用一颗处理器。下一拍，先让谁起飞？"
+      ],
+      "tip": {
+        "zh": "M · 锁定驻留进程，减少换出",
+        "en": "M · Reserve a slot to reduce evictions"
+      }
+    }
+  },
+  {
+    "id": "slalom",
+    "kind": "game",
+    "source": "examples/slalom.js",
+    "entry": "out/slalom.html",
+    "plan": "examples/slalom-offline.json",
+    "canvas": true,
+    "study": {
+      "group": "motion",
+      "en": [
+        "Copper Pass",
+        "Choose when to brake on three timed mountain roads."
+      ],
+      "zh": [
+        "铜色山口",
+        "三段山路，哪一秒该松开油门？"
+      ],
+      "tip": {
+        "zh": "G · 发车前开启穿门赛",
+        "en": "G · Enable gate racing before the start"
+      }
+    }
+  },
+  {
+    "id": "emberline",
+    "kind": "game",
+    "source": "examples/emberline.js",
+    "entry": "out/emberline.html",
+    "plan": "examples/emberline-offline.json",
+    "canvas": true
+  }
+]

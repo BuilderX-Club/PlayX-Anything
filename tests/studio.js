@@ -1,3 +1,6 @@
+import { canvasGame } from "../skills/playx-anything/scripts/stage.mjs";
+import { auditFile, seal } from "../src/offline.js";
+import { inspect, bytes, readInput } from "../src/core.js";
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -62,6 +65,21 @@ try {
     );
     await p.screenshot({ path: "out/studio.png", fullPage: true });
     await p.click("#directions summary");
+    await p.fill("#searchStyles", "水彩");
+    await p.selectOption("#style", "pressed-petals");
+    await p.click("#playStyle");
+    await p.click("#stylePreview #choice0");
+    await p.click("#stylePreview #list");
+    await p.click("#stylePreview #station15");
+    await p.click("#chooseStyle");
+    assert.equal(await p.inputValue("#style"), "plush-carriage");
+    assert.match(await p.innerText("#styleNote"), /bear’s stocky torso/);
+    const artBrief = await download("handoff");
+    assert(
+      artBrief.includes("Plush carriage") &&
+        artBrief.includes("velvet cushions") &&
+        artBrief.includes('"station":16'),
+    );
     await p.fill("#searchStyles", "林地");
     await p.selectOption("#style", "garden-pixel");
     assert.match(await p.textContent("#styleNote"), /grass diamonds/);
@@ -166,6 +184,32 @@ try {
     );
     await p.goto(pathToFileURL("examples/stylebook.html").href + "#en");
     assert.equal(await p.textContent("#name"), "Island garden");
+    await p.click("#browse");
+    await p.click("#stylePreview #station2");
+    await p.click("#chooseStyle");
+    assert.equal(await p.textContent("#name"), "Cinnabar scroll");
+    const starter = await download("starter");
+    const packed = seal(inspect([["index.html", bytes(canvasGame(starter))]]));
+    const starterFile = "out/dispatch-reuse.html";
+    fs.writeFileSync(starterFile, readInput("game.zip", packed.archive)[0][1]);
+    await auditFile(b, starterFile, [starterFile], {
+      mobile: true,
+      size: [960, 540],
+      steps: [
+        { touch: [287, 302] },
+        { expect: { selector: "#state", text: "seek 1" } },
+        { touch: [590, 190] },
+        { touch: [287, 302] },
+        { touch: [724, 356] },
+        { expect: { selector: "#state", text: "complete" } },
+        { touch: [135, 160] },
+        { expect: { selector: "#state", text: "seek 1" } },
+      ],
+    });
+    await p.click("#playStyle");
+    await p.click("#stylePreview #choice0");
+    await p.click("#closeStyle");
+    await p.click("#reset");
     await p.selectOption("#medium", "pixel");
     await p.fill("#q", "night");
     assert.equal(await p.textContent("#name"), "Moonlit harbor");

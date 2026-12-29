@@ -1,0 +1,236 @@
+{
+  "size": [
+    450,
+    760
+  ],
+  "mobile": true,
+  "fixedClock": true,
+  "promo": {
+    "lang": "zh",
+    "title": "星钟回廊",
+    "hook": "五口星钟敲了两遍，哪一声变了？",
+    "shots": [
+      "hear0",
+      "hear1",
+      "hear3"
+    ]
+  },
+  "steps": [
+    {
+      "key": "KeyM"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 244
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "miss 1"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "touch": [
+        225,
+        706
+      ]
+    },
+    {
+      "tick": 44
+    },
+    {
+      "capture": "hear0"
+    },
+    {
+      "tick": 192
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pick 1"
+      }
+    },
+    {
+      "touch": [
+        172.75,
+        617
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pass 1"
+      }
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "touch": [
+        225,
+        706
+      ]
+    },
+    {
+      "tick": 44
+    },
+    {
+      "capture": "hear1"
+    },
+    {
+      "tick": 250
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pick 2"
+      }
+    },
+    {
+      "touch": [
+        392.2,
+        617
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pass 2"
+      }
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "touch": [
+        225,
+        706
+      ]
+    },
+    {
+      "tick": 44
+    },
+    {
+      "capture": "hear2"
+    },
+    {
+      "tick": 308
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pick 3"
+      }
+    },
+    {
+      "touch": [
+        259.83333333333337,
+        617
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pass 3"
+      }
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "touch": [
+        225,
+        706
+      ]
+    },
+    {
+      "tick": 44
+    },
+    {
+      "capture": "hear3"
+    },
+    {
+      "tick": 366
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pick 4"
+      }
+    },
+    {
+      "touch": [
+        165.28571428571428,
+        617
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pass 4"
+      }
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "ready 1"
+      }
+    },
+    {
+      "touch": [
+        345,
+        97
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "ready 1 -1 -1 6728 echo"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 242
+    },
+    {
+      "touch": [
+        277,
+        616
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "echo 1 2"
+      }
+    },
+    {
+      "capture": "newplay"
+    },
+    {
+      "touch": [
+        399,
+        287
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "pass 1"
+      }
+    }
+  ]
+}

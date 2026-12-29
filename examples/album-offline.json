@@ -1,0 +1,10 @@
+{
+  "size":[960,540],
+  "fixedClock":true,
+  "steps":[
+    {"click":"#play"},{"down":"Enter"},{"tick":120},{"up":"Enter"},
+    {"expect":{"selector":"#objective .sub","text":"1 / 3"}},
+    {"capture":"focus"},{"key":"p"},{"click":"#restart"},{"tick":3},
+    {"expect":{"selector":"#objective .sub","text":"0 / 3"}}
+  ]
+}

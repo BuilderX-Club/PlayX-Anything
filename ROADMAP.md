@@ -62,7 +62,7 @@ node evals/compare.mjs template > candidate.json
 node evals/compare.mjs baseline.json candidate.json
 ```
 
-填写 host、skillCommit、budget、device、model。每次记录 mode、offline、plays、creatorControl、sourceRule、visualRead、minutes 和 evidence。时间为首次可玩的分钟数，超时填预算上限并把 plays 记为 false。比较器验证配对和缺项，不能确认人工打分真伪。变强的标准是同样预算下更容易得到好玩的成品，而非生成更多代码。
+填写 host、skillCommit、budget、device、model。每次记录 mode、offline、plays、creatorControl、sourceRule、visualRead、minutes 和 evidence。新版评测还记录美术一致性、操作反馈和第二次选择的结果，并要求填写对应观察记录。不同协议版本不能混比，详见 [评测说明](evals/README.md)。时间为首次可玩的分钟数，超时填预算上限并把 plays 记为 false。比较器验证配对和缺项，不能确认人工打分真伪。变强的标准是同样预算下更容易得到好玩的成品，而非生成更多代码。
 
 <a id="showcase"></a>
 ## 从作品到品牌 / Showcase

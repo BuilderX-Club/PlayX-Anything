@@ -1,0 +1,24 @@
+{
+ "fixedClock":true,"mobile":true,"size":[420,796],
+ "promo":{"title":"潮汐编队","lang":"zh","hook":"同一队船，比较和搬移的价格一变，哪种排序还最省？","controls":"点选航法，暂停后可单步。结算后换一种航法重跑。","shots":["dawn","swap","night"]},
+ "steps":[
+    {"touch":[315,425]},
+    {"touch":[198,482]},
+    {"tick":120},
+    {"expect":{"selector":"#state","text":"over 1 1"}},
+    {"expect":{"selector":"#state","text":"binary"}},
+    {"key":"r"},
+ {"expect":{"selector":"#state","text":"pick 1 0 0 0 0 14 123546"}},{"capture":"dawn"},
+ {"touch":[212,745]},{"expect":{"selector":"#state","text":"help 1"}},{"touch":[196,236]},
+ {"touch":[201,570]},{"tick":10},{"touch":[202,740]},{"tick":60},{"expect":{"selector":"#state","text":"run 1 2 1 0 2 14 123546 pause"}},
+ {"touch":[358,740]},{"expect":{"selector":"#state","text":"run 1 2 2 0 4 14 123546 pause"}},{"key":"Space"},{"tick":132},
+ {"expect":{"selector":"#state","text":"over 1 2 15 2 32 14 123456"}},
+ {"touch":[220,487]},{"tick":80},{"expect":{"selector":"#state","text":"pass 1 1 6 2 14 14 123456"}},
+ {"touch":[210,740]},{"touch":[207,572]},{"tick":51},{"capture":"swap"},{"tick":164},
+ {"expect":{"selector":"#state","text":"pass 2 2 21 6 45 45 1234567"}},
+ {"key":"Space"},{"touch":[215,652]},{"tick":205},{"expect":{"selector":"#state","text":"pass 3 3 17 8 76 76"}},
+ {"key":"Space"},{"key":"Digit2"},{"tick":230},{"expect":{"selector":"#state","text":"pass 4 2 28 2 38 38"}},
+ {"key":"Space"},{"key":"Digit3"},{"tick":92},{"capture":"night"},{"tick":226},{"expect":{"selector":"#state","text":"done 5 3 24 16 88 88 123456789"}},
+ {"capture":"ledger"},{"key":"Space"},{"expect":{"selector":"#state","text":"pick 6"}},{"key":"r"},{"expect":{"selector":"#state","text":"pick 1 0 0 0 0 14 123546"}}
+ ]
+}

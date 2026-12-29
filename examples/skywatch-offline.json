@@ -1,0 +1,10 @@
+{
+ "fixedClock":true,"mobile":true,"size":[960,540],
+ "promo":{"lang":"zh","title":"守夜星图","hook":"同一台望远镜，两位值夜人。","shots":["owl","machine","charted"]},
+ "steps":[{"expect":{"selector":"#state","text":"scan 0 4 0"}},{"key":"Space"},{"expect":{"selector":"#state","text":"miss 0"}},
+ {"touch":[231,489]},{"key":"ArrowLeft"},{"tick":48},{"capture":"owl"},{"key":"Space"},{"expect":{"selector":"#state","text":"record 1 2 0"}},
+ {"touch":[834,35]},{"tick":36},{"capture":"machine"},{"expect":{"selector":"#state","text":"record 1 2 1"}},
+ {"key":"ArrowRight"},{"key":"ArrowRight"},{"key":"ArrowRight"},{"key":"ArrowRight"},{"tick":60},{"key":"Space"},{"expect":{"selector":"#state","text":"record 2 6 1"}},
+ {"key":"KeyC"},{"key":"ArrowLeft"},{"key":"ArrowLeft"},{"tick":48},{"key":"Space"},{"expect":{"selector":"#state","text":"charted 3 4 0"}},
+ {"capture":"charted"},{"key":"r"},{"expect":{"selector":"#state","text":"scan 0 4 0"}}]
+}

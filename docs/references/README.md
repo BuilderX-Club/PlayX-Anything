@@ -1,0 +1,395 @@
+# PlayX 研发参考库
+
+[打开本地搜索页](index.html)
+
+共 368 条去重来源。按项目名、问题或关键词在本页搜索。完整的本地笔记上下文、文件位置和已有的提交号见 [sources.json](sources.json)。
+
+[Game-Anything 24 项玩法覆盖核对](game-anything-coverage.md) · [轮滑交错与交接](relay-motion.md) · [视频](relay-comparison.mp4)
+
+专题：[握持、交接与支撑脚](prop-contact.md) · [四格实机](contact-review.mp4) · [自然摆臂](walk-cycle.md) · [前后回放](walk-comparison.mp4)
+
+历史条目从项目文档汇总，未逐条重新核验。链接收录不代表引入依赖或验证结论。点击「笔记」查看原先的适用条件和判断。
+
+## 后续维护
+
+先搜已有方法和开源实现。新专题在本目录另建 Markdown，记录实际查阅日期、问题、来源、关键方法、采用情况、许可或适配限制、验证和未决项。视频写时间点，讨论写到具体帖子。只读过摘要的资料要标明。采用标准 Markdown 链接，尽量固定提交号。文档写完后从仓库根目录运行 `python3 docs/references/index.py`，原始笔记不被覆盖。不要直接编辑派生索引。
+
+## GitHub · 214
+
+- [上游仓库](https://github.com/0x0funky/agent-sprite-forge) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [检查结果的边界](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/docs/known-limitations.md) · 0x0funky/agent-sprite-forge · [笔记](painted-poses.md) · 从源代码到 PlayX
+- [局限](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/docs/known-limitations.md#L5-L26) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [Forge 可玩展示](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/docs/playable-games.md) · 0x0funky/agent-sprite-forge · [笔记](painted-poses.md) · 重庆 · 雾都灯行
+- [MIT](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/LICENSE) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [共享文件清单](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/shared/VENDORED.json) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [代码绘制的适用范围](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/codeart2d/references/style-envelope.md#L8-L24) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [局部修改检查](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dmap/scripts/edit_locality_check.py#L101-L199) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [地图光源](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dmap/scripts/extract_scene_lights.py#L126-L222) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [场景后处理](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dmap/scripts/hd2d_stage.py#L194-L240) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [动作规划](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/references/animation-planning.md) · 0x0funky/agent-sprite-forge · [笔记](painted-poses.md) · 从源代码到 PlayX
+- [Agent Sprite Forge · 关键姿势、接触与时长](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/references/animation-planning.md#L11-L66) · 0x0funky/agent-sprite-forge · [笔记](fronts.md) · 研究与改造
+- [Forge 的完整动作轮廓原则](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/references/animation-planning.md#L49-L66) · 0x0funky/agent-sprite-forge · [笔记](lift.md) · 整姿绘制与实机复核
+- [Forge 的接触时长设计](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/references/animation-planning.md#L53-L66) · 0x0funky/agent-sprite-forge · [笔记](balance.md) · 整姿绘制与实机复核
+- [Forge 的像素成品与实测尺寸区别](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/references/animation-planning.md#L7-L11) · 0x0funky/agent-sprite-forge · [笔记](gridlight.md) · 整姿绘制与实机复核
+- [运行时约定](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/references/runtime-integration.md) · 0x0funky/agent-sprite-forge · [笔记](painted-poses.md) · 从源代码到 PlayX
+- [Agent Sprite Forge 的注册点与裁切约定](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/references/runtime-integration.md#L3-L18) · 0x0funky/agent-sprite-forge · [笔记](echobells.md) · 整姿与验证
+- [跨格检测](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/assemble_frames.py#L254-L263) · 0x0funky/agent-sprite-forge · [笔记](beacon.md) · 整姿图集与状态动作
+- [Forge 的图集切分检查](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/assemble_frames.py#L654-L687) · 0x0funky/agent-sprite-forge · [笔记](gust.md) · 整姿绘制与实机复核
+- [图集与裁切](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/assemble_frames.py#L745-L828) · 0x0funky/agent-sprite-forge · [笔记](painted-poses.md) · 从源代码到 PlayX
+- [Agent Sprite Forge 的帧合约和审核图](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/build_animation_clips.py#L1150-L1240) · 0x0funky/agent-sprite-forge · [笔记](ledger.md) · 借鉴与取舍
+- [Forge 动作时序](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/build_animation_clips.py#L275-L291) · 0x0funky/agent-sprite-forge · [笔记](beacon.md) · 整姿图集与状态动作
+- [时长和循环方式](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/build_animation_clips.py#L288-L315) · 0x0funky/agent-sprite-forge · [笔记](echobells.md) · 整姿与验证
+- [动作时长](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/build_animation_clips.py#L288-L350) · 0x0funky/agent-sprite-forge · [笔记](hearing.md) · 方法与取舍
+- [Forge 的动画分段与行程字段](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/build_animation_clips.py#L29-L47) · 0x0funky/agent-sprite-forge · [笔记](span.md) · 整姿绘制与实机复核
+- [Forge 多方位的朝向定义](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/eight_ways.py#L266-L271) · 0x0funky/agent-sprite-forge · [笔记](slalom.md) · 整姿绘制与实机复核
+- [导出回读](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/export_engine.py#L1014-L1057) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [姿势与成稿分离](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/key_poses.py#L224-L245) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [定稿记录](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/master_still.py#L1462-L1499) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [母版的身份与画风分离](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/master_still.py#L512-L536) · 0x0funky/agent-sprite-forge · [笔记](painted-poses.md) · 从源代码到 PlayX
+- [Agent Sprite Forge · 区分角色与风格参考](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/master_still.py#L513-L535) · 0x0funky/agent-sprite-forge · [笔记](fronts.md) · 研究与改造
+- [局部修手](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/painted_motion.py#L2301-L2350) · 0x0funky/agent-sprite-forge · [笔记](painted-poses.md) · 从源代码到 PlayX
+- [Agent Sprite Forge 整姿绘制](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/painted_motion.py#L668-L694) · 0x0funky/agent-sprite-forge · [笔记](hearing.md) · 方法与取舍
+- [过渡画](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/painted_motion.py#L802-L817) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [Forge 画姿与中间画](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/painted_motion.py#L802-L850) · 0x0funky/agent-sprite-forge · [笔记](video-motion.md) · 代码与取舍
+- [Forge `painted_motion.py`](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/painted_motion.py#L802-L961) · 0x0funky/agent-sprite-forge · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [单帧返修](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/painted_motion.py#L917-L961) · 0x0funky/agent-sprite-forge · [笔记](video-motion.md) · 代码与取舍
+- [Forge `sheet_qc.py`](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/sheet_qc.py#L1-L120) · 0x0funky/agent-sprite-forge · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [审阅](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/animation_review.py#L150-L177) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [调色](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/colour_lock.py#L243-L329) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [图集回读](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/engine_export.py#L1804-L1819) · 0x0funky/agent-sprite-forge · [笔记](video-motion.md) · 代码与取舍
+- [Forge `forge_matte.py`](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/forge_matte.py#L1-L160) · 0x0funky/agent-sprite-forge · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [Forge `gait_loop.py`](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/gait_loop.py#L1-L140) · 0x0funky/agent-sprite-forge · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [Forge `register_clip.py`](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/register_clip.py#L1-L120) · 0x0funky/agent-sprite-forge · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [Forge `retime.py`](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/retime.py#L275-L340) · 0x0funky/agent-sprite-forge · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [时间重排](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/retime.py#L498-L590) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [视频分支](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/sprite_set.py#L483-L505) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [Forge 视频处理](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/video2dsprite.py#L1624-L1658) · 0x0funky/agent-sprite-forge · [笔记](video-motion.md) · 代码与取舍
+- [全身母版到像素成稿](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/src/hibit/hibit-master-to-pixels.png) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [接触时刻重排](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/src/v040/attack-before-after.png) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [第三方说明](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/THIRD_PARTY_NOTICES.md) · 0x0funky/agent-sprite-forge · [笔记](sprite-forge-plan.md) · 二、Agent Sprite Forge 的源代码路径
+- [agent-sprite-forge / codeart2d](https://github.com/0x0funky/agent-sprite-forge/blob/main/skills/codeart2d/SKILL.md) · 0x0funky/agent-sprite-forge · [笔记](../visuals.md) · Visual workflows
+- [`76e432e`](https://github.com/0x0funky/agent-sprite-forge/commit/76e432ef1901038731ef4404508fe63ab9468342) · 0x0funky/agent-sprite-forge · [笔记](forge-parity.md) · 一、五技能全量对标矩阵（5-Skill Parity Matrix）
+- [Agent Sprite Forge 76e432e](https://github.com/0x0funky/agent-sprite-forge/tree/76e432ef1901038731ef4404508fe63ab9468342) · 0x0funky/agent-sprite-forge · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [Isometric Game Skills](https://github.com/0xheycat/isometric-game-skills) · 0xheycat/isometric-game-skills · [笔记](../research.md) · Art tools by use case
+- [Pixel Asset Master](https://github.com/424431185/pixel-asset-master-skills) · 424431185/pixel-asset-master-skills · [笔记](../research.md) · Art tools by use case
+- [cf client](https://github.com/A7s-AI/a7s-builder/blob/main/template/scripts/cloudflare.mjs) · A7s-AI/a7s-builder · [笔记](../research.md) · Release engineering and launch media
+- [a7s-builder 发布流程](https://github.com/A7s-AI/a7s-builder/blob/main/template/scripts/deploy.mjs) · A7s-AI/a7s-builder · [笔记](../cloudflare.zh-CN.md) · 更新与恢复
+- [abagames · search guards](https://github.com/abagames/agentic-gamedev-skills/blob/85d072d6237d8b4531fcdb31ca6fe3d413d11200/.agents/skills/exploring-game-design-space/references/search-guards.md) · abagames/agentic-gamedev-skills · [笔记](../research.md) · From practice to a test
+- [anaStruct](https://github.com/anastruct/anaStruct) · anastruct/anaStruct · [笔记](span.md) · 雾岭试车局 · 2026-12-29
+- [Mendelian Inheritance Simulator](https://github.com/APonder-Dev/Mendelian-Inheritance-Simulator) · APonder-Dev/Mendelian-Inheritance-Simulator · [笔记](new-studies.md) · 月翅标本室 · 让概率可见
+- [Blender 刚性折纸项目](https://github.com/asahidari/rigid_origami_folding_b3d) · asahidari/rigid_origami_folding_b3d · [笔记](radicals.md) · 折纸与落印
+- [Yandex · preflight](https://github.com/Ayubjon/yandex-games-skill/blob/e3fcd6c57b37d0bde53636a43f202119fca2d4db/scripts/check_release.py) · Ayubjon/yandex-games-skill · [笔记](../research.md) · From practice to a test
+- [skinview3d · WalkingAnimation](https://github.com/bs-community/skinview3d/blob/master/src/animation.ts#L147-L164) · bs-community/skinview3d · [笔记](walk-cycle.md) · 查阅的五条资料
+- [City Atlas](https://github.com/CatsJuice/random-city) · CatsJuice/random-city · [笔记](offset.md) · 第三轮画面与动作
+- [danielgatis/rembg](https://github.com/danielgatis/rembg) · danielgatis/rembg · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) · DanielSWolf/rhubarb-lip-sync · [笔记](sprite-forge-plan.md) · 互补调研
+- [Rhubarb Lip Sync 的口形简化记录](https://github.com/DanielSWolf/rhubarb-lip-sync/blob/master/CHANGELOG.md) · DanielSWolf/rhubarb-lip-sync · [笔记](hearing.md) · 方法与取舍
+- [ply2d](https://github.com/danielwh2/ply2d) · danielwh2/ply2d · [笔记](../art-direction.md) · 参考项目和采用的做法
+- [ply2d](https://github.com/danielwh2/ply2d/tree/ff25a42226608bbe260a7e44b9a68554c56145b4/skills/sprite-stacking) · danielwh2/ply2d · [笔记](../research.md) · Art tools by use case
+- [Claude Code Game Studios · prototype](https://github.com/Donchitos/Claude-Code-Game-Studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/skills/prototype/SKILL.md) · Donchitos/Claude-Code-Game-Studios · [笔记](../research.md) · From practice to a test
+- [Water jugs BFS solver](https://github.com/dylmart/water-jugs-BFS-solver) · dylmart/water-jugs-BFS-solver · [笔记](pour.md) · 云雾茶坊 · 2026-12-29
+- [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) · earendil-works/pi · [笔记](../install.md) · Host matrix · 适配范围
+- [Eclipse SUMO · Traffic Lights](https://github.com/eclipse-sumo/sumo/blob/main/docs/web/docs/Simulation/Traffic_Lights.md) · eclipse-sumo/sumo · [笔记](offset.md) · 海橙大道 · 2026-12-29
+- [diorama-worlds](https://github.com/educlopez/diorama/blob/main/skills/diorama-worlds/SKILL.md) · educlopez/diorama · [笔记](../visuals.md) · Visual workflows
+- [分层动作工具](https://github.com/egorfedorov/spine-mcp) · egorfedorov/spine-mcp · [笔记](hearing.md) · 方法与取舍
+- [Godot Platformer Toolkit](https://github.com/enea-codes/godot-platformer-toolkit) · enea-codes/godot-platformer-toolkit · [笔记](painted-poses.md) · 重庆 · 雾都灯行
+- [Spine · 骨骼与附件层次](https://github.com/EsotericSoftware/spine-runtimes/blob/4.3/spine-c/docs.md) · EsotericSoftware/spine-runtimes · [笔记](prop-contact.md) · 资料和取舍
+- [OS Simulator Java](https://github.com/fatimahaldawood/os-simulator-java) · fatimahaldawood/os-simulator-java · [笔记](scheduler.md) · 双槽挑战
+- [GameDev Agent Skills · browser test](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1/skills/web-engines/web-game-playtest/scripts/playtest.mjs) · gamedev-skills/awesome-gamedev-agent-skills · [笔记](../research.md) · From practice to a test
+- [img2threejs 的动态杯液](https://github.com/god2father/img2threejs) · god2father/img2threejs · [笔记](pour.md) · 前版记录 · 第三轮画面与动作
+- [Google MediaPipe Pose Landmarker](https://github.com/google-ai-edge/mediapipe) · google-ai-edge/mediapipe · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [Google Research FILM](https://github.com/google-research/frame-interpolation) · google-research/frame-interpolation · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [Game UI Workflow](https://github.com/guiguiyan930-source/game-ui-design-workflow) · guiguiyan930-source/game-ui-design-workflow · [笔记](../research.md) · Art tools by use case
+- [SimSharp · 离散事件模拟](https://github.com/heal-research/SimSharp/blob/master/docs/README.md) · heal-research/SimSharp · [笔记](queuecare.md) · 《星港修理铺》单工位排队 · 2026-12-29
+- [Glider art direction](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/glider/design/art.md) · HKUDS/Game-Anything · [笔记](../research.md) · What we learned from Game-Anything
+- [Street Band · art plan](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/harmony/design/art.md) · HKUDS/Game-Anything · [笔记](../visuals.md) · Three in-game art studies
+- [render loop](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/harmony/game/main.js) · HKUDS/Game-Anything · [笔记](../visuals.md) · Three in-game art studies
+- [Objection! · scene](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/objection/game/court.js) · HKUDS/Game-Anything · [笔记](../visuals.md) · Three in-game art studies
+- [event handling](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/objection/game/main.js) · HKUDS/Game-Anything · [笔记](../visuals.md) · Three in-game art studies
+- [Warehouse progression](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/sorter/design/levels.json) · HKUDS/Game-Anything · [笔记](../research.md) · What we learned from Game-Anything
+- [Game-Anything 的风格包清单](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/sorter/game/style-pack/pack.json) · HKUDS/Game-Anything · [笔记](../art-direction.md) · 参考项目和采用的做法
+- [drawing recipes](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/sorter/game/style-pack/recipes.mjs) · HKUDS/Game-Anything · [笔记](../visuals.md) · Three in-game art studies
+- [Traffic design](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/traffic/design/levels.json) · HKUDS/Game-Anything · [笔记](../research.md) · What we learned from Game-Anything
+- [calculations](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/harness/cli/lib/creation/mechanics.mjs) · HKUDS/Game-Anything · [笔记](../research.md) · From practice to a test
+- [Game-Anything host table](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/integrations/HOSTS.md) · HKUDS/Game-Anything · [笔记](../install.md) · Host matrix · 适配范围
+- [Game-Anything · domain](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/integrations/skills/ga-domain/workflow.md) · HKUDS/Game-Anything · [笔记](../research.md) · From practice to a test
+- [README](https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/README.md) · HKUDS/Game-Anything · [笔记](../research.md) · What we learned from Game-Anything
+- [Truss Me!](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/bridge/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · 截图中的 16 款
+- [A Flight Through Van Gogh](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/brushwalk/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · README 的另外 6 款
+- [Light the Town](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/circuits/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · 截图中的 16 款
+- [Ten Winters](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/ecology/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · 截图中的 16 款
+- [Three Glass Jars](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/garden/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · README 的另外 6 款
+- [What Will Bloom](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/genetics/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · 截图中的 16 款
+- [Glide Home](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/glider/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · 截图中的 16 款
+- [Piece by Piece](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/hanzi/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · 截图中的 16 款
+- [Street Band](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/harmony/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · 截图中的 16 款
+- [performance cues](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/harmony/game/main.js) · HKUDS/Game-Anything · [笔记](../research.md) · Motion transfer study
+- [Twelve Months at the Bank](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/monetary/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · 截图中的 16 款
+- [Objection!](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/objection/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · 截图中的 16 款
+- [court staging](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/objection/game/court.js) · HKUDS/Game-Anything · [笔记](../research.md) · Motion transfer study
+- [Space Courier](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/orbit/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · 截图中的 16 款
+- [Clinic Scheduler](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/os-clinic/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · 源码目录另含的 2 项
+- [Auntie Chen's Pills](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/pharma/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · 截图中的 16 款
+- [stepped character motion](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/pharma/game/ward.js) · HKUDS/Game-Anything · [笔记](../research.md) · Motion transfer study
+- [Not One Atom](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/reaction/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · 截图中的 16 款
+- [参考方向](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/reef/ga.json) · HKUDS/Game-Anything · [笔记](echobells.md) · 星钟回廊 · 聆听和反馈
+- [参考关卡](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/relay/ga.json) · HKUDS/Game-Anything · [笔记](beacon.md) · 延迟回信与手键
+- [Air Mail](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/sky/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · README 的另外 6 款
+- [Big-O Warehouse](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/sorter/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · 截图中的 16 款
+- [Sunset Run](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/sunset-run/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · 源码目录另含的 2 项
+- [Green Wave](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/traffic/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · 截图中的 16 款
+- [traffic cast](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/traffic/game/life/cast.js) · HKUDS/Game-Anything · [笔记](../research.md) · Motion transfer study
+- [Who's Next](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/triage/ga.json) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · 截图中的 16 款
+- [Tomorrow’s Sky](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/weather/ga.json) · HKUDS/Game-Anything · [笔记](fronts.md) · 对照与迁移
+- [WRECK IT!](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/wreck-it/ga.json) · HKUDS/Game-Anything · [笔记](balance.md) · 对照与迁移
+- [Late Summer Tram](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/harness/tools/art-kits/studio/gallery/library/cinema/sunset.js) · HKUDS/Game-Anything · [笔记](../visuals.md) · Light Post · 借景邮局
+- [Forest Cascade](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/harness/tools/art-kits/studio/gallery/library/films/cascade-v6/main.js) · HKUDS/Game-Anything · [笔记](../visuals.md) · Light Post · 借景邮局
+- [Lujiazui](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/harness/tools/art-kits/studio/gallery/library/films/lujiazui-v3/main.js) · HKUDS/Game-Anything · [笔记](../visuals.md) · Light Post · 借景邮局
+- [Autumn at the Vermilion Gate](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/harness/tools/art-kits/studio/gallery/library/films/raincourt/main.js) · HKUDS/Game-Anything · [笔记](../visuals.md) · Light Post · 借景邮局
+- [Lanterns on the Canal](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/harness/tools/art-kits/studio/gallery/library/films/watertown-v6/main.js) · HKUDS/Game-Anything · [笔记](../visuals.md) · Light Post · 借景邮局
+- [README 的浏览器清单](https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/README.md#L644-L670) · HKUDS/Game-Anything · [笔记](game-anything-coverage.md) · Game-Anything 与 PlayX · 玩法覆盖核对
+- [Game-Anything store marketing](https://github.com/HKUDS/Game-Anything/blob/main/integrations/roles/roles/store-marketing.md) · HKUDS/Game-Anything · [笔记](../research.md) · Release engineering and launch media
+- [Guided creation](https://github.com/HKUDS/Game-Anything/tree/5480b6f9c67433d12b86ebfa988332752b3763cc/modes/guided) · HKUDS/Game-Anything · [笔记](../research.md) · What we learned from Game-Anything
+- [公开目录](https://github.com/HKUDS/Game-Anything/tree/e6ae89180eda4937193448948601775b6346e087/games) · HKUDS/Game-Anything · [笔记](art-pass.md) · 24 款原创游戏 · 第三轮美术与表演
+- [spritefx](https://github.com/HoangLong256/spritefx) · HoangLong256/spritefx · [笔记](../research.md) · Art tools by use case
+- [Aurelia](https://github.com/holtsetio/aurelia) · holtsetio/aurelia · [笔记](reserve.md) · 前版记录 · 第三轮画面与动作
+- [Aurelia · Procedural jellyfish](https://github.com/holtsetio/aurelia/) · holtsetio/aurelia · [笔记](reserve.md) · 整姿图集与状态动作
+- [Game Assets Maker](https://github.com/hyhy111/game-assets-maker) · hyhy111/game-assets-maker · [笔记](../research.md) · Art tools by use case
+- [Practical-RIFE v4.25 lite](https://github.com/hzwer/Practical-RIFE) · hzwer/Practical-RIFE · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [shader-glsl](https://github.com/iart-ai/webgl-animation-skills/tree/main/skills/shader-glsl) · iart-ai/webgl-animation-skills · [笔记](../visuals.md) · Visual workflows
+- [Human-Art Dataset (CVPR 2023)](https://github.com/IDEA-Research/HumanArt) · IDEA-Research/HumanArt · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [Choice 实现](https://github.com/inkle/ink/blob/master/compiler/ParsedHierarchy/Choice.cs) · inkle/ink · [笔记](hearing.md) · 密封底账
+- [Ink · Writing with Ink](https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md) · inkle/ink · [笔记](hearing.md) · 《钟楼听证会》发言、打断与举证 · 2026-12-29
+- [Inochi2D](https://github.com/Inochi2D/inochi2d) · Inochi2D/inochi2d · [笔记](sprite-forge-plan.md) · 互补调研
+- [Rigby2D 运行时](https://github.com/jaisurya-dev-art/rigby2d/blob/main/docs/runtimes.md) · jaisurya-dev-art/rigby2d · [笔记](../art-direction.md) · 参考项目和采用的做法
+- [Rigby2D](https://github.com/jaisurya-dev-art/rigby2d/tree/60bbd6a070858fc81e3883ea8d541e40a32a5591) · jaisurya-dev-art/rigby2d · [笔记](../../NOTICE.md) · Third-party materials
+- [JavaScript Racer](https://github.com/jakesgordon/javascript-racer) · jakesgordon/javascript-racer · [笔记](slalom.md) · 铜色山口 · 2026-12-29
+- [Pixel Rush](https://github.com/Joestarjordy/Pixel-Rush) · Joestarjordy/Pixel-Rush · [笔记](slalom.md) · 第三轮画面与动作
+- [Punnett Square](https://github.com/k-yumin/punnett-square) · k-yumin/punnett-square · [笔记](new-studies.md) · 第二轮逐项对照与实作
+- [Effekseer VFX](https://github.com/kanaworksai-hue/effekseer-vfx-skill) · kanaworksai-hue/effekseer-vfx-skill · [笔记](../research.md) · Art tools by use case
+- [2D Liquid Simulator](https://github.com/L-Marcel/2D-Liquid-Simulator) · L-Marcel/2D-Liquid-Simulator · [笔记](pour.md) · 前版记录 · 第三轮画面与动作
+- [Earshot](https://github.com/Leonxlnx/earshot) · Leonxlnx/earshot · [笔记](../art-direction.md) · 参考项目和采用的做法
+- [Earshot](https://github.com/Leonxlnx/earshot/tree/613c86743cc912c1dbbbf7a8c54ac472184b5b05) · Leonxlnx/earshot · [笔记](../../NOTICE.md) · Third-party materials
+- [Matter.js · Issue 211](https://github.com/liabru/matter-js/issues/211) · liabru/matter-js · [笔记](balance.md) · 猫咪抽抽乐 / Pocket Circus
+- [libGDX · Interpolation](https://github.com/libgdx/libgdx/blob/master/gdx/src/com/badlogic/gdx/math/Interpolation.java) · libgdx/libgdx · [笔记](relay-motion.md) · 采用依据
+- [Blender Game Skills](https://github.com/majidmanzarpour/blender-game-skills) · majidmanzarpour/blender-game-skills · [笔记](../research.md) · Art tools by use case
+- [Three.js game skills](https://github.com/majidmanzarpour/threejs-game-skills) · majidmanzarpour/threejs-game-skills · [笔记](../visuals.md) · Visual workflows
+- [Makeability Lab 指数平滑](https://github.com/makeabilitylab/physcomp/blob/main/advancedio/smoothing-input.md) · makeabilitylab/physcomp · [笔记](reserve.md) · 第二轮对标与试验
+- [Sail Simulator](https://github.com/markldn/sail-simulator) · markldn/sail-simulator · [笔记](gridlight.md) · 第三轮画面与动作
+- [Megvii YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) · Megvii-BaseDetection/YOLOX · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [CPU Scheduling Visualizer](https://github.com/mohargorai/cpu-scheduling-visualizer) · mohargorai/cpu-scheduling-visualizer · [笔记](scheduler.md) · 双槽挑战
+- [Motion Canvas 的逐帧插值](https://github.com/motion-canvas/motion-canvas/blob/main/packages/docs/docs/getting-started/tweening.mdx) · motion-canvas/motion-canvas · [笔记](new-studies.md) · 可变宽度线条与动作
+- [Three.js · MathUtils.damp](https://github.com/mrdoob/three.js/blob/dev/src/math/MathUtils.js) · mrdoob/three.js · [笔记](reserve.md) · 浮光守夜 · 2026-12-29
+- [Three.js r172](https://github.com/mrdoob/three.js/tree/r172) · mrdoob/three.js · [笔记](../../NOTICE.md) · Third-party materials
+- [pixel-stack-skill](https://github.com/nativejie/pixel-stack-skill) · nativejie/pixel-stack-skill · [笔记](../research.md) · Art tools by use case
+- [NetLogo 羊群模型](https://github.com/NetLogo/Sheep-with-brains/blob/master/Sheep%20with%20brains.nlogo) · NetLogo/Sheep-with-brains · [笔记](new-studies.md) · 潮间八季 · 把选择留到下一季
+- [OpenGame · exporter](https://github.com/nexu-io/opengame/blob/5c7fb6ef8a6aa390de4b54ed5c7a8c72c53ac2a3/studio/src/super-agent/gamePublish/gamePackage.ts) · nexu-io/opengame · [笔记](../research.md) · From practice to a test
+- [OpenGame trailer generation](https://github.com/nexu-io/opengame/blob/main/gateway/cloud/game-trailer.ts) · nexu-io/opengame · [笔记](../research.md) · Release engineering and launch media
+- [Projectile](https://github.com/notaroomba/projectile) · notaroomba/projectile · [笔记](gust.md) · 风中纸翼 · 2026-12-29
+- [Ocean3D Lite](https://github.com/Ocean3D-Org/ocean3d-lite) · Ocean3D-Org/ocean3d-lite · [笔记](beacon.md) · 前版记录 · 海面与船员
+- [OpenMMLab MMPose / RTMPose](https://github.com/open-mmlab/mmpose) · open-mmlab/mmpose · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [GameFactory-3A](https://github.com/OpenDCAI/GameFactory-3A) · OpenDCAI/GameFactory-3A · [笔记](../research.md) · Art tools by use case
+- [Blender LPM](https://github.com/ozanzeng/blender-LPM-skill) · ozanzeng/blender-LPM-skill · [笔记](../visuals.md) · Visual workflows
+- [PhET · Circuit Construction Kit](https://github.com/phetsims/circuit-construction-kit-common) · phetsims/circuit-construction-kit-common · [笔记](gridlight.md) · 潮汐灯塔 · 2026-12-29
+- [PhET · Reactants, Products and Leftovers](https://github.com/phetsims/reactants-products-and-leftovers) · phetsims/reactants-products-and-leftovers · [笔记](stoich.md) · 星砂铸造局 · 2026-12-29
+- [3d-inflate](https://github.com/PHUMWIWAT/3d-inflate) · PHUMWIWAT/3d-inflate · [笔记](../visuals.md) · Visual workflows
+- [Ear Training Buddy](https://github.com/pianosnake/ear-training-buddy) · pianosnake/ear-training-buddy · [笔记](new-studies.md) · 星钟回廊 · 让听辨可以复盘
+- [PixiJS Mesh](https://github.com/pixijs/pixijs-skills/blob/main/skills/pixijs-scene-mesh/SKILL.md) · pixijs/pixijs-skills · [笔记](new-studies.md) · 可变宽度线条与动作
+- [Three.js Journey 的开源示例集](https://github.com/pmndrs/threejs-journey) · pmndrs/threejs-journey · [笔记](art-pass.md) · 六个实例的具体处理
+- [poliastro 转移轨道示例](https://github.com/poliastro/poliastro/blob/main/docs/source/examples/studying-hohmann-transfers.myst.md) · poliastro/poliastro · [笔记](new-studies.md) · 巡星灯塔 · 窗口与代价
+- [OSTEP Homework · cpu-sched](https://github.com/remzi-arpacidusseau/ostep-homework/blob/master/cpu-sched/README.md) · remzi-arpacidusseau/ostep-homework · [笔记](scheduler.md) · 单核星港 / Starport CPU
+- [Duik · Walk / Run Cycle](https://github.com/RxLaboratory/Duik/blob/master/src-docs/docs/guide/automation/walk-run.md) · RxLaboratory/Duik · [笔记](walk-cycle.md) · 查阅的五条资料
+- [Morse Pro](https://github.com/scp93ch/morse-pro) · scp93ch/morse-pro · [笔记](beacon.md) · 《雾岬灯语》长短闪光与引航 · 2026-12-29
+- [CircuitJS1 · FuseElm.java](https://github.com/sharpie7/circuitjs1/blob/master/src/com/lushprojects/circuitjs1/client/FuseElm.java) · sharpie7/circuitjs1 · [笔记](gridlight.md) · 潮汐灯塔 · 2026-12-29
+- [3d-web-game-dev-skills](https://github.com/Shellishack/3d-web-game-dev-skills) · Shellishack/3d-web-game-dev-skills · [笔记](../visuals.md) · Visual workflows
+- [Make Me a Hanzi](https://github.com/skishore/makemeahanzi/blob/master/README.md) · skishore/makemeahanzi · [笔记](radicals.md) · 《纸鹤字坊》形旁、声旁与换位 · 2026-12-29
+- [SkyTNT anime-segmentation](https://github.com/SkyTNT/anime-segmentation) · SkyTNT/anime-segmentation · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [SpriteCook](https://github.com/SpriteCook/skills) · SpriteCook/skills · [笔记](../research.md) · Art tools by use case
+- [Douyin station · workflow](https://github.com/Starry-cz/douyin-station-game/blob/93800d6bd8dfec44e9c17d8e8bd8160466c18a71/skills/douyin-station-game/references/workflow.md) · Starry-cz/douyin-station-game · [笔记](../research.md) · From practice to a test
+- [perfect-freehand](https://github.com/steveruizok/perfect-freehand/blob/main/packages/perfect-freehand/src/getStrokeOutlinePoints.ts) · steveruizok/perfect-freehand · [笔记](new-studies.md) · 可变宽度线条与动作
+- [Verlet.js](https://github.com/subprotocol/verlet-js) · subprotocol/verlet-js · [笔记](art-pass.md) · 研究和转化
+- [开源拼图求解器](https://github.com/Sudharsan10/TilePuzzelSolver-App) · Sudharsan10/TilePuzzelSolver-App · [笔记](radicals.md) · 联印
+- [SuperTuxKart CheckLine](https://github.com/supertuxkart/stk-code/blob/master/src/tracks/check_line.hpp) · supertuxkart/stk-code · [笔记](slalom.md) · 第二轮对标与试验
+- [Tau-J/rtmlib](https://github.com/Tau-J/rtmlib) · Tau-J/rtmlib · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [TheAlgorithms · InsertionSort](https://github.com/TheAlgorithms/JavaScript/blob/master/Sorts/InsertionSort.js) · TheAlgorithms/JavaScript · [笔记](sequence.md) · 采用依据
+- [SelectionSort](https://github.com/TheAlgorithms/JavaScript/blob/master/Sorts/SelectionSort.js) · TheAlgorithms/JavaScript · [笔记](sequence.md) · 采用依据
+- [The Algorithms 二分插入](https://github.com/TheAlgorithms/Python/blob/master/sorts/binary_insertion_sort.py) · TheAlgorithms/Python · [笔记](sequence.md) · 二分改装
+- [Tonal](https://github.com/tonaljs/tonal) · tonaljs/tonal · [笔记](new-studies.md) · 和弦渡船 · 让玩家知道错在哪
+- [Tonal 的音程和排列表示](https://github.com/tonaljs/tonal/blob/main/README.md) · tonaljs/tonal · [笔记](new-studies.md) · 第二轮逐项对照与实作
+- [Unidata MetPy · Meteogram](https://github.com/Unidata/MetPy/blob/main/examples/meteogram_metpy.py) · Unidata/MetPy · [笔记](fronts.md) · 晒盐湾值班簿 · 2026-12-29
+- [SVG creator](https://github.com/upbrew-tech/svg-creator-skill) · upbrew-tech/svg-creator-skill · [笔记](../visuals.md) · Visual workflows
+- [Vercel skills CLI](https://github.com/vercel-labs/skills) · vercel-labs/skills · [笔记](../install.md) · Quick start · 快速开始
+- [OhMyGame](https://github.com/WhiteTowerAI/ohmygame) · WhiteTowerAI/ohmygame · [笔记](../art-direction.md) · 参考项目和采用的做法
+- [OhMyGame · playtest](https://github.com/WhiteTowerAI/ohmygame/blob/bca5b5eb990106d64c559097904ae5123c73276c/sdk/game-sdk/src/playtest.ts) · WhiteTowerAI/ohmygame · [笔记](../research.md) · From practice to a test
+- [Aseprite AI Artist](https://github.com/with-pebbly/aseprite-ai-artist) · with-pebbly/aseprite-ai-artist · [笔记](../research.md) · Art tools by use case
+- [2dimg2motion](https://github.com/WU-HAOTIAN34/2dimg2motion) · WU-HAOTIAN34/2dimg2motion · [笔记](../research.md) · Art tools by use case
+- [XCSoar · PolarStore](https://github.com/XCSoar/XCSoar/blob/master/src/Polar/PolarStore.hpp) · XCSoar/XCSoar · [笔记](lift.md) · 风鲸航线 · 2026-12-29
+- [pixelcore](https://github.com/xikhar/pixelcore) · xikhar/pixelcore · [笔记](../research.md) · Art tools by use case
+- [DIS / IS-Net](https://github.com/xuebinqin/DIS) · xuebinqin/DIS · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [U-2-Net](https://github.com/xuebinqin/U-2-Net) · xuebinqin/U-2-Net · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [AI game art pipeline](https://github.com/ybuild-ai/ai-game-art-pipeline-skill) · ybuild-ai/ai-game-art-pipeline-skill · [笔记](../visuals.md) · Visual workflows
+- [MacroEconGame](https://github.com/yuchen0426/MacroEconGame) · yuchen0426/MacroEconGame · [笔记](ledger.md) · 海港议息会 · 2026-12-29
+- [Morse Practice](https://github.com/ZP5DXS/morse-practice) · ZP5DXS/morse-practice · [笔记](beacon.md) · 延迟回信与手键
+
+## 文章与文档 · 147
+
+- [康奈尔鸟类学实验室的鸮类转头介绍](https://academy.allaboutbirds.org/can-owls-turn-their-heads-360-degrees/) · academy.allaboutbirds.org · [笔记](echobells.md) · 星钟回廊 · 聆听和反馈
+- [Princeton Algorithms · Elementary Sorts](https://algs4.cs.princeton.edu/21elementary/) · algs4.cs.princeton.edu · [笔记](sequence.md) · 采用依据
+- [Aseprite Frame](https://aseprite.org/api/frame) · aseprite.org · [笔记](sprite-forge-plan.md) · 互补调研
+- [Aseprite 动画预览](https://aseprite.org/docs/animation) · aseprite.org · [笔记](art-pass.md) · 研究和转化
+- [Aseprite 精灵表](https://aseprite.org/docs/sprite-sheet/) · aseprite.org · [笔记](../art-direction.md) · 参考项目和采用的做法
+- [PhET 直流搭建](https://clixplatform.tiss.ac.in/phet/en/simulation/circuit-construction-kit-dc.html) · clixplatform.tiss.ac.in · [笔记](gridlight.md) · 第二轮对标与试验
+- [Claude Code](https://code.claude.com/docs/en/skills) · code.claude.com · [笔记](../install.md) · Host matrix · 适配范围
+- [1€ Filter (CHI 2012)](https://cristal.univ-lille.fr/~casiez/1euro/) · cristal.univ-lille.fr · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [Cursor](https://cursor.com/docs/context/skills) · cursor.com · [笔记](../install.md) · Host matrix · 适配范围
+- [MDN · Anatomy of a video game](https://developer.mozilla.org/en-US/docs/Games/Anatomy) · developer.mozilla.org · [笔记](hearing.md) · 《钟楼听证会》发言、打断与举证 · 2026-12-29
+- [MDN OscillatorNode](https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode) · developer.mozilla.org · [笔记](new-studies.md) · 星钟回廊 · 让听辨可以复盘
+- [Cloudflare CLI](https://developers.cloudflare.com/cf/projects/) · developers.cloudflare.com · [笔记](../cloudflare.zh-CN.md) · 更新与恢复
+- [OR-Tools 多背包](https://developers.google.com/optimization/pack/multiple_knapsack) · developers.google.com · [笔记](stoich.md) · 第二轮对标与试验
+- [Codex](https://developers.openai.com/codex/skills) · developers.openai.com · [笔记](../install.md) · Host matrix · 适配范围
+- [DiDahDit](https://didahdit.com/docs/) · didahdit.com · [笔记](beacon.md) · 延迟回信与手键
+- [Smith & Blinn Blue Screen Matting (SIGGRAPH 1996)](https://dl.acm.org/doi/10.1145/237170.237263) · dl.acm.org · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
+- [Blender 5.1 Python API · Slotted Actions](https://docs.blender.org/api/5.1/bpy.types.Action.html) · docs.blender.org · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
+- [Blender 中间帧](https://docs.blender.org/manual/en/2.83/grease_pencil/animation/interpolation.html) · docs.blender.org · [笔记](video-motion.md) · 代码与取舍
+- [Blender glTF 2.0 Exporter](https://docs.blender.org/manual/en/5.1/addons/import_export/scene_gltf2.html) · docs.blender.org · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
+- [Blender 形态键说明](https://docs.blender.org/manual/en/5.3/animation/shape_keys/introduction.html) · docs.blender.org · [笔记](ledger.md) · 前版表演复核（已由整姿动画替代）
+- [Blender Asset Browser](https://docs.blender.org/manual/en/latest/editors/asset_browser.html) · docs.blender.org · [笔记](../art-direction.md) · 参考项目和采用的做法
+- [GIMP 图层模式](https://docs.gimp.org/2.2/en/gimp-concepts-layer-modes.html) · docs.gimp.org · [笔记](art-pass.md) · 研究和转化
+- [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) · docs.github.com · [笔记](../install.md) · Host matrix · 适配范围
+- [Godot 插值指引](https://docs.godotengine.org/en/4.8/tutorials/physics/interpolation/physics_interpolation_quick_start_guide.html) · docs.godotengine.org · [笔记](relay-motion.md) · 采用依据
+- [Godot · Timer](https://docs.godotengine.org/en/latest/classes/class_timer.html) · docs.godotengine.org · [笔记](hearing.md) · 《钟楼听证会》发言、打断与举证 · 2026-12-29
+- [Godot 视差分层说明](https://docs.godotengine.org/en/latest/tutorials/2d/2d_parallax.html) · docs.godotengine.org · [笔记](lift.md) · 美术与表演复核
+- [Godot · 角色关节层级](https://docs.godotengine.org/en/latest/tutorials/animation/cutout_animation.html) · docs.godotengine.org · [笔记](fronts.md) · 研究与改造
+- [Godot 角色控制说明](https://docs.godotengine.org/en/latest/tutorials/physics/using_character_body_2d.html) · docs.godotengine.org · [笔记](painted-poses.md) · 重庆 · 雾都灯行
+- [Godot · AnimatedSprite2D](https://docs.godotengine.org/en/stable/classes/class_animatedsprite2d.html) · docs.godotengine.org · [笔记](scheduler.md) · 整姿图集与状态动作
+- [Godot · BoneAttachment3D](https://docs.godotengine.org/en/stable/classes/class_boneattachment3d.html) · docs.godotengine.org · [笔记](prop-contact.md) · 资料和取舍
+- [Godot CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) · docs.godotengine.org · [笔记](relay-motion.md) · 采用依据
+- [Godot 纹理过滤说明](https://docs.godotengine.org/en/stable/classes/class_renderingserver.html) · docs.godotengine.org · [笔记](gridlight.md) · 整姿绘制与实机复核
+- [Godot 双骨 IK](https://docs.godotengine.org/en/stable/classes/class_skeletonmodification2dtwoboneik.html) · docs.godotengine.org · [笔记](queuecare.md) · 前版记录 · 锡皮玩具与焊臂
+- [Godot SpriteFrames](https://docs.godotengine.org/en/stable/classes/class_spriteframes.html) · docs.godotengine.org · [笔记](ledger.md) · 借鉴与取舍
+- [Godot Tween 属性补间](https://docs.godotengine.org/en/stable/classes/class_tween.html) · docs.godotengine.org · [笔记](balance.md) · 整姿绘制与实机复核
+- [Godot 动画帧](https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html) · docs.godotengine.org · [笔记](offset.md) · 整姿绘制与实机复核
+- [Godot 的二维骨骼](https://docs.godotengine.org/en/stable/tutorials/animation/2d_skeletons.html) · docs.godotengine.org · [笔记](sprite-forge-plan.md) · 互补调研
+- [Godot 分层角色动画](https://docs.godotengine.org/en/stable/tutorials/animation/cutout_animation.html) · docs.godotengine.org · [笔记](art-pass.md) · 研究和转化
+- [Godot 分辨率策略](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html) · docs.godotengine.org · [笔记](../art-direction.md) · 参考项目和采用的做法
+- [Krita 动画时间轴](https://docs.krita.org/en/reference_manual/dockers/animation_timeline.html) · docs.krita.org · [笔记](ledger.md) · 借鉴与取舍
+- [Krita · Animation Timeline](https://docs.krita.org/en/reference_manual/dockers/animation_timeline.html?highlight=onion+skin) · docs.krita.org · [笔记](pour.md) · 整姿图集与状态动作
+- [Krita 洋葱皮](https://docs.krita.org/en/reference_manual/dockers/onion_skin.html) · docs.krita.org · [笔记](art-pass.md) · 研究和转化
+- [Krita 的笔刷用途分类](https://docs.krita.org/en/reference_manual/krita_4_preset_bundle.html) · docs.krita.org · [笔记](gust.md) · 美术与表演复核
+- [Krita 局部裁切与透明度继承](https://docs.krita.org/en/tutorials/clipping_masks_and_alpha_inheritance.html) · docs.krita.org · [笔记](sprite-forge-plan.md) · 互补调研
+- [Live2D 表情机制](https://docs.live2d.com/en/cubism-editor-manual/facial-expression-system/) · docs.live2d.com · [笔记](sprite-forge-plan.md) · 互补调研
+- [OpenCV 光流](https://docs.opencv.org/4.13.0/d4/dee/tutorial_optical_flow.html) · docs.opencv.org · [笔记](video-motion.md) · 代码与取舍
+- [Phaser 渲染配置](https://docs.phaser.io/api-documentation/4.0.0/constant/core) · docs.phaser.io · [笔记](../art-direction.md) · 参考项目和采用的做法
+- [Phaser · Tweens](https://docs.phaser.io/api-documentation/typedef/types-tweens) · docs.phaser.io · [笔记](beacon.md) · 整姿图集与状态动作
+- [Phaser · Animation properties](https://docs.phaser.io/phaser-editor/v4/animations-editor/edit-animations-properties) · docs.phaser.io · [笔记](sequence.md) · 整姿图集与状态动作
+- [Python bisect](https://docs.python.org/3/library/bisect.html) · docs.python.org · [笔记](sequence.md) · 二分改装
+- [Python heapq · Priority Queue Implementation Notes](https://docs.python.org/3/library/heapq.html#priority-queue-implementation-notes) · docs.python.org · [笔记](queuecare.md) · 《星港修理铺》单工位排队 · 2026-12-29
+- [SciPy PCHIP](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.PchipInterpolator.html) · docs.scipy.org · [笔记](video-motion.md) · 代码与取舍
+- [Unity 按可见主体切分](https://docs.unity3d.com/cn/2023.2/Manual/sprite-automatic-slicing.html) · docs.unity3d.com · [笔记](lift.md) · 整姿绘制与实机复核
+- [Unity Pixel Perfect Camera](https://docs.unity3d.com/cn/Packages/com.unity.render-pipelines.universal%4012.1/api/UnityEngine.Experimental.Rendering.Universal.PixelPerfectCamera.html) · docs.unity3d.com · [笔记](../art-direction.md) · 参考项目和采用的做法
+- [Windsurf](https://docs.windsurf.com/windsurf/cascade/skills) · docs.windsurf.com · [笔记](../install.md) · Host matrix · 适配范围
+- [手册](https://download.xcsoar.org/releases/7.7/XCSoar-manual.pdf#page=164) · download.xcsoar.org · [笔记](lift.md) · 风鲸航线 · 2026-12-29
+- [第一轮表情方案](https://en.esotericsoftware.com/forum/d/18158-starting-help-different-character-expressions) · en.esotericsoftware.com · [笔记](hearing.md) · 方法与取舍
+- [Spine Owl 示范](https://en.esotericsoftware.com/spine-examples-owl) · en.esotericsoftware.com · [笔记](stoich.md) · 前版记录 · 第三轮画面与动作
+- [Spine 权重说明](https://en.esotericsoftware.com/spine-weights) · en.esotericsoftware.com · [笔记](art-pass.md) · 研究和转化
+- [LibreTexts 移动荷载影响线](https://eng.libretexts.org/Bookshelves/Civil_Engineering/Structural_Analysis_%28Udoeyo%29/01%3A_Chapters/1.09%3A_Influence_Lines_for_Statically_Determinate_Structures) · eng.libretexts.org · [笔记](span.md) · 对照与迁移
+- [Engineering Statics · Trusses](https://engineeringstatics.org/pdf/statics.pdf#page=206) · engineeringstatics.org · [笔记](span.md) · 雾岭试车局 · 2026-12-29
+- [Spine · Owl example](https://esotericsoftware.com/spine-examples-owl) · esotericsoftware.com · [笔记](stoich.md) · 整姿图集与状态动作
+- [FFmpeg 滤镜](https://ffmpeg.org/ffmpeg-filters.html) · ffmpeg.org · [笔记](video-motion.md) · 代码与取舍
+- [Gemini CLI](https://geminicli.com/docs/cli/skills/) · geminicli.com · [笔记](../install.md) · Host matrix · 适配范围
+- [Jake Gordon · Curves](https://jakesgordon.com/writing/javascript-racer-v2-curves/) · jakesgordon.com · [笔记](slalom.md) · 铜色山口 · 2026-12-29
+- [Ott 2001 · *J. Exp. Biol.*（变色龙炮塔眼独立扫视与双目测距）](https://journals.biologists.com/jeb/article/204/11/1927/8741/Accommodation-and-distance-estimation-in) · journals.biologists.com · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
+- [Higham & Jayne 2004 · *J. Exp. Biol.](https://journals.biologists.com/jeb/article/207/2/233/14965/Locomotion-of-chameleons-Chamaeleo-calyptratus) · journals.biologists.com · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
+- [识记这几个带“青”的汉字](https://m.fx361.com/news/2022/0216/10031545.html) · m.fx361.com · [笔记](radicals.md) · 《纸鹤字坊》形旁、声旁与换位 · 2026-12-29
+- [Morse Code World 发送练习](https://morsecode.world/labs/sending-practice/) · morsecode.world · [笔记](beacon.md) · 延迟回信与手键
+- [普吉特湾大学的平行音程讲义](https://musictheory.pugetsound.edu/mt21c/ObjectionableParallels.html) · musictheory.pugetsound.edu · [笔记](new-studies.md) · 第二轮逐项对照与实作
+- [NetworkX Dijkstra](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.weighted.dijkstra_path.html) · networkx.org · [笔记](pour.md) · 第二轮对标与试验
+- [NetworkX · Shortest Paths](https://networkx.org/documentation/stable/reference/algorithms/shortest_paths.html) · networkx.org · [笔记](pour.md) · 云雾茶坊 · 2026-12-29
+- [OpenCode](https://opencode.ai/docs/skills/) · opencode.ai · [笔记](../install.md) · Host matrix · 适配范围
+- [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) · opendatacommons.org · [笔记](../../NOTICE.md) · Third-party materials
+- [Open Music Theory 的和声功能介绍](https://openmusictheory.github.io/harmonicFunctions.html) · openmusictheory.github.io · [笔记](new-studies.md) · 和弦渡船 · 让玩家知道错在哪
+- [OpenProcessing 创作案例](https://openprocessing.org/%40bourneidentity/2416043) · openprocessing.org · [笔记](new-studies.md) · 风的留白 · 用一笔完成交互
+- [OpenSees 基础桁架示例](https://opensees.github.io/OpenSeesDocumentation/user/examples/basicExamples/basicTruss.html) · opensees.github.io · [笔记](span.md) · 对照与迁移
+- [OpenStax Calculus 2 · Exponential Growth and Decay](https://openstax.org/books/calculus-volume-2/pages/2-8-exponential-growth-and-decay) · openstax.org · [笔记](reserve.md) · 浮光守夜 · 2026-12-29
+- [OpenStax · Writing and Balancing Chemical Equations](https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations) · openstax.org · [笔记](stoich.md) · 星砂铸造局 · 2026-12-29
+- [OpenStax · Reaction Yields](https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields) · openstax.org · [笔记](stoich.md) · 星砂铸造局 · 2026-12-29
+- [OpenStax · 重心](https://openstax.org/books/college-physics/pages/9-glossary) · openstax.org · [笔记](balance.md) · 对照与迁移
+- [OpenStax 的种群增长与限制](https://openstax.org/books/concepts-biology/pages/19-2-population-growth-and-regulation) · openstax.org · [笔记](new-studies.md) · 潮间八季 · 把选择留到下一季
+- [OpenStax 的遗传模式示意](https://openstax.org/books/medical-surgical-nursing/pages/30-2-patterns-of-inheritance-and-mutations) · openstax.org · [笔记](new-studies.md) · 月翅标本室 · 让概率可见
+- [OpenStax · Conditions for Static Equilibrium](https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium) · openstax.org · [笔记](balance.md) · 猫咪抽抽乐 / Pocket Circus
+- [OpenStax · University Physics Vol. 2 §10.2](https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel) · openstax.org · [笔记](gridlight.md) · 潮汐灯塔 · 2026-12-29
+- [OpenToonz Plastic](https://opentoonz.readthedocs.io/en/latest/create_animations_using_plastic_tool.html) · opentoonz.readthedocs.io · [笔记](art-pass.md) · 研究和转化
+- [OpenToonz · 洋葱皮和画格检查](https://opentoonz.readthedocs.io/en/latest/drawing_animation_levels.html) · opentoonz.readthedocs.io · [笔记](fronts.md) · 研究与改造
+- [FHWA · Traffic Signal Timing Manual 第六章](https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter6.htm) · ops.fhwa.dot.gov · [笔记](offset.md) · 海橙大道 · 2026-12-29
+- [FHWA 信号时序第九章](https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter9.htm) · ops.fhwa.dot.gov · [笔记](offset.md) · 第二轮对标与试验
+- [p5.js 噪声示例](https://p5js.org/examples/Repetition-Noise/) · p5js.org · [笔记](new-studies.md) · 风的留白 · 用一笔完成交互
+- [OSTEP 第七章 · Scheduling](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · pages.cs.wisc.edu · [笔记](scheduler.md) · 单核星港 / Starport CPU
+- [Paper.js 的路径平滑与离散化](https://paperjs.org/tutorials/paths/smoothing-simplifying-flattening/) · paperjs.org · [笔记](new-studies.md) · 可变宽度线条与动作
+- [Diaz & Trainor 2015 · *Anatomical Record*（变色龙对生趾发育解剖）](https://pmc.ncbi.nlm.nih.gov/articles/PMC4580268/) · pmc.ncbi.nlm.nih.gov · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
+- [柔性蝶翼研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC7879755/) · pmc.ncbi.nlm.nih.gov · [笔记](art-pass.md) · 六个实例的具体处理
+- [Fischer et al. 2010 · *Zoology* / XROMM 变色龙树栖运动生物力学](https://pubmed.ncbi.nlm.nih.gov/20171861/) · pubmed.ncbi.nlm.nih.gov · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
+- [Game-Anything 清单](https://raw.githubusercontent.com/HKUDS/Game-Anything/e6ae89180eda4937193448948601775b6346e087/games/circuits/ga.json) · raw.githubusercontent.com · [笔记](gridlight.md) · 第二轮对标与试验
+- [Game-Anything 清单](https://raw.githubusercontent.com/HKUDS/Game-Anything/e6ae89180eda4937193448948601775b6346e087/games/garden/ga.json) · raw.githubusercontent.com · [笔记](pour.md) · 第二轮对标与试验
+- [Game-Anything 清单](https://raw.githubusercontent.com/HKUDS/Game-Anything/e6ae89180eda4937193448948601775b6346e087/games/pharma/ga.json) · raw.githubusercontent.com · [笔记](reserve.md) · 第二轮对标与试验
+- [Game-Anything 清单](https://raw.githubusercontent.com/HKUDS/Game-Anything/e6ae89180eda4937193448948601775b6346e087/games/reaction/ga.json) · raw.githubusercontent.com · [笔记](stoich.md) · 第二轮对标与试验
+- [Game-Anything 清单](https://raw.githubusercontent.com/HKUDS/Game-Anything/e6ae89180eda4937193448948601775b6346e087/games/sunset-run/ga.json) · raw.githubusercontent.com · [笔记](slalom.md) · 第二轮对标与试验
+- [Game-Anything 清单](https://raw.githubusercontent.com/HKUDS/Game-Anything/e6ae89180eda4937193448948601775b6346e087/games/traffic/ga.json) · raw.githubusercontent.com · [笔记](offset.md) · 第二轮对标与试验
+- [Khronos glTF 2.0 Skinning Specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#skins) · registry.khronos.org · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
+- [Luger et al. 2020 · *Proc. R. Soc. B*（变色龙缠绕尾椎功能形态）](https://royalsocietypublishing.org/doi/10.1098/rspb.2020.1456) · royalsocietypublishing.org · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
+- [NASA 的轨道基础](https://science.nasa.gov/learn/basics-of-space-flight/chapter14-1/) · science.nasa.gov · [笔记](new-studies.md) · 巡星灯塔 · 窗口与代价
+- [SimPy 机修间示例](https://simpy.readthedocs.io/en/latest/examples/machine_shop.html) · simpy.readthedocs.io · [笔记](queuecare.md) · 拆修一次
+- [SimPy · 受限资源](https://simpy.readthedocs.io/en/stable/api_reference/simpy.resources.html) · simpy.readthedocs.io · [笔记](queuecare.md) · 《星港修理铺》单工位排队 · 2026-12-29
+- [参考作品的 Steam 画廊](https://store.steampowered.com/app/3176500/Wizard_Cats/?l=schinese) · store.steampowered.com · [笔记](../art-direction.md) · 先看同一款游戏的两种场景
+- [折叠和姿态分离的动画说明](https://superhivemarket.com/products/foldwright-procedural-origami-collection/faq) · superhivemarket.com · [笔记](radicals.md) · 折纸与落印
+- [Synfig Switch Group](https://synfig.readthedocs.io/en/latest/layers/switch_group.html) · synfig.readthedocs.io · [笔记](hearing.md) · 方法与取舍
+- [Three.js `AnimationMixer` & `GLTFLoader`](https://threejs.org/docs/#api/en/animation/AnimationMixer) · threejs.org · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
+- [VisuAlgo · Sorting](https://visualgo.net/en/sorting) · visualgo.net · [笔记](sequence.md) · 采用依据
+- [英国气象局 · Waving front](https://weather.metoffice.gov.uk/learn-about/weather/how-weather-works/waving-front) · weather.metoffice.gov.uk · [笔记](fronts.md) · 晒盐湾值班簿 · 2026-12-29
+- [剑桥大学滑翔俱乐部关于极曲线与水载的说明](https://wiki.cugc.org.uk/wiki/Polar%2C_Performance%2C_and_Water_Ballast) · wiki.cugc.org.uk · [笔记](lift.md) · 对照与迁移
+- [康奈尔鸟类学实验室的家燕资料](https://www.allaboutbirds.org/guide/Barn_Swallow) · www.allaboutbirds.org · [笔记](pigment.md) · 风的留白 · 画笔与飞燕
+- [Cornell 大蓝鹭外形和姿态](https://www.allaboutbirds.org/guide/Great_blue_heron/id) · www.allaboutbirds.org · [笔记](art-pass.md) · 六个实例的具体处理
+- [康奈尔鸟类学实验室的大白鹭辨识页](https://www.allaboutbirds.org/guide/Great_egret/id) · www.allaboutbirds.org · [笔记](lagoon.md) · 潮间八季 · 白鹭觅食
+- [觅食行为资料](https://www.allaboutbirds.org/guide/great_egret/lifehistory) · www.allaboutbirds.org · [笔记](lagoon.md) · 潮间八季 · 白鹭觅食
+- [大角鸮观察资料](https://www.allaboutbirds.org/news/bird-cams-faq-great-horned-owl-nest/) · www.allaboutbirds.org · [笔记](echobells.md) · 星钟回廊 · 聆听和反馈
+- [美国农业部归档的海盐生产资料](https://www.ams.usda.gov/sites/default/files/media/Sea%20salt.pdf#page=11) · www.ams.usda.gov · [笔记](fronts.md) · 对照与迁移
+- [Animation Mentor · Jason Martinsen](https://www.animationmentor.com/blog/tutorial-animating-human-walk-cycle/) · www.animationmentor.com · [笔记](walk-cycle.md) · 查阅的五条资料
+- [Bank of England · Monetary Policy Report](https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-report/2026/november/monetary-policy-report-november-2026.pdf#page=60) · www.bankofengland.co.uk · [笔记](ledger.md) · 海港议息会 · 2026-12-29
+- [北美蝶蛾图鉴的翅斑位置描述](https://www.butterfliesandmoths.org/species/Papilio-ornythion) · www.butterfliesandmoths.org · [笔记](moonhouse.md) · 月翅标本室 · 展翅与性状
+- [Colin Caprani · Matrix Stiffness Method，第 38 页](https://www.colincaprani.com/files/notes/SAIV/4%20-%20Matrix%20Stiffness%20Method.pdf#page=38) · www.colincaprani.com · [笔记](span.md) · 雾岭试车局 · 2026-12-29
+- [欧洲央行对前瞻指引的解释](https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me/html/what-is-forward_guidance.em.html) · www.ecb.europa.eu · [笔记](ledger.md) · 对照与迁移
+- [FAA 的变轨示例](https://www.faa.gov/sites/faa.gov/files/about/office_org/headquarters_offices/avs/III.4.1.5_Maneuvering_in_Space.pdf#page=25) · www.faa.gov · [笔记](new-studies.md) · 巡星灯塔 · 窗口与代价
+- [FAA · Glider Flying Handbook](https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/glider_handbook/faa-h-8083-13a.pdf#page=77) · www.faa.gov · [笔记](lift.md) · 风鲸航线 · 2026-12-29
+- [Game Developer · Common Mistakes in Game Animation](https://www.gamedeveloper.com/programming/common-mistakes-in-game-animation) · www.gamedeveloper.com · [笔记](relay-motion.md) · 采用依据
+- [重庆城市风貌资料](https://www.ichongqing.info/2026/05/15/chongqing-chengli-the-new-look-of-old-chongqing-lets-meet/) · www.ichongqing.info · [笔记](painted-poses.md) · 重庆 · 雾都灯行
+- [ITU-R M.1677-1 国际摩尔斯电码，第 2 节](https://www.itu.int/dms_pubrec/itu-r/rec/m/r-rec-m.1677-1-200910-i%21%21pdf-e.pdf#page=5) · www.itu.int · [笔记](beacon.md) · 《雾岬灯语》长短闪光与引航 · 2026-12-29
+- [Kenney 的飞船构型合集](https://www.kenney.nl/assets/space-shooter-redux) · www.kenney.nl · [笔记](scheduler.md) · 前版记录 · 轨道船厂与运行状态
+- [NASA 阻力系数](https://www.nasa.gov/aeronautics/aeronautics-stem/bga/drag-coefficient/) · www.nasa.gov · [笔记](gust.md) · 对照与迁移
+- [NASA 任务控制中心的职责介绍](https://www.nasa.gov/johnson/jsc-mission-control-center/) · www.nasa.gov · [笔记](periapsis.md) · 巡星灯塔 · 座舱肖像
+- [Teyssier et al. 2015 · *Nature Communications*（光子晶体虹彩细胞主动调色）](https://www.nature.com/articles/ncomms7368) · www.nature.com · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) · www.openstreetmap.org · [笔记](../guide.md) · Jialing Rush · A wet street sprint through Chongqing
+- [折纸振翅鸟](https://www.origami-fun.com/origami-flapping-bird.html) · www.origami-fun.com · [笔记](radicals.md) · 纸鹤字坊 · 落印与离纸
+- [传统折纸动作索引](https://www.origami.kosmulski.org/instructions/flapping-bird-traditional) · www.origami.kosmulski.org · [笔记](radicals.md) · 纸鹤字坊 · 落印与离纸
+- [Ren’Py Layered Images](https://www.renpy.org/dev-doc/html/layeredimage.html) · www.renpy.org · [笔记](hearing.md) · 方法与取舍
+- [The Orange Duck · Inverse Kinematics and Foot Locking](https://www.theorangeduck.com/page/inverse-kinematics-foot-locking) · www.theorangeduck.com · [笔记](prop-contact.md) · 资料和取舍
+- [美国国家气象局 · Basic Weather Education](https://www.weather.gov/crp/weather_education) · www.weather.gov · [笔记](fronts.md) · 晒盐湾值班簿 · 2026-12-29
+- [NASA Glenn · Drag equation](https://www1.grc.nasa.gov/wp-content/uploads/drag-equation.slide_.pdf#page=1) · www1.grc.nasa.gov · [笔记](gust.md) · 风中纸翼 · 2026-12-29
+- [汉典 抱](https://zdic.net/hans/抱) · zdic.net · [笔记](radicals.md) · 《纸鹤字坊》形旁、声旁与换位 · 2026-12-29
+- [泡](https://zdic.net/hans/泡) · zdic.net · [笔记](radicals.md) · 《纸鹤字坊》形旁、声旁与换位 · 2026-12-29
+- [汉典 清](https://zdic.net/hans/清) · zdic.net · [笔记](radicals.md) · 《纸鹤字坊》形旁、声旁与换位 · 2026-12-29
+- [汉典 湖](https://zdic.net/hans/湖) · zdic.net · [笔记](radicals.md) · 《纸鹤字坊》形旁、声旁与换位 · 2026-12-29
+- [蝴](https://zdic.net/hans/蝴) · zdic.net · [笔记](radicals.md) · 《纸鹤字坊》形旁、声旁与换位 · 2026-12-29
+- [跑](https://zdic.net/hans/跑) · zdic.net · [笔记](radicals.md) · 《纸鹤字坊》形旁、声旁与换位 · 2026-12-29
+- [饱](https://zdic.net/hans/饱) · zdic.net · [笔记](radicals.md) · 《纸鹤字坊》形旁、声旁与换位 · 2026-12-29
+
+## 视频 · 2
+
+- [YouTube · Walk Cycle in 15 Steps](https://www.youtube.com/watch?v=4Icj7fhPZbs&t=2141s) · www.youtube.com · [笔记](walk-cycle.md) · 查阅的五条资料
+- [Alan Becker 动作跟随讲解](https://www.youtube.com/watch?v=4OxphYV8W3E) · www.youtube.com · [笔记](art-pass.md) · 研究和转化
+
+## 社区 · 5
+
+- [Reddit · r/animation 步态点评](https://www.reddit.com/r/animation/comments/1yqvwrz/i_animated_a_walk_cycle/) · www.reddit.com · [笔记](walk-cycle.md) · 查阅的五条资料
+- [Reddit · Blender 物体和手的约束](https://www.reddit.com/r/blenderhelp/comments/1bfdc4w/) · www.reddit.com · [笔记](prop-contact.md) · 资料和取舍
+- [黑箱之外的评论](https://x.com/BeyondTheBoxCN/status/2137420781609255211) · x.com · [笔记](../visual-polish.md) · 画面诊断与实机对照 · Visual review in PlayX
+- [原帖地址](https://x.com/Khazix0918/status/2133770464149623120) · x.com · [笔记](../blender-workflow.zh-CN.md) · 从创意到可复用的游戏模型
+- [Astrocade 的视频](https://x.com/PlayAstrocade/status/2137021836621951322) · x.com · [笔记](../visual-polish.md) · 画面诊断与实机对照 · Visual review in PlayX

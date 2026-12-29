@@ -1,0 +1,296 @@
+{
+  "fixedClock": true,
+  "mobile": true,
+  "size": [
+    970,
+    580
+  ],
+  "promo": {
+    "lang": "zh",
+    "title": "巡星灯塔",
+    "hook": "你追的是灯塔抵达时的位置。四次变轨，给夜空续上灯火。",
+    "controls": "拖动发射时刻，选择推力档位，点击发射。",
+    "shots": [
+      "flight",
+      "approach",
+      "home"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "plot 1 0 0"
+      }
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "fuel 1"
+      }
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "touch": [
+        781,
+        519
+      ]
+    },
+    {
+      "tick": 218
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "miss 1"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "drag": [
+        672,
+        270,
+        739,
+        270
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "plot 1 0 13"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 85
+    },
+    {
+      "capture": "flight"
+    },
+    {
+      "tick": 132
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "lit 1"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "touch": [
+        729,
+        270
+      ]
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 220
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "lit 2"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "touch": [
+        806,
+        270
+      ]
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 219
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "late 3"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "touch": [
+        895,
+        162
+      ]
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 147
+    },
+    {
+      "capture": "approach"
+    },
+    {
+      "tick": 78
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "lit 3"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "touch": [
+        790,
+        271
+      ]
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "tick": 219
+    },
+    {
+      "capture": "home"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "lit 4"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "plot 1 0 0 0"
+      }
+    },
+    {
+      "touch": [
+        819,
+        34
+      ]
+    },
+    {
+      "touch": [
+        711,
+        75
+      ]
+    },
+    {
+      "touch": [
+        711,
+        75
+      ]
+    },
+    {
+      "touch": [
+        711,
+        75
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "plot 1 0 0 0 0 3"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "fuel 1"
+      }
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "key": "KeyC"
+    },
+    {
+      "key": "KeyC"
+    },
+    {
+      "key": "KeyC"
+    },
+    {
+      "key": "KeyC"
+    },
+    {
+      "touch": [
+        708,
+        270
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "plot 1 0 7 0 0 2"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 92
+    },
+    {
+      "capture": "newplay"
+    },
+    {
+      "tick": 126
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "lit 1 0 7 1100"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "plot 2 0 0 1100 1 0"
+      }
+    }
+  ]
+}

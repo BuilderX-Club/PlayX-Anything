@@ -1,0 +1,403 @@
+{
+  "mobile": true,
+  "size": [
+    420,
+    800
+  ],
+  "fixedClock": true,
+  "promo": {
+    "title": "钟楼听证会",
+    "lang": "zh",
+    "hook": "钟响前分清亲历与转述。发现矛盾时，找出对应的底账。",
+    "controls": "点选处理方式，P 暂停。章程为虚构游戏规则。",
+    "shots": [
+      "room",
+      "fox",
+      "final"
+    ]
+  },
+  "steps": [
+    {"touch":[291,27]},
+    {"touch":[210,735]},
+    {"touch":[320,389]},
+    {"expect":{"selector":"#state","text":"seal 1"}},
+    {"touch":[72,740]},
+    {"expect":{"selector":"#state","text":"failed 1"}},
+    {"key":"r"},
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "brief 1"
+      }
+    },
+    {
+      "touch": [
+        211,
+        747
+      ]
+    },
+    {
+      "tick": 24
+    },
+    {
+      "capture": "room"
+    },
+    {
+      "key": "p"
+    },
+    {
+      "tick": 65
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hearing 1 1 0 pause"
+      }
+    },
+    {
+      "key": "p"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "failed 1 1"
+      }
+    },
+    {
+      "touch": [
+        211,
+        747
+      ]
+    },
+    {
+      "touch": [
+        211,
+        747
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hearing 1 1"
+      }
+    },
+    {
+      "tick": 17
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "marked 1 1 1"
+      }
+    },
+    {
+      "touch": [
+        211,
+        747
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hearing 1 2"
+      }
+    },
+    {
+      "tick": 17
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "marked 1 2 2"
+      }
+    },
+    {
+      "touch": [
+        211,
+        747
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hearing 1 3"
+      }
+    },
+    {
+      "tick": 17
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "cleared 1 3 3"
+      }
+    },
+    {
+      "touch": [
+        211,
+        747
+      ]
+    },
+    {
+      "touch": [
+        211,
+        747
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hearing 2 1"
+      }
+    },
+    {
+      "tick": 17
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "marked 2 1 1"
+      }
+    },
+    {
+      "touch": [
+        211,
+        747
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hearing 2 2"
+      }
+    },
+    {
+      "tick": 17
+    },
+    {
+      "capture": "fox"
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "marked 2 2 2"
+      }
+    },
+    {
+      "touch": [
+        211,
+        747
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hearing 2 3"
+      }
+    },
+    {
+      "tick": 17
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "marked 2 3 3"
+      }
+    },
+    {
+      "touch": [
+        211,
+        747
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hearing 2 4"
+      }
+    },
+    {
+      "tick": 17
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "cleared 2 4 4"
+      }
+    },
+    {
+      "touch": [
+        211,
+        747
+      ]
+    },
+    {
+      "touch": [
+        211,
+        747
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hearing 3 1"
+      }
+    },
+    {
+      "tick": 17
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "marked 3 1 1"
+      }
+    },
+    {
+      "touch": [
+        211,
+        747
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hearing 3 2"
+      }
+    },
+    {
+      "tick": 17
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "marked 3 2 2"
+      }
+    },
+    {
+      "touch": [
+        211,
+        747
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hearing 3 3"
+      }
+    },
+    {
+      "tick": 17
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "marked 3 3 3"
+      }
+    },
+    {
+      "touch": [
+        211,
+        747
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hearing 3 4"
+      }
+    },
+    {
+      "tick": 17
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "marked 3 4 4"
+      }
+    },
+    {
+      "touch": [
+        211,
+        747
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hearing 3 5"
+      }
+    },
+    {
+      "tick": 17
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "done 3 5 5"
+      }
+    },
+    {
+      "capture": "final"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "brief 1"
+      }
+    }
+  ]
+}

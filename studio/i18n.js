@@ -13,6 +13,8 @@ export function styleMatches(card, query) {
     card.medium,
     card.space,
     card.camera,
+    card.character || "",
+    card.zh?.character || "",
     ...card.tags,
     ...(card.zh?.tags || []),
   ];

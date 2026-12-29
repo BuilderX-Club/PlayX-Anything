@@ -1,3 +1,5 @@
+import { sceneStarter } from "../skills/playx-anything/scripts/dispatch.mjs";
+import { sampleRuntime } from "./sample.js";
 import fs from "node:fs";
 import { translator } from "../src/locale.js";
 import {
@@ -39,6 +41,18 @@ export function stylebookBuild() {
   const images = {};
   for (const s of library) {
     if (!/^[a-z0-9-]+$/.test(s.proof)) throw Error("Unsafe proof name");
+    if (s.sample?.collection === "dispatch") {
+      for (const suffix of ["", "-en"]) {
+        const file = path.join(
+          here,
+          "../docs/images/dispatch",
+          s.proof + suffix + ".webp",
+        );
+        images[s.proof + suffix] =
+          "data:image/webp;base64," + fs.readFileSync(file, "base64");
+      }
+      continue;
+    }
     const image = (suffix) =>
       "data:image/png;base64," +
       fs.readFileSync(
@@ -51,6 +65,7 @@ export function stylebookBuild() {
   }
   const doc = fs.readFileSync(path.join(here, "stylebook.html"), "utf8");
   return doc
+    .replace("/*SAMPLES*/", () => sampleRuntime() + sceneStarter.toString())
     .replace("/*I18N*/", () =>
       [localizeStyle, styleMatches, browserLanguage, translateUI]
         .map((fn) => fn.toString())

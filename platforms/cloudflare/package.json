@@ -1,0 +1,8 @@
+{
+  "name": "playx-cloudflare",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "cf": "1.0.0"
+  }
+}

@@ -59,3 +59,64 @@ node cli.js styles 3D
 5. 运行 npm run build 和 npm test。打开导出的图库检查缩略图与下载内容。在另一种玩法复用后，记录需要修订的约束。出现新模型时，保留同一任务和输入，盲评首轮可读性、风格一致性、改稿次数与首次可玩时间。
 
 当前八项是可检索的制作参考。实机证据覆盖展示的场景，尚未完成全部方向的独立美术评审、灰度测试或跨模型对照。
+
+## 万物邮局 · Elsewhere Post
+
+在风格库里打开「万物邮局 · 16 站」。选一站试玩，点「选用当前风格」回到制作说明。Studio 也能从「美术风格库」试玩并选择一个方向。导出的 Agent 任务单保留色板、人物造型、构图、动效和验收要点，当前模板的玩法保持不变。
+
+|站点|美术方向|玩家要做的事|
+|---|---|---|
+|01 会迟到的早餐|枫糖玩具店|看传送带顺序，把信件、包裹和点心送对柜台|
+|02 潮汐渡口|折面水埠|算上逆流和顺流，划过暗礁|
+|03 寄一个字|朱砂行卷|配上右半边，拼成收件人要的字|
+|04 星环慢递|星际套印|沿环形航线走三步，在星标停下|
+|05 把春天寄出去|花笺水彩|每次同时浇两盆，让三株花各得所需|
+|06 零点来电|紫夜赛璐璐|转动旋钮，接住午夜的晚安留言|
+|07 七格渡桥|峡谷像素砖|选梁长，避开不能接缝的岩石|
+|08 雪线之前|叠纸牧原|带狼、羊和草过河，考虑每次离岸后留下的组合|
+|09 海关奇谈|报刊连环画|核对重量和印章，决定放行或退回|
+|10 送一街灯火|靛蓝霓虹街|利用相邻开关的联动点亮整条街|
+|11 滑过这一拍|撞色动感印花|在移动光点经过黄区的瞬间交棒|
+|12 铜雀报时|黄铜油彩|调节联动的两只齿轮，让指针同时归位|
+|13 云层收件人|粉彩升流|预判气流，依次穿过云门|
+|14 风向回执|晴云绘本|根据风向选投放点，让信落到中间|
+|15 末班分拣线|炭黑工程图|依次从队首或队尾取出亮灯滑道要的包裹|
+|16 晚安卧铺|毛毡车厢|交换相邻车票，在三步内排好座位|
+
+### 用一张场景做新玩法
+
+在风格库点「创作源码」，将下载的 JS 文件放到项目目录。以花笺水彩为例，下面两条命令分别查看制作说明、把起步文件编译成离线 HTML。
+
+```sh
+node cli.js styles pressed-petals --lang zh
+node cli.js canvas pressed-petals.js my-greenhouse.html
+```
+
+每个起步文件都以顺序点选三个标记演示素材连接，可独立重写规则和交互。使用 `sceneKit("pressed-petals")` 获取场景，按 960 × 540 逻辑坐标绘制。只内嵌所引用的四格图集。建筑、地貌使用固定机位插画。角色按骨架绘制，前后遮挡、道具和环境单独处理。可以换掉角色外观或整套骨架。自由转动三维镜头仍需要独立三维资产。
+
+From the style library, choose **Starter JS**. Compile the downloaded file with the second command above. Change the three target coordinates or replace the interaction entirely. The matching plate, palette and material notes work independently from the anthology. See the [visual guide](../skills/playx-anything/references/visuals.md#playable-style-studies) for the drawing API.
+
+维护者运行 `npm run build` 后可用 `npm run dispatch:test` 检查双语和两种屏宽。只有显式传入 `npm run dispatch:test -- --refresh` 才会覆盖实机缩略图，更新后再运行 `npm run studio`。
+
+
+### 角色与环境怎样复用
+
+新游戏从一个动作开始。例如，角色把东西递给另一个人时，先定接触位置，再决定角色是否需要走近。把目标坐标、时长和玩法后果放在游戏里，把关节求解、脚底落点、时间采样和投掷轨迹留给 [motionKit](../skills/playx-anything/assets/motion.js)。人形角色可以用 [puppetKit](../skills/playx-anything/assets/puppet.js)，也可以完全自己画。[潮池修复师](../examples/reef.js)只用动作层驱动两条不同长度的机械臂，不加载邮局的角色和图集。
+
+从仓库运行 `npm run build` 后，可以打开 `out/dispatch.html` 和 `out/reef.html`。安装 FFmpeg 后运行 `npm run acting`，从浏览器里的 16 个场景各录制 80 帧，生成 `out/PlayX-Acting.mp4`。录制使用受控时钟、两次操作和游戏画布，不含 HTML 按钮和声音。代码检查画面是否发生变化，具体动作是否自然仍需看回放。
+
+
+## 让人物和场景属于同一个世界
+
+每张邮局风格卡包含中英文的角色说明和可编辑的体型、衣片、材质、动作参数。选中风格后，Studio 在任务单中保留这些要求。导出的 Canvas 起步源码只带该方向引用的场景图集和主角头像。适配新项目时先用剪影确定身材和动作，按环境选择笔触、硬边、像素尺寸和织物纹理，最后检查抓握和遮挡。头像是独立的平面部件，跟随颈部转动，部分有眼睑和口型细节。
+
+[守夜星图](../examples/skywatch.js)没有引用邮局图集。在同一台望远镜前，按 C 或点「换人」切换剪纸夜鸮和金属观测器。左右调方向，按空格记录星位。两套造型独立定义头部、身材、服装和节奏，在同一操作点工作。可用 `npm run release:example -- skywatch out/my-skywatch` 验证。
+
+The [figure renderer](../skills/playx-anything/assets/figure.js) accepts scene-independent profiles and custom art callbacks. The owl and the clockwork observer share a telescope and simulation state. Their head geometry, garments, limb proportions and drawing cadence are independent. For a different anatomy, use [the motion primitives](../skills/playx-anything/assets/motion.js) directly.
+
+
+### 表演与衣物
+
+移动指针到角色另一侧，或轻触场景，让角色看向新的位置。空闲角色可以转身，正在操作道具的角色以保持接触为先。转向使用独立正面、侧面和反向侧面，适用于固定机位的二维场景。角色没有连续三维背面。
+
+新作品应为每个演员指定稳定的 actorId。先定行动意图，再单独调整视线、重心和衣物弹性。角色卡里的 acting 控制动作快慢、摆幅、回弹和阻尼，face 与 frontFace 分别描述两种视角的面部细节。试试让同一角色停步、看向身后并再次伸手，观察包带和衣摆是否在主体停下后逐渐收住。说明见[动作指南](../skills/playx-anything/references/motion.md#gaze-turning-and-cloth)。

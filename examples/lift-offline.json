@@ -1,0 +1,201 @@
+{
+  "fixedClock": true,
+  "mobile": true,
+  "size": [
+    960,
+    600
+  ],
+  "promo": {
+    "lang": "zh",
+    "title": "风鲸航线",
+    "hook": "逆风飞过鲸群。下一股气流，值得你停下来盘旋吗？",
+    "controls": "左右调速，空格起飞或切换盘旋。",
+    "shots": [
+      "sun",
+      "up",
+      "night"
+    ]
+  },
+  "steps": [
+    {
+      "key": "b"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 32
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "wet"
+      }
+    },
+    {
+      "key": "b"
+    },
+    {
+      "tick": 23
+    },
+    {
+      "capture": "drop"
+    },
+    {
+      "key": "r"
+    },
+    {
+      "touch": [
+        112,
+        547
+      ]
+    },
+    {
+      "touch": [
+        112,
+        547
+      ]
+    },
+    {
+      "tick": 105
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "stall 1"
+      }
+    },
+    {
+      "key": "r"
+    },
+    {
+      "touch": [
+        840,
+        546
+      ]
+    },
+    {
+      "tick": 200
+    },
+    {
+      "capture": "sun"
+    },
+    {
+      "tick": 345
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "win 1"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 835
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "water 2"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 195
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 107
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "fly 2 2 turn"
+      }
+    },
+    {
+      "capture": "up"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 697
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "win 2"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 275
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 120
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 538
+    },
+    {
+      "capture": "night"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 90
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 600
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "win 3"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "l"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "ready 1 2 go en"
+      }
+    },
+    {
+      "capture": "english"
+    }
+  ]
+}

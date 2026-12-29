@@ -1,0 +1,1846 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>借景邮局 · Light Post</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0c1722;
+        color: #fff9e8;
+        font:
+          15px system-ui,
+          sans-serif;
+        user-select: none;
+        touch-action: manipulation;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        border: 0;
+        background: none;
+        padding: 0;
+      }
+      button:focus-visible {
+        outline: 3px solid #ffbd61;
+        outline-offset: 5px;
+      }
+      #view {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+      }
+      canvas {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        cursor: crosshair;
+        touch-action: none;
+      }
+      #shade {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          #07122877,
+          transparent 22%,
+          transparent 65%,
+          #021023bc
+        );
+      }
+      header,
+      footer {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        left: 4.4%;
+        right: 4.4%;
+        text-shadow: 0 1px 5px #10223399;
+        pointer-events: none;
+      }
+      header {
+        top: 5%;
+      }
+      footer {
+        bottom: 6%;
+      }
+      button {
+        pointer-events: auto;
+      }
+      .mark {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font:
+          700 19px Georgia,
+          serif;
+        letter-spacing: 2px;
+      }
+      .mark svg {
+        width: 35px;
+        height: 35px;
+      }
+      small,
+      .meta {
+        font:
+          600 11px ui-monospace,
+          monospace;
+        letter-spacing: 2px;
+      }
+      .meta {
+        display: block;
+        font-size: 12px;
+        margin-bottom: 8px;
+      }
+      nav {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      nav button,
+      .soft {
+        border: 1px solid #fff7;
+        border-radius: 24px;
+        background: #08203930;
+        padding: 9px 14px;
+        font-size: 13px;
+        backdrop-filter: blur(8px);
+      }
+      h1 {
+        font:
+          600 clamp(20px, 2.45vw, 42px)/1.25 Georgia,
+          "Songti SC",
+          "STSong",
+          serif;
+        letter-spacing: 0.045em;
+        margin: 0;
+      }
+      #focus {
+        position: absolute;
+        pointer-events: none;
+        border: 1px solid currentColor;
+        width: 96px;
+        height: 83px;
+        transform: translate(-50%, -50%);
+        opacity: 0.84;
+        clip-path: polygon(
+          0 0,
+          18% 0,
+          18% 20%,
+          82% 20%,
+          82% 0,
+          100% 0,
+          100% 100%,
+          82% 100%,
+          82% 80%,
+          18% 80%,
+          18% 100%,
+          0 100%
+        );
+        border-radius: 5px;
+        filter: drop-shadow(0 1px 2px #152744);
+      }
+      #focus.hit {
+        color: #baffe1;
+        border-width: 3px;
+        opacity: 1;
+      }
+      #snap {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 79px;
+        height: 79px;
+        border-radius: 50%;
+        border: 2px solid #fff9eb;
+        box-shadow: 0 2px 15px #11203544;
+        display: grid;
+        place-items: center;
+      }
+      #snap:before {
+        content: "";
+        width: 83%;
+        height: 83%;
+        border-radius: 50%;
+        background: #fff9eb;
+        transition: transform 0.12s;
+      }
+      #snap:active:before {
+        transform: scale(0.86);
+      }
+      #snap.hit:before {
+        background: #97f3cd;
+      }
+      #snap svg {
+        position: absolute;
+        width: 30px;
+        fill: #202e3d;
+      }
+      #strip {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .tile {
+        width: clamp(44px, 5vw, 74px);
+        aspect-ratio: 1.4;
+        border: 1px solid #fffa;
+        display: grid;
+        place-items: center;
+        background: #05142133;
+        font:
+          13px Georgia,
+          serif;
+      }
+      .tile img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        outline: 3px solid #fff;
+      }
+      #hint {
+        position: absolute;
+        top: 13%;
+        font-size: 14px;
+        background: #112036a1;
+        border-radius: 30px;
+        padding: 8px 16px;
+        pointer-events: none;
+      }
+      #state {
+        position: absolute;
+        bottom: 1.5%;
+        right: 4.4%;
+        font: 10px monospace;
+        letter-spacing: 1.5px;
+        opacity: 0.72;
+      }
+      #album {
+        position: fixed;
+        inset: 0;
+        background: #091a2dbf;
+        backdrop-filter: blur(14px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 22px;
+        padding: 20px;
+        overflow: auto;
+      }
+      #album[hidden],
+      #hint:empty {
+        display: none;
+      }
+      #prints {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        justify-content: center;
+        max-width: 100%;
+      }
+      #prints img {
+        display: block;
+        width: min(80vw, 84vh, 950px);
+        max-width: 100%;
+        max-height: 66vh;
+        object-fit: contain;
+        box-shadow: 0 20px 50px #03162877;
+        user-select: auto;
+      }
+      #prints.all img {
+        width: 28vw;
+        cursor: zoom-in;
+      }
+      #prints.all img:first-child {
+        transform: rotate(-4deg);
+      }
+      #prints.all img:last-child {
+        transform: rotate(4deg);
+      }
+      #next {
+        background: #fff7e6;
+        color: #162333;
+        padding: 13px 30px;
+        border-radius: 30px;
+        font-weight: bold;
+      }
+      #save {
+        font-size: 13px;
+        text-align: center;
+      }
+      #flash {
+        position: absolute;
+        inset: 0;
+        background: #fff;
+        opacity: 0;
+        pointer-events: none;
+      }
+      @media (max-aspect-ratio: 6/5) {
+        header {
+          top: 4%;
+        }
+        .mark {
+          font-size: 16px;
+        }
+        .mark svg {
+          width: 29px;
+        }
+        .meta {
+          font-size: 10px;
+        }
+        nav button {
+          padding: 8px 11px;
+        }
+        footer {
+          bottom: 5%;
+          flex-direction: column;
+          text-align: center;
+          gap: 16px;
+        }
+        #snap {
+          position: relative;
+          left: auto;
+          transform: none;
+          width: 69px;
+          height: 69px;
+        }
+        #hint {
+          top: 12%;
+          font-size: 13px;
+        }
+        #strip {
+          gap: 8px;
+        }
+        .tile {
+          width: 40px;
+        }
+        .en h1 {
+          font-size: 18px;
+        }
+        #prints.all {
+          flex-direction: column;
+          gap: 10px;
+        }
+        #prints.all img {
+          width: auto;
+          max-height: 20vh;
+          max-width: 70vw;
+        }
+        #album {
+          gap: 14px;
+        }
+        #shade {
+          background: linear-gradient(
+            #05142985,
+            transparent 22%,
+            transparent 52%,
+            #041523dd
+          );
+        }
+      }
+      @media (max-height: 480px) {
+        header {
+          top: 4%;
+        }
+        footer {
+          bottom: 7%;
+        }
+        #snap {
+          width: 58px;
+          height: 58px;
+        }
+        #hint {
+          top: 5%;
+          font-size: 11px;
+          max-width: 32%;
+          text-align: center;
+        }
+        #album {
+          gap: 9px;
+        }
+        #prints img {
+          max-height: 58vh;
+        }
+        #next {
+          padding: 8px 20px;
+        }
+        .mark {
+          font-size: 15px;
+        }
+        h1 {
+          font-size: 18px;
+        }
+        .meta {
+          font-size: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="view">
+      <canvas width="1280" height="720"></canvas>
+      <div id="shade"></div>
+      <header>
+        <div class="mark">
+          <svg
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="20" cy="20" r="18" />
+            <circle cx="20" cy="15" r="6" fill="currentColor" />
+            <path d="M4 24Q12 19 20 24T36 24M6 29Q12 24 20 29T34 29" /></svg
+          ><span id="brand"></span>
+        </div>
+        <nav><button id="audio"></button><button id="lang"></button></nav>
+      </header>
+      <div id="focus"></div>
+      <div id="hint" aria-live="polite"></div>
+      <footer>
+        <div>
+          <span class="meta" id="meta"></span>
+          <h1></h1>
+        </div>
+        <button id="snap">
+          <svg viewBox="0 0 32 32">
+            <path
+              fill-rule="evenodd"
+              d="M3 8H9L12 5H20L23 8H29Q31 8 31 11V25Q31 27 28 27H4Q1 27 1 25V11Q1 8 3 8M23 17A7 7 0 1 0 9 17A7 7 0 1 0 23 17M21 17A5 5 0 1 1 11 17A5 5 0 1 1 21 17"
+            />
+          </svg>
+        </button>
+        <div id="strip"></div>
+      </footer>
+      <div id="state"></div>
+      <div id="album" hidden>
+        <div id="prints"></div>
+        <span id="save"></span>
+        <nav>
+          <button id="back" class="soft"></button><button id="next"></button>
+        </nav>
+      </div>
+      <div id="flash"></div>
+    </div>
+    <script src="../skills/playx-anything/assets/water.js"></script>
+    <script>
+      "use strict";
+      const $ = (s) => document.querySelector(s),
+        sheet = $("canvas"),
+        W = 1280,
+        H = 720,
+        pi = Math.PI,
+        { sin, cos, abs, floor, exp, pow } = Math;
+      let c = sheet.getContext("2d"),
+        seed = 94;
+      function rand(a = 1, b) {
+        seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+        let u = seed / 4294967296;
+        return b === undefined ? u * a : a + u * (b - a);
+      }
+      function pick(a) {
+        return a[floor(rand(a.length))];
+      }
+      function layer(draw, w = W, h = H) {
+        let old = c,
+          el = document.createElement("canvas");
+        el.width = w;
+        el.height = h;
+        c = el.getContext("2d");
+        draw();
+        c = old;
+        return el;
+      }
+      function box(x, y, w, h, col) {
+        c.fillStyle = col;
+        c.fillRect(x, y, w, h);
+      }
+      function disk(x, y, r, col, h = r, angle = 0) {
+        c.fillStyle = col;
+        c.beginPath();
+        c.ellipse(x, y, r, h, angle, 0, pi * 2);
+        c.fill();
+      }
+      function path(col, p, l = 0) {
+        c.beginPath();
+        for (let i = 0; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]);
+        if (l) {
+          c.lineWidth = l;
+          c.strokeStyle = col;
+          c.stroke();
+        } else {
+          c.fillStyle = col;
+          c.fill();
+        }
+      }
+      function grad(y, y2, ...cols) {
+        let g = c.createLinearGradient(0, y, 0, y2);
+        cols.forEach((col, i) => g.addColorStop(i / (cols.length - 1), col));
+        return g;
+      }
+      function shine(x, y, r, rgb, a = 1, h = r) {
+        let g = c.createRadialGradient(x, y, 0, x, y, r);
+        for (let [t, k] of [
+          [0, 1],
+          [0.2, 0.54],
+          [0.55, 0.16],
+          [1, 0],
+        ])
+          g.addColorStop(t, "rgba(" + rgb + "," + a * k + ")");
+        c.save();
+        c.translate(x, y);
+        c.scale(1, h / r);
+        c.translate(-x, -y);
+        box(x - r, y - r, 2 * r, 2 * r, g);
+        c.restore();
+      }
+      function ridge(y, amp, col, slope = 0) {
+        let p = [-5, H],
+          v = rand(9),
+          n = 0;
+        for (let x = -5; x <= W + 5; x += 2) {
+          n = n * 0.91 + rand(-2, 2);
+          p.push(
+            x,
+            y +
+              amp *
+                (sin(x / 148 + v) +
+                  sin(x / 57 + v) * 0.42 +
+                  sin(x / 17) * 0.084) +
+              slope * (x - W / 2) +
+              n,
+          );
+        }
+        path(col, [...p, W + 5, H]);
+      }
+      function leaves(x, y, r, colors, n = 90) {
+        for (let i = 0; i < n; i++) {
+          let a = rand(2 * pi),
+            s = rand(r);
+          disk(
+            x + cos(a) * s,
+            y + sin(a) * s * 0.65,
+            rand(0.045, 0.17) * r,
+            pick(colors),
+            rand(0.02, 0.066) * r,
+            rand(-1, 1),
+          );
+        }
+      }
+      function tree(x, y, angle, len, w, level, colors) {
+        let X = x + cos(angle) * len,
+          Y = y + sin(angle) * len;
+        let dx = sin(angle) * w * 0.5,
+          dy = -cos(angle) * w * 0.5;
+        path(colors[0], [
+          x - dx,
+          y - dy,
+          x + dx,
+          y + dy,
+          X + dx * 0.68,
+          Y + dy * 0.68,
+          X - dx * 0.68,
+          Y - dy * 0.68,
+        ]);
+        disk(X, Y, w * 0.38, colors[0]);
+        if (level < 2) leaves(X, Y, len * 0.92, colors, 38);
+        if (!level) return;
+        for (let a of [-1, 1])
+          tree(
+            X,
+            Y,
+            angle + a * rand(0.19, 0.78),
+            len * rand(0.56, 0.88),
+            w * 0.68,
+            level - 1,
+            colors,
+          );
+      }
+      function clouds() {
+        // Height field of overlapping lobes. Shade their shared surface toward the sun.
+        const grid = Float32Array.from({ length: 65536 }, () => rand() - 0.5);
+        function noise(x, y) {
+          let u = floor(x),
+            v = floor(y),
+            s = x - u,
+            t = y - v;
+          s *= s * (3 - 2 * s);
+          t *= t * (3 - 2 * t);
+          let at = (i, j) => grid[(i & 255) + ((j & 255) << 8)];
+          return (
+            (at(u, v) * (1 - s) + at(u + 1, v) * s) * (1 - t) +
+            (at(u, v + 1) * (1 - s) + at(u + 1, v + 1) * s) * t
+          );
+        }
+        const high = new Float32Array(W * 428);
+        for (let [x, y, r] of [
+          [-20, 294, 181],
+          [187, 304, 99],
+          [316, 318, 89],
+          [1198, 274, 172],
+          [994, 280, 131],
+          [866, 317, 74],
+          [776, 365, 54],
+          [444, 355, 57],
+        ]) {
+          for (let i = 0; i < 95; i++) {
+            let a = rand(pi),
+              d = rand(1),
+              cx = x + cos(a) * r * d * 1.28,
+              cy = y - sin(a) * r * d * 1.24,
+              R = rand(0.12, 0.55) * r;
+            for (
+              let j = Math.max(0, floor(cy - R));
+              j < Math.min(428, cy + R);
+              j++
+            )
+              for (
+                let k = Math.max(0, floor(cx - R));
+                k < Math.min(W, cx + R);
+                k++
+              ) {
+                let idx = k + j * W,
+                  h = R * R - (cx - k) ** 2 - (cy - j) ** 2;
+                if (h > 0) high[idx] = Math.max(high[idx], Math.sqrt(h));
+              }
+          }
+        }
+        let im = c.getImageData(0, 0, W, 410);
+        for (let y = 0; y < 410; y++)
+          for (let x = 0; x < W; x++) {
+            let n =
+              noise(x / 55, y / 44) * 22 +
+              noise(x / 18, y / 19) * 12 +
+              noise(x / 7, y / 7) * 5 +
+              noise(x / 3, y / 3) * 2;
+            let u = x + floor(n),
+              v = y + floor(n);
+            if (v < 0 || u < 0 || u >= W) continue;
+            let id = u + v * W,
+              h = high[id];
+            if (!h) continue;
+            let side = x < 640 ? 1 : -1;
+            let edge = high[id + side * 7 - 5 * W] || 0;
+            let lit = Math.min(
+              1,
+              Math.max(
+                0,
+                0.46 +
+                  (h - edge) * 0.046 -
+                  h * 0.004 +
+                  n * 0.013 +
+                  (y - 132) * 0.001,
+              ),
+            );
+            let light = [255, 249, 211],
+              mid = [255, 173, 129],
+              shadow = [126, 103, 153],
+              f = 4 * (y * W + x);
+            for (let j = 0; j < 3; j++)
+              im.data[f + j] =
+                lit < 0.5
+                  ? shadow[j] + (mid[j] - shadow[j]) * lit * 2
+                  : mid[j] + (light[j] - mid[j]) * (lit * 2 - 1);
+          }
+        c.putImageData(im, 0, 0);
+        box(
+          0,
+          160,
+          W,
+          245,
+          grad(160, 405, "#ffcc9900", "#ffb88e42", "#ffb282"),
+        );
+        for (let i = 0; i < 95; i++)
+          disk(
+            rand(W),
+            rand(170, 358),
+            rand(7, 109),
+            pick(["#ffd9b145", "#fff8dc4a", "#f2847c44"]),
+            rand(0.3, 3),
+            -0.03,
+          );
+      }
+      function city() {
+        box(
+          0,
+          0,
+          W,
+          H,
+          grad(0, 406, "#294f91", "#629dc4", "#ffd1a6", "#ff935c"),
+        );
+        clouds();
+        ridge(360, 24, "#ad7286");
+        ridge(395, 18, "#905979");
+        for (let k = 0; k < 4; k++) {
+          let s = 0.46 + k * 0.27;
+          for (let x = -20; x < W;) {
+            let w = rand(12, 42) * s,
+              base = 480 + k * 23,
+              y = base - rand(50, 155) * s - abs(x - 670) * 0.097;
+            let col = ["#a67086", "#995d77", "#67486a", "#483759"][k];
+            box(x, y, w, base - y, col);
+            box(x + w * 0.25, y - rand(2, 11), w * 0.45, 10, col);
+            box(
+              x + (x < 640 ? w * 0.78 : 0),
+              y,
+              w * 0.22,
+              base - y,
+              ["#ea997a", "#f99568", "#bf6858", "#aa5e59"][k],
+            );
+            box(x, y, w, 1.6, "#ffc088");
+            path(col, [x + w / 2, y, x + w / 2, y - rand(15)], 1);
+            for (let i = x + 3; i < x + w - 3; i += s * 6)
+              for (let j = y + 6; j < base; j += s * 8)
+                if (rand() < 0.65)
+                  box(
+                    i,
+                    j,
+                    2.8 * s,
+                    3 * s,
+                    pick([
+                      "#ffc376",
+                      "#44345566",
+                      "#ffe790",
+                      "#ff9956",
+                      "#ff999043",
+                    ]),
+                  );
+            x += w + rand(2, 12);
+          }
+          box(0, 409, W, 146, grad(409, 555, "#ff987400", "#ffab7d72"));
+        }
+        // River bridges receding into haze
+        for (let x of [315, 897]) {
+          path("#4b3457", [x - 12, 564, x - 5, 361, x + 5, 361, x + 12, 564]);
+          box(x - 11, 367, 22, 4, "#ff9875");
+          for (let a = -170; a <= 170; a += 14)
+            path("#512f4e9c", [x, 370, x + a, 493], 1);
+        }
+        box(0, 491, W, 10, "#392e4b");
+        box(0, 488, W, 2, "#ff9c5b");
+        for (let i = 0; i < 85; i++)
+          box(rand(W), 489, rand(2, 6), 1.7, "#fff6ac");
+        shine(646, 309, 343, "255,137,63", 0.88);
+        shine(646, 316, 199, "255,225,116", 0.96);
+        disk(646, 305, 38, "#fff7cf");
+        for (let i = 0; i < 8; i++)
+          disk(
+            rand(586, 705),
+            rand(280, 351),
+            rand(11, 63),
+            "#fff7bc69",
+            rand(0.4, 1.6),
+          );
+        for (let dy of [-18, -15, 0, 4, 7]) {
+          let p = [];
+          for (let x = 0; x <= 1280; x += 8) p.push(x, wire(x) + dy);
+          path("#302840", p, dy === 0 ? 3 : 1.4);
+        }
+        for (let x of [100, 1180]) {
+          let y = wire(x);
+          for (let d of [-1, 1]) {
+            path("#231f3a", [x + d * 10, y - 75, x + d * 35, 554], 6);
+            for (let j = 0; j < 12; j++)
+              path(
+                "#231f3a",
+                [
+                  x + d * (9 + j * 2),
+                  y - 65 + j * 34,
+                  x - d * (11 + j * 2),
+                  y - 31 + j * 34,
+                ],
+                2,
+              );
+          }
+          for (let d of [-48, -30, -6, 9])
+            box(x - 53, y + d, 106, 6, "#231f3a");
+        }
+      }
+      function wire(x) {
+        return 200 + (x - 640) * 0.082 - 0.000139 * (x - 640) ** 2;
+      }
+      function tram(x, t) {
+        let y = wire(x);
+        c.save();
+        c.translate(x, y);
+        c.rotate(0.024 * sin(t * 2));
+        const ink = "#241f33";
+        path(ink, [-34, -6, 27, -1, 22, 8, -30, 4]);
+        for (let i of [-26, -9, 9, 23]) disk(i, i * 0.08, 5, ink);
+        path(ink, [-16, 0, 9, 49, -14, 64], 7);
+        path(ink, [8, 0, 13, 47, 24, 64], 3);
+        box(-45, 56, 87, 9, ink);
+        box(-68, 64, 136, 88, ink);
+        box(-74, 63, 148, 8, "#ffe29a");
+        box(-64, 71, 128, 77, "#a72f2c");
+        box(-62, 74, 124, 45, "#371f31");
+        for (let i = -2; i <= 2; i++) {
+          let X = i * 24 - 10;
+          box(X, 77, 20, 38, grad(76, 116, "#ea7854", "#ffca71", "#fa8556"));
+          if (abs(x + i * 24 - 646) < 41) box(X, 77, 20, 38, "#fff8bc");
+          if (i === 0 || i === -2 || i === 2) {
+            disk(X + 8, 99 + i, 4, ink);
+            disk(X + 8, 111 + i, 7, ink, 10);
+          }
+          box(X, 84, 20, 1.4, "#633640");
+        }
+        box(-64, 123, 128, 2, "#ffbd63");
+        box(-64, 129, 128, 13, "#d9402c");
+        for (let i of [-43, 43]) disk(i, 140, 4, "#ffe383");
+        box(-53, 151, 105, 5, ink);
+        box(-37, 156, 25, 3, ink);
+        if (abs(x - 646) < 90)
+          shine(646 - x, 98, 98, "255,211,90", 0.54 * (1 - abs(x - 646) / 90));
+        c.restore();
+      }
+      function forest() {
+        box(
+          0,
+          0,
+          W,
+          H,
+          grad(0, 560, "#ffedb5", "#9ed5bc", "#438f8a", "#165663", "#23656b"),
+        );
+        for (let i = 0; i < 5; i++)
+          ridge(
+            55 + 50 * i,
+            46,
+            ["#c1d6ab", "#9bc6a4", "#77b19c", "#4b948a", "#327c7d"][i],
+          );
+        for (let j = 0; j < 65; j++) {
+          let x = rand(W),
+            y = rand(390);
+          path("#316d7054", [x, 450, x + 12, y - 39], rand(1, 9));
+          leaves(x + 12, y - 40, rand(19, 64), [
+            "#41766670",
+            "#639f7c77",
+            "#87b48d56",
+          ]);
+        }
+        shine(790, 0, 400, "255,250,176", 0.84);
+        // Dark fluted basalt and shelves of moss.
+        for (let side of [-1, 1])
+          for (let k = 0; k < 3; k++) {
+            let x = 640 + side * (k * 104 + 74);
+            let top = k === 0 ? 109 : 99 - k * 42;
+            let palette = [
+              ["#205460", "#417e70", "#1a4951"],
+              ["#1a4450", "#286060", "#103947"],
+              ["#0c3541", "#184b4c", "#112f39"],
+            ][k];
+            for (let i = 0; i < 48; i++) {
+              let X = x + side * (i * 15 + rand(23)),
+                Y = top + sin(i * 0.3) * 36 + rand(-48, 52),
+                w = rand(15, 67);
+              path(palette[2], [
+                X - w,
+                Y + 20,
+                X,
+                Y - 4,
+                X + w * 0.66,
+                Y + 6,
+                X + w,
+                562,
+                X - w * 0.8,
+                562,
+              ]);
+              for (let j = 0; j < 19; j++) {
+                let a = X + rand(-w * 0.89, w * 0.48),
+                  b = rand(Y, 544);
+                path(pick(palette), [
+                  a,
+                  b,
+                  a + rand(5, 19),
+                  b - 12,
+                  a + rand(-6, 5),
+                  b + rand(15, 116),
+                ]);
+              }
+              for (let j = 0; j < 3; j++) {
+                let a = X + rand(-25, 21),
+                  b = j === 0 ? Y : rand(Y, 550);
+                path("#142f38", [
+                  a - 34,
+                  b,
+                  a + 12,
+                  b - 5,
+                  a + 21,
+                  b + 7,
+                  a - 28,
+                  b + 10,
+                ]);
+                leaves(a, b - 4, rand(13, 40), [
+                  "#235644",
+                  "#41774b",
+                  "#63a458",
+                  "#9fbe51",
+                ]);
+                path("#78a8459f", [a, b - 6, a + 3, b + rand(75)], 1.4);
+              }
+            }
+          }
+        for (let d of [-1, 1])
+          for (let k = 0; k < 240; k++) {
+            let y = rand(109, 550),
+              x = 640 + d * (88 + rand(486) + sin(y * 0.051) * 20),
+              w = rand(15, 125),
+              h = rand(7, 44);
+            path(pick(["#21434b", "#203f49", "#245560", "#142f39"]), [
+              x,
+              y,
+              x + d * w * 0.31,
+              y - h,
+              x + d * w,
+              y - h * 0.72,
+              x + d * w,
+              y + 12,
+              x + d * w * 0.14,
+              y + rand(33),
+            ]);
+            path(pick(["#427675", "#398281", "#41736c"]), [
+              x,
+              y,
+              x + d * w * 0.31,
+              y - h,
+              x + d * w,
+              y - h * 0.72,
+              x + d * w * 0.27,
+              y - h * 0.69,
+            ]);
+            for (let n = 0; n < 4; n++)
+              leaves(
+                x + d * rand(w * 0.36),
+                y - h + rand(6),
+                rand(6, 25),
+                ["#184438", "#336049", "#437f43", "#54894f", "#a1c859"],
+                26,
+              );
+          }
+        for (let j = 0; j < 26; j++) {
+          let x = rand(524, 744),
+            y = 151 + rand(14);
+          path("#1a4753", [x - 31, y, x + 38, y, x + 41, 530, x - 14, 530]);
+          leaves(x, y - 6, 24, ["#96b85c", "#79ae64", "#439373"]);
+        }
+        for (let a of [419, 489, 598, 649, 680, 712, 766, 810]) {
+          let s = a > 570 && a < 734 ? rand(14, 33) : rand(1, 7);
+          for (let j = 0; j < 28; j++) {
+            let b = a + rand(-s, s);
+            path(
+              grad(
+                148,
+                548,
+                "#ebfee797",
+                "#b2e9db93",
+                "#85d0d14a",
+                "#dafff4b3",
+              ),
+              [
+                b,
+                154,
+                b + rand(3, 11),
+                150,
+                b + rand(-16, 21),
+                544,
+                b - 11,
+                544,
+              ],
+            );
+          }
+        }
+        for (let i = 0; i < 22; i++) {
+          let a = rand(710, 995),
+            d = rand(190, 355);
+          path(grad(0, 526, "#ffffc925", "#fffad000"), [
+            a,
+            0,
+            a + rand(4, 45),
+            0,
+            a - d,
+            526,
+            a - d - 75,
+            526,
+          ]);
+        }
+        shine(620, 423, 328, "202,255,222", 0.28);
+        for (let i = 0; i < 70; i++) {
+          let x = rand(W);
+          disk(x, rand(531, 554), rand(15, 54), "#104048", rand(8, 22));
+          leaves(x, 527, 24, ["#0d5141", "#54894f", "#829f42"]);
+        }
+        for (let i = 0; i < 18; i++)
+          shine(
+            rand(549, 746),
+            rand(448, 542),
+            rand(60, 120),
+            "218,255,238",
+            0.35,
+          );
+      }
+      function veil(t) {
+        for (let j = 0; j < 180; j++) {
+          let x = [599, 650, 683, 711, 419, 795][j % 6] + sin(j * 875) * 17,
+            q = (j * 0.3763 + t * (0.53 + 0.15 * cos(j))) % 1;
+          let y = 162 + 363 * q * q;
+          path(
+            "#e6fffd70",
+            [x, y, x + sin(j) * q * 6, y + q * 42 + 2],
+            0.8 + (j % 4) * 0.36,
+          );
+        }
+        for (let i = 0; i < 17; i++)
+          shine(
+            632 + sin(i * 39 + t * 0.31) * 126,
+            500 + sin(i + t * 0.55) * 32,
+            65,
+            "178,233,225",
+            0.25,
+            41,
+          );
+        for (let i = 0; i < 35; i++)
+          disk(
+            638 + sin(i * 427 + t * 0.46) * 122,
+            535 - abs(sin(i + t * 1.5)) * 44,
+            randSize(i),
+            "#e3ffecb8",
+          );
+      }
+      const randSize = (i) => 0.7 + 1.2 * abs(sin(i));
+      function heron(x, t, dir) {
+        c.save();
+        c.translate(x, 327 + 34 * sin(t * 2.4));
+        c.scale(dir * 1.18, 1.18);
+        c.shadowColor = "#083b56aa";
+        c.shadowBlur = 3;
+        c.rotate(0.08 * cos(t * 2.4));
+        const ink = "#253343",
+          light = "#fffdea";
+        for (let k of [-1, 1]) {
+          c.save();
+          c.translate(k * 7, 0);
+          c.scale(k < 0 ? 0.9 : 1, 1);
+          let up = sin(t * 4.93 + k * 0.28 + 1.12);
+          let Y = up * 73 - 16,
+            X = -24 - abs(up) * 10;
+          for (let j = 0; j < 11; j++) {
+            let f = j / 10,
+              a = X + f * 51,
+              b = Y * (1 - f * 0.32) - sin(pi * f) * 12;
+            path(j < 4 ? ink : k === 1 ? light : "#9aabae", [
+              -21,
+              4,
+              a - 24,
+              b + 6,
+              a - 11,
+              b,
+              12,
+              -6,
+            ]);
+          }
+          path(k === 1 ? "#fff7da" : "#a0b4b4", [
+            -25,
+            0,
+            X + 16,
+            Y * 0.74,
+            9,
+            Y * 0.78 - 8,
+            21,
+            Y * 0.46,
+            13,
+            2,
+          ]);
+          c.restore();
+        }
+        path(ink, [-11, 3, -76, 13, -13, 6, -70, 18], 2);
+        disk(0, 2, 29, light, 9);
+        c.strokeStyle = light;
+        c.lineWidth = 6;
+        c.beginPath();
+        c.moveTo(14, 3);
+        c.bezierCurveTo(50, -4, 13, -29, 47, -22);
+        c.stroke();
+        disk(46, -22, 8, light, 5);
+        disk(45, -26, 4, "#e34d2d", 2);
+        disk(49, -23, 1.5, ink);
+        path("#e5a43b", [52, -24, 77, -20, 52, -20]);
+        c.restore();
+      }
+      function lamp(x, y, s) {
+        box(x - 0.65 * s, y - 25 * s, s, 48 * s, "#612631");
+        box(x - 1 * s, y + 9 * s, 2 * s, 13 * s, "#ea4431");
+        shine(x, y, 37 * s, "255,80,23", 0.72);
+        disk(x, y, 9 * s, "#ff4521", 11 * s);
+        disk(x, y, 6 * s, "#ffa132", 10 * s);
+        disk(x, y, 3 * s, "#ffe8a2", 9 * s);
+        box(x - 4 * s, y - 11 * s, 8 * s, 2 * s, "#65252c");
+        box(x - 4 * s, y + 10 * s, 8 * s, 2 * s, "#65252c");
+      }
+      function house(x, y, w, h, s) {
+        let dark = "#151a38";
+        box(x, y, w, h, "#43253d");
+        box(x + w * 0.12, y, w * 0.78, h, "#76333a");
+        for (let j = 0; j < 2; j++) {
+          let b = y + h * 0.5 * j;
+          box(x, b, w, 11 * s, dark);
+          for (let u = x + 7 * s; u < x + w - 10 * s; u += 21 * s) {
+            box(
+              u,
+              b + 15 * s,
+              17 * s,
+              h * 0.5 - 21 * s,
+              rand() < 0.14
+                ? "#592940"
+                : grad(b, b + h * 0.49, "#ff6332", "#ffc769", "#bf4724"),
+            );
+            for (let i = 1; i < 4; i++)
+              box(
+                u + i * 4 * s,
+                b + 15 * s,
+                1.2 * s,
+                h * 0.5 - 20 * s,
+                "#592332",
+              );
+            box(u, b + 21 * s, 17 * s, 2 * s, dark);
+            box(u, b + 32 * s, 17 * s, 2 * s, dark);
+            if (rand() < 0.4) shine(u, b + 29 * s, 38 * s, "255,120,36", 0.41);
+          }
+          for (let d of [0, 0.47, 0.94])
+            box(x + w * d, b, 6 * s, h * 0.5, dark);
+          box(x - 4 * s, b + h * 0.48, w + 8 * s, 5 * s, dark);
+        }
+        // Two curving tiled eaves and a raised ridge.
+        for (let k of [1, 0]) {
+          let b = y + k * h * 0.48;
+          let p = [
+            x - w * 0.19,
+            b - 16 * s,
+            x + w * 0.23,
+            b - 28 * s,
+            x + w * 0.77,
+            b - 28 * s,
+            x + w * 1.19,
+            b - 16 * s,
+          ];
+          for (let i = 0; i <= 60; i++) {
+            let u = i / 60,
+              xx = x + w * (1.18 - u * 1.36),
+              yy = b + 7 * s - 24 * s * pow(abs(u * 2 - 1), 5);
+            p.push(xx, yy);
+          }
+          path(dark, p);
+          path("#7b5264", p.slice(8), 1.4 * s);
+          for (let i = 1; i < 58; i++) {
+            let u = i / 60,
+              xx = x + w * (1.18 - u * 1.36),
+              yy = b + 7 * s - 24 * s * pow(abs(u * 2 - 1), 5);
+            path(
+              "#333452",
+              [xx, yy - 2 * s, x + w * (0.91 - 0.82 * u), b - 26 * s],
+              1.4 * s,
+            );
+          }
+        }
+        for (let i of [0.04, 0.94]) lamp(x + w * i, y + 18 * s, s);
+      }
+      function canal() {
+        box(
+          0,
+          0,
+          W,
+          H,
+          grad(0, 483, "#101c44", "#324c85", "#516b9f", "#e08a89"),
+        );
+        for (let i = 0; i < 590; i++)
+          disk(rand(W), rand(360), rand(0.15, 1.1), "#fbf2caad");
+        for (let i = 0; i < 36; i++)
+          disk(
+            rand(W),
+            rand(150, 382),
+            rand(14, 146),
+            "#ffabb220",
+            rand(1, 8),
+            -0.02,
+          );
+        shine(640, 192, 210, "255,207,132", 0.49);
+        shine(640, 192, 85, "255,219,157", 0.71);
+        disk(640, 192, 49, "#fff1bd");
+        for (let i = 0; i < 130; i++) {
+          let a = rand(6.28),
+            r = rand(42);
+          disk(640 + r * cos(a), 192 + r * sin(a), rand(1, 6), "#e19e5c1a");
+        }
+        ridge(337, 29, "#414b75");
+        ridge(372, 18, "#263657");
+        for (let i = 0; i < 99; i++) {
+          let x = rand(W),
+            y = rand(359, 422);
+          box(x, y, 27, 135, "#282849");
+          box(x + 5, y + 7, 6, 5, "#ff9646");
+        }
+        for (let s of [-1, 1]) {
+          for (let j = 0; j < 5; j++) {
+            let size = 0.5 + j * 0.26,
+              w = 94 * size,
+              h = 109 * size,
+              X = 640 + s * (125 + j * 69 + j * j * 8),
+              y = 466 + j * 13;
+            house(X - w / 2, y - h, w, h, size);
+            if (j === 3)
+              house(X - w * 0.44, y - h * 1.69, w * 0.88, h * 0.7, size * 0.82);
+            box(X - w * 0.6, y, w * 1.2, 551 - y, "#151d37");
+            for (let m = 0; m < 6; m++) {
+              box(X - w * 0.53 + m * w * 0.2, y - 15, 3, 54, "#241126");
+              box(X - w * 0.53 + m * w * 0.2, y - 14, 1, 37, "#dd6f48");
+            }
+            box(X - w * 0.6, y - 13, w * 1.2, 2, "#dc7049");
+            lamp(X - s * w * 0.43, y - 41, size * 0.84);
+          }
+        }
+        box(
+          509,
+          438,
+          262,
+          117,
+          grad(438, 555, "#50284b", "#1a2646", "#5a3951"),
+        );
+        for (let x = 515; x <= 767; x += 11) {
+          let y = rand(432, 476);
+          box(x, y, 13, 494 - y, "#372440");
+          box(x + 1, y + 5, 6, 10, "#ffbf65");
+          box(x, 495, 6, rand(5, 57), "#ff9f4344");
+        }
+        shine(640, 479, 140, "255,137,76", 0.47);
+        // A moon bridge with a clear opening at the centre.
+        c.beginPath();
+        c.moveTo(313, 531);
+        c.bezierCurveTo(489, 524, 480, 405, 640, 405);
+        c.bezierCurveTo(800, 405, 791, 524, 967, 531);
+        c.lineTo(967, 556);
+        c.lineTo(772, 556);
+        c.bezierCurveTo(743, 393, 537, 393, 508, 556);
+        c.lineTo(313, 556);
+        c.fillStyle = "#11182e";
+        c.fill();
+        for (let a = 0; a < pi; a += 0.085) {
+          let x = 640 + 128 * cos(a),
+            y = 556 - 126 * sin(a);
+          path("#765264", [x, y, x + 9 * cos(a), y - 9 * sin(a)], 1.15);
+        }
+        for (let x = 370; x <= 910; x += 2) {
+          let y = 527 - 122 * exp(-(((x - 640) / 169) ** 2));
+          box(x, y - 20, 2, 2, "#efa566");
+          box(x, y, 2, 3, "#bd6950");
+          if (x % 18 === 0) box(x, y - 24, 4, 28, "#28192b");
+          if ((x - 370) % 90 === 0) lamp(x, y - 32, 0.59);
+        }
+        for (let s of [-1, 1]) {
+          let x = s < 0 ? -33 : 1085;
+          house(x, 259, 230, 265, 2.6);
+          box(x - 8, 522, 260, 32, "#151729");
+          lamp(x + 118, 331, 2.2);
+        }
+      }
+      function skiff(x, t, dir) {
+        c.save();
+        c.translate(x, 544 + sin(t * 2) * 2);
+        c.scale(dir, 1);
+        path(
+          "#0c1425",
+          [-107, -15, -67, -10, 65, -10, 111, -23, 84, 4, -73, 4],
+        );
+        path("#ffbe61", [-105, -15, -64, -8, 59, -8, 111, -23], 2);
+        for (let i of [-46, 13]) box(i, -51, 3, 44, "#151629");
+        path("#20192b", [-61, -46, -43, -63, 4, -63, 29, -46]);
+        for (let i = 0; i < 7; i++)
+          box(
+            i * 9 - 45,
+            -43,
+            8,
+            29,
+            grad(-43, -14, "#ff8137", "#ffde80", "#c85921"),
+          );
+        box(-47, -32, 65, 3, "#7b3433");
+        path("#221326", [53, -10, 51, -82, 72, -82], 3);
+        lamp(68, -62, 1.13);
+        shine(70, -55, 75, "255,131,34", 0.66);
+        disk(-73, -50, 6, "#101624");
+        path("#14152b", [-87, -9, -78, -46, -66, -44, -63, -10]);
+        path("#0c1321", [-65, -51, -76, -60, -91, -51]);
+        path("#191529", [-115, 13, -66, -54], 3);
+        c.restore();
+      }
+      function framing(i) {
+        const palette = [
+          ["#172039", "#302344", "#742f44", "#b14132", "#ff7d28"],
+          ["#061f29", "#082f30", "#0b4033", "#286734", "#659630"],
+          ["#091327", "#0e1e33", "#19303a", "#253343", "#5d4143"],
+        ][i];
+        for (let d of [-1, 1]) {
+          let x = d < 0 ? 0 : W;
+          tree(x + d * 32, 328, d < 0 ? -1.11 : -2.1, 145, 24, 6, palette);
+          tree(x + d * 32, 55, d < 0 ? -0.22 : pi + 0.28, 128, 15, 6, palette);
+          for (let k = 0; k < 6; k++)
+            tree(
+              x + d * 70,
+              790,
+              d < 0 ? rand(-1.46, -0.56) : rand(-2.64, -1.73),
+              rand(81, 123),
+              rand(5, 12),
+              5,
+              palette,
+            );
+          if (i === 2)
+            for (let k = 0; k < 29; k++) {
+              let X = x - d * rand(330),
+                y = rand(-60, 30),
+                len = rand(135, 331);
+              path("#121f35", [X, y, X + 19 * d, y + len], 1.4);
+              for (let j = 0; j < len; j += 8)
+                disk(
+                  X + (j * 19 * d) / len + rand(-4, 4),
+                  y + j,
+                  rand(4, 11),
+                  pick(palette),
+                  2,
+                  rand(0.6, 2.4),
+                );
+            }
+        }
+        for (let j = 0; j < 120; j++) {
+          let x = rand(W),
+            y = 732 - 189 * pow(abs(x - 640) / 640, 3) + rand(41);
+          leaves(x, y, rand(15, 71), palette);
+        }
+        if (i === 0) {
+          for (let x of [160, 1040]) {
+            box(x, 599, 10, 130, "#0c1329");
+            box(x - 3, 589, 16, 15, "#15162e");
+          }
+          for (let y of [599, 604, 643])
+            path("#0f1731", [0, y - 17, 1280, y + 24], y === 599 ? 6 : 3);
+          for (let x = 0; x <= 1280; x += 37)
+            box(x, 586 + x * 0.032, 3, 130, "#101831");
+        }
+        if (i === 2)
+          for (let x of [114, 238, 1020, 1182]) {
+            let y = 145 + sin(x) * 63;
+            box(x, 0, 3, y, "#1c1525");
+            lamp(x, y, 3.15);
+          }
+      }
+
+      let reflect;
+      function reflection(t, i) {
+        const edge = 555;
+        reflect(t);
+        box(0, edge, W, 165, grad(edge, H, "#17486619", "#071c3977"));
+        for (let k = 0; k < 650; k++) {
+          let y = (k * 53) % 161,
+            f = y / 160,
+            x = ((k * 731) % 1280) + sin(t + k) * 12;
+          let bright = abs(x - 640) < (i === 1 ? 135 : 43) + 30 * sin(k * 44);
+          if (bright || k % 3 === 0)
+            box(
+              x,
+              edge + y,
+              2 + (1 + cos(k + t * 2)) * f * 21,
+              1 + f,
+              bright ? ["#ffb053b0", "#b8e2cc9c", "#ffdb89ce"][i] : "#d6f7ff31",
+            );
+        }
+      }
+      function birds(t, i) {
+        for (let k = 0; k < 9; k++) {
+          let x = ((k * 39 + t * 22 + 695) % 1750) - 210,
+            y = 157 + sin(k * 12 + t * 0.3) * 19 + k * 6;
+          let w = 3 + k * 0.55,
+            u = sin(k + t * 5) * w * 0.74;
+          path(
+            i === 0 ? "#522e48" : "#c2ddd6",
+            [x - w, y - u, x - 3, y - 2, x, y, x + 3, y - 2, x + w, y - u],
+            1.5,
+          );
+        }
+      }
+      const data = [
+        [
+          "江上缆车",
+          "River cableway",
+          "让缆车载走落日",
+          "Catch the sun in a cable car",
+          "把今天的最后一缕光，寄给你。",
+          "Sending you the last light of today.",
+          646,
+          300,
+          45,
+          "17:56",
+        ],
+        [
+          "青崖飞瀑",
+          "Verdant falls",
+          "等白鹭穿过瀑布",
+          "Frame the egret in the falls",
+          "山里下过一场雨，白鹭知道。",
+          "The egret knows where the rain fell.",
+          650,
+          325,
+          59,
+          "08:12",
+        ],
+        [
+          "月下灯市",
+          "Moonlit quay",
+          "让船灯遇见月影",
+          "Match the bow lantern to the moon",
+          "你看，月亮也在等船。",
+          "Even the moon is waiting for a boat.",
+          640,
+          486,
+          42,
+          "20:45",
+        ],
+      ];
+      let scene = 0,
+        time = 0,
+        mode = "live",
+        album = [],
+        cn =
+          !/^en/.test(location.hash.slice(1)) &&
+          (location.hash === "#zh" || /^zh/i.test(navigator.language)),
+        sound = false,
+        actx,
+        last,
+        tipUntil = 0,
+        hit = false,
+        backdrop,
+        front,
+        grain;
+      const T = (zh, en) => (cn ? zh : en);
+      function init() {
+        seed = 127 + scene;
+        reflect = reflectionBand(sheet, {
+          horizon: 555,
+          depth: 460,
+          opacity: 0.84,
+          tint: ["#673249", "#184655", "#16203a"][scene],
+        });
+        backdrop = layer([city, forest, canal][scene]);
+        front = layer(() => {
+          framing(scene);
+          c.globalCompositeOperation = "destination-out";
+          shine(640, 320, 351, "0,0,0", 1, 392);
+          shine(640, 300, 290, "0,0,0", 1, 302);
+        });
+        if (!grain)
+          grain = layer(() => {
+            let im = c.createImageData(W, H);
+            for (let j = 0; j < im.data.length; j += 4) {
+              let q = rand() < 0.5 ? 0 : 255;
+              im.data[j] = im.data[j + 1] = im.data[j + 2] = q;
+              im.data[j + 3] = rand(16);
+            }
+            c.putImageData(im, 0, 0);
+            let g = c.createRadialGradient(640, 340, 270, 640, 340, 755);
+            g.addColorStop(0, "#00000000");
+            g.addColorStop(1, "#00092762");
+            box(0, 0, W, H, g);
+          });
+        drag = null;
+        time = 0;
+        mode = "live";
+        hit = false;
+        tipUntil = 0;
+        $("#album").hidden = true;
+        labels();
+        render();
+      }
+      function target() {
+        let speed = [148, 227, 108][scene],
+          start = [2.5, 2.1, 2.8][scene];
+        return (
+          data[scene][6] + (((time * speed - start * speed + 864) % 1728) - 864)
+        );
+      }
+      function render() {
+        let i = scene,
+          x = target(),
+          t = time,
+          alignment = Math.max(0, 1 - abs(x - data[i][6]) / (data[i][8] * 1.8));
+        c.drawImage(backdrop, 0, 0);
+        if (i === 0) {
+          birds(t, i);
+          tram(x, t);
+          shine(646, 302, 149, "255,190,74", alignment * 0.33);
+        }
+        if (i === 1) {
+          veil(t);
+          if (alignment > 0) {
+            c.save();
+            c.globalCompositeOperation = "screen";
+            c.lineWidth = 5;
+            let rainbow = [
+              "#ff716b",
+              "#ffb55c",
+              "#fff568",
+              "#67fda6",
+              "#63cfff",
+              "#ae79ff",
+            ];
+            c.globalAlpha = alignment * 0.28;
+            rainbow.forEach((col, j) => {
+              c.strokeStyle = col;
+              c.beginPath();
+              c.arc(650, 540, 226 - 4 * j, pi + 0.22, pi * 2 - 0.22);
+              c.stroke();
+            });
+            c.restore();
+          }
+          heron(x, t, 1);
+        }
+        if (i === 2) skiff(x - 68, t, 1);
+        reflection(t, i);
+        if (i === 2) {
+          shine(640, 591, 90, "255,199,94", 0.3 + alignment * 0.28, 150);
+          for (let k = 0; k < 84; k++) {
+            let dx = sin(k * 31 + t * 1.9) * (k * 0.5 + 6);
+            box(
+              640 + dx - 5,
+              556 + 1.84 * k,
+              6 + cos(k * 5 + t) * 6,
+              1 + sin(k) * 0.6,
+              k % 3 ? "#f8d58d9e" : "#fff5c8",
+            );
+          }
+          for (let k = 0; k < 35; k++)
+            box(
+              x - 185 - k * 6,
+              565 + (k % 7) + sin(t * 5 + k),
+              14,
+              1,
+              "#f4a66885",
+            );
+          for (let k = 0; k < 16; k++)
+            lamp(
+              (k * 239 + 27) % W,
+              310 - ((k * 67 + time * (4 + (k % 3))) % 384),
+              0.22 + 0.11 * (k % 4),
+            );
+        }
+        c.drawImage(front, 0, 0);
+        for (let k = 0; k < 66; k++) {
+          let a = ((1369 + k * 631 + t * (i === 2 ? 8 : 32)) % 1369) - 40,
+            b =
+              ((k * 191 + ((t * (i === 2 ? -13 : 19)) % 900) + 900) % 900) -
+              81 +
+              15 * sin(k + t),
+            r = 1 + (k % 4);
+          if (i === 0)
+            disk(
+              a,
+              b,
+              r + 1,
+              k % 2 ? "#ff9924" : "#b6361c",
+              0.35 + abs(sin(k + t)) * 1.9,
+              t * 0.8 + k,
+            );
+          else {
+            c.globalAlpha = 0.5 + 0.44 * sin(k + t * 2);
+            disk(a, b, r * 0.48, "#ffeb99");
+            if (r > 2) shine(a, b, 9, "255,201,64", 0.6);
+            c.globalAlpha = 1;
+          }
+        }
+        c.drawImage(grain, 0, 0);
+        hit = abs(x - data[i][6]) <= data[i][8];
+        $("#focus").classList.toggle("hit", hit);
+        $("#snap").classList.toggle("hit", hit);
+        if (t > tipUntil && $("#state").dataset.mode === "miss") labels();
+        if (t > tipUntil) {
+          const msg =
+            t < 1.7
+              ? T(
+                  "轻点拍照 · 左右拖动拨回时间",
+                  "Tap to shoot · Drag to shift time",
+                )
+              : "";
+          if ($("#hint").textContent !== msg) $("#hint").textContent = msg;
+        }
+      }
+      function layout() {
+        let s = Math.max(innerWidth / W, innerHeight / H),
+          d = data[scene],
+          f = $("#focus");
+        f.style.left = innerWidth / 2 + (d[6] - 640) * s + "px";
+        f.style.top = innerHeight / 2 + (d[7] - 360) * s + "px";
+        f.style.width = Math.max(59, 124 * s) + "px";
+        f.style.height = Math.max(48, 103 * s) + "px";
+      }
+      function labels() {
+        let d = data[scene];
+        document.documentElement.lang = cn ? "zh-CN" : "en";
+        document.body.classList.toggle("en", !cn);
+        $("#brand").textContent = T("借景邮局", "LIGHT POST");
+        $("#lang").textContent = T("EN", "中文");
+        $("#audio").textContent = sound
+          ? T("音效开", "Sound on")
+          : T("音效关", "Sound off");
+        $("#meta").textContent =
+          "0" + (scene + 1) + " / 03   ·   " + d[9] + "   " + d[cn ? 0 : 1];
+        $("h1").textContent = d[cn ? 2 : 3];
+        $("#snap").ariaLabel = T("拍照", "Shutter");
+        $("#hint").textContent = "";
+        $("#strip").replaceChildren();
+        for (let j = 0; j < 3; j++) {
+          let tile = document.createElement("div");
+          tile.className = "tile";
+          tile.textContent = "0" + (j + 1);
+          if (album[j]) tile.replaceChildren(album[j].cloneNode());
+          $("#strip").append(tile);
+        }
+        $("#state").dataset.mode = mode;
+        $("#state").textContent =
+          (mode === "live"
+            ? T("取景", "LIVE")
+            : mode === "photo"
+              ? T("相纸", "PRINT")
+              : T("相册", "ALBUM")) +
+          "  " +
+          album.length +
+          " / 3";
+        layout();
+      }
+      function clickSound() {
+        if (!sound) return;
+        actx ??= new AudioContext();
+        actx.resume();
+        const b = actx.createBuffer(
+          1,
+          Math.floor(actx.sampleRate * 0.14),
+          actx.sampleRate,
+        );
+        let a = b.getChannelData(0);
+        for (let i = 0; i < a.length; i++) {
+          let t = i / actx.sampleRate;
+          a[i] =
+            (Math.random() - 0.5) *
+            (0.5 * exp(-t * 97) +
+              (t > 0.069 ? 0.29 * exp(-(t - 0.069) * 74) : 0));
+        }
+        let s = actx.createBufferSource();
+        s.buffer = b;
+        s.connect(actx.destination);
+        s.start();
+      }
+      function printPhoto() {
+        const page = layer(
+          () => {
+            box(0, 0, 1360, 938, "#fff6e2");
+            c.drawImage(sheet, 40, 40);
+            c.fillStyle = "#1b3041";
+            c.font = "bold 44px Georgia, STSong, serif";
+            c.fillText(data[scene][cn ? 0 : 1], 56, 830);
+            c.font = "31px Georgia, STSong, serif";
+            const horizon = target() - data[scene][6];
+            const variations = [
+              [
+                T(
+                  "天还亮着，先捎一程晚霞。",
+                  "A little daylight for the ride.",
+                ),
+                T("天快黑了，车窗里还亮着。", "Dusk lingers in the windows."),
+              ],
+              [
+                T("它比山里的雨先到。", "The egret beat the rain."),
+                T("瀑布留不住一双翅膀。", "Wings slip through the waterfall."),
+              ],
+              [
+                T("月亮先到了渡口。", "The moon reached the pier first."),
+                T("船过了，河里还有一盏灯。", "A wake full of light."),
+              ],
+            ];
+            const verse =
+              abs(horizon) < data[scene][8] * 0.34
+                ? data[scene][cn ? 4 : 5]
+                : variations[scene][horizon < 0 ? 0 : 1];
+            c.fillText(verse, 56, 888);
+            c.save();
+            c.translate(1223, 848);
+            c.rotate(-0.17);
+            c.strokeStyle = c.fillStyle = "#b94732";
+            c.lineWidth = 3;
+            c.beginPath();
+            c.arc(0, 0, 68, 0, pi * 2);
+            c.stroke();
+            c.textAlign = "center";
+            c.font = "bold 16px monospace";
+            c.fillText("LIGHT POST", 0, -26);
+            c.font = "bold 34px Georgia";
+            c.fillText("0" + (scene + 1), 0, 11);
+            c.font = "18px monospace";
+            c.fillText(data[scene][9], 0, 39);
+            c.restore();
+          },
+          1360,
+          938,
+        );
+        const img = new Image();
+        img.src = page.toDataURL();
+        img.alt = data[scene][cn ? 0 : 1];
+        album.push(img);
+      }
+      function show(all = false, index = scene) {
+        mode = all ? "album" : "photo";
+        $("#album").hidden = false;
+        $("#prints").classList.toggle("all", all);
+        $("#prints").replaceChildren(...(all ? album : [album[index]]));
+        $("#back").hidden = all;
+        $("#back").textContent =
+          album.length === 3 && index !== scene
+            ? T("相册", "Album")
+            : T("重拍", "Retake");
+        $("#next").textContent = all
+          ? T("再拍一卷", "New roll")
+          : scene === 2
+            ? T("看相册", "Open album")
+            : T("下一站  →", "Next stop  →");
+        $("#save").textContent = all
+          ? T(
+              "三封风景，等你寄出。点照片可放大。",
+              "Three views to send. Tap a print to enlarge.",
+            )
+          : T(
+              "长按或右键图片，保存明信片",
+              "Long press or right-click to save your postcard",
+            );
+        $("#back").onclick = () => {
+          if (index !== scene) return show(true);
+          album.pop();
+          init();
+        };
+        if (all)
+          album.forEach((img, j) => (img.onclick = () => show(false, j)));
+        else album[index].onclick = null;
+        labels();
+      }
+      let drag = null,
+        skipClick = false;
+      sheet.onpointerdown = (e) => {
+        if (mode !== "live" || !e.isPrimary) return;
+        drag = { at: e.clientX, base: time, pointer: e.pointerId };
+        skipClick = false;
+        sheet.setPointerCapture(e.pointerId);
+      };
+      sheet.onpointermove = (e) => {
+        if (drag?.pointer !== e.pointerId) return;
+        let distance = e.clientX - drag.at;
+        if (!skipClick && abs(distance) < 5) return;
+        skipClick = true;
+        time = Math.max(0, drag.base + (distance / innerWidth) * 7);
+        tipUntil = 0;
+        render();
+      };
+      sheet.onpointerup = sheet.onpointercancel = (e) => {
+        if (drag?.pointer === e.pointerId) drag = null;
+      };
+      function shoot() {
+        if (mode !== "live") return;
+        clickSound();
+        flash = 1;
+        if (!hit) {
+          $("#hint").textContent =
+            target() < data[scene][6]
+              ? T("早了一点，再等等", "A little early. Hold on.")
+              : T(
+                  "晚了一点，向左拖动倒回",
+                  "A little late. Drag left to rewind.",
+                );
+          tipUntil = time + 0.85;
+          $("#state").dataset.mode = "miss";
+          $("#state").textContent =
+            T("再试一次", "TRY AGAIN") + " " + album.length + " / 3";
+          return;
+        }
+        printPhoto();
+        show();
+      }
+      function advance() {
+        if (mode === "live") shoot();
+        else if (mode === "album") {
+          album = [];
+          scene = 0;
+          init();
+        } else if (scene === 2) show(true);
+        else {
+          scene++;
+          init();
+        }
+      }
+      $("#lang").onclick = () => {
+        cn = !cn;
+        labels();
+      };
+      $("#audio").onclick = () => {
+        sound = !sound;
+        labels();
+        clickSound();
+      };
+      $("#next").onclick = advance;
+      $("#snap").onclick = shoot;
+      sheet.onclick = () => {
+        if (!skipClick) shoot();
+      };
+      addEventListener("resize", layout);
+      addEventListener("keydown", (e) => {
+        if (e.repeat) return;
+        if (
+          e.code === "Enter" &&
+          e.target.tagName === "BUTTON" &&
+          e.target !== $("#snap") &&
+          e.target !== $("#next")
+        )
+          return;
+        if (e.code === "Space" || e.code === "Enter") {
+          e.preventDefault();
+          advance();
+        }
+        if (e.code === "KeyR") {
+          album = [];
+          scene = 0;
+          init();
+        }
+        if (e.code === "KeyL" && mode === "live") $("#lang").click();
+      });
+      let flash = 0;
+      function loop(now) {
+        if (flash) {
+          flash = Math.max(0, flash - 0.12);
+          $("#flash").style.opacity = flash * 0.68;
+        }
+        if (mode === "live" && !drag) {
+          time +=
+            last === undefined
+              ? 0
+              : Math.max(0, Math.min(0.05, (now - last) / 1000));
+          render();
+        }
+        last = now;
+        requestAnimationFrame(loop);
+      }
+      init();
+      requestAnimationFrame(loop);
+    </script>
+  </body>
+</html>

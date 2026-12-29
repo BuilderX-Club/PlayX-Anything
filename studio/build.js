@@ -1,3 +1,4 @@
+import { sampleRuntime } from "./sample.js";
 import {
   readFileSync,
   writeFileSync,
@@ -64,6 +65,7 @@ export function studioBuild() {
     "\nconst catalog=" +
     JSON.stringify(resources).replaceAll("<", "\\u003c") +
     ";\n" +
+    sampleRuntime() +
     read("client.js");
   return withLicense(read("shell.html").replace("/*CLIENT*/", () => code));
 }

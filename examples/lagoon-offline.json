@@ -1,0 +1,357 @@
+{
+  "fixedClock": true,
+  "size": [
+    420,
+    807
+  ],
+  "mobile": true,
+  "promo": {
+    "lang": "zh",
+    "title": "潮间八季",
+    "hook": "守住三片湿地。鱼群、白鹭和草滩，哪一个先撑不住？",
+    "controls": "选择行动预览预测，再确认度过一季。",
+    "shots": [
+      "bay0",
+      "bay1",
+      "win2"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "active 1 0"
+      }
+    },
+    {
+      "touch": [
+        295,
+        680
+      ]
+    },
+    {
+      "touch": [
+        236,
+        767
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "active 1 1 0 8"
+      }
+    },
+    {
+      "key": "Digit4"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit4"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit4"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "crash 1 5"
+      }
+    },
+    {
+      "key": "KeyU"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "active 1 4"
+      }
+    },
+    {
+      "key": "r"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 48
+    },
+    {
+      "capture": "bay0"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 48
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 54
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "balanced 1 8"
+      }
+    },
+    {
+      "capture": "win0"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 48
+    },
+    {
+      "capture": "bay1"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 48
+    },
+    {
+      "key": "Digit4"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 54
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "balanced 2 8"
+      }
+    },
+    {
+      "capture": "win1"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 48
+    },
+    {
+      "capture": "bay2"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit4"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 48
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 54
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "balanced 3 8"
+      }
+    },
+    {
+      "capture": "win2"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "active 1 0"
+      }
+    },
+    {
+      "touch": [
+        102,
+        111
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "active 1 0 4 10 0"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 32
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "active 1 1 0 8 2"
+      }
+    },
+    {
+      "capture": "newplay"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "active 1 3 0 8 0"
+      }
+    },
+    {
+      "key": "KeyU"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "active 1 2 0 8 1"
+      }
+    }
+  ]
+}

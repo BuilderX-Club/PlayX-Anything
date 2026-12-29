@@ -1,178 +1,32 @@
 // A single offline shelf for distribution. Individual games never load the shelf.
 import { withLicense } from "../skills/playx-anything/scripts/attribution.mjs";
 import fs from "node:fs";
-const cards = [
-  [
-    "jialing",
-    "jialing",
-    "嘉陵夜驰",
-    "Jialing Rush",
-    "重庆 · 3D 竞速 · WebGL 2",
-    "Chongqing • Racing • WebGL 2",
-    "穿过千厮门大桥，在洪崖洞前漂移，攒下氮气冲过终点。",
-    "Race four rivals across the river. Drift by Hongya Cave and save a boost for the final straight.",
-  ],
-  [
-    "mistweaver",
-    "mist-garden",
-    "雾海织星",
-    "Mistweaver",
-    "像素肉鸽 · 法术构筑",
-    "Pixel roguelike • EN / 中文",
-    "拼出 64 种法术。敌人会偷学你的招式，及时换咒反击。",
-    "Weave 64 spells. Switch spells before enemies learn your attack.",
-  ],
-  [
-    "grind",
-    "grind",
-    "日冕滑板",
-    "Solar Grind",
-    "孔版漫画 · 极限运动",
-    "Riso • Arcade",
-    "跳过路障，滑过招牌，在空中二次点按翻板。",
-    "Jump the barriers, duck the signs and flip for extra points.",
-  ],
-  [
-    "diner",
-    "diner",
-    "星际餐厅",
-    "Orbit Diner",
-    "卡通餐厅 · WebGL 2",
-    "Toon • WebGL 2",
-    "决定上菜顺序，一盘满足多位外星客人。",
-    "Serve the leftmost dish. One tray can feed several guests.",
-  ],
-  [
-    "cable",
-    "cable",
-    "山城搬运工",
-    "Cable Shift",
-    "重庆 · 单色印刷",
-    "Chongqing • Timing",
-    "看风向，算惯性，给移动驳船送货。",
-    "Time the release. Account for crosswinds and moving targets.",
-  ],
-  [
-    "rush",
-    "flow",
-    "换乘潮",
-    "Flow",
-    "客流预测 · 调度",
-    "Forecast • Strategy",
-    "看两波预报，在加开和换向之间做决定。",
-    "Read two waves ahead. Reversing a gate costs a full turn.",
-  ],
-  [
-    "drift-violet",
-    "field",
-    "日蚀之前",
-    "Before Eclipse",
-    "第一人称 · WebGL 2",
-    "Mission • WebGL 2",
-    "避开巡游机，给棱镜充能，抵达传送门。",
-    "Activate the prism and get to the gate. You can evade the drones.",
-  ],
-  [
-    "stamps",
-    "stamps",
-    "来都来了",
-    "While we’re here",
-    "网络梗 · 一笔画",
-    "Meme • Path drawing",
-    "拖动黄旗，看看登顶时会遇到谁。",
-    "Drag the yellow flag. Who else followed you up here?",
-  ],
-  [
-    "revision",
-    "revision",
-    "再改最后一版",
-    "One last revision",
-    "职场 · 设计谜题",
-    "Studio • Design puzzle",
-    "把月亮放大，油墨却得更少。",
-    "Make the moon bigger. Use less ink.",
-  ],
-  [
-    "nap",
-    "nap",
-    "就眯五分钟",
-    "Five more minutes",
-    "通勤 · 时机",
-    "Commute • Timing",
-    "按住睡觉，松开睁眼。第三站该下车了。",
-    "Hold to sleep. Release your grip and exit at stop three.",
-  ],
-  [
-    "harbor",
-    "ink",
-    "末班渡轮",
-    "Last Light",
-    "行程规划 · 四种视角",
-    "Route planning • Four looks",
-    "四站，十四分钟余量。选风景还是赶末班船？",
-    "Spend 14 extra minutes across four stops and catch your ferry.",
-  ],
-  [
-    "flight",
-    "free",
-    "穿越云环",
-    "Sunbeam",
-    "飞行 · WebGL 2",
-    "Flight • WebGL 2",
-    "方向键或拖动驾驶。试试高度对命中的影响。",
-    "Fly through five rings in 2.5D or 3D.",
-  ],
-  [
-    "album-reed",
-    "board",
-    "风的图鉴",
-    "Wind journal",
-    "观察 · WebGL 2",
-    "Observation • WebGL 2",
-    "不用战斗，寻找三种造物，按住记录。",
-    "Bring three objects into focus. No combat required.",
-  ],
-  [
-    "firefly",
-    "firefly",
-    "萤火虫邮差",
-    "Firefly post",
-    "造型工坊 · WebGL 2",
-    "Model studio • WebGL 2",
-    "选一款造型，转一圈，导出可编辑 GLB。",
-    "Edit a mechanical courier, orbit it and export a GLB.",
-  ],
-  [
-    "board",
-    "workshop",
-    "选稿与建模",
-    "Art direction",
-    "选稿台 · WebGL 2",
-    "Art review • WebGL 2",
-    "在三套造型中选一套，调整部件并导出游戏。",
-    "Select a treatment, edit components and export a playable file.",
-  ],
-];
+import { catalog } from "./catalog.js";
+const cards = catalog.filter((item) => item.card);
 function base(file) {
   return fs.readFileSync(file).toString("base64");
 }
-const tools = new Set(["firefly", "board"]);
+const tools = new Set(
+  cards.filter((item) => item.kind === "tool").map((item) => item.id),
+);
 const games = cards.length - tools.size;
 function cover(name) {
- const suffix=fs.existsSync("docs/images/"+name+".jpg")?".jpg":".png";
- const en="docs/images/"+name+"-en"+suffix;
- return {mime:suffix===".jpg"?"jpeg":"png",img:base("docs/images/"+name+suffix),imgEn:fs.existsSync(en)?base(en):undefined};
+  const suffix = fs.existsSync("docs/images/" + name + ".jpg")
+    ? ".jpg"
+    : ".png";
+  const en = "docs/images/" + name + "-en" + suffix;
+  return {
+    mime: suffix === ".jpg" ? "jpeg" : "png",
+    img: base("docs/images/" + name + suffix),
+    imgEn: fs.existsSync(en) ? base(en) : undefined,
+  };
 }
-const data = cards.map(([id, img, ...copy]) => ({
+const data = cards.map(({ id, card, entry }) => ({
   id,
   tool: tools.has(id),
-  copy,
-  ...cover(img),
-  file: base(
-    ["harbor", "flight", "mistweaver", "jialing"].includes(id)
-      ? "examples/" + id + "/index.html"
-      : "out/" + id + ".html",
-  ),
+  copy: card.zh.flatMap((text, i) => [text, card.en[i]]),
+  ...cover(card.cover),
+  file: base(entry),
 }));
 fs.writeFileSync(
   "examples/arcade.html",
@@ -195,7 +49,7 @@ footer a:last-child{font-size:14px}article img{width:100%;display:block;aspect-r
 </style>
 <main><header><strong><img alt="" src="data:image/svg+xml;base64,${base("docs/images/mark.svg")}">PlayX-Anything</strong><button id="lang">EN / 中文</button></header><h1></h1><p></p><section></section></main>
 <script>
-const shelf=${JSON.stringify(data)}
+const shelf=${JSON.stringify(data).replaceAll("<", "\\u003c")}
 const key='playx-arcade:lang';
 function preferred(){
  if(location.hash==='#en'||location.hash==='#zh')return location.hash.slice(1)

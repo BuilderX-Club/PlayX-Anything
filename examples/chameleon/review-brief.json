@@ -1,0 +1,22 @@
+{
+  "intent": "Iteration 4 independent review response: convex Roman-nose snout + posteriorly-canted casque with parietal ridges, circumorbital socket collars + recessed eyeball inside beveled eyelid lip, 5-ring elbow/knee joint fans + dual-quaternion preserve-volume, 6.8cm stride + 3.4cm swing lift with 30-deg mitten curl + S-wave spine yaw, and organic limb dapple + dorsal-to-ventral countershading.",
+  "evidence": {
+    "given": ["chameleon species functional anatomy", "arboreal diagonal couplet gait"],
+    "inferred": ["96 px gameplay height", "side + three-quarter camera readability"],
+    "invented": ["posteriorly-canted casque proportion", "countershaded emerald-gold tubercle skin"]
+  },
+  "previous": "review-v3/report.json",
+  "engine": "cycles",
+  "views": ["play", "side", "back", "top"],
+  "frames": [1, 13, 25, 37, 48],
+  "width": 512,
+  "targetPixels": 96,
+  "samples": 8,
+  "azimuth": 38,
+  "elevation": 20,
+  "groundZ": 0,
+  "limits": {
+    "triangles": 18000,
+    "inputBytes": 3000000
+  }
+}

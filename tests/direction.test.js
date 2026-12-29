@@ -34,6 +34,15 @@ test("Each style has a unique ID, named axes, production guidance, palette and a
       r.palette.length >= 3 &&
         r.palette.every((c) => /^#[a-f0-9]{6}$/i.test(c)),
     );
+    if (r.sample) {
+      for (const suffix of ["", "-en"]) {
+        const bytes = fs.readFileSync(
+          "docs/images/dispatch/" + r.proof + suffix + ".webp",
+        );
+        assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+      }
+      continue;
+    }
     assert(
       fs
         .readFileSync("docs/images/" + r.proof + ".png")

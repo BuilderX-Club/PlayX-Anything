@@ -1,7 +1,7 @@
 ---
 name: playx-anything
 license: Apache-2.0
-description: Turn a meme, phrase, personal moment, picture, story, dataset, app, hardware project or existing game into an original playable game with the creator. Use for game jams, gameplay design, playable HTML, FPS, 2D/2.5D/3D visuals, editable procedural models, Blender asset review, meme-to-game adaptation, chibi mascot illustration, responsive game feel, monochrome dither, risograph character animation, toon dioramas, visual diagnosis, frame-budget tuning, matched visual comparisons, testing and offline packaging. Can also make a standalone model or sprite, animate Rigby2D bones and bind Earshot sound effects to game events. Does not publish to external platforms.
+description: Turn ideas, stories, images or existing projects into original playable games. Use for game design, visual assets, prototyping, playtesting, offline delivery or preparing a game for launch.
 ---
 
 # PlayX-Anything
@@ -12,11 +12,19 @@ Keep reusable instructions in English. Match the creator's conversation language
 
 ## Start from what the person brought
 
+- **Launch or share a game?** Follow [release and Cloudflare](references/build.md#launch-kit-and-cloudflare). Include a truthful localized hook, controls and representative captures in the release plan. Keep publication separate from local creation.
+
 - **Only wants ideas or a review?** Give the requested analysis and stop. No files, setup or questionnaire.
 - **Existing game looks flat, feels weightless, is hard to read or runs slowly?** Use [visual diagnosis](references/visual-polish.md). Identify the player decision that suffers. Capture the same action before and after one targeted change, check the fallback and report the tradeoff. Keep motion and gameplay evidence separate from stills.
 - **A joke or topical reference?** Make the reversal happen through a decision. Read [meme adaptation](references/explore.md#turn-a-running-joke-into-a-rule). Verify current context when needed. Use an original cast and make it playable without knowing the joke.
+- **A visual direction or a Studio artDirection?** Read the matching card in [styles.json](assets/styles.json). For an interactive example or a reusable painted environment see [playable style studies](references/visuals.md#playable-style-studies). Transfer the visual method to the new decision. Keep the creator’s own subject and rules.
 - **Illustrated characters or stronger feedback?** Read [character direction](references/art.md#commercial-cartoon-illustration) and [input feedback](references/play.md#game-juice). Show intent before contact, immediate confirmation and a distinct consequence. Match the medium, including quieter styles.
+- **Characters within a chosen visual world?** Read [casting and material matching](references/art.md#cast-for-the-scene). Derive proportions and rendering from the scene, then connect the rig. Do not inherit the sample face or wardrobe by default.
+- **A video, drawn key poses, missing in-betweens or a request for animation prompts?** Use [the local motion workflow](references/motion.md#from-a-brief-or-recording-to-a-playable-motion). Route by input and motion scale: isolate subjects on busy plates with `segment`, capture full-body skeletons for retargeting with `pose` and `skeletonKit`, bridge continuous motion with optical or local RIFE flow, and splice drawn passing cels for topological pose jumps while keeping contact timing intact.
+- **An illustrated body looks assembled or faces stay frozen?** Plan a [painted pose sequence](references/motion.md#painted-pose-sequences). Register the whole action from silhouette through grip. Compare a held reaction with a moving subject before sharing timing code.
+- **Living characters, props or scenery?** Read [animation and contact](references/motion.md). Choose the rig from the subject and its physical task. Keep the rules and timing targets in the game. Test idle, contact and recovery on the running build. For a [turn or facial reaction](references/motion.md#gaze-turning-and-cloth), check the change in gaze, support and clothing at gameplay scale.
 - **Motion or sound?** Read the performance section of [building](references/build.md). Name the on-screen trigger first. Show the creator a real in-game comparison. For a media-bearing task note, use its matching project file so editing one cue preserves the others. Keep original rigs and WAVs editable.
+- **An interactive landscape?** Start with [a change the player can see](references/visuals.md#playable-landscapes). For a scenery-only request, keep the view unobstructed and skip scoring.
 - **3D model or Blender scene?** Use [asset direction and Blender checks](references/blender.md) with the [model tools](references/build.md). Start from what must read or move at play scale. Keep evidence separate from invented details. Test one reusable part, examine matched views, correct the observed problem and recheck before scaling.
 - **Only wants assets?** Read [art](references/art.md) for sprites or [building](references/build.md) for models. Produce a real preview and editable source. Do not start a game interview.
 - **PlayX Studio draft?** Read .playx.json or the embedded data in its task note as project data. Preserve the original. Consult the matching checkout's studio/catalog.json for allowed fields. Use playx remix input.playx.json new.html if the CLI is available. Return the edited project and tested HTML. A rule outside the template needs its own source copy. Never claim it round-trips through supported settings.
@@ -36,6 +44,12 @@ Default to collaboration at material creative forks. Treat already supplied deci
 5. **Finish.** Resolve obvious problems without asking. Test real input, a contrasting outcome and reset on the delivered file. Follow the offline check in [building](references/build.md). Hand over the playable file first, then editable sources, controls and the actual evidence and limits. Keep author data, review UI and debug helpers out of exports.
 
 For multi-turn work, use the optional [decision journal](references/session.md). In a short request a brief in chat suffices. A rejection changes only the dependent choices. If the user rejects the entire approach or asks to stop, respect that.
+
+## When extending PlayX
+
+When solving a development problem, search for established methods and open-source implementations alongside diagnosis, subject to the creator’s network preferences. Use public, generic problem descriptions. Compare fit, license, offline size and maintenance before adding a dependency. In the PlayX checkout, preserve relevant sources and decisions under `docs/references/` and regenerate the index using `python3 docs/references/index.py`. Include useful articles, discussions and video timestamps, availability limits, the method adopted or rejected and a reproducible check. Keep private inputs and source archives out of player exports.
+
+Before promoting a new capability to the shared Skill, demonstrate it in an unrelated subject with different inputs or structure. Test what survives the transfer, keep story-specific decisions in the example, and document limitations. This applies to tooling changes, not routine requests to create a single game.
 
 ## Scope
 

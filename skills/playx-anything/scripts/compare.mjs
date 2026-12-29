@@ -133,3 +133,179 @@ if (
     process.exitCode = 1;
   }
 }
+
+// Paired constant-frame-rate captures with the same start tick, input and viewport.
+// Pass already-authorized buffers. The generator never follows links or opens a manifest's paths.
+function compareClips(rows, fps, zh) {
+  const q = (id) => document.getElementById(id);
+  const tr = (a, b) => (zh ? b : a);
+  const clips = [q("old"), q("clip")];
+  let index = 0,
+    limit = 0,
+    playing = false,
+    revision = 0;
+  const label = (n) => String(n + 1).padStart(2, "0");
+  for (const [i, r] of rows.entries())
+    q("list").add(new Option(label(i) + "  " + r.name, i));
+  const clock = () => {
+    if (!limit) return;
+    const f = Math.min(
+      limit - 1,
+      Math.floor(clips[1].currentTime * fps + 0.0001),
+    );
+    q("frame").textContent = label(f) + " / " + limit;
+    q("seek").value = f;
+  };
+  function pause() {
+    for (const v of clips) v.pause();
+    playing = false;
+    q("toggle").textContent = tr("Play", "播放");
+  }
+  function seek(f) {
+    pause();
+    if (!limit) return;
+    const k = Math.max(0, Math.min(limit - 1, f));
+    for (const v of clips) v.currentTime = (k + 0.25) / fps;
+    clock();
+  }
+  async function play() {
+    if (!limit) return;
+    const token = revision;
+    const start = clips[1].currentTime;
+    for (const v of clips) {
+      v.currentTime = start >= limit / fps - 1 / (2 * fps) ? 0 : start;
+      v.playbackRate = q("slow").checked ? 0.5 : 1;
+    }
+    playing = true;
+    q("toggle").textContent = tr("Pause", "暂停");
+    try {
+      await Promise.all(clips.map((v) => v.play()));
+    } catch {
+      if (token === revision) pause();
+    }
+  }
+  function update() {
+    if (playing && limit) {
+      const [a, b] = clips;
+      if (a.ended || b.ended || b.currentTime >= limit / fps) {
+        seek(0);
+        play();
+      } else if (
+        !a.seeking &&
+        !b.seeking &&
+        Math.abs(a.currentTime - b.currentTime) > 1 / fps
+      )
+        a.currentTime = b.currentTime;
+      clock();
+    }
+    requestAnimationFrame(update);
+  }
+  function show(n) {
+    pause();
+    revision++;
+    limit = 0;
+    index = (n + rows.length) % rows.length;
+    const row = rows[index];
+    q("list").value = index;
+    q("count").textContent = label(index) + " / " + rows.length;
+    q("name").textContent = row.name;
+    q("note").textContent = row.note;
+    q("detail").textContent = row.detail;
+    q("frame").textContent = "—";
+    q("seek").value = 0;
+    let ready = 0;
+    for (let i = 0; i < 2; i++) {
+      const v = clips[i];
+      v.onloadedmetadata = () => {
+        if (++ready !== 2) return;
+        limit = Math.round(Math.min(...clips.map((el) => el.duration)) * fps);
+        q("seek").max = limit - 1;
+        clock();
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) play();
+      };
+      v.onerror = () => {
+        pause();
+        q("frame").textContent = tr("Decode error", "无法解码");
+      };
+      v.src = "data:video/mp4;base64," + row.pair[i];
+      v.load();
+    }
+  }
+  q("toggle").onclick = () => (playing ? pause() : play());
+  q("prev").onclick = () => show(index - 1);
+  q("next").onclick = () => show(index + 1);
+  q("list").onchange = () => show(+q("list").value);
+  q("seek").oninput = () => seek(+q("seek").value);
+  q("slow").onchange = () => {
+    for (const v of clips) v.playbackRate = q("slow").checked ? 0.5 : 1;
+  };
+  q("back").onclick = () => seek(+q("seek").value - 1);
+  q("forward").onclick = () => seek(+q("seek").value + 1);
+  window.onkeydown = (e) => {
+    if (e.target.matches("select,input,button")) return;
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      show(index + (e.key === "ArrowRight" ? 1 : -1));
+    }
+    if (e.code === "Space") {
+      e.preventDefault();
+      q("toggle").click();
+    }
+  };
+  show(0);
+  update();
+}
+export function motionReview(rows, { fps, lang = "en", title = "PlayX" } = {}) {
+  if (
+    !Array.isArray(rows) ||
+    !rows.length ||
+    !Number.isFinite(fps) ||
+    fps <= 0 ||
+    fps > 240
+  )
+    throw Error("Supply paired captures and their frame rate");
+  const prepared = rows.map(
+    ({ name, note = "", detail = "", before, after }) => {
+      const pair = [before, after].map((b) => {
+        if (
+          !Buffer.isBuffer(b) ||
+          b.length < 16 ||
+          b.toString("ascii", 4, 8) !== "ftyp"
+        )
+          throw Error("Expected two MP4 buffers");
+        return b.toString("base64");
+      });
+      return {
+        name: String(name),
+        note: String(note),
+        detail: String(detail),
+        pair,
+      };
+    },
+  );
+  const cn = lang === "zh";
+  const t = (a, b) => (cn ? b : a);
+  return withLicense(`<!doctype html><html lang="${cn ? "zh-CN" : "en"}"><meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+ <title>${escape(title)}</title>
+ <style>
+ *{box-sizing:border-box}body{background:#0d1c20;color:#fff8e2;font:16px/1.5 system-ui;margin:auto;max-width:1760px;padding:24px 3vw}
+ header,nav,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #375052;padding-bottom:18px}
+ strong{font-size:22px;letter-spacing:-.02em}b,#count,output{color:#ffcb73;font:600 15px system-ui}nav{gap:8px}
+ button,select{border:1px solid #517071;border-radius:9px;color:inherit;background:#193033;padding:9px 14px;font:inherit;cursor:pointer;max-width:100%}
+ button:hover,#toggle{color:#17252a;background:#ffcb73}h1{font-size:clamp(26px,3vw,44px);margin:8px 0}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}figure{margin:0}
+ video{display:block;border-radius:12px;width:100%;object-fit:contain;background:#08151a}figcaption{margin:8px 0;color:#c3d4cd}section{padding:12px 0;justify-content:space-between}
+ #note{color:#ffda91;max-width:60%}#transport{margin:18px 0;gap:12px;padding:14px;background:#183237;border-radius:12px}input{accent-color:#e8ab51}#seek{flex:1;min-width:130px}button:focus-visible{outline:2px solid #ffe695}
+ p{color:#bfd0ca}output{min-width:76px;font-variant-numeric:tabular-nums}
+ @media(max-width:700px){body{padding:12px}main{grid-template-columns:1fr;gap:4px}nav{gap:5px}button,select{padding:6px 8px}section{display:block;padding:8px 0}#note{max-width:100%;font-size:14px}h1{margin:0}#transport{margin:12px 0;gap:6px}#seek{order:2;flex-basis:100%}output{font-size:13px}figcaption{margin:3px 0}}
+ </style>
+ <header><strong>${escape(title)}</strong><nav><span id="count"></span><button id="prev" aria-label="${t("Previous", "上一款")}">←</button><select id="list" aria-label="${t("Select", "选择作品")}"></select><button id="next" aria-label="${t("Next", "下一款")}">→</button></nav></header>
+ <section><h1 id="name"></h1><div id="note"></div></section>
+ <main><figure><figcaption>A　${t("Before", "优化前")}</figcaption><video id="old" muted playsinline preload="auto"></video></figure>
+ <figure><figcaption>B　${t("After", "优化后")}</figcaption><video id="clip" muted playsinline preload="auto"></video></figure></main>
+ <nav id="transport"><button id="toggle"></button><button id="back">${t("−1 frame", "−1 帧")}</button><button id="forward">${t("+1 frame", "+1 帧")}</button>
+ <input id="seek" type="range" min="0" value="0" aria-label="${t("Frame", "帧位置")}"><output id="frame"></output><label><input type="checkbox" id="slow"> 0.5×</label></nav>
+ <p id="detail"></p>
+ <script>(${compareClips.toString()})(${JSON.stringify(prepared).replaceAll("<", "\\u003c")},${fps},${cn})</script></html>`);
+}

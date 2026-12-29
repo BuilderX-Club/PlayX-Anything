@@ -25,7 +25,7 @@ def find_styles(query: str = "", lang: str = default_language) -> list[dict]:
         zh = card.get("zh", {})
         fields = [
             card["id"], card["label"], zh.get("label", ""), card["medium"],
-            card["space"], card["camera"], *card["tags"], *zh.get("tags", []),
+            card["space"], card["camera"], card.get("character",""), zh.get("character",""), *card["tags"], *zh.get("tags", []),
         ]
         text = " ".join(fields).casefold()
         if all(word in text for word in query.casefold().split()):

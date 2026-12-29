@@ -1,0 +1,248 @@
+{
+  "fixedClock": true,
+  "mobile": true,
+  "size": [
+    960,
+    600
+  ],
+  "promo": {
+    "lang": "zh",
+    "title": "海港议息会",
+    "hook": "今天投下的票，下期才生效。",
+    "shots": [
+      "middle1",
+      "end1",
+      "middle2"
+    ]
+  },
+  "steps": [
+    {
+      "key": "g"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "trust 1"
+      }
+    },
+    {
+      "tick": 8
+    },
+    {
+      "capture": "trust"
+    },
+    {
+      "key": "r"
+    },
+    {
+      "touch": [
+        454,
+        550
+      ]
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "capture": "middle0"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "lost 9"
+      }
+    },
+    {
+      "capture": "end0"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "capture": "middle1"
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "won 9"
+      }
+    },
+    {
+      "capture": "end1"
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "capture": "middle2"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "won 9"
+      }
+    },
+    {
+      "capture": "end2"
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "key": "r"
+    },
+    {
+      "key": "l"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "0 en"
+      }
+    },
+    {
+      "capture": "english"
+    }
+  ]
+}

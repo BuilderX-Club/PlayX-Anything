@@ -1,0 +1,218 @@
+{
+  "fixedClock": true,
+  "mobile": true,
+  "size": [
+    960,
+    600
+  ],
+  "promo": {
+    "lang": "zh",
+    "title": "猫咪抽抽乐",
+    "hook": "橘猫镇场，抽走几块积木才能稳住三层舞台？",
+    "shots": [
+      "cat",
+      "stack",
+      "final"
+    ]
+  },
+  "steps": [
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 8
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hopped"
+      }
+    },
+    {
+      "capture": "hop"
+    },
+    {
+      "key": "u"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "still"
+      }
+    },
+    {
+      "capture": "cat"
+    },
+    {
+      "touch": [
+        361,
+        443
+      ]
+    },
+    {
+      "key": "Digit2"
+    },
+    {
+      "tick": 39
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "fall 1"
+      }
+    },
+    {
+      "capture": "fall"
+    },
+    {
+      "key": "u"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "play 1"
+      }
+    },
+    {
+      "key": "r"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "tick": 7
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "tick": 7
+    },
+    {
+      "key": "Digit4"
+    },
+    {
+      "tick": 7
+    },
+    {
+      "key": "Digit8"
+    },
+    {
+      "tick": 7
+    },
+    {
+      "key": "Digit6"
+    },
+    {
+      "tick": 7
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "won 1"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "capture": "stack"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "tick": 7
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "tick": 7
+    },
+    {
+      "key": "Digit4"
+    },
+    {
+      "tick": 7
+    },
+    {
+      "key": "Digit9"
+    },
+    {
+      "tick": 7
+    },
+    {
+      "key": "Digit7"
+    },
+    {
+      "tick": 7
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "won 2"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "Digit1"
+    },
+    {
+      "tick": 7
+    },
+    {
+      "key": "Digit3"
+    },
+    {
+      "tick": 7
+    },
+    {
+      "key": "Digit5"
+    },
+    {
+      "tick": 7
+    },
+    {
+      "key": "Digit7"
+    },
+    {
+      "tick": 7
+    },
+    {
+      "key": "Digit9"
+    },
+    {
+      "tick": 7
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "won 3"
+      }
+    },
+    {
+      "capture": "final"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "key": "l"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "play 1"
+      }
+    },
+    {
+      "capture": "english"
+    }
+  ]
+}

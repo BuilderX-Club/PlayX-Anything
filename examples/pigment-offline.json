@@ -1,0 +1,302 @@
+{
+  "fixedClock": true,
+  "size": [
+    460,
+    768
+  ],
+  "mobile": true,
+  "promo": {
+    "title": "风的留白",
+    "lang": "zh",
+    "hook": "按住第一颗星，不抬笔，给山谷添一道风。",
+    "shots": [
+      "page0",
+      "page1",
+      "page2"
+    ]
+  },
+  "steps": [
+    {
+      "swipe": [
+        41,
+        445,
+        122,
+        510
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "lifted 1"
+      }
+    },
+    {
+      "touch": [
+        46,
+        730
+      ]
+    },
+    {
+      "trail": [
+        [
+          41,
+          445
+        ],
+        [
+          138,
+          361
+        ],
+        [
+          230,
+          407
+        ],
+        [
+          327,
+          323
+        ],
+        [
+          419,
+          376
+        ]
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "print 1"
+      }
+    },
+    {
+      "touch": [
+        235,
+        260
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hidden"
+      }
+    },
+    {
+      "capture": "page0"
+    },
+    {
+      "touch": [
+        230,
+        300
+      ]
+    },
+    {
+      "touch": [
+        367,
+        738
+      ]
+    },
+    {
+      "trail": [
+        [
+          41,
+          238
+        ],
+        [
+          120,
+          300
+        ],
+        [
+          189,
+          468
+        ],
+        [
+          248,
+          492
+        ],
+        [
+          308,
+          369
+        ],
+        [
+          354,
+          230
+        ],
+        [
+          419,
+          269
+        ]
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "print 2"
+      }
+    },
+    {
+      "touch": [
+        235,
+        260
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hidden"
+      }
+    },
+    {
+      "capture": "page1"
+    },
+    {
+      "touch": [
+        230,
+        300
+      ]
+    },
+    {
+      "touch": [
+        367,
+        738
+      ]
+    },
+    {
+      "trail": [
+        [
+          46,
+          484
+        ],
+        [
+          101,
+          315
+        ],
+        [
+          184,
+          223
+        ],
+        [
+          267,
+          269
+        ],
+        [
+          299,
+          407
+        ],
+        [
+          248,
+          515
+        ],
+        [
+          161,
+          492
+        ],
+        [
+          152,
+          384
+        ],
+        [
+          212,
+          346
+        ]
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "print 3"
+      }
+    },
+    {
+      "touch": [
+        235,
+        260
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hidden"
+      }
+    },
+    {
+      "capture": "page2"
+    },
+    {
+      "touch": [
+        230,
+        300
+      ]
+    },
+    {
+      "touch": [
+        367,
+        738
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "seek 1"
+      }
+    },
+    {
+      "touch": [
+        328,
+        35
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "seek 1 0 visible mix"
+      }
+    },
+    {
+      "trail": [
+        [
+          41,
+          445
+        ],
+        [
+          79,
+          368
+        ],
+        [
+          138,
+          361
+        ],
+        [
+          177,
+          422
+        ],
+        [
+          230,
+          407
+        ],
+        [
+          289,
+          400
+        ],
+        [
+          327,
+          323
+        ],
+        [
+          381,
+          312
+        ],
+        [
+          419,
+          376
+        ]
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "print 1 5 visible mix"
+      }
+    },
+    {
+      "capture": "newplay"
+    }
+  ]
+}

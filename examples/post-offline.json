@@ -1,0 +1,132 @@
+{
+  "fixedClock": true,
+  "size": [
+    1280,
+    720
+  ],
+  "mobile": true,
+  "promo": {
+    "lang": "zh",
+    "title": "借景邮局",
+    "hook": "等一班装得下落日的缆车。拍下三封风景，寄给一个人。",
+    "controls": "对准时点击画面或按空格，长按或右键保存明信片。",
+    "shots": [
+      "sun",
+      "bird",
+      "moon"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "selector": "#state[data-mode=\"live\"]",
+        "text": "0 / 3"
+      }
+    },
+    {
+      "tap": "#snap"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-mode=\"miss\"]",
+        "text": "0 / 3"
+      }
+    },
+    {
+      "tick": 120
+    },
+    {
+      "capture": "sun"
+    },
+    {
+      "tick": 29
+    },
+    {
+      "tap": "#snap"
+    },
+    {
+      "tick": 24
+    },
+    {
+      "expect": {
+        "selector": "#state[data-mode=\"photo\"]",
+        "text": "1 / 3"
+      }
+    },
+    {
+      "capture": "print"
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "tick": 105
+    },
+    {
+      "capture": "bird"
+    },
+    {
+      "tick": 20
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 27
+    },
+    {
+      "expect": {
+        "selector": "#state[data-mode=\"photo\"]",
+        "text": "2 / 3"
+      }
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "tick": 139
+    },
+    {
+      "capture": "moon"
+    },
+    {
+      "tick": 28
+    },
+    {
+      "tap": "#snap"
+    },
+    {
+      "tick": 3
+    },
+    {
+      "expect": {
+        "selector": "#state[data-mode=\"photo\"]",
+        "text": "3 / 3"
+      }
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "tick": 10
+    },
+    {
+      "expect": {
+        "selector": "#state[data-mode=\"album\"]",
+        "text": "3 / 3"
+      }
+    },
+    {
+      "capture": "all"
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "expect": {
+        "selector": "#state[data-mode=\"live\"]",
+        "text": "0 / 3"
+      }
+    }
+  ]
+}

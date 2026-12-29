@@ -1,3 +1,5 @@
+import { buildDispatch } from "./dispatch.js";
+import { withLicense } from "../skills/playx-anything/scripts/attribution.mjs";
 import { field } from "./field.js";
 import { author } from "../studio/author.js";
 import {
@@ -9,6 +11,21 @@ import { makeForm } from "../skills/playx-anything/assets/forms.js";
 import { glb } from "../skills/playx-anything/assets/glb.js";
 import fs from "node:fs";
 fs.mkdirSync("out", { recursive: true });
+buildDispatch();
+fs.writeFileSync(
+  "out/post.html",
+  withLicense(
+    fs
+      .readFileSync("examples/post.html", "utf8")
+      .replace(
+        '<script src="../skills/playx-anything/assets/water.js"></script>',
+        () =>
+          "<script>" +
+          fs.readFileSync("skills/playx-anything/assets/water.js", "utf8") +
+          "</script>",
+      ),
+  ),
+);
 for (const [name, data] of [
   ["drift", field()],
   ["album", field(true)],
@@ -43,18 +60,12 @@ for (const name of ["pulse", "skiff", "spire", "lens"])
     glb(makeForm(data.models, name, data.looks[0]), name),
   );
 import { canvasGame } from "../skills/playx-anything/scripts/stage.mjs";
-for (const name of [
-  "revision",
-  "nap",
-  "chongqing",
-  "stamps",
-  "rush",
-  "grind",
-  "diner",
-  "cable",
-]) {
-  const source = fs.readFileSync("examples/" + name + ".js", "utf8");
-  fs.writeFileSync("out/" + name + ".html", canvasGame(source));
+import { catalog } from "./catalog.js";
+for (const { id: name, source: file, entry } of catalog.filter(
+  (game) => game.canvas,
+)) {
+  const source = fs.readFileSync(file, "utf8");
+  fs.writeFileSync(entry, canvasGame(source));
   fs.writeFileSync(
     "out/" + name + "-proofs.html",
     canvasGame(source, "", true),

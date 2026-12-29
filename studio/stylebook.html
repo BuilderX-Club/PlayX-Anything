@@ -25,31 +25,35 @@ input{min-width:0;max-width:100%}#q{width:min(240px,100%)}#count{margin-left:aut
   <select id="space" aria-label="Dimension" data-attr="aria-label" data-zh="空间"></select>
   <select id="camera" aria-label="Camera" data-attr="aria-label" data-zh="镜头"></select>
   <select id="medium" aria-label="Medium" data-attr="aria-label" data-zh="媒介"></select>
+  <button id="browse" data-zh="万物邮局 · 16 站">Elsewhere Post · 16 stops</button>
   <button id="reset" data-zh="重置">Reset</button><small id="count" role="status"></small>
 </nav>
 <p id="empty" hidden data-zh="没有匹配的风格。试试减少一个筛选条件。">No matching styles. Remove a filter and try again.</p>
 <main id="view">
 <div><img id="proof" alt="Game screenshot"><div id="strip"></div></div>
-<div><section><h2 id="name"></h2><a id="save" data-zh="下载制作说明 ↓">Download brief ↓</a></section><p id="meta"></p><aside id="palette"></aside><article id="spec"></article><p id="tags"></p></div>
+<div><section><h2 id="name"></h2><a id="starter" hidden data-zh="创作源码 ↓">Starter JS ↓</a><button id="playStyle" hidden data-zh="试玩 ▶">Play ▶</button><a id="save" data-zh="下载制作说明 ↓">Download brief ↓</a></section><p id="meta"></p><aside id="palette"></aside><article id="spec"></article><p id="tags"></p></div>
 </main>
 <script>
 /*I18N*/
+/*SAMPLES*/
 const {styles,images}=/*GALLERY*/;
 const $=id=>document.getElementById(id),axes=["space","camera","medium"];
 const labels={
   en:{
     space:"All dimensions", medium:"All media", camera:"All cameras",
     oblique:"Oblique", front:"Front", perspective:"Perspective", side:"Side",
+    miniature:"Miniature", ink:"Brush ink", watercolor:"Watercolor", cel:"Cel", oil:"Oil", pastel:"Pastel", gouache:"Gouache",
     cartoon:"Cartoon", pixel:"Pixel", print:"Print", toon:"Toon", vector:"Vector", faceted:"Faceted",
     grid:"Grid", search:"Search styles", count:" styles",
-    headings:{layout:"Layout",shape:"Shape",motion:"Motion",fx:"Effects",check:"Review"}
+    headings:{character:"Character",layout:"Layout",shape:"Shape",motion:"Motion",fx:"Effects",check:"Review"}
   },
   zh:{
     space:"全部空间", medium:"全部媒介", camera:"全部镜头",
     oblique:"斜俯视", front:"正视", perspective:"透视", side:"侧视",
+    miniature:"微缩", ink:"水墨", watercolor:"水彩", cel:"赛璐璐", oil:"油画", pastel:"粉彩", gouache:"水粉",
     cartoon:"卡通插画", pixel:"像素", print:"印刷", toon:"卡通", vector:"矢量", faceted:"多边形",
     grid:"网格", search:"风格搜索", count:" 种风格",
-    headings:{layout:"构图",shape:"造型",motion:"动作",fx:"特效",check:"验收"}
+    headings:{character:"角色",layout:"构图",shape:"造型",motion:"动作",fx:"特效",check:"验收"}
   }
 };
 let lang=browserLanguage(), current;
@@ -89,7 +93,16 @@ function select(card){
   $("proof").src=(lang==="en" && images[s.proof+"-en"] || images[s.proof]);
   $("proof").alt=s.label;
   $("name").textContent=s.label;
-  $("meta").textContent=[s.space,tr[s.camera]||s.camera,tr[s.medium]||s.medium,s.canvas.join(" × "),s.grid?tr.grid+" "+s.grid.join(" × "):""].filter(Boolean).join("  ·  ");
+  const starter=$("starter")
+  if(starter.href)URL.revokeObjectURL(starter.href)
+  starter.hidden=!s.sample
+  if(s.sample){
+    starter.href=URL.createObjectURL(new Blob([sceneStarter(card,lang)],{type:"text/javascript"}))
+    starter.download=s.id+".js"
+    starter.title=lang==="zh"?"在项目中运行 node cli.js canvas 文件名.js game.html":"Run node cli.js canvas filename.js game.html in your checkout"
+  }
+  $("playStyle").hidden=!s.sample;
+  $("playStyle").onclick=()=>previewStyle(s,lang,chooseSample);
   $("palette").replaceChildren();
   for(const color of s.palette){
     const b=document.createElement("b");
@@ -97,6 +110,7 @@ function select(card){
   }
   $("spec").replaceChildren();
   for(const [k,v] of Object.entries(tr.headings)){
+    if(!s[k])continue;
     const b=document.createElement("b"),d=document.createElement("div");
     b.textContent=v;d.textContent=s[k];$("spec").append(b,d)
   }
@@ -105,6 +119,16 @@ function select(card){
   link.download=s.id+".json";
   link.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:"application/json"}))
 }
+function chooseSample(id){
+  current=styles.find(item=>item.id===id)
+  for(const k of ["q",...axes])$(k).value=""
+  filter()
+  $("strip").querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'})
+}
+$("browse").onclick=()=>{
+  const card=styles.find(s=>s.sample?.collection==="dispatch")
+  previewStyle(card,lang,chooseSample,true)
+};
 $("q").oninput=filter;
 $("reset").onclick=()=>{
   for(const k of ["q",...axes])$(k).value="";

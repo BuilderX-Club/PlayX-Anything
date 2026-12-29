@@ -71,9 +71,15 @@ ${t("Offline play and delivery", "离线试玩与交付")}
   playx demo <${t("new-arcade.html", "新试玩馆.html")}>
   playx check <${t("html|zip|directory", "html|zip|目录")}>
   playx pack <${t("input", "输入")}> <${t("new-folder", "新目录")}>
+  playx cloudflare <${t("release-dir", "验收目录")}> <worker-name> [--profile default] [--url https://worker.account.workers.dev] --dry-run | --remote-check | --publish
   playx release <${t("trusted-input", "可信输入")}> <${t("new-folder", "新目录")}> <${t("play-plan.json", "操作计划.json")}>
 
 ${t("Creation and review", "创作与评审")}
+  playx motion plan <brief.json> <${t("new-dir","新目录")}>
+  playx motion fit <timing.json> <sheet.webp> <${t("new.json","新文件.json")}>
+  playx motion bake <job.json> <${t("new-dir","新目录")}>
+  playx motion build <${t("motion-dir","动作目录")}> <game.js> <${t("new.html","新文件.html")}>
+  playx motion craft <pixelize|lock-palette|select-loop|retime|audit-turnaround|breakable|export|slice-props> ...
   playx compare <a.png> <b.png> <${t("new.html", "新文件.html")}> [${t("brief.json","要求.json")}]
   playx blender <${t("input.glb|input.blend", "模型.glb|工程.blend")}> <${t("new-folder", "新目录")}> [${t("brief.json", "要求.json")}]
   playx play|review <${t("recipe.json", "配方.json")}> <${t("new.html", "新文件.html")}> [${t("direction or review model", "方向或评审模型")}]
@@ -350,6 +356,7 @@ export function runStudio(action, args, lang = "en") {
     flight: "flight",
     blender: "blender",
     compare: "compare",
+    motion: "motion",
   };
   const file = Object.hasOwn(scripts, action) ? scripts[action] : "playx";
   const cmd = file === "playx" ? [action, ...args] : args;

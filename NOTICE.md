@@ -23,3 +23,28 @@ The sprite pipeline uses [ply2d](https://github.com/danielwh2/ply2d) by Daniel W
 除另有标注外，本仓库原创代码、Skill 指令、文档和自制示例采用 Apache-2.0。此许可没有授予以 BuilderX 或 PlayX-Anything 名义进行官方背书的权利。
 
 使用 Skill 本身不会要求创作者公开自己的游戏源码。内置 HTML 生成器会在源码注释中附上 PlayX 运行代码的许可与署名。分发时请保留许可和相关声明，显著标记对许可文件的修改。若压缩工具删除了注释，请另附许可与声明。外部素材、模型服务和第三方依赖仍按各自条款处理。平台上架与官方宣传需另行获得相应授权。
+
+## Elsewhere Post
+
+The four `skills/playx-anything/assets/dispatch-*.webp` environment sheets were created for PlayX with OpenAI image generation. The current sheets are fixed-camera clean environments. The anthology draws original jointed performers, moving scenery, props, interaction rules and interface elements separately in Canvas. The study thumbnails under `docs/images/dispatch/` are captures of those scenes running locally. The reference grid supplied for visual analysis is not bundled.
+
+
+The portrait parts in `skills/playx-anything/assets/cast/` were generated for this project with OpenAI image generation, including separately drawn front views in the front subfolder. They are packed as transparent sprites and placed on articulated Canvas bodies. Body shapes, surface treatments, clothing, gesture and contact logic are drawn in code. The separate Night Watch example draws its own characters programmatically.
+
+## Worlds at Play
+
+The two original environment plates `skills/playx-anything/assets/landscapes/marsh.webp` and `moonhouse.webp` were created for PlayX with OpenAI image generation. The birds, fish and butterflies are drawn separately in the games. Reference projects and methods are documented under `docs/references/`.
+
+## Worlds at Play · painted environments and performance
+
+The additional sixteen scene plates and two transparent sheets in `skills/playx-anything/assets/landscapes/` were created for this collection using OpenAI image generation. The original environment sheets were separated into local WebP assets for the individual games. The two character sheets are `brass-faces.webp` and `owl-turn.webp`. Attachments and motion are authored at runtime. See `docs/references/art-pass.md` for provenance, implementation notes and limits.
+
+## Full-pose studies and Emberline
+
+The local WebP sheets `resonance-cast`, `fronts-cast`, `ledger-cast`, `hearing-cast`, `ember-city`, `ember-run` and `ember-roofs` under `skills/playx-anything/assets/landscapes/` were created with the built-in OpenAI image generator for PlayX. The musicians use earlier original PlayX portraits as an identity reference. The Chongqing skyline and rooftop route are fictional illustrations. No Agent Sprite Forge source, sprites, game assets or runtime are bundled. See `docs/references/painted-poses.md` for production notes and references.
+
+## Motion production pass
+
+Each of the 24 studies now uses a corresponding original `*-cast.webp` sheet under `skills/playx-anything/assets/landscapes/`. The twenty additional sheets in this pass were created with the built-in OpenAI image generator. Earlier portraits and environments remain available for the projects that use them. Production methods and source notes are listed in `docs/references/video-motion.md`.
+
+Python, NumPy, OpenCV, ONNX Runtime, MediaPipe, ffmpeg and ffprobe are optional local build tools. Two additional painted in-between sheets for `resonance-cast.webp` and `ember-run.webp` were created with the built-in OpenAI image generator and registered locally. Optional local computer-vision weights cached during offline evaluation (YOLOX, DIS/IS-Net, anime-segmentation, U-2-Net, OpenMMLab RTMPose/Human-Art, MediaPipe Pose Landmarker, and Practical-RIFE) remain outside the repository and Skill package under their respective Apache-2.0 and MIT licenses; see `docs/references/forge-next-capabilities.md`. The game packages do not include those runtimes, any upstream game assets, or trained model weights.

@@ -1,3 +1,5 @@
+import { recorder } from "./trailer.js";
+import { moments, promoKit } from "./promo.js";
 import { createHash } from "node:crypto";
 import { translator } from "./locale.js";
 import fs from "node:fs";
@@ -36,6 +38,44 @@ export function reviewPlan(plan, lang = "en") {
     throw Error(
       t("Provide 2–160 offline test steps", "请提供 2 至 160 步离线测试操作"),
     );
+  if (plan.promo !== undefined) {
+    const m = plan.promo;
+    if (
+      !m ||
+      typeof m !== "object" ||
+      Array.isArray(m) ||
+      Object.keys(m).some(
+        (k) =>
+          !["lang", "title", "hook", "controls", "shots", "trailer"].includes(
+            k,
+          ),
+      ) ||
+      ["title", "hook", "controls"].some(
+        (k) =>
+          k in m &&
+          (typeof m[k] !== "string" || !m[k].trim() || m[k].length > 200),
+      ) ||
+      ("trailer" in m && typeof m.trailer !== "boolean") ||
+      ("lang" in m && !["zh", "en"].includes(m.lang)) ||
+      ("shots" in m &&
+        (!Array.isArray(m.shots) ||
+          !m.shots.length ||
+          m.shots.length > 6 ||
+          new Set(m.shots).size !== m.shots.length ||
+          m.shots.some(
+            (k) =>
+              typeof k !== "string" ||
+              !/^[a-z0-9_-]{1,36}$/i.test(k) ||
+              !steps.some((s) => s.capture === k),
+          )))
+    )
+      throw Error(
+        t(
+          "Invalid promo metadata or missing capture",
+          "宣发信息无效或缺少指定截图",
+        ),
+      );
+  }
   const actions = [
     "click",
     "tap",
@@ -45,6 +85,7 @@ export function reviewPlan(plan, lang = "en") {
     "drag",
     "touch",
     "swipe",
+    "trail",
     "tick",
     "wait",
     "expect",
@@ -88,11 +129,24 @@ export function reviewPlan(plan, lang = "en") {
         v.length !== (op === "touch" ? 2 : 4))
     )
       throw Error(t("Invalid pointer coordinates", "指针坐标无效"));
-    if (["tap", "touch", "swipe"].includes(op) && !plan.mobile)
+    if (
+      op === "trail" &&
+      (!Array.isArray(v) ||
+        v.length < 2 ||
+        v.length > 36 ||
+        v.some(
+          (q) =>
+            !Array.isArray(q) || q.length !== 2 || !q.every(Number.isFinite),
+        ))
+    )
+      throw Error(
+        t("Trail requires 2–36 coordinate pairs", "连续触摸需要 2–36 组坐标"),
+      );
+    if (["tap", "touch", "swipe", "trail"].includes(op) && !plan.mobile)
       throw Error(
         t("Set mobile:true for touch actions", "触屏操作需要设置 mobile:true"),
       );
-    if (actions.slice(0, 8).includes(op)) interaction = true;
+    if (actions.slice(0, 9).includes(op)) interaction = true;
   }
   if (!asserted)
     throw Error(
@@ -109,7 +163,14 @@ export function reviewPlan(plan, lang = "en") {
   )
     throw Error(t("Invalid viewport", "视口尺寸无效"));
 }
-export async function auditFile(browser, entry, files, plan, lang = "en") {
+export async function auditFile(
+  browser,
+  entry,
+  files,
+  plan,
+  lang = "en",
+  collect = false,
+) {
   const t = translator(lang);
   reviewPlan(plan, lang);
   const events = [];
@@ -117,6 +178,7 @@ export async function auditFile(browser, entry, files, plan, lang = "en") {
   const [width, height] = plan.size || [896, 540];
   const ctx = await browser.newContext({
     viewport: { width, height },
+    locale: plan.promo?.lang === "zh" ? "zh-CN" : plan.promo?.lang,
     hasTouch: !!plan.mobile,
     offline: true,
     acceptDownloads: false,
@@ -219,7 +281,18 @@ export async function auditFile(browser, entry, files, plan, lang = "en") {
       waitUntil: "load",
       timeout: 16000,
     });
-    const screenshots = {};
+    const screenshots = {},
+      still = Object.create(null);
+    const picks =
+      collect && !plan.promo?.shots?.length ? moments(plan.steps) : new Set();
+    const metadata = collect
+      ? await p.evaluate(() => ({
+          title: document.title,
+          language: document.documentElement.lang,
+          description: document.querySelector('meta[name="description"]')
+            ?.content,
+        }))
+      : {};
     const assertion = async () => {
       if (events.length) throw Error(events[0]);
       const attempts = await p.evaluate(() => window.__playxOfflineLog);
@@ -231,6 +304,7 @@ export async function auditFile(browser, entry, files, plan, lang = "en") {
       if (!admit.has(path.resolve(fileURLToPath(p.url()))))
         throw Error(t("Unexpected navigation", "出现意外页面跳转"));
     };
+    const reel = collect ? recorder(plan) : null;
     const frames = (n) => p.evaluate((k) => window.__playxTick(k), n);
     if (plan.fixedClock) await frames(2);
     for (const spec of plan.steps) {
@@ -238,8 +312,10 @@ export async function auditFile(browser, entry, files, plan, lang = "en") {
       const [op] = Object.keys(spec),
         v = spec[op];
       if (op === "wait") await p.waitForTimeout(v);
-      else if (op === "tick") await frames(v);
-      else if (op === "expect") {
+      else if (op === "tick") {
+        if (reel) await reel.advance(v, frames, p);
+        else await frames(v);
+      } else if (op === "expect") {
         const target = p.locator(v.selector).first();
         await target.waitFor({ state: "visible" });
         const actual = await target.innerText();
@@ -256,7 +332,7 @@ export async function auditFile(browser, entry, files, plan, lang = "en") {
         screenshots[v + ".png"] = await p.screenshot();
       } else if (op === "key") await p.keyboard.press(v);
       else if (op === "down" || op === "up") await p.keyboard[op](v);
-      else if (op === "swipe") {
+      else if (op === "swipe" || op === "trail") {
         const client = await ctx.newCDPSession(p);
         const send = (type, x, y) =>
           client.send("Input.dispatchTouchEvent", {
@@ -264,13 +340,18 @@ export async function auditFile(browser, entry, files, plan, lang = "en") {
             touchPoints: x == null ? [] : [{ x, y, id: 1 }],
           });
         try {
-          await send("touchStart", v[0], v[1]);
-          for (let i = 1; i <= 6; i++)
-            await send(
-              "touchMove",
-              v[0] + ((v[2] - v[0]) * i) / 6,
-              v[1] + ((v[3] - v[1]) * i) / 6,
-            );
+          const points = op === "trail" ? v : [v.slice(0, 2), v.slice(2)];
+          await send("touchStart", ...points[0]);
+          for (let j = 1; j < points.length; j++) {
+            const [x, y] = points[j - 1],
+              [endX, endY] = points[j];
+            for (let i = 1; i <= 6; i++)
+              await send(
+                "touchMove",
+                x + ((endX - x) * i) / 6,
+                y + ((endY - y) * i) / 6,
+              );
+          }
           await send("touchEnd");
         } finally {
           await client.detach();
@@ -282,6 +363,7 @@ export async function auditFile(browser, entry, files, plan, lang = "en") {
         await p.mouse.up();
       } else if (op === "touch") await p.touchscreen.tap(...v);
       else await p.locator(v)[op]();
+      if (picks.has(step)) still["step-" + step] = await p.screenshot();
       await assertion();
     }
     await p.waitForTimeout(160);
@@ -290,7 +372,9 @@ export async function auditFile(browser, entry, files, plan, lang = "en") {
       throw Error(
         t("No visible canvas at handoff", "交付页面上没有可见的 Canvas"),
       );
-    return { screenshots, steps: step };
+    if (collect && plan.promo?.shots?.length)
+      for (const k of plan.promo.shots) still[k] = screenshots[k + ".png"];
+    return { screenshots, steps: step, frames: still, reel, ...metadata };
   } catch (e) {
     throw Error(
       t(
@@ -331,15 +415,19 @@ export async function verify(result, plan, parent, lang = "en") {
       files,
       plan,
       lang,
+      true,
     );
+    const sha256 = createHash("sha256").update(result.archive).digest("hex");
+    const promo = await promoKit(browser, outcome, plan, sha256);
     return {
+      promo,
       report: {
         offline: "passed-for-tested-path",
         steps: outcome.steps,
         networkAttempts: 0,
         browser: browser.version(),
         mode: plan.fixedClock ? "controlled-raf" : "real-time",
-        sha256: createHash("sha256").update(result.archive).digest("hex"),
+        sha256,
       },
       screenshots: outcome.screenshots,
     };

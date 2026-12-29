@@ -5,9 +5,9 @@ import path from "node:path";
 export const briefs = JSON.parse(
   fs.readFileSync(new URL("./briefs.json", import.meta.url)),
 );
-export function template() {
+export function template(protocol = 1) {
   return {
-    protocol: 1,
+    protocol,
     host: "",
     skillCommit: "",
     budget: "",
@@ -23,25 +23,39 @@ export function template() {
         creatorControl: null,
         sourceRule: null,
         visualRead: null,
+        ...(protocol === 2
+          ? {
+              artDirection: null,
+              inputFeedback: null,
+              replayChoice: null,
+              observations: { art: "", action: "", replay: "" },
+            }
+          : {}),
         minutes: null,
         evidence: "",
       })),
     ),
   };
 }
-const checks = [
+const legacy = [
   "offline",
   "plays",
   "creatorControl",
   "sourceRule",
   "visualRead",
 ];
+function checks(protocol) {
+  valid(protocol === 1 || protocol === 2, "Unexpected protocol");
+  return protocol === 1
+    ? legacy
+    : [...legacy, "artDirection", "inputFeedback", "replayChoice"];
+}
 function valid(ok, msg) {
   if (!ok) throw Error(msg);
 }
 function index(set) {
   const rows = new Map();
-  valid(set.protocol === 1, "Unexpected protocol");
+  const fields = checks(set.protocol);
   for (const key of ["host", "skillCommit", "budget", "device", "model"])
     valid(typeof set[key] === "string" && set[key].trim(), "Missing " + key);
   for (const row of set.runs) {
@@ -56,7 +70,7 @@ function index(set) {
       ["guided", "free", "minimal"].includes(row.mode),
       "Unsupported mode " + id,
     );
-    for (const k of checks)
+    for (const k of fields)
       valid(typeof row[k] === "boolean", "Missing " + k + " " + id);
     valid(
       Number.isFinite(row.minutes) &&
@@ -65,6 +79,19 @@ function index(set) {
         row.evidence.trim(),
       "Missing time or evidence " + id,
     );
+    if (set.protocol === 2) {
+      for (const k of ["art", "action", "replay"]) {
+        const note = row.observations?.[k];
+        valid(
+          typeof note === "string" && note.trim(),
+          "Missing observation " + k + " " + id,
+        );
+      }
+      valid(
+        row.plays || (!row.inputFeedback && !row.replayChoice),
+        "Unplayable run claims interaction " + id,
+      );
+    }
     rows.set(id, row);
   }
   valid(
@@ -74,6 +101,7 @@ function index(set) {
   return rows;
 }
 export function compare(a, b) {
+  valid(a.protocol === b.protocol, "Unmatched protocol");
   const left = index(a),
     right = index(b);
   for (const key of ["host", "budget", "device"])
@@ -92,7 +120,7 @@ export function compare(a, b) {
   const metrics = {},
     regressions = [],
     blockers = [];
-  for (const k of checks) {
+  for (const k of checks(a.protocol)) {
     const wins = [],
       losses = [];
     for (const [id, row] of left) {
@@ -115,6 +143,23 @@ export function compare(a, b) {
     return (values[values.length / 2 - 1] + values[values.length / 2]) / 2;
   };
   return {
+    protocol: a.protocol,
+    ...(a.protocol === 2
+      ? {
+          review: [...left]
+            .filter(([id, row]) =>
+              checks(2).some((k) => row[k] !== right.get(id)[k]),
+            )
+            .map(([id, row]) => ({
+              id,
+              baseline: { notes: row.observations, evidence: row.evidence },
+              candidate: {
+                notes: right.get(id).observations,
+                evidence: right.get(id).evidence,
+              },
+            })),
+        }
+      : {}),
     pairs: left.size,
     changed: changed[0],
     metrics,
@@ -133,7 +178,7 @@ if (
   path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
   const [, , first, second] = process.argv;
-  if (first === "template") console.log(JSON.stringify(template(), null, 2));
+  if (first === "template") console.log(JSON.stringify(template(2), null, 2));
   else if (first && second) {
     try {
       const report = compare(
