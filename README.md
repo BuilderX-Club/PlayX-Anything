@@ -10,7 +10,7 @@
 
 An AI-native game creation platform by the BuilderX community
 
-**Turn a joke, a moment or a project into a game you can play.**
+**Turn Anything into a Game.**
 
 You direct the idea, gameplay and art. Your coding agent builds, tests and packages it.
 
