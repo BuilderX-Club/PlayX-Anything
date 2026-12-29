@@ -14,9 +14,37 @@ function flight() {
     mesh = miniature(canvas);
   const el = (id) => document.getElementById(id),
     card = document.querySelector("article");
+  let cn =
+    location.hash === "#zh" ||
+    (location.hash !== "#en" && /^zh/i.test(navigator.language));
+  const say = (en, zh) => (cn ? zh : en);
+  function language() {
+    document.documentElement.lang = say("en", "zh-CN");
+    const title = say("Sunbeam", "穿越云环");
+    document.title = title + " · PlayX-Anything";
+    document.querySelector("h1").textContent = title;
+    canvas.setAttribute(
+      "aria-label",
+      say("Fly through five golden rings", "飞过五道金色光环"),
+    );
+    el("lang").textContent = say("中文", "EN");
+    el("reset").textContent = say("Reset", "重置");
+    if (!mesh)
+      el("message").textContent = say(
+        "This flight requires WebGL 2.",
+        "飞行需要 WebGL 2。",
+      );
+  }
+  language();
+  el("lang").onclick = () => {
+    cn = !cn;
+    language();
+    if (mesh) show();
+  };
   if (!mesh) {
-    el("message").textContent = "WebGL 2 is required for this flight.";
-    document.querySelectorAll("button").forEach((b) => (b.disabled = true));
+    document
+      .querySelectorAll("button:not(#lang)")
+      .forEach((b) => (b.disabled = true));
     return;
   }
   const { solid, triangle, quad, bake, draw } = mesh;
@@ -30,26 +58,51 @@ function flight() {
     crossed,
     flat = false,
     playing = false,
-    feedback = "";
+    feedback = null;
   function show() {
-    el("score").textContent = total + " / 5  " + feedback;
+    el("score").textContent =
+      total +
+      " / 5  " +
+      (feedback === null
+        ? ""
+        : feedback
+          ? say("· HIT", "· 命中")
+          : say("· MISS", "· 未命中"));
     el("note").textContent = flat
-      ? "← → or drag sideways · Fixed altitude"
-      : "Arrow keys or drag · Left / right and up / down";
+      ? say(
+          "← → or drag sideways · Fixed altitude",
+          "左右键或横向拖动 · 高度固定",
+        )
+      : say(
+          "Arrow keys or drag · Left / right and up / down",
+          "方向键或拖动 · 左右转向，上下调节高度",
+        );
+    const done = crossed === gates.length;
+    el("message").textContent = done
+      ? total +
+        say(" of 5 rings · ", " / 5 道光环 · ") +
+        (total === 5
+          ? say("Perfect flight!", "完美飞行！")
+          : say("Try another line.", "换条路线再试一次。"))
+      : flat
+        ? say("Steer through the gold rings.", "瞄准金色光环，操纵飞机穿过去。")
+        : say(
+            "Match your wings to each ring's position and height.",
+            "对准光环的位置和高度，飞过五道光环。",
+          );
+    el("start").textContent = done
+      ? say("Fly again", "再飞一次")
+      : say("Take off", "起飞");
   }
   function ready(mode) {
     flat = mode;
     playing = false;
     keys.clear();
     x = y = tx = ty = time = total = crossed = 0;
-    feedback = "";
+    feedback = null;
     card.hidden = false;
     el("flat").setAttribute("aria-pressed", String(flat));
     el("free").setAttribute("aria-pressed", String(!flat));
-    el("message").textContent = flat
-      ? "Steer through the gold rings."
-      : "Line up your wings with the rings. Match the height too!";
-    el("start").textContent = "Take off";
     show();
     paint();
   }
@@ -108,17 +161,12 @@ function flight() {
         flat,
       );
       if (hit) total++;
-      feedback = hit ? "· HIT" : "· MISS";
+      feedback = hit;
       crossed++;
       show();
       if (crossed === gates.length) {
         playing = false;
         card.hidden = false;
-        el("message").textContent =
-          total +
-          " of 5 rings · " +
-          (total === 5 ? "Perfect flight!" : "Try another line.");
-        el("start").textContent = "Fly again";
       }
     }
   }

@@ -28,7 +28,7 @@ Open the downloaded `arcade.html` in a browser. Click a cover to play, or save a
 
 [![Mistweaver gameplay showing the spell loom and a mid-fight swap](docs/images/mistweaver.gif)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/mistweaver/index.html)
 
-[**Download the standalone game**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/mistweaver/index.html) · [Controls and source](examples/mistweaver/) · [Offline test plan](examples/mistweaver/offline.json) · Chinese UI
+[**Download the standalone game**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/mistweaver/index.html) · [Controls and source](examples/mistweaver/) · [Offline test plan](examples/mistweaver/offline.json) · English / 简体中文
 
 - **Weave** 64 combinations from four elements, four shapes and four modifiers. Press E to edit and Q to swap. Slow a target with frost, then hit it with fire to shatter the ice.
 - **Survive** with WASD and Space, or drag and tap on a phone. Pick one of three relics after each wave. A boss arrives every fifth wave.
@@ -65,7 +65,7 @@ Deliver across Chongqing. Release early to compensate for swing, then land on a 
 
 Compare Mistweaver’s two arenas. Bright diamond tiles make incoming shots stand out in the garden. Muted stonework lets spells glow against the night sky at the harbor.
 
-[![PlayX art library with seven in-game examples, camera and medium filters, and a color palette](docs/images/stylebook.png)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html)
+[![PlayX art library with seven in-game examples, camera and medium filters, and a color palette](docs/images/stylebook-en.png)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html)
 
 [**Download the offline style library**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html) · [Art studies](docs/art-direction.md) · [Contribute a style card](skills/playx-anything/assets/styles.json)
 
@@ -83,9 +83,9 @@ Compare Mistweaver’s two arenas. Bright diamond tiles make incoming shots stan
 
 [Save Studio as HTML](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html) and open it in a browser. Adjust the timing in Solar Grind, the dish budget in Orbit Diner or the queue limits in Flow. Switch looks and compare the original.
 
-[![Local PlayX Studio editor](docs/images/studio.png)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)
+[![Local PlayX Studio editor](docs/images/studio-en.png)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)
 
-Save the draft as editable JSON, hand your instructions to your coding agent, or export a standalone game without private notes. This first local editor supports three parameterized games. It has a Chinese interface and no embedded model or account requirement. Use the Skill for new mechanics.
+Save the draft as editable JSON, hand your instructions to your coding agent, or export a standalone game without private notes. This first local editor supports three parameterized games. Switch the editor between English and Simplified Chinese while keeping the game's language independent. No embedded model or account is required. Use the Skill for new mechanics.
 
 **Motion and sound.** Select a game event, try the mechanical kite and a whoosh, then play the same action in the game. Import Rigby2D bone animation and local WAV effects or let an agent synthesize effects via Earshot. The exported player works offline. [Create your own animated actor](studio/README.md#media) · [Playable example source](examples/kite.js)
 
@@ -140,7 +140,13 @@ Compare the same mission with different architecture, lighting, props and UI acc
 
 ![Two original firefly couriers](docs/images/firefly.png)
 
-Try [Flow](examples/rush.js) for a forecasting puzzle and [Before Eclipse](examples/field.js) for a first-person mission. [Last Light](examples/harbor) turns a trip planner into four views of the same route. [Sunbeam](examples/flight) makes altitude matter. Wind Journal uses the first-person controls to observe moving objects. The arcade has an English menu. Several games currently use Chinese text.
+Try [Flow](examples/rush.js) for a forecasting puzzle and [Before Eclipse](examples/field.js) for a first-person mission. [Last Light](examples/harbor) turns a trip planner into four views of the same route. [Sunbeam](examples/flight) makes altitude matter. Wind Journal uses the first-person controls to observe moving objects. The arcade passes its English or Chinese selection to the bundled experiences. Some artwork, proper names and authored content retain their original language.
+
+### Blender production checks
+
+![Tide Lantern with an unobstructed core](docs/images/tide.png)
+
+Build one reusable part, review it at the intended player size, then check other angles and measure actual cost. The [Tide Lantern recipe](examples/tide-lantern.json) has a shared roof assembly, separate trim and attachment points. [Run the optional Blender review](skills/playx-anything/references/blender.md) to save an editable copy, render matched views and compare scene budgets. [Read the illustrated case study in Chinese](docs/blender-workflow.zh-CN.md).
 
 ## Build from source
 

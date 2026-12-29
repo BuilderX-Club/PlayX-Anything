@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { translator } from "./locale.js";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
@@ -8,8 +9,12 @@ import { profile } from "./profile.js";
 // The shipping build has its own policy. The browser guard below belongs only to the test harness.
 export const policy =
   "default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' data:";
-export function seal(result) {
-  if (!result.archive) throw Error("Fix static errors before export");
+export function seal(result, lang = "en") {
+  const t = translator(lang);
+  if (!result.archive)
+    throw Error(
+      t("Fix static errors before export", "请先修复静态检查错误，再导出"),
+    );
   const meta =
     '<meta http-equiv="Content-Security-Policy" content="' + policy + '">';
   const entries = Array.from(result.files, ([id, raw]) => {
@@ -22,12 +27,15 @@ export function seal(result) {
     )[0];
     return [id, bytes(prologue + meta + html.slice(prologue.length))];
   });
-  return inspect(entries);
+  return inspect(entries, lang);
 }
-export function reviewPlan(plan) {
+export function reviewPlan(plan, lang = "en") {
+  const t = translator(lang);
   const steps = plan?.steps;
   if (!Array.isArray(steps) || steps.length < 2 || steps.length > 160)
-    throw Error("Provide 2–160 offline test steps");
+    throw Error(
+      t("Provide 2–160 offline test steps", "请提供 2 至 160 步离线测试操作"),
+    );
   const actions = [
     "click",
     "tap",
@@ -47,23 +55,30 @@ export function reviewPlan(plan) {
   for (const s of steps) {
     const keys = Object.keys(s);
     if (keys.length !== 1 || !actions.includes(keys[0]))
-      throw Error("Unknown test step " + keys);
+      throw Error(t("Unknown test step ", "未知测试操作 ") + keys);
     const [op] = keys,
       v = s[op];
     if (
       ["wait", "tick"].includes(op) &&
       (!Number.isInteger(v) || v < 1 || v > (op === "tick" ? 900 : 4000))
     )
-      throw Error("Out of range " + op);
+      throw Error(t("Out of range ", "参数超出范围 ") + op);
     if (op === "tick" && !plan.fixedClock)
-      throw Error("tick requires fixedClock");
+      throw Error(
+        t("tick requires fixedClock", "使用 tick 时请启用 fixedClock"),
+      );
     if (op === "expect") {
       if (
         typeof v?.selector !== "string" ||
         typeof v.text !== "string" ||
         !v.text
       )
-        throw Error("Expect needs a selector and visible text");
+        throw Error(
+          t(
+            "Expect needs a selector and visible text",
+            "expect 需要选择器和可见文本",
+          ),
+        );
       if (interaction) asserted = true;
     }
     if (
@@ -72,14 +87,19 @@ export function reviewPlan(plan) {
         !v.every(Number.isFinite) ||
         v.length !== (op === "touch" ? 2 : 4))
     )
-      throw Error("Invalid pointer coordinates");
+      throw Error(t("Invalid pointer coordinates", "指针坐标无效"));
     if (["tap", "touch", "swipe"].includes(op) && !plan.mobile)
-      throw Error("Set mobile:true for touch actions");
+      throw Error(
+        t("Set mobile:true for touch actions", "触屏操作需要设置 mobile:true"),
+      );
     if (actions.slice(0, 8).includes(op)) interaction = true;
   }
   if (!asserted)
     throw Error(
-      "Exercise gameplay and assert an observable result after input",
+      t(
+        "Exercise gameplay and assert an observable result after input",
+        "请操作游戏，并在输入后使用 expect 验证可见结果",
+      ),
     );
   if (
     plan.size &&
@@ -87,10 +107,11 @@ export function reviewPlan(plan) {
       plan.size.length !== 2 ||
       !plan.size.every((x) => Number.isInteger(x) && x >= 240 && x <= 2560))
   )
-    throw Error("Invalid viewport");
+    throw Error(t("Invalid viewport", "视口尺寸无效"));
 }
-export async function auditFile(browser, entry, files, plan) {
-  reviewPlan(plan);
+export async function auditFile(browser, entry, files, plan, lang = "en") {
+  const t = translator(lang);
+  reviewPlan(plan, lang);
   const events = [];
   const admit = new Set(files.map((file) => path.resolve(file)));
   const [width, height] = plan.size || [896, 540];
@@ -107,19 +128,25 @@ export async function auditFile(browser, entry, files, plan) {
     const p = await ctx.newPage();
     p.setDefaultTimeout(6500);
     ctx.on("page", (page) => {
-      events.push("New page");
+      events.push(t("New page", "打开了新页面"));
       page.close().catch(() => {});
     });
     p.on("pageerror", (e) =>
-      events.push("Page error: " + e.message.slice(0, 240)),
+      events.push(t("Page error: ", "页面错误：") + e.message.slice(0, 240)),
     );
     p.on("dialog", (d) => {
-      events.push("Dialog");
+      events.push(t("Dialog", "弹出对话框"));
       d.dismiss().catch(() => {});
     });
-    p.on("websocket", () => events.push("WebSocket attempt"));
-    p.on("download", () => events.push("Download attempted"));
-    p.on("requestfailed", (r) => events.push("Failed " + r.resourceType()));
+    p.on("websocket", () =>
+      events.push(t("WebSocket attempt", "尝试连接 WebSocket")),
+    );
+    p.on("download", () =>
+      events.push(t("Download attempted", "尝试下载文件")),
+    );
+    p.on("requestfailed", (r) =>
+      events.push(t("Failed ", "加载失败 ") + r.resourceType()),
+    );
     p.on("console", (msg) => {
       if (msg.type() === "error") events.push(msg.text().slice(0, 200));
     });
@@ -130,7 +157,9 @@ export async function auditFile(browser, entry, files, plan) {
         admit.has(path.resolve(fileURLToPath(url)))
       )
         return r.continue();
-      events.push("Out-of-package request to " + url.protocol);
+      events.push(
+        t("Out-of-package request to ", "尝试请求包外资源 ") + url.protocol,
+      );
       return r.abort();
     });
     await p.addInitScript((fixed) => {
@@ -195,9 +224,12 @@ export async function auditFile(browser, entry, files, plan) {
       if (events.length) throw Error(events[0]);
       const attempts = await p.evaluate(() => window.__playxOfflineLog);
       if (!attempts || attempts.length)
-        throw Error("Blocked network or navigation: " + attempts);
+        throw Error(
+          t("Blocked network or navigation: ", "已阻止网络请求或跳转：") +
+            attempts,
+        );
       if (!admit.has(path.resolve(fileURLToPath(p.url()))))
-        throw Error("Unexpected navigation");
+        throw Error(t("Unexpected navigation", "出现意外页面跳转"));
     };
     const frames = (n) => p.evaluate((k) => window.__playxTick(k), n);
     if (plan.fixedClock) await frames(2);
@@ -213,16 +245,14 @@ export async function auditFile(browser, entry, files, plan) {
         const actual = await target.innerText();
         if (!actual.includes(v.text))
           throw Error(
-            "Expected “" +
-              v.text +
-              "” at " +
-              v.selector +
-              ", got “" +
-              actual.slice(0, 140) +
-              "”",
+            t(
+              `Expected “${v.text}” at ${v.selector}, got “${actual.slice(0, 140)}”`,
+              `期望在 ${v.selector} 看到“${v.text}”，实际为“${actual.slice(0, 140)}”`,
+            ),
           );
       } else if (op === "capture") {
-        if (!/^[a-z0-9_-]{1,36}$/i.test(v)) throw Error("Invalid capture name");
+        if (!/^[a-z0-9_-]{1,36}$/i.test(v))
+          throw Error(t("Invalid capture name", "截图名称无效"));
         screenshots[v + ".png"] = await p.screenshot();
       } else if (op === "key") await p.keyboard.press(v);
       else if (op === "down" || op === "up") await p.keyboard[op](v);
@@ -257,22 +287,31 @@ export async function auditFile(browser, entry, files, plan) {
     await p.waitForTimeout(160);
     await assertion();
     if (!(await p.locator("canvas:visible").count()))
-      throw Error("No visible canvas at handoff");
+      throw Error(
+        t("No visible canvas at handoff", "交付页面上没有可见的 Canvas"),
+      );
     return { screenshots, steps: step };
   } catch (e) {
-    throw Error("Offline step " + step + " failed: " + e.message);
+    throw Error(
+      t(
+        `Offline step ${step} failed: ${e.message}`,
+        `离线测试第 ${step} 步失败：${e.message}`,
+      ),
+    );
   } finally {
     await ctx.close();
   }
 }
-export async function verify(result, plan, parent) {
-  if (!result.archive) throw Error("Static preflight failed");
-  reviewPlan(plan);
+export async function verify(result, plan, parent, lang = "en") {
+  const t = translator(lang);
+  if (!result.archive)
+    throw Error(t("Static preflight failed", "静态检查未通过"));
+  reviewPlan(plan, lang);
   // Extract the actual new archive, not the author's development tree.
   const work = fs.mkdtempSync(path.join(parent, ".playx-check-"));
   let browser;
   try {
-    const entries = readInput("game.zip", result.archive);
+    const entries = readInput("game.zip", result.archive, lang);
     const files = entries.map(([name, data]) => {
       const file = path.join(work, name);
       fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -291,6 +330,7 @@ export async function verify(result, plan, parent) {
       path.join(work, profile.entry),
       files,
       plan,
+      lang,
     );
     return {
       report: {

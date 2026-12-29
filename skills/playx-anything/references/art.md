@@ -2,6 +2,8 @@
 
 Choose the [dimension and style](visuals.md) first. For a game or standalone asset, infer the camera, display size, animation purpose, palette, silhouette, ground contact and interaction state. Ask only what would change the direction. Offer two small visual proofs if taste is undecided. Work at intended scale before producing a set. A rejected draft should change the recipe, not overwrite an accepted file.
 
+For editable models and environments, use the [Blender workflow](blender.md) to compare the simplest working geometry and a detailed version through a common camera. Keep source, play representation and review lights independent.
+
 ## Choose the lowest-cost tool for the need
 
 |Need|Method|Review|

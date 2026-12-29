@@ -1,0 +1,14 @@
+{
+  "intent": "Check the luminous core and the open sight line at 80 px. Verify the base touches the quay.",
+  "evidence": {
+    "given": ["Readable navigation marker at game distance"],
+    "invented": ["Eight-sided canopy and brass lens", "Four offset posts"]
+  },
+  "views": ["play", "back", "top"],
+  "groundZ": 0,
+  "engine": "cycles",
+  "width": 576,
+  "targetPixels": 80,
+  "samples": 16,
+  "limits": { "triangles": 3500, "inputBytes": 160000 }
+}

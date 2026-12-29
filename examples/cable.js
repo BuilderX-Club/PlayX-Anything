@@ -111,7 +111,10 @@ function createGame({
     red = alt ? "#00877a" : "#e34817";
   const { dither, grain, plate } = inkStudio(c, { paper: p, ink: i });
   const pattern = (k) => dither(k, 2);
-  let en = location.hash === "#en",
+  let en =
+      location.hash === "#en" ||
+      (location.hash !== "#zh" &&
+        !/^zh/i.test(globalThis.navigator?.language || "")),
     compact = false,
     index,
     t,
@@ -290,6 +293,8 @@ function createGame({
       (e === "down" && input.y < 70 && input.x > (compact ? 390 : 887))
     ) {
       en = !en;
+      if (globalThis.document)
+        document.documentElement.lang = !en ? "zh-CN" : "en";
       return;
     }
     if (e === "key" && !["Space", "Enter"].includes(key)) return;
@@ -333,7 +338,9 @@ function createGame({
         : 0;
     c.save();
     c.translate(x, y - bob);
-    c.scale(dir, 1);c.shadowColor=p;c.shadowBlur=5;
+    c.scale(dir, 1);
+    c.shadowColor = p;
+    c.shadowBlur = 5;
     line(-6, 0, -7, -21, i, 6);
     line(6, 0, 5, -21, i, 6);
     mark(-11, -32, 23, 20, p);
@@ -588,7 +595,10 @@ function createGame({
     width: 960,
     height: 600,
     title: "山城搬运工 · Cable Shift",
-    hint: "点击开始，观察吊钩摆动，点击释放。空格操作，L 切换语言。",
+    lang: !en ? "zh-CN" : "en",
+    hint: !en
+      ? "点击开始，观察吊钩摆动，点击释放。空格操作，L 切换语言。"
+      : "Tap or press Space to drop cargo. L switches languages.",
     layout(w, h) {
       compact = w / h < 1.13;
       return compact

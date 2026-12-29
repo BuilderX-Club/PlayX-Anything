@@ -89,7 +89,7 @@ try {
     p.setDefaultTimeout(9000);
     p.on("pageerror", (err) => errors.push(err.message));
     const go = (f) => p.goto(pathToFileURL("out/" + f + ".html").href);
-    await go("board");
+    await p.goto(pathToFileURL("out/board.html").href + "#zh");
     assert.equal(await p.locator("article").count(), 3);
     const download = async (id, name) => {
       const promise = p.waitForEvent("download");
@@ -132,7 +132,9 @@ try {
     assert.equal(await p.locator("#parts input").first().inputValue(), "0.125");
     await p.goto(pathToFileURL(path.join(dir, "export.html")).href);
     await p.waitForFunction(() => window.playxStats?.().mode === "title");
-    await go("album-reed");
+    await p.goto(pathToFileURL("out/album-reed.html").href + "#en");
+    assert.equal(await p.locator("h1").innerText(), "Wind Journal");
+    assert.equal(await p.locator("#audio").innerText(), "Sound · On");
     await p.click("#play");
     await p.keyboard.down("Enter");
     await p.waitForFunction(() =>
@@ -160,7 +162,8 @@ try {
   try {
     const p = await mob.newPage();
     p.setDefaultTimeout(8000);
-    await p.goto(pathToFileURL("out/drift-violet.html").href);
+    await p.goto(pathToFileURL("out/drift-violet.html").href + "#zh");
+    assert.equal(await p.locator("h1").innerText(), "日蚀之前");
     await p.tap("#play");
     const fire = p.locator("button[data-act=fire]");
     await fire.tap();

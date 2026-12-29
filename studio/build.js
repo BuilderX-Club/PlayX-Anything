@@ -10,6 +10,12 @@ import { resolve } from "node:path";
 import { canvasGame } from "../skills/playx-anything/scripts/stage.mjs";
 import { withLicense } from "../skills/playx-anything/scripts/attribution.mjs";
 import { stylebookBuild } from "./tools.js";
+import {
+  localizeStyle,
+  styleMatches,
+  browserLanguage,
+  translateUI,
+} from "./i18n.js";
 import { workspace } from "./project.js";
 const read = (file, encoding = "utf8") =>
   readFileSync(new URL(file, import.meta.url), encoding);
@@ -28,6 +34,7 @@ export function studioBuild() {
   const resources = catalog.map((t) => ({
     ...t,
     cover: read("../docs/images/" + t.cover + ".png", "base64"),
+    coverEn: read("../docs/images/" + t.cover + "-en.png", "base64"),
     source: template(t.id),
   }));
   const code =
@@ -51,16 +58,21 @@ export function studioBuild() {
       pop: read("pop.wav", "base64"),
     }).replaceAll("<", "\\u003c") +
     ";\n" +
-    workspace.toString() +
+    [localizeStyle, styleMatches, browserLanguage, translateUI, workspace]
+      .map((fn) => fn.toString())
+      .join("\n") +
     "\nconst catalog=" +
     JSON.stringify(resources).replaceAll("<", "\\u003c") +
     ";\n" +
     read("client.js");
   return withLicense(read("shell.html").replace("/*CLIENT*/", () => code));
 }
-export function studioCommand(op, input, dest) {
+export function studioCommand(op, input, dest, lang = "en") {
+  const tr = (en, zh) => (lang === "zh" ? zh : en);
+  const localized = workspace(catalog, lang);
   const write = (file, data) => {
-    if (!file) throw Error("Choose a new output filename");
+    if (!file)
+      throw Error(tr("Choose a new output filename", "请指定新文件名"));
     writeFileSync(file, data, { flag: "wx" });
     console.log(file);
   };
@@ -71,21 +83,21 @@ export function studioCommand(op, input, dest) {
       input,
       constants.COPYFILE_EXCL,
     );
-    console.log("Open " + resolve(input));
+    console.log(tr("Open ", "请打开 ") + resolve(input));
   } else if (op === "starter") {
     write(
       dest,
       JSON.stringify(
         input === "media"
           ? { format: "playx/media/1", media: {} }
-          : api.create(input),
+          : localized.create(input),
         null,
         2,
       ),
     );
   } else {
-    const p = api.validate(JSON.parse(readFileSync(input, "utf8")));
-    write(dest, api.render(p, template(p.template)));
+    const p = localized.validate(JSON.parse(readFileSync(input, "utf8")));
+    write(dest, localized.render(p, template(p.template)));
   }
 }
 if (

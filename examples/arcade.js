@@ -8,7 +8,7 @@ const cards = [
     "雾海织星",
     "Mistweaver",
     "像素肉鸽 · 法术构筑",
-    "Pixel roguelike • Chinese UI",
+    "Pixel roguelike • EN / 中文",
     "拼出 64 种法术。敌人会偷学你的招式，及时换咒反击。",
     "Weave 64 spells. Switch spells before enemies learn your attack.",
   ],
@@ -153,6 +153,9 @@ const data = cards.map(([id, img, ...copy]) => ({
   tool: tools.has(id),
   copy,
   img: base("docs/images/" + img + ".png"),
+  imgEn: fs.existsSync("docs/images/" + img + "-en.png")
+    ? base("docs/images/" + img + "-en.png")
+    : undefined,
   file: base(
     ["harbor", "flight", "mistweaver"].includes(id)
       ? "examples/" + id + "/index.html"
@@ -181,9 +184,17 @@ footer a:last-child{font-size:14px}article img{width:100%;display:block;aspect-r
 <main><header><strong><img alt="" src="data:image/svg+xml;base64,${base("docs/images/mark.svg")}">PlayX-Anything</strong><button id="lang">EN / 中文</button></header><h1></h1><p></p><section></section></main>
 <script>
 const shelf=${JSON.stringify(data)}
-let en=location.hash==='#en'?1:0
+const key='playx-arcade:lang';
+function preferred(){
+ if(location.hash==='#en'||location.hash==='#zh')return location.hash.slice(1)
+ try{const choice=localStorage.getItem(key);if(choice==='en'||choice==='zh')return choice}catch{}
+ return /^zh/i.test(navigator.language)?'zh':'en'
+}
+let en=Number(preferred()==='en')
 function render(){
  document.documentElement.lang=en?'en':'zh-CN'
+ document.getElementById('lang').textContent=en?'简体中文':'English'
+ document.title=en?'PlayX-Anything · Arcade':'PlayX-Anything · 试玩馆'
  document.querySelector('h1').textContent=en?'What can become a game?':'什么都能玩一局。'
  document.querySelector('p').textContent=en?'${games} games and ${tools.size} art tools. All included in this file. Open in a new tab or save a standalone copy. Game languages vary.':'${games} 款游戏，${tools.size} 个创作工具。点击封面直接玩，也能单独保存，断网照样打开。'
  const parent=document.querySelector('section')
@@ -193,7 +204,7 @@ function render(){
   const a=document.createElement('article')
   a.dataset.id=item.id
   a.innerHTML='<a target="_blank" rel="noopener"><img></a><small></small><h2></h2><p></p><footer><a target="_blank" rel="noopener"></a><a download></a></footer>'
-  const img=a.querySelector('img');img.src='data:image/png;base64,'+item.img;img.alt=item.copy[en]
+  const img=a.querySelector('img');img.src='data:image/png;base64,'+(en&&item.imgEn||item.img);img.alt=item.copy[en]
   a.querySelector('small').textContent=item.copy[2+en]
   a.querySelector('h2').textContent=item.copy[en]
   a.querySelector('p').textContent=item.copy[4+en]
@@ -204,6 +215,6 @@ function render(){
   parent.append(a)
  }
 }
-document.getElementById('lang').onclick=()=>{en=1-en;render()};render()
+document.getElementById('lang').onclick=()=>{en=1-en;try{localStorage.setItem(key,en?'en':'zh')}catch{}render()};render()
 </script></html>`),
 );

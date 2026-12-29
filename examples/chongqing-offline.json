@@ -15,7 +15,7 @@
   {
    "expect": {
     "selector": "#state",
-    "text": "先找相连的楼层"
+    "text": "blocked"
    }
   },
   {
@@ -129,7 +129,7 @@
   {
    "expect": {
     "selector": "#state",
-    "text": "碰头啦"
+    "text": "met"
    }
   },
   {
@@ -219,7 +219,7 @@
   {
    "expect": {
     "selector": "#state",
-    "text": "碰头啦"
+    "text": "met"
    }
   },
   {
@@ -339,7 +339,7 @@
   {
    "expect": {
     "selector": "#state",
-    "text": "碰头啦"
+    "text": "met"
    }
   },
   {
@@ -444,7 +444,7 @@
   {
    "expect": {
     "selector": "#state",
-    "text": "碰头啦"
+    "text": "met"
    }
   },
   {

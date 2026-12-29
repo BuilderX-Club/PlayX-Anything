@@ -102,7 +102,7 @@ export function material(palette, id) {
   return [...rgb(color), rough, metal, glow, pattern];
 }
 // Returns a reusable triangle buffer and named part ranges. No model-specific identifiers.
-export function makeForm(models, name, look, transform = {}) {
+export function makeForm(models, name, look, transform = {}, onPart) {
   const data = [],
     groups = [],
     sockets = {};
@@ -324,6 +324,7 @@ export function makeForm(models, name, look, transform = {}) {
       }
     }
     check(data.length / 13 > start, "Empty part " + path);
+    onPart?.(p, mat);
     groups.push({
       name: path,
       mat: p.mat,

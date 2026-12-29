@@ -8,6 +8,8 @@ Search ../assets/styles.json by camera, space, medium and tags. Resolve a projec
 
 For a visual reference record observable traits at the scale of play. Separate camera and sprite density, silhouettes and values, environment layers, effect priority, animation anchors and UI. Build a new scene with original materials. Compare identical action states at desktop and touch sizes. Check still, anticipation, impact and recovery. Record what did not survive scaling. Use a new card when the visual construction or readability rules change. Keep palette-only variants under their parent direction.
 
+Use [the Blender workflow](blender.md) if the decision hinges on a 3D silhouette, material, hinge, camera path or repeated scene. Establish a world-space control and a fixed player-space shot before comparison.
+
 ## Spatial contract
 
 |Player's main decision|Implementation|Proof to show|

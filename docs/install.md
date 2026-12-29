@@ -22,6 +22,26 @@ For one host, replace `--all` with `--agent codex`, `--agent claude`, or an ID b
 
 Codex can use `$playx-anything`. Claude Code can use `/playx-anything`. If automatic discovery fails, point the agent directly at the installed SKILL.md. No global configuration, MCP server or instruction file is required by PlayX.
 
+## CLI language · 命令行语言
+
+PlayX uses English by default. Set `PLAYX_LANG=zh` for subsequent commands in your shell, or use `--lang en` or `--lang zh` anywhere before the `--` separator. The flag overrides the environment. These commands are for a source checkout. When using npx, put the language flag after `playx`.
+
+```sh
+node cli.js --lang zh --help
+node cli.js styles 林地 --lang en
+node cli.js --lang=zh styles pixel forest
+node cli.js check game.html --lang zh
+node cli.js blender courier.glb courier-review --lang zh
+```
+
+Labels and descriptions use the requested language. Style search matches English and Chinese names and tags in both modes. New Studio starters take the selected language. Existing project text, paths, event identifiers, status codes and JSON field names stay intact. Third-party tools and standalone Skill scripts can report their own messages. The browser interface and in-game language use separate controls.
+
+命令行默认英文。用 `PLAYX_LANG=zh` 设置当前终端的偏好，或在单次命令中使用 `--lang zh`。单次参数优先。中英关键词都能搜索风格，与返回语言无关。新建模板项目采用所选语言。检查报告中的说明会切换语言，状态码、字段名、路径和已保存的用户原文保持不变。浏览器界面与游戏语言单独设置。第三方工具和独立 Skill 脚本可能保留原始提示。
+
+The optional Blender command needs a local Blender installation. Use a new output folder. The style MCP tool `find_styles` accepts `lang` with either `en` or `zh`, defaulting to the language you chose for `mcp-config`.
+
+可选的 Blender 命令需要本地安装 Blender，并使用新输出目录。MCP 工具 `find_styles` 可单独指定 `lang` 为 `en` 或 `zh`，默认采用生成 `mcp-config` 时的语言。
+
 ## Host matrix · 适配范围
 
 Each root below contains **one** `playx-anything/SKILL.md` and its support files. Shared means `.agents/skills/`. The table distinguishes local discovery from knowledge of the folder layout. No paid generation call was used for these host checks.
@@ -74,7 +94,7 @@ The installer refuses to replace unmanaged folders, local edits or symbolic link
 
 ### What can run offline? · 离线范围
 
-- **Mistweaver / 雾海织星** — [Download the game](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/mistweaver/index.html) or open the first card in the arcade. Chinese UI. [Controls and source](../examples/mistweaver/).
+- **Mistweaver / 雾海织星** — [Download the game](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/mistweaver/index.html) or open the first card in the arcade. [Controls and source](../examples/mistweaver/).
 - **Style library / 风格库** — [Download the standalone gallery](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html) to inspect all seven examples and save their production briefs.
 - **Player / 玩家** — save [arcade.html](../examples/arcade.html) and open it locally. No npm, credentials or server. Spatial games need WebGL 2. On mobile, a chat file preview may block scripts. Open the file in a browser.
 - **Skill / 创作** — the Canvas, model and first-person builders need only Node 22+ and the Skill folder. AI reasoning depends on the host. The optional pixel pipeline uses ply2d. Run it from a full checkout with npm ci.

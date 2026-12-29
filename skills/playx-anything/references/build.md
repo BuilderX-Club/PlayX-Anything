@@ -69,6 +69,8 @@ Use the exported selection from the comparison, or pass a confirmed look id afte
 
 ## Model: from a description to editable geometry
 
+For Blender, a reusable 3D scene or a high-cost model, read [the review workflow](blender.md). Use `model ... --instances` to keep matching repeated parts as shared GLB meshes with distinct named nodes. Different materials, non-decomposable shear and unique geometry stay separate. The existing game renderer still draws the original recipe. Verify actual runtime cost separately.
+
 Identify the object's recognizable feature at play scale. Decide the pivot and units. Break it into a silhouette, medium forms, joints, a few readable accents and a collision proxy. Build in neutral colors. Offer variations of proportion and material. Inspect front, side, back, top, exploded view and actual in-game size. Avoid costly detail that disappears at target resolution. Retain the JSON. GLB is a snapshot for Blender, not a lossless source of the editable recipe.
 
     {

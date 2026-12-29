@@ -1,9 +1,9 @@
 {"size":[360,660],"mobile":true,"fixedClock":true,"steps":[
  {"swipe":[180,483,67,483]},{"swipe":[67,483,67,401]},{"swipe":[67,401,293,401]},
- {"swipe":[293,401,293,319]},{"swipe":[293,319,67,319]},{"expect":{"selector":"#state","text":"在途 3/4"}},{"capture":"mid"},
+ {"swipe":[293,401,293,319]},{"swipe":[293,319,67,319]},{"expect":{"selector":"#state","text":"hiking 3/4"}},{"capture":"mid"},
  {"swipe":[67,319,67,237]},{"swipe":[67,237,293,237]},{"swipe":[293,237,293,155]},
- {"swipe":[293,155,180,155]},{"expect":{"selector":"#state","text":"人山人海 4/4"}},{"tick":95},{"capture":"finish"},
- {"touch":[180,614]},{"expect":{"selector":"#state","text":"在途 0/4 13"}},{"capture":"reset"},
- {"swipe":[180,483,180,155]},{"expect":{"selector":"#state","text":"人山人海 0/4"}},{"tick":60},{"capture":"short"},
- {"touch":[180,614]},{"expect":{"selector":"#state","text":"在途 0/4 13"}}
+ {"swipe":[293,155,180,155]},{"expect":{"selector":"#state","text":"crowd 4/4"}},{"tick":95},{"capture":"finish"},
+ {"touch":[180,614]},{"expect":{"selector":"#state","text":"hiking 0/4 13"}},{"capture":"reset"},
+ {"swipe":[180,483,180,155]},{"expect":{"selector":"#state","text":"crowd 0/4"}},{"tick":60},{"capture":"short"},
+ {"touch":[180,614]},{"expect":{"selector":"#state","text":"hiking 0/4 13"}}
 ]}

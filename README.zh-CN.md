@@ -142,6 +142,14 @@ npx --yes --package=https://github.com/BuilderX-Club/PlayX-Anything/archive/refs
 
 [《换乘潮》](examples/rush.js)让你预判客流，[《日蚀之前》](examples/field.js)让你在第一人称任务中选择交战或绕行。[末班渡轮](examples/harbor)把一份行程表做成四种画风的路线游戏。[Sunbeam](examples/flight)让高度决定你能否穿过飞行环。《风的图鉴》复用第一人称控制器，用观察和取景完成任务。
 
+### Blender 建模与审查
+
+![八方潮灯](docs/images/tide.png)
+
+[八方潮灯](examples/tide-lantern.json)演示如何复用两层屋檐、分开吊饰与立柱、保留灯芯挂点。用游戏视角和背面检查光窗，再对照导出体积与三角面数。[查看建模方法、可复用提示词与实测对照](docs/blender-workflow.zh-CN.md) · [Agent 英文指南](skills/playx-anything/references/blender.md)
+
+工作台、风格库和试玩馆支持简体中文和英文。命令行默认英文，可用 `--lang zh` 切换。项目名、署名和用户原文按原样保留。
+
 ## 从源码复现
 
 ```sh

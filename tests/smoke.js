@@ -14,6 +14,7 @@ try {
     const ctx = await browser.newContext({
       viewport: { width, height: mobile ? 760 : 880 },
       hasTouch: mobile,
+      locale: "zh-CN",
       offline: true,
       reducedMotion: "reduce",
     });
@@ -26,6 +27,7 @@ try {
         if (/^https?:/.test(r.url())) errors.push(r.url());
       });
       await p.goto(pathToFileURL("examples/arcade.html").href);
+      assert.equal(await p.locator("html").getAttribute("lang"), "zh-CN");
       const arcade = p.locator('article[data-id="mistweaver"]');
       assert.equal(await arcade.locator("h2").innerText(), "雾海织星");
       await p.click("#lang");
@@ -50,6 +52,8 @@ try {
             .filter({ hasText: mode })
             .waitFor({ state: "attached" });
         await waitForState("home");
+        assert.equal(await tab.title(), "Mistweaver");
+        assert.equal(await tab.locator("html").getAttribute("lang"), "en");
         const player = tab.locator("canvas");
         if (mobile) {
           const rect = await player.boundingBox();
@@ -61,6 +65,11 @@ try {
         await waitForState("fight");
         await tab.keyboard.press("e");
         await waitForState("forge");
+        await tab.keyboard.press("l");
+        await waitForState("forge");
+        assert.equal(await tab.title(), "雾海织星");
+        await tab.keyboard.press("Escape");
+        await waitForState("fight");
       } finally {
         await tab.close();
       }
@@ -80,6 +89,9 @@ try {
         () => document.querySelector("#proof").naturalWidth > 0,
       );
       await p.goto(pathToFileURL("examples/harbor/index.html").href);
+      assert.match(await p.locator("h2").innerText(), /玻璃湾/);
+      await p.click("#language");
+      assert.match(await p.locator("h2").innerText(), /Glass Bay/);
       await p.waitForFunction(
         () => ship.naturalWidth > 0 && spark.naturalWidth > 0,
       );
@@ -162,6 +174,7 @@ try {
         };
       });
       await p.reload();
+      await p.click("#language");
       assert(await p.locator('[data-style="3d"]').isDisabled());
       assert(await p.locator("#ink").isVisible());
       await click("Direct");

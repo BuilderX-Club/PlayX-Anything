@@ -1,7 +1,7 @@
-<!doctype html><html lang="zh"><meta charset="utf-8">
+<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'">
-<title>PlayX · 游戏美术风格库</title>
+<title data-zh="PlayX · 游戏美术风格库">PlayX · Art direction library</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;max-width:1440px;padding:30px 4vw;background:#101215;color:#edece6;font:15px/1.6 system-ui,sans-serif}
 header,nav,section,aside{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -12,46 +12,104 @@ button,select,a{cursor:pointer}button:hover,button[aria-pressed=true]{border-col
 main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(330px,1fr);gap:32px;margin-top:23px}
 img{width:100%;display:block;border-radius:6px;aspect-ratio:1.6;object-fit:contain;background:#090a0a}
 #strip{display:flex;gap:8px;margin:14px 0;overflow:auto;padding-bottom:8px}#strip button{padding:3px;width:calc((100% - 48px)/7);min-width:82px;flex-shrink:0;font-size:13px}
-#strip img{height:auto;margin-bottom:4px;object-fit:cover}
+#strip img{height:auto;margin-bottom:4px;object-fit:cover}#strip button{display:flex;flex-direction:column;gap:3px;align-items:center;overflow-wrap:anywhere;line-height:1.2}#uiLang{padding:5px 12px;color:#9befc8}
 section{justify-content:space-between}aside{margin:10px 0 18px;gap:0}aside b{height:26px;flex:1}h2{font-size:24px;margin:0}
-article{display:grid;grid-template-columns:52px 1fr;gap:11px 10px}article b{color:#a6c4b7}p{margin:6px 0 14px}
-input{min-width:0;max-width:100%}#count{margin-left:auto}#empty{padding:80px 0}
+article{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:11px 10px}article b{color:#a6c4b7}p{margin:6px 0 14px}
+input{min-width:0;max-width:100%}#q{width:min(240px,100%)}#count{margin-left:auto}#empty{padding:80px 0}
 [hidden]{display:none!important}@media(max-width:850px){main{grid-template-columns:1fr;gap:10px}body{padding:16px}h1{font-size:25px}header em{display:none}input{width:100%}}
 </style>
-<header><strong><i>▶</i> PlayX <span>Studio</span></strong><em>ART DIRECTION LIBRARY</em></header>
-<h1>游戏美术风格库</h1>
-<nav><input id="q" placeholder="搜索林地、像素、toon…" aria-label="风格搜索"><select id="space" aria-label="空间"></select><select id="camera" aria-label="镜头"></select><select id="medium" aria-label="媒介"></select><button id="reset">重置</button><small id="count"></small></nav>
-<p id="empty" hidden>没有匹配的风格。试试减少一个筛选条件。</p>
+<header><strong><i>▶</i> PlayX <span>Studio</span></strong><nav><em>ART DIRECTION LIBRARY</em><button id="uiLang" type="button">中文</button></nav></header>
+<h1 data-zh="游戏美术风格库">Game art styles</h1>
+<nav>
+  <input id="q" placeholder="Search forest, pixel…" data-attr="placeholder" data-zh="搜索林地、像素、toon…" aria-label="Search styles">
+  <select id="space" aria-label="Dimension" data-attr="aria-label" data-zh="空间"></select>
+  <select id="camera" aria-label="Camera" data-attr="aria-label" data-zh="镜头"></select>
+  <select id="medium" aria-label="Medium" data-attr="aria-label" data-zh="媒介"></select>
+  <button id="reset" data-zh="重置">Reset</button><small id="count" role="status"></small>
+</nav>
+<p id="empty" hidden data-zh="没有匹配的风格。试试减少一个筛选条件。">No matching styles. Remove a filter and try again.</p>
 <main id="view">
-<div><img id="proof" alt="实机样图"><div id="strip"></div></div>
-<div><section><h2 id="name"></h2><a id="save">下载制作说明 ↓</a></section><p id="meta"></p><aside id="palette"></aside><article id="spec"></article><p id="tags"></p></div>
+<div><img id="proof" alt="Game screenshot"><div id="strip"></div></div>
+<div><section><h2 id="name"></h2><a id="save" data-zh="下载制作说明 ↓">Download brief ↓</a></section><p id="meta"></p><aside id="palette"></aside><article id="spec"></article><p id="tags"></p></div>
 </main>
 <script>
+/*I18N*/
 const {styles,images}=/*GALLERY*/;
 const $=id=>document.getElementById(id),axes=["space","camera","medium"];
-const tr={space:"全部空间",medium:"全部媒介",camera:"全部镜头",oblique:"斜俯视",front:"正视",perspective:"透视",side:"侧视",pixel:"像素",print:"印刷",toon:"卡通",vector:"矢量",faceted:"多边形"};
-for(const k of axes){const sel=$(k);sel.add(new Option(tr[k],""));for(const v of new Set(styles.map(s=>s[k])))sel.add(new Option(tr[v]||v,v));sel.onchange=filter}
-let current;
+const labels={
+  en:{
+    space:"All dimensions", medium:"All media", camera:"All cameras",
+    oblique:"Oblique", front:"Front", perspective:"Perspective", side:"Side",
+    pixel:"Pixel", print:"Print", toon:"Toon", vector:"Vector", faceted:"Faceted",
+    grid:"Grid", search:"Search styles", count:" styles",
+    headings:{layout:"Layout",shape:"Shape",motion:"Motion",fx:"Effects",check:"Review"}
+  },
+  zh:{
+    space:"全部空间", medium:"全部媒介", camera:"全部镜头",
+    oblique:"斜俯视", front:"正视", perspective:"透视", side:"侧视",
+    pixel:"像素", print:"印刷", toon:"卡通", vector:"矢量", faceted:"多边形",
+    grid:"网格", search:"风格搜索", count:" 种风格",
+    headings:{layout:"构图",shape:"造型",motion:"动作",fx:"特效",check:"验收"}
+  }
+};
+let lang=browserLanguage(), current;
+function refresh(save=false){
+  translateUI(lang,save);
+  const tr=labels[lang];
+  $("q").setAttribute("aria-label",tr.search);
+  for(const k of axes){
+    const sel=$(k),value=sel.value;
+    sel.replaceChildren(new Option(tr[k],""));
+    for(const v of new Set(styles.map(s=>s[k])))sel.add(new Option(tr[v]||v,v));
+    sel.value=value;
+    sel.onchange=filter;
+  }
+  filter()
+}
 function filter(){
- const q=$("q").value.toLowerCase().trim().split(/\s+/);
- const rows=styles.filter(s=>axes.every(k=>!$(k).value||$(k).value===s[k])&&q.every(v=>[s.label,s.id,...s.tags,...axes.map(k=>s[k]),...axes.map(k=>tr[s[k]])].join(" ").toLowerCase().includes(v)));
- $("count").textContent=rows.length+" / "+styles.length+" 种风格";
- $("view").hidden=!rows.length;$("empty").hidden=!!rows.length;
- $("strip").replaceChildren();
- for(const s of rows){let btn=document.createElement("button"),im=document.createElement("img");im.src=images[s.proof];im.alt="";btn.dataset.id=s.id;btn.onclick=()=>select(s);btn.append(im,s.label);$("strip").append(btn)}
- if(rows.length)select(rows.includes(current)?current:rows[0])
+  const q=$("q").value;
+  const rows=styles.filter(s=>axes.every(k=>!$(k).value||$(k).value===s[k])&&styleMatches(s,q));
+  $("count").textContent=rows.length+" / "+styles.length+labels[lang].count;
+  $("view").hidden=!rows.length;
+  $("empty").hidden=!!rows.length;
+  $("strip").replaceChildren();
+  for(const s of rows){
+    const btn=document.createElement("button"),im=document.createElement("img");
+    im.src=(lang==="en" && images[s.proof+"-en"] || images[s.proof]);im.alt="";
+    btn.dataset.id=s.id;btn.onclick=()=>select(s);
+    btn.append(im,localizeStyle(s,lang).label);
+    $("strip").append(btn)
+  }
+  if(rows.length)select(rows.includes(current)?current:rows[0])
 }
-function select(s){
- current=s;for(const el of $("strip").children)el.setAttribute("aria-pressed",String(s.id===el.dataset.id));
- $("proof").src=images[s.proof];$("name").textContent=s.label;
- $("meta").textContent=[s.space,tr[s.camera],tr[s.medium],s.canvas.join(" × "),s.grid?"网格 "+s.grid.join(" × "):""].filter(Boolean).join("  ·  ");
- $("palette").replaceChildren();
- for(const c of s.palette){let b=document.createElement("b");b.style.background=c;b.title=c;$("palette").append(b)}
- $("spec").replaceChildren();for(const [k,v] of Object.entries({layout:"构图",shape:"造型",motion:"动作",fx:"特效",check:"验收"})){let b=document.createElement("b"),d=document.createElement("div");b.textContent=v;d.textContent=s[k];$("spec").append(b,d)}
- $("tags").textContent=s.tags.map(t=>"#"+t).join("  ");
- const link=$("save");if(link.href)URL.revokeObjectURL(link.href);
- link.download=s.id+".json";link.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:"application/json"}))
+function select(card){
+  current=card;
+  const s=localizeStyle(card,lang),tr=labels[lang];
+  for(const el of $("strip").children)el.setAttribute("aria-pressed",String(s.id===el.dataset.id));
+  $("proof").src=(lang==="en" && images[s.proof+"-en"] || images[s.proof]);
+  $("proof").alt=s.label;
+  $("name").textContent=s.label;
+  $("meta").textContent=[s.space,tr[s.camera]||s.camera,tr[s.medium]||s.medium,s.canvas.join(" × "),s.grid?tr.grid+" "+s.grid.join(" × "):""].filter(Boolean).join("  ·  ");
+  $("palette").replaceChildren();
+  for(const color of s.palette){
+    const b=document.createElement("b");
+    b.style.background=color;b.title=color;$("palette").append(b)
+  }
+  $("spec").replaceChildren();
+  for(const [k,v] of Object.entries(tr.headings)){
+    const b=document.createElement("b"),d=document.createElement("div");
+    b.textContent=v;d.textContent=s[k];$("spec").append(b,d)
+  }
+  $("tags").textContent=s.tags.map(t=>"#"+t).join("  ");
+  const link=$("save");if(link.href)URL.revokeObjectURL(link.href);
+  link.download=s.id+".json";
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:"application/json"}))
 }
-$("q").oninput=filter;$("reset").onclick=()=>{for(const k of ["q",...axes])$(k).value="";current=null;filter()};
-filter()
+$("q").oninput=filter;
+$("reset").onclick=()=>{
+  for(const k of ["q",...axes])$(k).value="";
+  current=null;filter()
+};
+$("uiLang").onclick=()=>{lang=lang==="en"?"zh":"en";refresh(true)};
+refresh()
 </script></html>

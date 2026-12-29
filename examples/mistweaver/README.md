@@ -4,9 +4,9 @@
 
 ![Mistweaver in action](../../docs/images/mistweaver.gif)
 
-在浏览器里直接打开下载的文件。先点首页下方的署名，再点「点亮星灯」。守灯人自动攻击最近的敌人。连续施放同一个法术六次，抄咒者会学会它，并获得 65% 的同招抗性。红圈标出抄咒者和敌方弹道。
+在浏览器里直接打开下载的文件。首页和暂停页可切换中英文。先点首页下方的署名，再点「点亮星灯」。守灯人自动攻击最近的敌人。连续施放同一个法术六次，抄咒者会学会它，并获得 65% 的同招抗性。红圈标出抄咒者和敌方弹道。
 
-Open the downloaded HTML in a browser. The interface is in Chinese. Choose your signature at the bottom of the home screen, then press Enter. Attacks are automatic. After six consecutive casts, an enemy copies your spell and resists 65% of its damage. Switch to a different spell to break through.
+Open the downloaded HTML in a browser. Select English or Chinese on the home or pause screen. The arcade language takes precedence when opening a game. Standalone copies use the saved preference, then the browser language. Choose your signature at the bottom of the home screen, then press Enter. Attacks are automatic. After six consecutive casts, an enemy copies your spell and resists 65% of its damage. Switch to a different spell to break through.
 
 | 输入 / Input | 操作 / Action |
 |---|---|
@@ -16,6 +16,7 @@ Open the downloaded HTML in a browser. The interface is in Chinese. Choose your 
 | Q / 换咒 | 切换甲乙两套法术 / Swap loadouts |
 | B / 星谱 | 查阅、分享、导入法术 / Open the spellbook |
 | P / Esc | 暂停、返回 / Pause or go back |
+| L | 切换简体中文和英语 / Switch languages |
 | M | 切换声音 / Toggle sound |
 | R | 结束本局，返回首页 / End the run and return home |
 

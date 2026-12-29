@@ -1,4 +1,11 @@
 import fs from "node:fs";
+import { translator } from "../src/locale.js";
+import {
+  localizeStyle,
+  styleMatches,
+  browserLanguage,
+  translateUI,
+} from "./i18n.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
@@ -32,35 +39,45 @@ export function stylebookBuild() {
   const images = {};
   for (const s of library) {
     if (!/^[a-z0-9-]+$/.test(s.proof)) throw Error("Unsafe proof name");
-    images[s.proof] =
+    const image = (suffix) =>
       "data:image/png;base64," +
       fs.readFileSync(
-        path.join(here, "../docs/images", s.proof + ".png"),
+        path.join(here, "../docs/images", s.proof + suffix + ".png"),
         "base64",
       );
+    images[s.proof] = image("");
+    if (fs.existsSync(path.join(here, "../docs/images", s.proof + "-en.png")))
+      images[s.proof + "-en"] = image("-en");
   }
   const doc = fs.readFileSync(path.join(here, "stylebook.html"), "utf8");
-  return doc.replace("/*GALLERY*/", () =>
-    JSON.stringify({ styles: library, images }).replaceAll("<", "\\u003c"),
-  );
+  return doc
+    .replace("/*I18N*/", () =>
+      [localizeStyle, styleMatches, browserLanguage, translateUI]
+        .map((fn) => fn.toString())
+        .join("\n"),
+    )
+    .replace("/*GALLERY*/", () =>
+      JSON.stringify({ styles: library, images }).replaceAll("<", "\\u003c"),
+    );
 }
-export function studioTool(op, args) {
+export function studioTool(op, args, lang = "en") {
+  const t = translator(lang);
   const [input, ...queries] = args;
   if (op === "stylebook") {
-    if (!input) throw Error("playx stylebook <new.html>");
+    if (!input)
+      throw Error(
+        t("playx stylebook <new.html>", "playx stylebook <新文件.html>"),
+      );
     fs.writeFileSync(input, stylebookBuild(), { flag: "wx" });
     return;
   }
   if (op === "styles") {
-    let rows = library.filter((s) =>
-      args.every((q) =>
-        [s.id, s.label, s.medium, s.camera, s.space, ...s.tags].some((v) =>
-          v.toLowerCase().includes(q.toLowerCase()),
-        ),
-      ),
+    const rows = library.filter((card) =>
+      args.every((q) => styleMatches(card, q)),
     );
-    if (!rows.length) throw Error("No matching styles");
-    return emit(rows);
+    if (!rows.length)
+      throw Error(t("No matching styles", "没有匹配的美术风格"));
+    return emit(rows.map((card) => localizeStyle(card, lang)));
   }
   if (op === "listen") {
     if (
@@ -68,7 +85,12 @@ export function studioTool(op, args) {
       !fs.statSync(input).isFile() ||
       !input.toLowerCase().endsWith(".wav")
     )
-      throw Error("playx listen <local.wav> [description]");
+      throw Error(
+        t(
+          "playx listen <local.wav> [description]",
+          "playx listen <本地音效.wav> [描述]",
+        ),
+      );
     const env = {
       ...process.env,
       HF_HUB_OFFLINE: "1",
@@ -85,7 +107,8 @@ export function studioTool(op, args) {
           "--json",
           path.resolve(input),
           ...queries.map((q) => {
-            if (q.startsWith("-")) throw Error("Use plain query text");
+            if (q.startsWith("-"))
+              throw Error(t("Use plain query text", "请使用纯文本描述音效"));
             return q;
           }),
         ],
@@ -98,10 +121,18 @@ export function studioTool(op, args) {
     const dir = rigRoot(),
       port = Number(input || 14321);
     if (!Number.isInteger(port) || port < 1024 || port > 65535)
-      throw Error("Choose an unprivileged local port");
+      throw Error(
+        t(
+          "Choose an unprivileged local port",
+          "请选择 1024 至 65535 之间的本地端口",
+        ),
+      );
     if (!fs.existsSync(path.join(dir, "node_modules/vite/bin/vite.js")))
       throw Error(
-        "Set PLAYX_RIGBY to a local Rigby2D editor with npm dependencies installed. See studio/README.md",
+        t(
+          "Set PLAYX_RIGBY to a local Rigby2D editor with npm dependencies installed. See studio/README.md",
+          "请将 PLAYX_RIGBY 指向已安装 npm 依赖的本地 Rigby2D 目录，详见 studio/README.md",
+        ),
       );
     console.log("Rigby2D · http://127.0.0.1:" + port + "/");
     const run = spawnSync(
@@ -122,12 +153,14 @@ export function studioTool(op, args) {
     );
     if (run.error) throw run.error;
     if (run.status && run.status !== 130)
-      throw Error("Editor stopped with status " + run.status);
+      throw Error(
+        t("Editor stopped with status ", "编辑器退出，状态码 ") + run.status,
+      );
     return;
   }
   if (op === "mcp-config") {
     if (!input || !fs.statSync(input).isDirectory())
-      throw Error("Choose a project folder");
+      throw Error(t("Choose a project folder", "请选择项目目录"));
     const python =
       process.env.PLAYX_PYTHON ||
       (fs.existsSync(localEar)
@@ -135,11 +168,16 @@ export function studioTool(op, args) {
         : "python3");
     const root = fs.realpathSync(input);
     const servers = {
-      playx: { command: python, args: [path.join(here, "context.py"), root] },
+      playx: {
+        command: python,
+        args: [path.join(here, "context.py"), root],
+        env: { PLAYX_LANG: lang },
+      },
     };
     if (queries.includes("--upstream")) {
       const rig = path.join(rigRoot(), "src/mcp/server.js");
-      if (!fs.existsSync(rig)) throw Error("Set PLAYX_RIGBY first");
+      if (!fs.existsSync(rig))
+        throw Error(t("Set PLAYX_RIGBY first", "请先设置 PLAYX_RIGBY"));
       servers.rigby2d = {
         command: process.execPath,
         args: [rig, "--root", root],
@@ -155,5 +193,5 @@ export function studioTool(op, args) {
     }
     return emit({ mcpServers: servers });
   }
-  throw Error("Unsupported tool");
+  throw Error(t("Unsupported tool", "不支持该工具"));
 }

@@ -6,6 +6,17 @@ export function launch(recipe, look) {
   const main = document.querySelector("main"),
     canvas = $("world"),
     overlay = $("overlay");
+  const textFor = (cn, en) => (playxZh ? cn : en);
+  function adapt(obj, key) {
+    if (!playxZh && obj?.[key + "En"]) obj[key] = obj[key + "En"];
+  }
+  adapt(recipe, "title");
+  adapt(recipe, "intro");
+  adapt(look, "name");
+  adapt(recipe.scene, "win");
+  adapt(recipe.scene, "label");
+  adapt(recipe.scene.tool, "name");
+  for (const o of recipe.scene.objectives) adapt(o, "title");
   const { scene } = recipe,
     sim = createWorld(scene),
     { s } = sim;
@@ -13,7 +24,7 @@ export function launch(recipe, look) {
   const observe = s.kit.mode === "observe",
     touch =
       navigator.maxTouchPoints > 0 || matchMedia("(pointer:coarse)").matches;
-  const quality = ["自动", "精细", "轻量"];
+  const quality = playxZh ? ["自动", "精细", "轻量"] : ["Auto", "High", "Low"];
   let renderer,
     scale = touch ? 0.8 : 1,
     mode = "title",
@@ -78,10 +89,26 @@ export function launch(recipe, look) {
     const node = document.querySelector(sel);
     if (node.textContent !== text) node.textContent = text;
   };
-  const toolLabel = s.kit.name || (observe ? "观察镜" : "脉冲器");
+  if (!playxZh) {
+    canvas.setAttribute("aria-label", "First-person scene");
+    $("pause").setAttribute("aria-label", "Pause");
+    for (const [id, caption] of Object.entries({
+      jump: "Jump",
+      reload: "Reload",
+      aim: "Aim",
+      use: "Use",
+    }))
+      txt("[data-act=" + id + "]", caption);
+    txt("#audio", "Sound · On");
+    txt("#quality", "Quality · Auto");
+    txt("#restart", "Restart");
+  }
+  const toolLabel =
+    s.kit.name ||
+    (observe ? textFor("观察镜", "Scope") : textFor("脉冲器", "Pulse caster"));
   document.querySelector("[data-act=fire]").textContent = observe
-    ? "记录"
-    : "发射";
+    ? textFor("记录", "Record")
+    : textFor("发射", "Fire");
   document.querySelector("[data-act=reload]").hidden = observe;
   document.querySelector("[data-act=use]").hidden = !s.objectives.some(
     (o) => o.kind === "hold",
@@ -128,6 +155,7 @@ export function launch(recipe, look) {
   }
   function screen(v) {
     mode = v;
+    $("menu").dataset.state = v;
     clear();
     const play = v === "play";
     $("menu").hidden = play;
@@ -137,21 +165,39 @@ export function launch(recipe, look) {
     $("restart").hidden = v !== "pause";
     const status = {
       title: recipe.title,
-      pause: "暂停",
-      lost: "再试一次",
-      won: scene.win || "任务完成",
+      pause: textFor("暂停", "Paused"),
+      lost: textFor("再试一次", "Try again"),
+      won: scene.win || textFor("任务完成", "Mission complete"),
     };
     const done = v === "lost" || v === "won";
     txt("h1", status[v] || "");
-    txt("#label", look.name + "   /   " + (scene.label || "第一人称"));
+    txt(
+      "#label",
+      look.name +
+        "   /   " +
+        (scene.label || textFor("第一人称", "First person")),
+    );
     const count = s.objectives.filter((o) => o.done).length;
     const metric = observe
       ? ""
-      : "　命中 " + (s.shots ? Math.round((s.hits / s.shots) * 100) : 0) + "%";
+      : textFor("　命中 ", "   Hit rate ") +
+        (s.shots ? Math.round((s.hits / s.shots) * 100) : 0) +
+        "%";
     txt(
       "#message",
       done
-        ? "完成 " +
+        ? !playxZh
+          ? "Complete " +
+            count +
+            " / " +
+            s.objectives.length +
+            "   Time " +
+            s.t.toFixed(1) +
+            " s" +
+            metric +
+            "   Retries " +
+            tries
+          : "完成 " +
             count +
             " / " +
             s.objectives.length +
@@ -166,13 +212,28 @@ export function launch(recipe, look) {
     );
     txt(
       "#play",
-      v === "title" ? "开始体验　→" : v === "pause" ? "继续" : "再玩一局",
+      v === "title"
+        ? textFor("开始体验　→", "Play →")
+        : v === "pause"
+          ? textFor("继续", "Continue")
+          : textFor("再玩一局", "Play again"),
     );
     txt(
       "#instructions",
-      touch
-        ? "左侧移动 · 右侧拖动转向 · 长按操作按钮"
-        : "WASD 移动　鼠标或方向键转向　空格跳跃　Shift 冲刺　C 蹲伏　" +
+      !playxZh
+        ? touch
+          ? "Move on the left · Drag on the right to look · Hold the action button"
+          : "WASD move · Mouse or arrows look · Space jump · Shift sprint · C crouch · " +
+            (observe
+              ? "LMB record"
+              : "LMB fire · RMB aim · R reload · F strike") +
+            (s.objectives.some((o) => o.kind === "hold")
+              ? " · E interact"
+              : "") +
+            " · P pause"
+        : touch
+          ? "左侧移动 · 右侧拖动转向 · 长按操作按钮"
+          : "WASD 移动　鼠标或方向键转向　空格跳跃　Shift 冲刺　C 蹲伏　" +
             (observe ? "左键记录" : "左键发射　右键聚焦　R 装填　F 近击") +
             (s.objectives.some((o) => o.kind === "hold") ? "　E 交互" : "") +
             "　P 暂停",
@@ -199,7 +260,14 @@ export function launch(recipe, look) {
       try {
         canvas
           .requestPointerLock()
-          ?.catch(() => notify("按住鼠标拖动转向，回车操作"));
+          ?.catch(() =>
+            notify(
+              textFor(
+                "按住鼠标拖动转向，回车操作",
+                "Drag to turn. Press Enter to act.",
+              ),
+            ),
+          );
       } catch {}
   }
   function pause() {
@@ -210,12 +278,16 @@ export function launch(recipe, look) {
   $("pause").onclick = pause;
   $("quality").onclick = () => {
     tier = (tier + 1) % 3;
-    txt("#quality", "画质 · " + quality[tier]);
+    txt("#quality", textFor("画质 · ", "Quality · ") + quality[tier]);
     configure();
   };
   $("audio").onclick = () => {
     sound = !sound;
-    txt("#audio", "音效 · " + (sound ? "开" : "关"));
+    txt(
+      "#audio",
+      textFor("音效 · ", "Sound · ") +
+        (sound ? textFor("开", "On") : textFor("关", "Off")),
+    );
   };
   function cue(type) {
     if (!sound || !audio || audio.state !== "running") return;
@@ -403,7 +475,7 @@ export function launch(recipe, look) {
     txt("#objective b", text + suffix);
     txt(
       "#objective .sub",
-      "目标  " +
+      textFor("目标  ", "Objective  ") +
         count +
         " / " +
         s.objectives.length +
@@ -412,7 +484,9 @@ export function launch(recipe, look) {
     const deg = ((Math.round((s.yaw * 180) / Math.PI) % 360) + 360) % 360;
     txt(
       "#compass",
-      ["北", "东北", "东", "东南", "南", "西南", "西", "西北"][
+      (playxZh
+        ? ["北", "东北", "东", "东南", "南", "西南", "西", "西北"]
+        : ["N", "NE", "E", "SE", "S", "SW", "W", "NW"])[
         Math.round(deg / 45) % 8
       ] +
         "   " +
@@ -420,7 +494,7 @@ export function launch(recipe, look) {
         "°",
     );
     $("vitals").hidden = observe && !scene.initial?.length;
-    txt("#vitals .sub", "状态");
+    txt("#vitals .sub", textFor("状态", "Health"));
     txt("#vitals b", String(Math.ceil(s.hp)));
     document.querySelector("#meter i").style.width =
       (s.hp / (scene.health ?? 100)) * 100 + "%";
@@ -430,13 +504,19 @@ export function launch(recipe, look) {
         ? count + " / " + s.objectives.length
         : s.ammo + " · " + s.reserve,
     );
-    txt("#tool .sub", s.reload ? "装填中" : toolLabel);
+    txt("#tool .sub", s.reload ? textFor("装填中", "Reloading") : toolLabel);
     const label =
-      task?.kind === "scan" ? (touch ? "记录" : "左键") : touch ? "交互" : "E";
+      task?.kind === "scan"
+        ? touch
+          ? textFor("记录", "Record")
+          : textFor("左键", "LMB")
+        : touch
+          ? textFor("交互", "Use")
+          : "E";
     txt(
       "#prompt",
       s.focus
-        ? "按住 " +
+        ? textFor("按住 ", "Hold ") +
             label +
             "  ·  " +
             s.focus.title +
@@ -452,7 +532,11 @@ export function launch(recipe, look) {
       renderer.react(e);
       cue(e.type);
       if (e.type === "complete") notify("✓ " + e.title);
-      if (e.type === "warning") notify("注意闪光，侧移躲避", 0.85);
+      if (e.type === "warning")
+        notify(
+          textFor("注意闪光，侧移躲避", "Watch for the flash. Dodge sideways."),
+          0.85,
+        );
     }
   }
   let metrics = {};
@@ -522,7 +606,7 @@ export function launch(recipe, look) {
     requestAnimationFrame(frame);
   } catch (e) {
     lastError = true;
-    txt("h1", "无法启动");
+    txt("h1", textFor("无法启动", "Unable to start"));
     txt("#message", e.message);
     $("buttons").hidden = true;
     throw e;

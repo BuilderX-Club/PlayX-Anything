@@ -92,7 +92,11 @@ function createGame({
     feedback,
     compact = false,
     hint = "",
-    cn = settings.lang ? settings.lang === "zh" : location.hash === "#zh";
+    cn = settings.lang
+      ? settings.lang === "zh"
+      : location.hash === "#zh" ||
+        (location.hash !== "#en" &&
+          /^zh/i.test(globalThis.navigator?.language || ""));
   const tr = (en, zh) => (cn ? zh : en);
   const foodNames = () =>
     cn ? ["虾卷", "汉堡", "汽水"] : ["Roll", "Burger", "Fizz"];
@@ -177,6 +181,8 @@ function createGame({
       y = input.y;
     if (key === "KeyL" || (!k && x > (compact ? 415 : 874) && y < 68)) {
       cn = !cn;
+      if (globalThis.document)
+        document.documentElement.lang = cn ? "zh-CN" : "en";
       return;
     }
     if (key === "KeyR" || (!k && y < 68 && x > (compact ? 337 : 781))) {
@@ -750,7 +756,10 @@ function createGame({
         ? { width: 480, height: 710 }
         : { width: 960, height: 600 };
     },
-    hint: "1 2 3 serve · H hint · R reset · L language",
+    lang: cn ? "zh-CN" : "en",
+    hint: cn
+      ? "1、2、3 上菜，H 提示，R 重置，L 切换语言。"
+      : "1 2 3 serve · H hint · R reset · L language",
     reset,
     action,
     tick,

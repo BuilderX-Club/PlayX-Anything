@@ -3,8 +3,9 @@ import { parse as html } from "parse5";
 import { parse } from "acorn";
 import { simple } from "acorn-walk";
 import { profile as cfg } from "./profile.js";
+import { translator } from "./locale.js";
 const text = (b) => new TextDecoder("utf-8", { fatal: true }).decode(b);
-function valid(p) {
+function valid(p, t) {
   if (
     !p ||
     /[\\:\x00-\x1f]/.test(p) ||
@@ -16,47 +17,59 @@ function valid(p) {
           ["..", ".", "__proto__", "constructor", "prototype"].includes(x),
       )
   )
-    throw Error("无效文件路径 " + p);
+    throw Error(t("Invalid file path ", "无效文件路径 ") + p);
 }
-export function readInput(name, b) {
-  if (b.length > cfg.maxInput) throw Error("输入超过本地读取上限 16 MB");
+export function readInput(name, b, lang = "en") {
+  const t = translator(lang);
+  if (b.length > cfg.maxInput)
+    throw Error(
+      t("Input exceeds the local 16 MB limit", "输入超过本地读取上限 16 MB"),
+    );
   if (/\.html?$/i.test(name)) return [[name, b]];
-  if (!/\.zip$/i.test(name)) throw Error("请选择 HTML 或 ZIP");
+  if (!/\.zip$/i.test(name))
+    throw Error(t("Choose an HTML or ZIP file", "请选择 HTML 或 ZIP"));
   let total = 0,
     n = 0,
     seen = new Set();
   const data = unzipSync(b, {
     filter(e) {
       if (++n > cfg.maxFiles || (total += e.originalSize) > cfg.maxInput)
-        throw Error("解压后超过本地读取上限");
+        throw Error(
+          t("Unpacked input exceeds local limits", "解压后超过本地读取上限"),
+        );
       if (e.name.endsWith("/")) return false;
-      valid(e.name);
-      if (seen.has(e.name)) throw Error("重复文件 " + e.name);
+      valid(e.name, t);
+      if (seen.has(e.name))
+        throw Error(t("Duplicate file ", "重复文件 ") + e.name);
       seen.add(e.name);
       return true;
     },
   });
   return Object.entries(data);
 }
-export function inspect(entries) {
+export function inspect(entries, lang = "en") {
+  const t = translator(lang);
   const files = new Map(),
     notes = [],
     issues = [],
     seen = new Set();
   const flag = (code, file, detail) => issues.push({ code, file, detail });
-  if (entries.length > cfg.maxFiles) throw Error("文件过多，请导入构建产物");
+  if (entries.length > cfg.maxFiles)
+    throw Error(
+      t("Too many files. Choose the build output", "文件过多，请导入构建产物"),
+    );
   for (const [p, b] of entries) {
-    valid(p);
+    valid(p, t);
     if (/(^|\/)(__MACOSX|\.DS_Store)(\/|$)/.test(p)) {
-      notes.push("忽略系统文件 " + p);
+      notes.push(t("Ignored system file ", "忽略系统文件 ") + p);
       continue;
     }
     const key = p.normalize().toLowerCase();
-    if (seen.has(key)) throw Error("文件名冲突 " + p);
+    if (seen.has(key)) throw Error(t("File name conflict ", "文件名冲突 ") + p);
     seen.add(key);
     files.set(p, b);
   }
-  if (!files.size) throw Error("没有可用文件");
+  if (!files.size) throw Error(t("No usable files", "没有可用文件"));
   while (
     [...files.keys()].every(
       (p) =>
@@ -65,7 +78,7 @@ export function inspect(entries) {
     )
   ) {
     const prefix = files.keys().next().value.split("/")[0] + "/";
-    notes.push("移除外层目录 " + prefix);
+    notes.push(t("Removed outer directory ", "移除外层目录 ") + prefix);
     for (const [p, b] of [...files]) {
       files.delete(p);
       files.set(p.slice(prefix.length), b);
@@ -80,31 +93,53 @@ export function inspect(entries) {
       files.set(cfg.entry, files.get(p));
       files.delete(p);
       notes.push(p + " → index.html");
-    } else flag("entry", "ZIP", "请提供唯一根入口 index.html");
+    } else
+      flag(
+        "entry",
+        "ZIP",
+        t(
+          "Provide a single index.html at the root",
+          "请提供唯一根入口 index.html",
+        ),
+      );
   }
   let canvas = false,
     size = 0;
   for (const [file, b] of files) {
     size += b.length;
     const bad = (code, msg) => flag(code, file, msg);
+    // Deduplicate by API symbol, independently of the language of the diagnostics.
+    const calls = new Set();
     if (
       /(^|\/)\.|(^|\/)(node_modules|package-lock.json|package.json)(\/|$)|\.(pem|key|map)$/i.test(
         file,
       )
     )
-      bad("private", "请移除隐藏文件、密钥或工程依赖，仅包含运行资源");
+      bad(
+        "private",
+        t(
+          "Remove hidden files, keys and project dependencies. Include only runtime assets",
+          "请移除隐藏文件、密钥或工程依赖，仅包含运行资源",
+        ),
+      );
     function ref(value) {
       const raw = value.trim();
       if (!raw || /^(#|data:)/i.test(raw)) return;
       if (/^(?:[\w+.-]+:|\/|\\)/i.test(raw))
-        return bad("url", "使用包内相对地址 " + raw.slice(0, 100));
+        return bad(
+          "url",
+          t(
+            "Use a relative path within the package for ",
+            "使用包内相对地址 ",
+          ) + raw.slice(0, 100),
+        );
       try {
         const p = decodeURIComponent(
           new URL(raw, "https://local.invalid/" + file).pathname.slice(1),
         );
-        if (!files.has(p)) bad("missing", "缺少文件 " + p);
+        if (!files.has(p)) bad("missing", t("Missing file ", "缺少文件 ") + p);
       } catch {
-        bad("url", "地址无法解析 " + raw);
+        bad("url", t("Cannot resolve URL ", "地址无法解析 ") + raw);
       }
     }
     function css(s) {
@@ -123,21 +158,25 @@ export function inspect(entries) {
         const check = (n) => {
           const cal = n.callee,
             name = cal?.name ?? cal?.property?.name ?? cal?.property?.value;
-          if (cfg.network.includes(name))
+          if (cfg.network.includes(name)) {
+            calls.add(name);
             bad(
               "network",
-              "第 " +
-                n.loc.start.line +
-                " 行使用 " +
-                name +
-                "，请将数据预置到本地",
+              t(
+                `Line ${n.loc.start.line} uses ${name}. Bundle the data locally`,
+                `第 ${n.loc.start.line} 行使用 ${name}，请将数据预置到本地`,
+              ),
             );
+          }
           if (
             name === "open" ||
             (["assign", "replace"].includes(name) &&
               cal.object?.name === "location")
           )
-            bad("navigation", "请移除外部跳转 " + name);
+            bad(
+              "navigation",
+              t("Remove external navigation via ", "请移除外部跳转 ") + name,
+            );
           if (name === "createElement" && n.arguments[0]?.value === "canvas")
             canvas = true;
         };
@@ -153,11 +192,12 @@ export function inspect(entries) {
                 n.object?.name,
               ) &&
               cfg.network.includes(k) &&
-              !issues.some(
-                (e) => e.detail.includes("使用 " + k) && e.file === file,
-              )
+              !calls.has(k)
             )
-              bad("network", "禁止引用网络 API " + k);
+              bad(
+                "network",
+                t("Remove the network API reference ", "禁止引用网络 API ") + k,
+              );
           },
           CallExpression: check,
           NewExpression: check,
@@ -165,7 +205,13 @@ export function inspect(entries) {
           ImportExpression: (n) =>
             n.source.type === "Literal"
               ? ref(n.source.value)
-              : bad("dynamic", "动态模块需人工适配"),
+              : bad(
+                  "dynamic",
+                  t(
+                    "Dynamic imports need manual adaptation",
+                    "动态模块需人工适配",
+                  ),
+                ),
           AssignmentExpression: (n) => {
             if (
               [
@@ -175,11 +221,17 @@ export function inspect(entries) {
                 n.left.object?.property?.name,
               ].includes("location")
             )
-              bad("navigation", "请移除 location 跳转");
+              bad(
+                "navigation",
+                t("Remove location redirects", "请移除 location 跳转"),
+              );
           },
         });
       } catch (e) {
-        bad("syntax", "脚本解析失败 " + e.message);
+        bad(
+          "syntax",
+          t("Script parsing failed: ", "脚本解析失败 ") + e.message,
+        );
       }
     }
     function walk(n) {
@@ -192,15 +244,24 @@ export function inspect(entries) {
         ) ||
         a["http-equiv"]?.toLowerCase() === "refresh"
       )
-        bad("tag", "移除或改写 <" + tag + ">");
+        bad("tag", t("Remove or replace <", "移除或改写 <") + tag + ">");
       if (a.srcset || a.ping || a.action || a.formaction)
-        bad("url", "请移除候选外链 " + tag);
+        bad(
+          "url",
+          t("Remove potential external links from ", "请移除候选外链 ") + tag,
+        );
       for (const k of ["src", "poster", "href", "xlink:href"])
         if (a[k]) ref(a[k]);
       if (a.style) css(a.style);
       for (const key in a)
         if (key.startsWith("on"))
-          bad("inline", "请将 " + key + " 改成 addEventListener");
+          bad(
+            "inline",
+            t(
+              `Replace ${key} with addEventListener`,
+              `请将 ${key} 改成 addEventListener`,
+            ),
+          );
       if (
         tag === "script" &&
         !a.src &&
@@ -214,15 +275,32 @@ export function inspect(entries) {
     if (/\.m?js$/i.test(file)) js(text(b));
     if (/\.css$/i.test(file)) css(text(b));
   }
-  if (!canvas) flag("canvas", cfg.entry, "未检测到 Canvas，请检查渲染方式");
-  if (size > cfg.maxBytes) flag("size", "ZIP", "解压后超过 8 MB，请精简素材");
+  if (!canvas)
+    flag(
+      "canvas",
+      cfg.entry,
+      t(
+        "No canvas detected. Check how the game renders",
+        "未检测到 Canvas，请检查渲染方式",
+      ),
+    );
+  if (size > cfg.maxBytes)
+    flag(
+      "size",
+      "ZIP",
+      t(
+        "Unpacked size exceeds 8 MB. Reduce asset size",
+        "解压后超过 8 MB，请精简素材",
+      ),
+    );
   const archive = issues.length
     ? null
     : zipSync(Object.fromEntries(files), {
         level: 6,
         mtime: new Date(2020, 0, 1),
       });
-  if (archive?.length > cfg.maxBytes) flag("size", "ZIP", "压缩后超过 8 MB");
+  if (archive?.length > cfg.maxBytes)
+    flag("size", "ZIP", t("ZIP exceeds 8 MB", "压缩后超过 8 MB"));
   return {
     files,
     archive: issues.length ? null : archive,

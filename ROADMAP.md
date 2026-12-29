@@ -87,6 +87,8 @@ node evals/compare.mjs baseline.json candidate.json
 <a id="studio"></a>
 ## PlayX Studio · 从本地样例走向社区工作台
 
+**双语与 Blender 制作流程**　工作台、试玩馆、风格库和命令行可在中英文间切换。[建模流程与实测](docs/blender-workflow.zh-CN.md)覆盖共享 GLB、可编辑副本、取景和资源预算。下一步验证不同版本的 Blender、复杂贴图与动画依赖、目标设备帧时间以及跨任务的渲染排队。只有真实复测后才记录通过。
+
 **0.7 · 本地制作与美术方向**　[美术风格库](docs/art-direction.md)支持分面搜索与导出。Studio 项目和 Agent 任务单可以保留创作者选择的风格。Rigby2D 外部编辑器、IK 和纯色形变网格、Earshot 本地测量与听感匹配已有入口。[连接与验证说明](studio/README.md#connections)
 
 | 产品部分 | 目前可用 | 社区下一次验收 |

@@ -86,6 +86,63 @@ try {
     }
     const still = async (n) =>
       p.screenshot({ path: "docs/images/" + n + ".png" });
+    if (requested.includes("styleproofs")) {
+      await p.addInitScript(() => {
+        let seed = 327;
+        Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      });
+      const open = async (name) => {
+        await p.goto(pathToFileURL("out/" + name + ".html").href + "#en");
+        await step(2);
+      };
+      await open("mistweaver");
+      await p.keyboard.press("Enter");
+      await step(280);
+      await p.keyboard.press("e");
+      for (const [x, y] of [
+        [567, 225],
+        [448, 297],
+        [595, 378],
+        [528, 495],
+      ])
+        await p.mouse.click(x, y);
+      await step(25);
+      await still("mist-garden-en");
+      await p.keyboard.press("q");
+      await step(85);
+      await p.keyboard.press("Space");
+      await step(16);
+      for (
+        let i = 0;
+        i < 12 && !(await p.locator("#state").textContent()).startsWith("loot");
+        i++
+      )
+        await step(120);
+      await p.keyboard.press("1");
+      await step(115);
+      if (!(await p.locator("#state").textContent()).startsWith("fight 2"))
+        throw Error("No second arena");
+      await still("mist-night-en");
+      for (const [id, proof] of [
+        ["grind", "grind"],
+        ["diner", "diner"],
+        ["rush", "flow"],
+        ["cable", "cable"],
+        ["drift-sol", "field"],
+      ]) {
+        await open(id);
+        if (id === "cable") {
+          await p.keyboard.press("Space");
+          await step(126);
+        }
+        if (id === "drift-sol") {
+          await p.locator("#play").evaluate((el) => el.click());
+          await step(40);
+        }
+        await still(proof + "-en");
+      }
+      if (errors.length) throw Error(errors[0]);
+    }
     if (wants("stylebook")) {
       await p.setViewportSize({ width: 1350, height: 846 });
       await p.goto(pathToFileURL("examples/stylebook.html").href);

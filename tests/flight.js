@@ -10,6 +10,7 @@ try {
   const page = await browser.newPage({
     viewport: { width: 780, height: 780 },
     offline: true,
+    locale: "en-US",
   });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -43,6 +44,10 @@ try {
     );
     await frames(146);
     assert.equal(await page.innerText("#start"), "Fly again");
+    await page.click("#lang");
+    assert.equal(await page.innerText("#start"), "再飞一次");
+    assert.equal(await page.locator("html").getAttribute("lang"), "zh-CN");
+    await page.click("#lang");
     await page.click("#start");
     assert.match(await page.innerText("#score"), /^0 /);
   }

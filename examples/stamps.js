@@ -1,5 +1,11 @@
 const directions = [{ id: "hills", title: "山间游票", note: "朱印和青山" }];
 function createGame({ ctx: c, input, rect, dot, path, text, cue, motion }) {
+  const hash = globalThis.location?.hash;
+  const cn =
+    hash === "#zh" ||
+    (hash !== "#en" && /^zh/i.test(globalThis.navigator?.language || "zh"));
+  const say = (zh, en) => (cn ? zh : en);
+
   const ink = "#123e3b",
     paper = "#fff6db",
     red = "#ca412e",
@@ -7,7 +13,10 @@ function createGame({ ctx: c, input, rect, dot, path, text, cue, motion }) {
     stamps = [12, 11, 6, 2];
   const xy = (i) => [67 + 113 * (i % 3), 155 + 82 * Math.floor(i / 3)];
   let route, phase, age, held, notice;
-  const tip = "沿虚线拖动小旗，原路退回能撤销";
+  const tip = say(
+    "沿虚线拖动小旗，原路退回能撤销",
+    "Drag the flag. Retrace to undo.",
+  );
   const last = () => route.at(-1),
     count = () => stamps.filter((i) => route.includes(i)).length;
   function reset() {
@@ -30,7 +39,10 @@ function createGame({ ctx: c, input, rect, dot, path, text, cue, motion }) {
   function step(i) {
     if (phase || i === last()) return;
     if (!near(last(), i)) {
-      notice = "只能沿虚线走到相邻的一站";
+      notice = say(
+        "只能沿虚线走到相邻的一站",
+        "Follow a dotted line to the next stop.",
+      );
       return;
     }
     if (route.at(-2) === i) {
@@ -40,17 +52,20 @@ function createGame({ ctx: c, input, rect, dot, path, text, cue, motion }) {
       return;
     }
     if (route.includes(i)) {
-      notice = "不能走回老路，往回拖一站";
+      notice = say(
+        "不能走回老路，往回拖一站",
+        "Already visited. Retrace one step.",
+      );
       return;
     }
     route.push(i);
     notice = stamps.includes(i)
       ? [
           "",
-          "就差三枚，拐个弯吧！",
-          "都一半了，再绕一站？",
-          "就差最后一枚了！",
-          "集齐了，去山顶看看！",
+          say("就差三枚，拐个弯吧！", "Three left. Take a detour?"),
+          say("都一半了，再绕一站？", "Halfway there. One more stop?"),
+          say("就差最后一枚了！", "One stamp left!"),
+          say("集齐了，去山顶看看！", "All four! Head for the peak."),
         ][count()]
       : tip;
     cue(stamps.includes(i) ? 550 : 260, stamps.includes(i) ? 1050 : 320, 100);
@@ -64,7 +79,10 @@ function createGame({ ctx: c, input, rect, dot, path, text, cue, motion }) {
         (j) => near(i, j) && !route.includes(j),
       )
     )
-      notice = "走进死胡同了，往回拖几站试试";
+      notice = say(
+        "走进死胡同了，往回拖几站试试",
+        "Dead end. Retrace a few steps.",
+      );
   }
   function label(s, x, y, n = 15, col = ink, b = 700) {
     text(s, x, y, b + " " + n + 'px "PingFang SC",sans-serif', col, "center");
@@ -101,13 +119,20 @@ function createGame({ ctx: c, input, rect, dot, path, text, cue, motion }) {
     width: 360,
     height: 660,
     dragStep: 12,
-    title: "来都来了 · 山顶见",
+    title: say("来都来了 · 山顶见", "While we're here"),
+    lang: say("zh-CN", "en"),
     hint: tip,
     background: "#143f3a",
     reset,
     status() {
       return (
-        (phase ? "人山人海" : "在途") + " " + count() + "/4 " + route.join("-")
+        (phase ? "crowd" : "hiking") +
+        " " +
+        count() +
+        "/4 " +
+        route.join("-") +
+        " " +
+        (phase ? say("人山人海", "Crowded") : say("在途", "In progress"))
       );
     },
     action(e, k) {
@@ -131,7 +156,11 @@ function createGame({ ctx: c, input, rect, dot, path, text, cue, motion }) {
           return;
         }
         held = close(last());
-        if (!held) notice = "按住黄色小旗，拖向相邻的一站";
+        if (!held)
+          notice = say(
+            "按住黄色小旗，拖向相邻的一站",
+            "Drag the yellow flag to the next stop.",
+          );
       }
       if (held && (e === "drag" || e === "up")) {
         const i =
@@ -176,15 +205,26 @@ function createGame({ ctx: c, input, rect, dot, path, text, cue, motion }) {
         rect(x, y, 42, 4, "#fff6db90", 2);
         rect(x + 20, y - 6, 34, 3, "#fff6db90", 2);
       }
-      label(phase ? "人 山 人 海" : "来 都 来 了", 111, 42, 33, ink, 900);
       label(
-        phase ? "山顶唯一景点 · 俯瞰排队的人" : "一笔登顶，顺路盖满四枚章",
+        phase
+          ? say("人 山 人 海", "A sea of people")
+          : say("来 都 来 了", "While we're here"),
+        117,
+        42,
+        say(33, 22),
+        ink,
+        900,
+      );
+      label(
+        phase
+          ? say("山顶唯一景点 · 俯瞰排队的人", "The view? Your own queue.")
+          : say("一笔登顶，顺路盖满四枚章", "One trail. Four stamps."),
         118,
         79,
-        16,
+        say(16, 13),
       );
       label(count() + " / 4", 302, 42, 22, paper, 900);
-      label("纪念章", 302, 65, 14, paper);
+      label(say("纪念章", "Stamps"), 302, 65, 14, paper);
       c.lineCap = "round";
       if (!phase) {
         c.setLineDash([3, 7]);
@@ -207,12 +247,24 @@ function createGame({ ctx: c, input, rect, dot, path, text, cue, motion }) {
             dot(x, y, 22, paper);
             dot(x, y, 19, red);
             dot(x, y, 17, on ? red : paper);
-            label(on ? "✓" : "松云泉月"[s], x, y, 21, on ? paper : red, 900);
+            label(
+              on ? "✓" : say("松云泉月", "ABCD")[s],
+              x,
+              y,
+              21,
+              on ? paper : red,
+              900,
+            );
           } else if (i === last()) continue;
           else if (i === 1 || i === 13) {
             rect(x - 34, y - 17, 68, 34, ink, 7);
             rect(x - 32, y - 15, 64, 30, paper, 6);
-            label(i === 1 ? "山顶" : "山脚", x, y, 16);
+            label(
+              i === 1 ? say("山顶", "Peak") : say("山脚", "Base"),
+              x,
+              y,
+              16,
+            );
           } else {
             dot(x, y, 10, ink);
             dot(x, y, 7, on ? gold : paper);
@@ -228,7 +280,8 @@ function createGame({ ctx: c, input, rect, dot, path, text, cue, motion }) {
           );
         }
         flag(last());
-        if (last() === 13) label("从这里出发", 180, 511, 13, paper);
+        if (last() === 13)
+          label(say("从这里出发", "Start here"), 180, 511, 13, paper);
       } else {
         let total = 0;
         for (let i = 1; i < route.length; i++) {
@@ -243,27 +296,48 @@ function createGame({ ctx: c, input, rect, dot, path, text, cue, motion }) {
         }
         flag(1);
         rect(0, 505, 360, 25, ink);
-        label("你身后跟来了 " + total + " 个人", 180, 516, 15, gold);
+        label(
+          say("你身后跟来了 ", "Followers · ") + total + say(" 个人", ""),
+          180,
+          516,
+          15,
+          gold,
+        );
       }
       rect(0, 530, 360, 130, paper);
       if (!phase) {
         label(notice, 180, 556, 15);
         rect(19, 583, 154, 49, ink, 11);
         rect(187, 583, 154, 49, ink, 11);
-        label("退一站", 96, 608, 17, paper);
-        label("重新走", 264, 608, 17, paper);
+        label(say("退一站", "Undo"), 96, 608, 17, paper);
+        label(say("重新走", "Restart"), 264, 608, 17, paper);
       } else {
         label(
           count() === 4
-            ? "为集齐四枚章，你替景区排出了一条队。"
-            : "你刚才绕出的队，就是山顶的风景。",
+            ? say(
+                "为集齐四枚章，你替景区排出了一条队。",
+                "Four stamps. One giant queue.",
+              )
+            : say(
+                "你刚才绕出的队，就是山顶的风景。",
+                "Your trail became the view.",
+              ),
           180,
           548,
           15,
         );
-        label("队尾说「排这么长，来都来了……」", 180, 571, 14, red);
+        label(
+          say(
+            "队尾说「排这么长，来都来了……」",
+            "At the back: “While we're here…”",
+          ),
+          180,
+          571,
+          14,
+          red,
+        );
         rect(20, 591, 320, 45, red, 10);
-        label("来都来了，再走一趟", 180, 614, 17, paper);
+        label(say("来都来了，再走一趟", "Walk again"), 180, 614, 17, paper);
       }
     },
   };

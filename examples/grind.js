@@ -88,7 +88,11 @@ function createGame({
     rect(x + 3, y + 3, w - 6, h - 6, col, 5);
   };
   const dual = (en, zh) => (cn ? zh : en);
-  let cn = settings.lang ? settings.lang === "zh" : location.hash === "#zh",
+  let cn = settings.lang
+      ? settings.lang === "zh"
+      : location.hash === "#zh" ||
+        (location.hash !== "#en" &&
+          /^zh/i.test(globalThis.navigator?.language || "")),
     compact = false,
     W = 960,
     H = 600,
@@ -152,6 +156,8 @@ function createGame({
       (type === "down" && input.y < 83 && input.x > W - 95)
     ) {
       cn = !cn;
+      if (globalThis.document)
+        document.documentElement.lang = cn ? "zh-CN" : "en";
       return;
     }
     if (key === "KeyP") {
@@ -767,7 +773,10 @@ function createGame({
       return { width: W, height: H };
     },
     title: "Solar Grind",
-    hint: "Tap left to jump, right to duck. Arrow keys or space. L switches language.",
+    lang: cn ? "zh-CN" : "en",
+    hint: cn
+      ? "点按左侧跳跃，右侧滑铲。方向键或空格操作，L 切换语言。"
+      : "Tap left to jump, right to duck. Arrow keys or space. L switches language.",
     reset,
     action,
     tick,

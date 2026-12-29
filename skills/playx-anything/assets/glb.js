@@ -14,13 +14,14 @@ export function glb(form, name = "PlayX model") {
   const chunks = [],
     materialIds = new Map();
   let size = 0;
-  function attribute(i, count, offset) {
+  const shared = new Map();
+  function attribute(vertices, i, count, offset) {
     const values = new Float32Array(count * 3);
     const min = [Infinity, Infinity, Infinity],
       max = [-Infinity, -Infinity, -Infinity];
     for (let n = 0; n < count; n++)
       for (let k = 0; k < 3; k++) {
-        const v = form.vertices[(i + n) * 13 + offset + k];
+        const v = vertices[(i + n) * 13 + offset + k];
         min[k] = Math.min(min[k], v);
         max[k] = Math.max(max[k], v);
         values[n * 3 + k] = v;
@@ -67,20 +68,32 @@ export function glb(form, name = "PlayX model") {
         }) - 1;
       materialIds.set(mat, id);
     }
-    const mesh =
-      doc.meshes.push({
-        name: group.name,
-        primitives: [
-          {
-            attributes: {
-              POSITION: attribute(start, count, 0),
-              NORMAL: attribute(start, count, 3),
+    const vertices = group.local || form.vertices;
+    let mesh = shared.get(group.local);
+    if (mesh === undefined) {
+      mesh =
+        doc.meshes.push({
+          name: group.name,
+          primitives: [
+            {
+              attributes: {
+                POSITION: attribute(
+                  vertices,
+                  group.local ? 0 : start,
+                  count,
+                  0,
+                ),
+                NORMAL: attribute(vertices, group.local ? 0 : start, count, 3),
+              },
+              material: materialIds.get(mat),
             },
-            material: materialIds.get(mat),
-          },
-        ],
-      }) - 1;
-    doc.scenes[0].nodes.push(doc.nodes.push({ name: group.name, mesh }) - 1);
+          ],
+        }) - 1;
+      if (group.local) shared.set(group.local, mesh);
+    }
+    doc.scenes[0].nodes.push(
+      doc.nodes.push({ name: group.name, mesh, matrix: group.matrix }) - 1,
+    );
   }
   for (const [key, translation] of Object.entries(form.sockets))
     doc.scenes[0].nodes.push(

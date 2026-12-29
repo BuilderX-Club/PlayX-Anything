@@ -2,7 +2,7 @@
 
 [Download the standalone Studio / 下载单文件工作台](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html) · [Roadmap](../ROADMAP.md#studio) · [Contribute](../CONTRIBUTING.md)
 
-PlayX Studio is an optional local editor for three playable examples. Pick a template, adjust the rules and look, compare the original, then keep a project file or export an offline HTML game. The editor UI is currently in Chinese. The games have English and Chinese controls. No account, server or paid inference is required.
+PlayX Studio is an optional local editor for three playable examples. Pick a template, adjust the rules and look, compare the original, then keep a project file or export an offline HTML game. Studio and the style library support English and Simplified Chinese. Open with #en or #zh, or use the language button. Changing the interface preserves the draft and the separate game language. The games have English and Chinese controls. No account, server or paid inference is required.
 
 ## 第一次改编
 

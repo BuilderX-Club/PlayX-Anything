@@ -22,11 +22,24 @@ function createGame({
   cue,
   look,
 }) {
+  const hash = globalThis.location?.hash;
+  const cn =
+    hash === "#zh" ||
+    (hash !== "#en" && /^zh/i.test(globalThis.navigator?.language || "zh"));
+  const say = (zh, en) => (cn ? zh : en);
+
   const late = look === "late",
     ink = late ? "#dbe6f7" : "#193d38",
     paper = late ? "#202543" : "#ffe9b9",
     green = late ? "#ffc25f" : "#1a5247";
-  const stations = ["起点", "枇杷巷", "老剧院", "白鹭湾", "桂花街", "末站"];
+  const stations = [
+    say("起点", "Origin"),
+    say("枇杷巷", "Plum Lane"),
+    say("老剧院", "Old Theater"),
+    say("白鹭湾", "Egret Bay"),
+    say("桂花街", "Olive St."),
+    say("末站", "Terminus"),
+  ];
   let elapsed, rest, shut, hold, mode, result;
   const stop = () => Math.floor(elapsed / 4);
   const platform = () => elapsed % 4 < 1.65;
@@ -44,14 +57,20 @@ function createGame({
     mode = "end";
     result =
       stop() > 3
-        ? "坐过站啦"
+        ? "missed"
         : stop() < 3
-          ? "下早了"
+          ? "early"
           : rest < 6
-            ? "到了，但还是很困"
-            : "神清气爽，准点到站";
-    cue(result.startsWith("神") ? 720 : 198, 300);
+            ? "tired"
+            : "rested";
+    cue(result === "rested" ? 720 : 198, 300);
   }
+  const messages = {
+    missed: say("坐过站啦", "Missed it!"),
+    early: say("下早了", "Too early!"),
+    tired: say("到了，但还是很困", "Still tired"),
+    rested: say("神清气爽，准点到站", "Rested. On time!"),
+  };
   function action(type, k) {
     if (type === "cancel") {
       hold = false;
@@ -92,12 +111,12 @@ function createGame({
       : (stop() + progress ** 2 * (3 - 2 * progress)) * 437;
     const label =
       mode === "end"
-        ? result
+        ? messages[result]
         : eye > 0.7
-          ? "呼……"
+          ? say("呼……", "Zzz…")
           : inStation
             ? stations[stop()]
-            : "下一站 · " + stations[stop() + 1];
+            : say("下一站 · ", "Next · ") + stations[stop() + 1];
     const txt = (
       s,
       x,
@@ -107,11 +126,33 @@ function createGame({
       align = "left",
     ) => text(s, x, y, f, color, align);
     rect(0, 0, 396, 724, paper);
-    txt("就眯五分钟", 23, 47, "900 32px system-ui");
-    txt("环线 03", 370, 45, "bold 14px monospace", ink, "right");
+    txt(
+      say("就眯五分钟", "Five more minutes"),
+      23,
+      47,
+      say("900 32px system-ui", "900 23px system-ui"),
+    );
+    txt(
+      say("环线 03", "Loop 03"),
+      370,
+      45,
+      "bold 14px monospace",
+      ink,
+      "right",
+    );
     rect(24, 83, 348, 72, late ? "#0d1736" : "#f7ca79", 9);
-    txt("前往白鹭湾　·　第三站下车", 40, 105, "bold 17px system-ui");
-    txt("睡满 6 格，别睡过站。", 40, 134, "14px system-ui");
+    txt(
+      say("前往白鹭湾　·　第三站下车", "Egret Bay  ·  Get off at stop 3"),
+      40,
+      105,
+      "bold 17px system-ui",
+    );
+    txt(
+      say("睡满 6 格，别睡过站。", "Fill 6 sleep bars. Don't miss your stop."),
+      40,
+      134,
+      "14px system-ui",
+    );
     rect(22, 176, 352, 313, late ? "#0e1532" : "#164037", late ? 18 : 65);
     rect(31, 185, 334, 295, late ? "#455387" : "#94ced3", late ? 12 : 57);
     c.save();
@@ -232,7 +273,14 @@ function createGame({
         5,
         i < stop() ? green : late ? "#565776" : "#cbac74",
       );
-    txt(label, 370, 521, "bold 19px system-ui", ink, "right");
+    txt(
+      label,
+      370,
+      521,
+      say("bold 19px system-ui", "bold 15px system-ui"),
+      ink,
+      "right",
+    );
     for (let i = 0; i < 6; i++) {
       rect(24 + 59 * i, 554, 53, 12, late ? "#515578" : "#ebc88d", 4);
       const w = Math.max(0, Math.min(1, rest - i)) * 53;
@@ -240,11 +288,20 @@ function createGame({
     }
     if (mode === "end") {
       rect(24, 604, 348, 61, green, 13);
-      txt("再坐一趟　↻", 198, 634, "bold 20px system-ui", paper, "center");
+      txt(
+        say("再坐一趟　↻", "Ride again  ↻"),
+        198,
+        634,
+        "bold 20px system-ui",
+        paper,
+        "center",
+      );
     } else {
       rect(24, 604, 175, 61, hold ? ink : green, 13);
       txt(
-        hold ? "松开睁眼" : "按住睡觉",
+        hold
+          ? say("松开睁眼", "Release to wake")
+          : say("按住睡觉", "Hold to nap"),
         111,
         634,
         "bold 19px system-ui",
@@ -261,7 +318,7 @@ function createGame({
         13,
       );
       txt(
-        "下车",
+        say("下车", "Get off"),
         291,
         634,
         "bold 20px system-ui",
@@ -270,7 +327,10 @@ function createGame({
       );
     }
     txt(
-      "到站亮一格站点灯。松手睁眼后才能下车。",
+      say(
+        "到站亮一格站点灯。松手睁眼后才能下车。",
+        "Lights mark stops. Wake up before getting off.",
+      ),
       198,
       694,
       "13px system-ui",
@@ -279,8 +339,12 @@ function createGame({
     );
   }
   return {
-    title: "就眯五分钟",
-    hint: "按住空格睡觉，松开睁眼，回车下车",
+    title: say("就眯五分钟", "Five more minutes"),
+    lang: say("zh-CN", "en"),
+    hint: say(
+      "按住空格睡觉，松开睁眼，回车下车",
+      "Hold Space to sleep. Release to wake. Enter to get off.",
+    ),
     width: 396,
     height: 724,
     background: late ? "#101528" : "#123b37",
@@ -288,6 +352,9 @@ function createGame({
     tick,
     action,
     reset,
-    status: () => mode + " " + stop() + " " + Math.floor(rest) + " " + result,
+    status: () =>
+      [mode, stop(), Math.floor(rest), result, messages[result] || ""].join(
+        " ",
+      ),
   };
 }

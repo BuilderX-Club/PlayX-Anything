@@ -44,7 +44,13 @@ export function resolve(input) {
   const spec = structuredClone(input);
   spec.models ??= {};
   spec.looks ??= [
-    { id: "study", name: "灰盒", description: "测试空间、交互和遮挡。" },
+    {
+      id: "study",
+      name: "灰盒",
+      nameEn: "Blockout",
+      descriptionEn: "Test space, interaction and occlusion.",
+      description: "测试空间、交互和遮挡。",
+    },
   ];
   for (const v of spec.looks) {
     v.accent ??= "#ffbc49";
@@ -137,15 +143,19 @@ export function compile(spec, { review = false, model, style } = {}) {
     throw Error("Unknown model " + model);
   const names = ["forms", "light"];
   if (spec.scene) names.push("world", "display");
+  const language =
+    "const playxZh=location.hash==='#zh'||(location.hash!=='#en'&&navigator.language.toLowerCase().startsWith('zh'));document.documentElement.lang=playxZh?'zh-CN':'en';\n";
   const page = spec.scene
     ? withLicense(load("spatial.html")).replace(
         "/*MODULES*/",
-        () => [...names, "control"].map(source).join("") + "/*START*/",
+        () =>
+          language + [...names, "control"].map(source).join("") + "/*START*/",
       )
     : null;
   if (review) {
     names.push("glb", "review");
     const app =
+      language +
       names.map(source).join("") +
       "\n" +
       data.toString() +
@@ -197,16 +207,74 @@ function finish(spec, look, page) {
     "/*START*/",
     () =>
       "launch(" +
-      data({ scene, title, intro, models }) +
+      data({
+        scene,
+        title,
+        intro,
+        titleEn: spec.titleEn,
+        introEn: spec.introEn,
+        models,
+      }) +
       "," +
       data(look) +
       ")",
   );
 }
-function main([op, file, out, choice, style]) {
+// Leave the normal flat game geometry unchanged. Linked exports separate meshes from placement.
+export function linkedForm(models, name, look) {
+  const parts = [];
+  const form = makeForm(models, name, look, {}, (part, matrix) =>
+    parts.push({ part, matrix }),
+  );
+  const shared = new Map();
+  for (const [i, group] of form.groups.entries()) {
+    const { part, matrix: m } = parts[i];
+    // A non-uniform ancestor may produce shear. These nodes keep baked world vertices.
+    const axes = [0, 4, 8].map((i) => m.slice(i, i + 3));
+    if (
+      axes.some((a, j) =>
+        axes
+          .slice(j + 1)
+          .some(
+            (b) =>
+              Math.abs(a.reduce((sum, x, k) => sum + x * b[k], 0)) >
+              1e-7 * Math.hypot(...a) * Math.hypot(...b),
+          ),
+      )
+    )
+      continue;
+    const local = { ...part };
+    for (const key of ["at", "rot", "scale", "repeat", "orbit", "step", "name"])
+      delete local[key];
+    const id = JSON.stringify(local);
+    if (!shared.has(id)) shared.set(id, { local, instances: [] });
+    shared.get(id).instances.push([group, m]);
+  }
+  for (const { local, instances } of shared.values()) {
+    if (instances.length < 2) continue;
+    const primitive = makeForm({ unit: [local] }, "unit", {
+      ...look,
+      variants: {},
+    });
+    if (instances.some(([g]) => primitive.vertices.length !== g.count * 13))
+      continue;
+    for (const [group, m] of instances) {
+      group.local = primitive.vertices;
+      group.matrix = m;
+    }
+  }
+  return form;
+}
+function main(args) {
+  const instances = args.includes("--instances");
+  const [op, file, out, choice, style] = args.filter(
+    (a) => a !== "--instances",
+  );
+  if (instances && op !== "model")
+    throw Error("--instances is only available for model");
   if (!file || !out || !["review", "model", "play"].includes(op))
     throw Error(
-      "playx.mjs review <recipe.json> <new.html> [model] | play <recipe.json> <new.html> [style] | model <recipe.json> <new.glb> <model> [style]",
+      "playx.mjs review <recipe.json> <new.html> [model] | play <recipe.json> <new.html> [style] | model <recipe.json> <new.glb> <model> [style] [--instances]",
     );
   const spec = resolve(JSON.parse(fs.readFileSync(file, "utf8")));
   let result;
@@ -218,7 +286,10 @@ function main([op, file, out, choice, style]) {
         ? spec.looks[0]
         : null);
     if (!look || !choice) throw Error("Specify model and art direction");
-    result = glb(makeForm(spec.models, choice, look), choice);
+    result = glb(
+      (instances ? linkedForm : makeForm)(spec.models, choice, look),
+      choice,
+    );
   } else
     result = compile(spec, {
       review: op === "review",

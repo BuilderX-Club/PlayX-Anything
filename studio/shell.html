@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8">
+<html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self' blob:; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>PlayX Studio · 本地创作</title>
+<title data-zh="PlayX Studio · 本地创作">PlayX Studio · Local editor</title>
 <style>
 :root{color-scheme:dark;--paper:#f6f4ea;--bg:#101216;--dim:#a6afb9;--panel:#171a20;--line:#30343c;--mint:#99edd2;--warm:#ff895f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);font:14px/1.55 system-ui,sans-serif}
@@ -44,7 +44,7 @@ output{font-variant-numeric:tabular-nums;color:var(--mint)}
 #storage{display:block;margin-top:10px}
 #directions{margin-top:15px}#directions summary{cursor:pointer;color:var(--mint)}#directions input,#directions select{display:block;width:100%;margin:8px 0}#swatches{display:flex;height:16px}#swatches span{flex:1}
 #media{border-block:1px solid var(--line);margin:16px 0;padding:14px 0}
-#media .field{flex-wrap:wrap}#media select{font-size:13px;padding:6px;max-width:100%}
+#media .field,#media .field>.row{flex-wrap:wrap}#uiLang{padding:4px 10px;color:var(--mint);font-size:13px}#media select{font-size:13px;padding:6px;max-width:100%}
 #assets{display:grid;grid-template-columns:124px 1fr 1fr;gap:14px;margin-top:12px}
 #assets>div{display:grid;gap:5px;align-content:start;min-width:0}
 #assets button{font-size:12px;padding:4px 7px;min-height:30px}
@@ -62,55 +62,56 @@ output{font-variant-numeric:tabular-nums;color:var(--mint)}
 }
 @media(max-width:760px){
  header{height:auto;flex-wrap:wrap;gap:8px;padding:10px 12px}.brand{font-size:18px}header button{padding:7px;font-size:12px}
- main{display:block}aside:first-child{padding:8px}#library button{display:block;padding:4px;font-size:12px;white-space:nowrap}
+ main{display:block}aside:first-child{padding:8px}#library button{display:block;padding:4px;font-size:12px;overflow-wrap:anywhere}
  #library img{margin-bottom:4px}#library small{display:none}section{padding:12px}
- .bar{gap:6px;margin-bottom:10px}.bar button{padding:5px 9px;font-size:12px}
+ header>.row{flex-wrap:wrap;gap:6px}#library button{min-width:0}#library{grid-template-columns:repeat(3,minmax(0,1fr))} #library b{padding:0}#media .field>.row{gap:5px} .bar{gap:6px;margin-bottom:10px}.bar button{padding:5px 9px;font-size:12px}
  #playfield{min-height:0}#playfield.portrait iframe{width:min(100%,310px)}
  h1{font-size:21px;margin-top:13px}aside:last-child{padding:16px}
 }
+@media(max-width:600px){header>.row{width:100%;justify-content:space-between}header>.row:last-child button{flex:1;padding:6px 4px}#assets{grid-template-columns:repeat(2,minmax(0,1fr))}#assets small{overflow-wrap:anywhere}#assets select{font-size:12px}#playfield{min-height:0}#media .field>.row{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto}}
 </style>
 <header>
- <div class="brand"><span class="mark"><i>▶</i>X</span> PlayX <em>Studio</em></div>
- <div class="row"><input type="file" id="file" accept=".json" hidden><button id="load">打开项目</button><button id="save">保存项目</button><button id="export" class="primary">导出游戏 ↗</button></div>
+ <div class="row"><div class="brand"><span class="mark"><i>▶</i>X</span> PlayX <em>Studio</em></div><button id="uiLang" type="button">中文</button></div>
+ <div class="row"><input type="file" id="file" accept=".json" hidden><button id="load" data-zh="打开项目">Open project</button><button id="save" data-zh="保存项目">Save project</button><button id="export" class="primary" data-zh="导出游戏 ↗">Export game ↗</button></div>
 </header>
 <main>
-<aside><h2>从样例开始</h2><div id="library"></div><p class="dim">每个样例都有独立草稿。切换样例不会覆盖其他作品。</p></aside>
+<aside><h2 data-zh="从样例开始">Start with a game</h2><div id="library"></div><p class="dim" data-zh="每个样例都有独立草稿。切换样例不会覆盖其他作品。">Each game has its own draft. Switch games without losing edits.</p></aside>
 <section>
- <div class="bar"><div class="tabs"><button id="draft">我的改编</button><button id="original">原作</button></div>
- <div class="row"><button id="ratio">竖屏预览</button><button id="restart">↻ 重玩</button></div></div>
- <div id="playfield"><iframe title="试玩当前版本" sandbox="allow-scripts"></iframe></div>
+ <div class="bar"><div class="tabs"><button id="draft" data-zh="我的改编">My draft</button><button id="original" data-zh="原作">Original</button></div>
+ <div class="row"><button id="ratio" data-zh="竖屏预览">Portrait</button><button id="restart" data-zh="↻ 重玩">↻ Restart</button></div></div>
+ <div id="playfield"><iframe data-attr="title" data-zh="试玩当前版本" title="Play this version" sandbox="allow-scripts"></iframe></div>
  <h1 id="heading"></h1><div id="mode"></div><p id="tip"></p>
  <div id="media">
- <div class="field"><b>动作与音效</b><div class="row"><select id="event" aria-label="触发事件"></select><button id="clear">清除此事件</button></div></div>
+ <div class="field"><b data-zh="动作与音效">Motion & sound</b><div class="row"><select id="event" data-attr="aria-label" data-zh="触发事件" aria-label="Game event"></select><button id="clear" data-zh="清除此事件">Reset event</button></div></div>
  <div id="assets">
- <div><canvas id="monitor" width="260" height="150" aria-label="动作及音效波形"></canvas><button id="audition">▶ 预览</button></div>
- <div><small>Rigby2D · 骨骼动作</small>
- <select id="clip" aria-label="选择动作"></select>
- <input hidden type="file" accept=".json" id="rigfile"><button id="importRig">导入骨骼 JSON</button></div>
- <div><small>Earshot · 事件音效</small>
- <select id="sound" aria-label="选择音效"></select>
- <input hidden type="file" accept=".wav" id="wavfile"><button id="importSound">导入 WAV</button>
- <div class="row"><input type="range" min="0" max="100" value="45" id="volume" aria-label="音效音量"><output id="gain"></output></div></div>
+ <div><canvas id="monitor" width="260" height="150" data-attr="aria-label" data-zh="动作及音效波形" aria-label="Animation and waveform"></canvas><button id="audition" data-zh="▶ 预览">▶ Preview</button></div>
+ <div><small data-zh="Rigby2D · 骨骼动作">Rigby2D · Animation</small>
+ <select id="clip" data-attr="aria-label" data-zh="选择动作" aria-label="Animation"></select>
+ <input hidden type="file" accept=".json" id="rigfile"><button id="importRig" data-zh="导入骨骼 JSON">Import rig JSON</button></div>
+ <div><small data-zh="Earshot · 事件音效">Earshot · Sound</small>
+ <select id="sound" data-attr="aria-label" data-zh="选择音效" aria-label="Sound effect"></select>
+ <input hidden type="file" accept=".wav" id="wavfile"><button id="importSound" data-zh="导入 WAV">Import WAV</button>
+ <div class="row"><input type="range" min="0" max="100" value="45" id="volume" data-attr="aria-label" data-zh="音效音量" aria-label="Effect volume"><output id="gain"></output></div></div>
  </div></div>
- <div id="context"><div class="field"><b>版本记录</b><small>最近 10 版</small></div>
- <div class="row" id="history"><select id="versions" aria-label="选择版本"></select><button id="restore">恢复此版</button></div>
+ <div id="context"><div class="field"><b data-zh="版本记录">Version history</b><small data-zh="最近 10 版">Last 10 versions</small></div>
+ <div class="row" id="history"><select id="versions" data-attr="aria-label" data-zh="选择版本" aria-label="Select version"></select><button id="restore" data-zh="恢复此版">Restore</button></div>
  <p id="status" role="status"></p><small id="storage"></small>
  </div>
 </section>
 <aside>
- <div class="field"><h2>编辑草稿</h2><span class="dim">本地工作区</span></div>
- <label for="title">作品名称（浏览器标题）</label><input id="title" maxlength="64" autocomplete="off">
- <div class="field"><label for="language">游戏语言</label><select id="language"><option value="zh">中文</option><option value="en">English</option></select></div>
- <hr><h2>美术方向</h2><div id="art"></div>
- <details id="directions"><summary>美术风格库 · 给 Agent</summary>
- <input id="searchStyles" placeholder="搜索像素、夜景、3D…" aria-label="筛选风格">
- <select id="style" aria-label="给 Agent 的美术风格"></select><div id="swatches"></div>
- <p id="styleNote" class="dim"></p><small>记录下一版的画面要求，不改变当前游戏。</small></details>
- <hr><h2>玩法</h2><div id="rules"></div>
- <label for="brief">给 Agent 的改编说明</label><textarea id="brief" placeholder="希望玩家做什么决定？哪些细节必须保留？" maxlength="2000"></textarea>
- <small>只存入项目文件，不会随游戏发布。</small>
- <button id="commit">保存一个版本</button>
-<button id="handoff">导出 Agent 任务单 ↗</button>
+ <div class="field"><h2 data-zh="编辑草稿">Edit draft</h2><span class="dim" data-zh="本地工作区">Local workspace</span></div>
+ <label for="title" data-zh="作品名称（浏览器标题）">Project name (browser title)</label><input id="title" maxlength="64" autocomplete="off">
+ <div class="field"><label for="language" data-zh="游戏语言">Game language</label><select id="language"><option value="zh">中文</option><option value="en">English</option></select></div>
+ <hr><h2 data-zh="美术方向">Game look</h2><div id="art"></div>
+ <details id="directions"><summary id="stylesTitle" data-zh="美术风格库 · 给 Agent">Style library for your agent</summary>
+ <input id="searchStyles" data-attr="placeholder" data-zh="搜索像素、夜景、3D…" placeholder="Search pixel, night, 3D…" aria-labelledby="stylesTitle">
+ <select id="style" data-attr="aria-label" data-zh="给 Agent 的美术风格" aria-label="Style for your agent"></select><div id="swatches"></div>
+ <p id="styleNote" class="dim"></p><small data-zh="记录下一版的画面要求，不改变当前游戏。">Choose a reference for the next version. The current game stays as it is.</small></details>
+ <hr><h2 data-zh="玩法">Gameplay</h2><div id="rules"></div>
+ <label for="brief" data-zh="给 Agent 的改编说明">Brief for your agent</label><textarea id="brief" data-attr="placeholder" data-zh="希望玩家做什么决定？哪些细节必须保留？" placeholder="Which choices should players face? What must stay the same?" maxlength="2000"></textarea>
+ <small data-zh="只存入项目文件，不会随游戏发布。">Only in the project and agent brief. Hidden from players.</small>
+ <button id="commit" data-zh="保存一个版本">Save version</button>
+<button id="handoff" data-zh="导出 Agent 任务单 ↗">Export agent brief ↗</button>
 </aside>
 </main>
 <script>/*CLIENT*/</script></html>

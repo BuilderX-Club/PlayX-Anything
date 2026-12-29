@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { translator } from "./locale.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash, randomUUID } from "node:crypto";
@@ -25,42 +26,65 @@ export const hosts = {
   nanobot: [".agents", "nanobot"],
   windsurf: [".agents", "Windsurf"],
 };
-export function demo(dest) {
-  if (!dest) throw Error("playx demo <new-arcade.html>");
+export function demo(dest, lang = "en") {
+  const t = translator(lang);
+  if (!dest)
+    throw Error(
+      t("playx demo <new-arcade.html>", "playx demo <新试玩馆.html>"),
+    );
   fs.copyFileSync(
     path.join(root, "examples/arcade.html"),
     dest,
     fs.constants.COPYFILE_EXCL,
   );
-  console.log("Open " + path.resolve(dest) + " in your browser.");
+  console.log(
+    t(
+      `Open ${path.resolve(dest)} in your browser.`,
+      `请在浏览器打开 ${path.resolve(dest)}。`,
+    ),
+  );
 }
-export const usage = `PlayX-Anything ${version} · Node 22+
-  playx init [workspace] [--agent codex,claude | --all] [--dry-run]
-  playx doctor [workspace] [--agent name | --all] [--require-browser]
-  playx update|remove [workspace] [--agent name | --all] [--dry-run]
-  playx studio <new-studio.html>
-  playx styles [tag or name ...]
-  playx stylebook <new-gallery.html>
-  playx editor [localhost-port]
-  playx listen <local.wav> [description]
-  playx mcp-config <project-directory> [--upstream]
-  playx starter <grind|diner|rush|media> <new.playx.json>
-  playx remix <input.playx.json> <new-game.html>
-  playx sound "a short airy whoosh" <new.wav> [seed]
-  playx bind <input.playx.json> <new.playx.json> <event> [--rig rig.json --clip name] [--wav cue.wav --volume 45]
-  playx perform <input.playx.json> <authored.js> <new.html>
-  playx demo <new-arcade.html>
-  playx check <html|zip|directory>
-  playx pack <input> <new-folder>
-  playx release <trusted-input> <new-folder> <play-plan.json>
-  playx play|review <recipe.json> <new.html> [direction or review model]
-  playx model <recipe.json> <new.glb> <model> [direction]
-  playx canvas <authored.js> <new.html> [direction | --proofs]
-  playx art <sprite.json> <new-folder>
+export function usage(lang = "en") {
+  const t = translator(lang);
+  return `PlayX-Anything ${version} · Node 22+
+${t("Interface language", "界面语言")}  --lang en|zh   ·   PLAYX_LANG=en|zh
+
+${t("Agents and workspace", "Agent 与工作区")}
+  playx init [${t("workspace", "工作区")}] [--agent codex,claude | --all] [--dry-run]
+  playx doctor [${t("workspace", "工作区")}] [--agent name | --all] [--require-browser]
+  playx update|remove [${t("workspace", "工作区")}] [--agent name | --all] [--dry-run]
+
+${t("Studio, art direction and media", "工作台、美术方向与素材")}
+  playx studio <${t("new-studio.html", "新工作台.html")}>
+  playx styles [${t("tag or name ...", "标签或名称 ...")}]
+  playx stylebook <${t("new-gallery.html", "新图库.html")}>
+  playx editor [${t("localhost-port", "本地端口")}]
+  playx listen <${t("local.wav", "本地音效.wav")}> [${t("description", "描述")}]
+  playx mcp-config <${t("project-directory", "项目目录")}> [--upstream]
+  playx starter <grind|diner|rush|media> <${t("new.playx.json", "新项目.playx.json")}>
+  playx remix <${t("input.playx.json", "输入.playx.json")}> <${t("new-game.html", "新游戏.html")}>
+  playx sound "a short airy whoosh" <${t("new.wav", "新音效.wav")}> [${t("seed", "种子")}]
+  playx bind <${t("input.playx.json", "输入.playx.json")}> <${t("new.playx.json", "新项目.playx.json")}> <${t("event", "事件")}> [--rig rig.json --clip name] [--wav cue.wav --volume 45]
+  playx perform <${t("input.playx.json", "输入.playx.json")}> <${t("authored.js", "自编源码.js")}> <${t("new.html", "新文件.html")}>
+
+${t("Offline play and delivery", "离线试玩与交付")}
+  playx demo <${t("new-arcade.html", "新试玩馆.html")}>
+  playx check <${t("html|zip|directory", "html|zip|目录")}>
+  playx pack <${t("input", "输入")}> <${t("new-folder", "新目录")}>
+  playx release <${t("trusted-input", "可信输入")}> <${t("new-folder", "新目录")}> <${t("play-plan.json", "操作计划.json")}>
+
+${t("Creation and review", "创作与评审")}
+  playx blender <${t("input.glb|input.blend", "模型.glb|工程.blend")}> <${t("new-folder", "新目录")}> [${t("brief.json", "要求.json")}]
+  playx play|review <${t("recipe.json", "配方.json")}> <${t("new.html", "新文件.html")}> [${t("direction or review model", "方向或评审模型")}]
+  playx model <${t("recipe.json", "配方.json")}> <${t("new.glb", "新模型.glb")}> <${t("model", "模型")}> [${t("direction", "方向")}] [--instances]
+  playx canvas <${t("authored.js", "自编源码.js")}> <${t("new.html", "新文件.html")}> [${t("direction | --proofs", "方向 | --proofs")}]
+  playx art <${t("sprite.json", "精灵.json")}> <${t("new-folder", "新目录")}>
   playx session status
-Agent ids: ${Object.keys(hosts).join(", ")}.
-Default destination: .agents/skills/${name} in this workspace only.
-No host settings are changed. Browser checks execute local code. Use trusted games only.`;
+
+${t("Agent IDs", "Agent 标识")}  ${Object.keys(hosts).join(", ")}
+${t(`Default location in this workspace only: .agents/skills/${name}`, `默认只安装到当前工作区 .agents/skills/${name}`)}
+${t("Host settings stay unchanged. Browser checks run local code. Use trusted games only.", "不会修改客户端设置。浏览器测试会执行本地代码，请仅测试可信游戏。")}`;
+}
 function stat(p) {
   try {
     return fs.lstatSync(p);
@@ -69,17 +93,19 @@ function stat(p) {
     throw e;
   }
 }
-function digest(dir, relative = "") {
+function digest(dir, t, relative = "") {
   const hasher = createHash("sha256");
   for (const item of fs.readdirSync(path.join(dir, relative)).sort()) {
     if (!relative && item === stamp) continue;
     const p = path.join(relative, item),
       f = path.join(dir, p),
       s = fs.lstatSync(f);
-    if (s.isSymbolicLink()) throw Error("Refusing linked file " + p);
-    if (!s.isFile() && !s.isDirectory()) throw Error("Unexpected file " + p);
+    if (s.isSymbolicLink())
+      throw Error(t("Refusing linked file ", "不处理链接文件 ") + p);
+    if (!s.isFile() && !s.isDirectory())
+      throw Error(t("Unexpected file ", "文件类型异常 ") + p);
     const body = s.isDirectory()
-      ? digest(dir, p)
+      ? digest(dir, t, p)
       : createHash("sha256").update(fs.readFileSync(f)).digest("hex");
     hasher.update(
       JSON.stringify([p.split(path.sep).join("/"), s.isDirectory(), body]),
@@ -87,7 +113,7 @@ function digest(dir, relative = "") {
   }
   return hasher.digest("hex");
 }
-function parse(args) {
+function parse(args, t) {
   let dir,
     agents,
     dry = false,
@@ -96,35 +122,47 @@ function parse(args) {
     const a = args[i];
     if (a === "--agent") {
       if (agents || !args[i + 1])
-        throw Error("Specify --agent once, with a comma-separated list");
+        throw Error(
+          t(
+            "Specify --agent once, with a comma-separated list",
+            "请仅指定一次 --agent，并用英文逗号分隔客户端",
+          ),
+        );
       agents = args[++i].split(",");
     } else if (a === "--all") {
-      if (agents) throw Error("Use --all or --agent");
+      if (agents)
+        throw Error(t("Use --all or --agent", "--all 和 --agent 只能选择一项"));
       agents = Object.keys(hosts);
     } else if (a === "--dry-run") dry = true;
     else if (a === "--require-browser") browser = true;
-    else if (a.startsWith("-") || dir) throw Error("Unexpected argument " + a);
+    else if (a.startsWith("-") || dir)
+      throw Error(t("Unexpected argument ", "不支持的参数 ") + a);
     else dir = a;
   }
   agents ??= ["shared"];
   const locations = new Set();
   for (const host of agents) {
     if (!Object.hasOwn(hosts, host))
-      throw Error("Unknown agent " + host + "; see playx --help");
+      throw Error(
+        t(
+          `Unknown agent ${host}. See playx --help`,
+          `未知的 Agent ${host}。请查看 playx --help`,
+        ),
+      );
     locations.add(hosts[host][0]);
   }
   const workspace = fs.realpathSync(dir || ".");
   if (!fs.statSync(workspace).isDirectory())
-    throw Error("Specify an existing workspace");
+    throw Error(t("Specify an existing workspace", "请选择已存在的工作区"));
   return { workspace, dry, browser, agents, locations };
 }
-function planAt(workspace, folder, expected, op) {
+function planAt(workspace, folder, expected, op, t) {
   let dir = workspace;
   for (const segment of [folder, "skills", name]) {
     dir = path.join(dir, segment);
     const s = stat(dir);
     if (s && (!s.isDirectory() || s.isSymbolicLink()))
-      throw Error("Expected real directory: " + dir);
+      throw Error(t("Expected real directory: ", "请选择真实目录：") + dir);
   }
   if (!stat(dir)) return { dir, action: op === "init" ? "install" : "absent" };
   const marker = path.join(dir, stamp);
@@ -136,14 +174,14 @@ function planAt(workspace, folder, expected, op) {
     return { dir, action: "unmanaged" };
   }
   if (m.name !== name || !m.sha256) return { dir, action: "unmanaged" };
-  const actual = digest(dir);
+  const actual = digest(dir, t);
   if (m.sha256 !== actual) return { dir, action: "locally modified" };
   if (op === "remove") return { dir, action: "remove" };
   if (expected === actual && m.version === version)
     return { dir, action: "current" };
   return { dir, action: op === "update" ? "update" : "outdated" };
 }
-function apply(plan, expected) {
+function apply(plan, expected, t) {
   const moves = [];
   try {
     for (const { dir, action } of plan) {
@@ -161,8 +199,8 @@ function apply(plan, expected) {
           errorOnExist: true,
           force: false,
         });
-        if (digest(move.tmp) !== expected)
-          throw Error("Install copy failed validation");
+        if (digest(move.tmp, t) !== expected)
+          throw Error(t("Install copy failed validation", "安装副本校验失败"));
         fs.writeFileSync(
           path.join(move.tmp, stamp),
           JSON.stringify({ name, version, sha256: expected }, null, 2),
@@ -170,15 +208,18 @@ function apply(plan, expected) {
       }
       if (action !== "install") {
         if (
-          digest(dir) !==
+          digest(dir, t) !==
           JSON.parse(fs.readFileSync(path.join(dir, stamp))).sha256
         )
-          throw Error("Destination changed");
+          throw Error(t("Destination changed", "目标目录已发生变化"));
         fs.renameSync(dir, move.backup);
         move.saved = true;
       }
       if (action !== "remove") {
-        if (stat(dir)) throw Error("Destination appeared during install");
+        if (stat(dir))
+          throw Error(
+            t("Destination appeared during install", "安装期间目标目录被创建"),
+          );
         fs.renameSync(move.tmp, dir);
         move.installed = true;
       }
@@ -193,27 +234,49 @@ function apply(plan, expected) {
   }
   for (const m of moves) if (m.saved) fs.rmSync(m.backup, { recursive: true });
 }
-export async function manage(op, args) {
-  const { workspace, dry, browser, agents, locations } = parse(args);
-  if (browser && op !== "doctor") throw Error("Use doctor --require-browser");
-  const expected = digest(skill);
-  const plan = Array.from(locations, (f) => planAt(workspace, f, expected, op));
-  console.log("PlayX-Anything " + version + (dry ? " · dry run" : ""));
-  for (const item of plan) console.log(item.action + "  " + item.dir);
+export async function manage(op, args, lang = "en") {
+  const t = translator(lang);
+  const { workspace, dry, browser, agents, locations } = parse(args, t);
+  if (browser && op !== "doctor")
+    throw Error(
+      t("Use doctor --require-browser", "--require-browser 只适用于 doctor"),
+    );
+  const expected = digest(skill, t);
+  const plan = Array.from(locations, (f) =>
+    planAt(workspace, f, expected, op, t),
+  );
+  console.log(
+    "PlayX-Anything " +
+      version +
+      (dry ? t(" · dry run", " · 预演，不写入") : ""),
+  );
+  const actions = {
+    install: "安装",
+    absent: "未安装",
+    unmanaged: "非托管目录",
+    "locally modified": "本地已有修改",
+    remove: "移除",
+    current: "已是最新版",
+    update: "更新",
+    outdated: "需要更新",
+  };
+  const actionLabel = (action) => t(action, actions[action] ?? action);
+  for (const item of plan)
+    console.log(actionLabel(item.action) + "  " + item.dir);
   if (op === "doctor") {
     console.log("Node " + process.version + " · " + agents.join(", "));
     const data = fs.readFileSync(path.join(skill, "SKILL.md"), "utf8");
     if (!data.includes("name: " + name))
-      throw Error("Unexpected Skill metadata");
+      throw Error(t("Unexpected Skill metadata", "Skill 元数据不符合预期"));
     for (const [label, dep] of [
-      ["Sprite tool", "ply2d"],
-      ["Browser test library", "playwright-core"],
+      [t("Sprite tool", "精灵素材工具"), "ply2d"],
+      [t("Browser test library", "浏览器测试库"), "playwright-core"],
     ]) {
       try {
         import.meta.resolve(dep);
-        console.log(label + ": found");
+        console.log(label + t(": found", "：已找到"));
       } catch {
-        console.log(label + ": missing (optional)");
+        console.log(label + t(": missing (optional)", "：未安装（可选）"));
       }
     }
     if (browser) {
@@ -232,7 +295,9 @@ export async function manage(op, args) {
           "Chrome " +
             b.version() +
             " · WebGL 2 " +
-            (ok ? "available" : "unavailable (2D only)"),
+            (ok
+              ? t("available", "可用")
+              : t("unavailable (2D only)", "不可用（仅 2D）")),
         );
       } finally {
         await b.close();
@@ -240,7 +305,10 @@ export async function manage(op, args) {
     }
     if (plan.some((item) => item.action !== "current"))
       throw Error(
-        "Not current. Inspect the paths above. This check verifies files, not host discovery.",
+        t(
+          "Not current. Inspect the paths above. This check verifies files, not host discovery.",
+          "安装尚未就绪。请核对上方路径。此检查仅验证本地文件，未验证客户端能否发现 Skill。",
+        ),
       );
     return;
   }
@@ -251,34 +319,42 @@ export async function manage(op, args) {
   );
   if (problem)
     throw Error(
-      "Refusing changes: " +
-        problem.action +
-        ". " +
+      t(
+        `Refusing changes: ${problem.action}. `,
+        `未修改文件。原因：${actionLabel(problem.action)}。`,
+      ) +
         (problem.action === "outdated"
-          ? "Run update."
+          ? t("Run update.", "请运行 playx update。")
           : problem.action === "absent"
-            ? "Run init first."
-            : "Preserve your local files and inspect this folder."),
+            ? t("Run init first.", "请先运行 playx init。")
+            : t(
+                "Preserve your local files and inspect this folder.",
+                "请保留本地文件并检查该目录。",
+              )),
     );
-  if (!dry) apply(plan, expected);
+  if (!dry) apply(plan, expected, t);
   if (!dry && op !== "remove")
     console.log(
-      "Ready. Reopen the trusted workspace. Ask your agent: Use playx-anything to turn my idea into a game.",
+      t(
+        "Ready. Reopen the trusted workspace. Ask your agent: Use playx-anything to turn my idea into a game.",
+        "安装完成。请重新打开可信工作区，告诉 Agent「用 playx-anything 把我的创意做成一个游戏」。",
+      ),
     );
 }
-export function runStudio(action, args) {
+export function runStudio(action, args, lang = "en") {
   const scripts = {
     canvas: "stage",
     art: "art",
     session: "session",
     flight: "flight",
+    blender: "blender",
   };
   const file = Object.hasOwn(scripts, action) ? scripts[action] : "playx";
   const cmd = file === "playx" ? [action, ...args] : args;
   const run = spawnSync(
     process.execPath,
     [path.join(skill, "scripts", file + ".mjs"), ...cmd],
-    { stdio: "inherit" },
+    { stdio: "inherit", env: { ...process.env, PLAYX_LANG: lang } },
   );
   if (run.error) throw run.error;
   process.exitCode = run.status ?? 1;

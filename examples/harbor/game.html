@@ -30,11 +30,36 @@ nav button:disabled{opacity:.45}
 <div id="scene"><canvas id="pixel" hidden width="240" height="154" aria-label="A ferry gliding through islands at sunset"></canvas><canvas id="ink" width="800" height="500" aria-label="A sailboat in cut-paper scenery"></canvas><canvas id="gl" hidden width="960" height="600" aria-label="Island diorama"></canvas><span id="tip" hidden>拖动画面旋转视角</span><h1 hidden>Last Light</h1></div>
 <article><div class="bar" aria-live="polite"><span id="clock"></span><span id="score"></span></div>
 <h2 id="heading"></h2><p id="hint"></p><div id="plan"></div><div class="row" id="actions"></div></article>
-<footer><span>LAST BOARDING · 18:30</span><button id="reset">↺ Restart</button></footer></main>
+<footer><span id="boarding">LAST BOARDING · 18:30</span><button id="language">中文</button><button id="reset">↺ Restart</button></footer></main>
 <script>
 /*RULES*/
 const $=id=>document.getElementById(id)
 let route=[],changed=0,from=0
+let cn=location.hash==='#zh'||(location.hash!=='#en'&&/^zh/i.test(navigator.language));
+const say=(en,zh)=>cn?zh:en;
+const places=['玻璃湾','落日岛','鸢尾岬','北码头'];
+function language(){
+ document.documentElement.lang=say('en','zh-CN')
+ document.title=say('Last Light','末班渡轮')+' · PlayX-Anything'
+ document.querySelector('h1').textContent=say('Last Light','末班渡轮')
+ const top=document.querySelectorAll('header span')
+ top[0].textContent=say('PLAYX / ISLAND LINES','PLAYX / 海岛航线')
+ top[1].textContent=say('18:30 DEPARTURE','18:30 开船')
+ $('tip').textContent=say('Drag to orbit','拖动画面旋转视角')
+ $('language').textContent=say('中文','English')
+ $('reset').textContent=say('↺ Restart','↺ 重来')
+ $('boarding').textContent=say('LAST BOARDING · 18:30','末班渡轮 · 18:30')
+ $('pixel').setAttribute('aria-label',say('A ferry crossing at sunset','夕阳下的渡轮'))
+ $('gl').setAttribute('aria-label',say('Island diorama','海岛沙盘'))
+ $('ink').setAttribute('aria-label',say('A sailboat in cut-paper scenery','剪纸插画里的帆船'))
+ document.querySelector('nav').setAttribute('aria-label',say('Visual style','美术风格'))
+ document.querySelectorAll('nav button').forEach((button,i)=>{
+ button.textContent=say(['2D · Paper','2.5D · Model','3D · Orbit','Pixel'][i],['2D · 插画','2.5D · 沙盘','3D · 环视','像素'][i])
+ if(button.disabled)button.title=say('WebGL 2 unavailable','WebGL 2 不可用')
+ })
+}
+$('language').onclick=()=>{cn=!cn;language();render()}
+language()
 function move(scenic){if(route.length<legs.length){from=progress(performance.now());route.push(scenic);changed=performance.now();render()}}
 function reset(){route=[];changed=0;from=0;render()}
 $('reset').addEventListener('click',reset)
@@ -45,19 +70,20 @@ function button(label,detail,go){
 function render(){
  const {elapsed,sights,onTime}=schedule(route),i=route.length,l=legs[i]
  $('clock').textContent='18:'+String(elapsed).padStart(2,'0')+' / 18:30'
- $('score').textContent='★ '+sights+' sights'
+ $('score').textContent='★ '+sights+say(' sights',' 景点')
  $('actions').replaceChildren();$('plan').replaceChildren()
  legs.forEach((leg,j)=>{
   const tile=document.createElement('span')
   tile.className=j<i?'past':j===i?'now':''
-  tile.innerHTML=(j<i?(route[j]?'Scenic':'Direct'):'Stop '+(j+1))+'<br>+'+leg.extra+'m · '+leg.sights+'★'
+  tile.innerHTML=(j<i?(route[j]?say('Scenic','观景'):say('Direct','直达')):say('Stop ','站点 ')+(j+1))+'<br>+'+leg.extra+say('m · ',' 分 · ')+leg.sights+'★'
   $('plan').append(tile)
  })
- $('heading').textContent=l?(i+1)+' / 4　'+l.place:!onTime?'Missed the ferry':sights===9?'Perfect crossing!':'You made it!'
- $('hint').textContent=l?'Each stop takes 4 min. Spend 14 spare minutes on views. Catch the ferry by 18:30 with as many stars as you can.':
-  (!onTime?'You arrived '+(elapsed-deadline)+' min late. Try a shorter route.':sights+' of 9 possible stars. '+(sights===9?'Right on the last bell.':'Can you see more before boarding?'))
- if(l){button('Direct','4 min',()=>move(false));button('Scenic',(4+l.extra)+' min · '+l.sights+'★',()=>move(true))}
- else button('Play again','New itinerary',reset)
+ $('heading').dataset.result=l?'voyage':!onTime?'missed':sights===9?'perfect':'made'
+ $('heading').textContent=l?(i+1)+' / 4　'+say(l.place,places[i]):!onTime?say('Missed the ferry','错过末班渡轮'):sights===9?say('Perfect crossing!','完美登船！'):say('You made it!','准时到达！')
+ $('hint').textContent=l?say('Each stop takes 4 min. Spend 14 spare minutes on views. Catch the ferry by 18:30 with as many stars as you can.','每站直达耗时 4 分钟。你还有 14 分钟可以观景。18:30 前登船，尽可能收集更多星星。'):
+  (!onTime?say('You arrived '+(elapsed-deadline)+' min late. Try a shorter route.','迟到了 '+(elapsed-deadline)+' 分钟。试试更短的路线。'):sights+say(' of 9 possible stars. ',' / 9 颗星。')+(sights===9?say('Right on the last bell.','正好赶上最后一声铃。'):say('Can you see more before boarding?','登船前还能多看几处风景吗？')))
+ if(l){button(say('Direct','直达'),say('4 min','4 分钟'),()=>move(false));button(say('Scenic','观景'),(4+l.extra)+say(' min · ',' 分钟 · ')+l.sights+'★',()=>move(true))}
+ else button(say('Play again','再来一局'),say('New itinerary','重新规划路线'),reset)
 }
 render()
 const ctx=document.querySelector('canvas').getContext('2d')
@@ -124,7 +150,7 @@ function selectView(v){
 }
 for(const el of styles){
  const v=el.dataset.style
- if(!world&&['iso','3d'].includes(v)){el.disabled=true;el.title='WebGL 2 unavailable'}
+ if(!world&&['iso','3d'].includes(v)){el.disabled=true;el.title=say('WebGL 2 unavailable','WebGL 2 不可用')}
  el.addEventListener('click',()=>selectView(v))
 }
 selectView(location.hash==='#pixel'?'pixel':world&&['#3d','#iso'].includes(location.hash)?location.hash.slice(1):'ink')

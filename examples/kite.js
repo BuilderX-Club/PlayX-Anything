@@ -10,6 +10,12 @@ function createGame({
   path,
   motion,
 }) {
+  const hash = globalThis.location?.hash;
+  const cn =
+    hash === "#zh" ||
+    (hash !== "#en" && /^zh/i.test(globalThis.navigator?.language || "zh"));
+  const say = (zh, en) => (cn ? zh : en);
+
   const ink = "#182445",
     cream = "#fff6d9",
     orange = "#ff6341",
@@ -140,10 +146,21 @@ function createGame({
     rect(0, 443, 900, 67, ink);
     text(
       state === "ready"
-        ? "按住起飞   /   松开下降，穿过光环收集信件"
+        ? say(
+            "按住起飞   /   松开下降，穿过光环收集信件",
+            "Hold to climb. Release to glide. Collect mail in the rings.",
+          )
         : state === "fly"
-          ? "长按屏幕或空格上升     ·     松开下降"
-          : "送达 " + score + " / 10     ·     点击返回起点",
+          ? say(
+              "长按屏幕或空格上升     ·     松开下降",
+              "Hold Space or touch to climb  ·  Release to glide",
+            )
+          : say("送达 ", "Delivered ") +
+            score +
+            say(
+              " / 10     ·     点击返回起点",
+              " / 10     ·     Tap to return",
+            ),
       450,
       477,
       "bold 22px system-ui",
@@ -158,7 +175,8 @@ function createGame({
   }
   return {
     title: "Kite Express",
-    hint: "按住上升，松开下降",
+    lang: say("zh-CN", "en"),
+    hint: say("按住上升，松开下降", "Hold to climb. Release to descend."),
     width: 900,
     height: 510,
     reset,

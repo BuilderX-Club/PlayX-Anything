@@ -1,0 +1,278 @@
+{
+  "title": "雾港 · 八方潮灯",
+  "titleEn": "Mistport · Tide Lantern",
+  "selected": "copper",
+  "looks": [
+    {
+      "id": "copper",
+      "name": "琥珀灯芯",
+      "nameEn": "Amber core",
+      "description": "用暖色灯芯与青铜双层檐区分目标，侧面保留通透的光窗。",
+      "descriptionEn": "An amber beacon under two bronze eaves. Keep the light visible from the side.",
+      "accent": "#ffbf61",
+      "materials": {
+        "slate": "#1f3146",
+        "ceramic": "#246d72",
+        "rim": {
+          "color": "#efa34e",
+          "rough": 0.32,
+          "metal": 0.6
+        },
+        "post": "#6a342e",
+        "stone": "#8299aa",
+        "signal": {
+          "color": "#ffac30",
+          "glow": 2.1
+        },
+        "core": {
+          "color": "#ffd773",
+          "glow": 2.45
+        }
+      }
+    }
+  ],
+  "models": {
+    "lantern": [
+      {
+        "name": "quay",
+        "shape": "lathe",
+        "mat": "slate",
+        "sides": 8,
+        "profile": [
+          [0, 1.21],
+          [0.08, 1.23],
+          [0.14, 1.15],
+          [0.44, 1.06],
+          [0.48, 1.17],
+          [0.55, 1.17]
+        ]
+      },
+      {
+        "name": "plinth",
+        "shape": "cylinder",
+        "mat": "stone",
+        "sides": 8,
+        "at": [0, 0.6, 0],
+        "size": [2.28, 0.11, 2.28]
+      },
+      {
+        "name": "brass inlay",
+        "shape": "cylinder",
+        "mat": "rim",
+        "sides": 8,
+        "at": [0, 0.31, 0],
+        "size": [2.248, 0.045, 2.248]
+      },
+      {
+        "ref": "windowRing",
+        "rot": [0, 45, 0]
+      },
+      {
+        "ref": "canopy",
+        "at": [0, 2.03, 0]
+      },
+      {
+        "ref": "canopy",
+        "at": [0, 2.54, 0],
+        "scale": 0.64
+      },
+      {
+        "name": "crown",
+        "shape": "lathe",
+        "mat": "rim",
+        "sides": 12,
+        "at": [0, 2.82, 0],
+        "profile": [
+          [0, 0.22],
+          [0.12, 0.11],
+          [0.26, 0.05],
+          [0.44, 0.02]
+        ]
+      },
+      {
+        "name": "socket collar",
+        "shape": "lathe",
+        "mat": "slate",
+        "profile": [
+          [0.65, 0.4],
+          [0.7, 0.4],
+          [0.76, 0.29],
+          [0.84, 0.2],
+          [0.95, 0.14],
+          [0.99, 0.22]
+        ],
+        "sides": 8
+      },
+      {
+        "name": "beacon",
+        "shape": "lathe",
+        "mat": "core",
+        "sides": 8,
+        "profile": [
+          [-0.5, 0.065],
+          [-0.24, 0.38],
+          [0.15, 0.5],
+          [0.34, 0.36],
+          [0.5, 0.06]
+        ],
+        "size": [0.78, 0.93, 0.78],
+        "at": [0, 1.37, 0]
+      },
+      {
+        "name": "lens",
+        "shape": "ring",
+        "mat": "rim",
+        "tube": 0.034,
+        "at": [0, 1.37, 0],
+        "rot": [90, 18, 0],
+        "size": [1.25, 1.25, 1.25],
+        "sides": 24
+      },
+      {
+        "name": "finial",
+        "shape": "ball",
+        "mat": "rim",
+        "at": [0, 3.15, 0],
+        "size": [0.18, 0.18, 0.18]
+      },
+      {
+        "name": "upper cap",
+        "mat": "rim",
+        "shape": "cylinder",
+        "size": [0.31, 0.15, 0.31],
+        "at": [0, 1.87, 0]
+      },
+      {
+        "name": "bottom collar",
+        "mat": "rim",
+        "shape": "cylinder",
+        "size": [0.44, 0.07, 0.44],
+        "at": [0, 0.99, 0]
+      },
+      {
+        "ref": "pendant",
+        "repeat": 8,
+        "orbit": 45
+      },
+      {
+        "name": "lit band",
+        "mat": "signal",
+        "shape": "cylinder",
+        "size": [0.68, 0.05, 0.68],
+        "at": [0, 0.765, 0]
+      },
+      {
+        "socket": "mount",
+        "at": [0, 0, 0]
+      },
+      {
+        "socket": "emission",
+        "at": [0, 1.37, 0]
+      }
+    ],
+    "window": [
+      {
+        "mat": "post",
+        "shape": "cylinder",
+        "sides": 8,
+        "at": [0.87, 1.32, 0],
+        "size": [0.102, 1.45, 0.102]
+      },
+      {
+        "mat": "rim",
+        "shape": "cylinder",
+        "sides": 8,
+        "at": [0.87, 0.8, 0],
+        "size": [0.14, 0.22, 0.14]
+      },
+      {
+        "mat": "rim",
+        "at": [0.87, 1.91, 0],
+        "size": [0.22, 0.12, 0.22]
+      },
+      {
+        "mat": "ceramic",
+        "at": [0.87, 1.998, 0],
+        "size": [0.25, 0.09, 0.32]
+      }
+    ],
+    "canopy": [
+      {
+        "shape": "lathe",
+        "sides": 8,
+        "mat": "rim",
+        "profile": [
+          [0, 1.24],
+          [0.046, 1.27],
+          [0.085, 1.24],
+          [0.23, 0.67]
+        ]
+      },
+      {
+        "shape": "lathe",
+        "sides": 8,
+        "mat": "ceramic",
+        "profile": [
+          [0.08, 1.27],
+          [0.14, 1.06],
+          [0.29, 0.74],
+          [0.48, 0.51],
+          [0.59, 0.45]
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "sides": 8,
+        "mat": "slate",
+        "at": [0, 0.48, 0],
+        "size": [1.21, 0.089, 1.21]
+      },
+      {
+        "ref": "rib",
+        "repeat": 8,
+        "orbit": 45
+      }
+    ],
+    "rib": [
+      {
+        "mat": "rim",
+        "at": [1.024, 0.202, 0],
+        "size": [0.612, 0.046, 0.052],
+        "rot": [0, 0, -19]
+      },
+      {
+        "mat": "rim",
+        "at": [0.599, 0.408, 0],
+        "size": [0.392, 0.046, 0.052],
+        "rot": [0, 0, -41]
+      },
+      {
+        "mat": "rim",
+        "at": [1.256, 0.16, 0],
+        "size": [0.223, 0.048, 0.054],
+        "rot": [0, 0, 32]
+      }
+    ],
+    "windowRing": [
+      {
+        "ref": "window",
+        "repeat": 4,
+        "orbit": 90
+      }
+    ],
+    "pendant": [
+      {
+        "mat": "rim",
+        "at": [1.17, 1.91, 0],
+        "size": [0.028, 0.44, 0.028]
+      },
+      {
+        "mat": "rim",
+        "shape": "ball",
+        "sides": 6,
+        "at": [1.17, 1.67, 0],
+        "size": [0.105, 0.18, 0.105]
+      }
+    ]
+  }
+}

@@ -1,8 +1,30 @@
 // Serializable, versioned project data. Both the browser and CLI use the same implementation.
-export function workspace(catalog) {
+export function workspace(catalog, lang = "en") {
+  const tr = (en, zh) => (lang === "zh" ? zh : en);
+  // Control keys, ranges, event ordering and source bytes never vary by locale.
+  const templates = catalog.map((card) => {
+    const { zh } = card;
+    if (lang !== "zh" || !zh) return card;
+    return {
+      ...card,
+      ...zh,
+      language: "zh",
+      looks: card.looks.map(([id, name, ...rest]) => [
+        id,
+        zh.looks[id] || name,
+        ...rest,
+      ]),
+      controls: card.controls.map(
+        ([key, label, min, max, step, value, unit]) => {
+          const [cn, suffix] = zh.controls[key] || [label, unit];
+          return [key, cn, min, max, step, value, suffix];
+        },
+      ),
+    };
+  });
   const get = (id) => {
-    const item = catalog.find((v) => v.id === id);
-    if (!item) throw Error("模板不存在 · Unknown template");
+    const item = templates.find((v) => v.id === id);
+    if (!item) throw Error(tr("Unknown template", "模板不存在"));
     return item;
   };
   function create(id) {
@@ -23,7 +45,10 @@ export function workspace(catalog) {
   function validateMedia(input, custom = false) {
     const output = {};
     const check = (value) => {
-      if (!value) throw Error("动作或音效数据无效");
+      if (!value)
+        throw Error(
+          tr("Invalid animation or sound data", "动作或音效数据无效"),
+        );
     };
     const numbers = (a, n) =>
       Array.isArray(a) &&
@@ -126,27 +151,39 @@ export function workspace(catalog) {
   }
   function validate(raw) {
     if (raw?.format !== "playx/1")
-      throw Error("需要 PlayX 项目文件 · Unsupported format");
+      throw Error(tr("Choose a PlayX project file", "需要 PlayX 项目文件"));
     const t = get(raw.template),
       p = create(t.id);
     if (raw.revision !== t.version)
-      throw Error("模板版本不匹配 · Template version mismatch");
+      throw Error(tr("Template version mismatch", "模板版本不匹配"));
     if (
       typeof raw.title !== "string" ||
       !raw.title.trim() ||
       raw.title.length > 64
     )
-      throw Error("请填写作品名称，限 64 个字符");
-    if (!t.looks.some(([k]) => k === raw.look)) throw Error("未知美术方案");
-    if (!["en", "zh"].includes(raw.settings?.lang)) throw Error("未知语言");
+      throw Error(
+        tr(
+          "Enter a project title of up to 64 characters",
+          "请填写作品名称，限 64 个字符",
+        ),
+      );
+    if (!t.looks.some(([k]) => k === raw.look))
+      throw Error(tr("Unknown look", "未知美术方案"));
+    if (!["en", "zh"].includes(raw.settings?.lang))
+      throw Error(tr("Unknown game language", "未知语言"));
     if (typeof raw.brief !== "string" || raw.brief.length > 2000)
-      throw Error("创意说明限 2000 个字符");
+      throw Error(
+        tr(
+          "The brief can contain up to 2,000 characters",
+          "创意说明限 2000 个字符",
+        ),
+      );
     if (Object.keys(raw.settings).some((k) => !Object.hasOwn(p.settings, k)))
-      throw Error("不支持的参数");
+      throw Error(tr("Unsupported setting", "不支持的参数"));
     for (const [key, label, min, max, step] of t.controls) {
       const v = raw.settings[key];
       if (!Number.isInteger(v) || v < min || v > max || (v - min) % step !== 0)
-        throw Error(label + " 参数超出范围");
+        throw Error(label + tr(" is out of range", " 参数超出范围"));
       p.settings[key] = v;
     }
     p.settings.lang = raw.settings.lang;
@@ -158,26 +195,32 @@ export function workspace(catalog) {
         typeof raw.artDirection !== "string" ||
         !/^[a-z0-9-]{1,48}$/.test(raw.artDirection)
       )
-        throw Error("Invalid art direction");
+        throw Error(tr("Invalid art direction", "无效的风格参考"));
       p.artDirection = raw.artDirection;
     }
     if (raw.selectedEvent !== undefined) {
       if (!t.events[["action", "success", "miss"].indexOf(raw.selectedEvent)])
-        throw Error("Invalid selected event");
+        throw Error(tr("Invalid selected event", "无效的事件"));
       p.selectedEvent = raw.selectedEvent;
     }
     if (raw.media !== undefined) {
       p.media = validateMedia(raw.media);
       for (const event of Object.keys(p.media))
         if (!t.events[["action", "success", "miss"].indexOf(event)])
-          throw Error("当前模板没有这个事件");
+          throw Error(
+            tr(
+              "This template does not support that event",
+              "当前模板没有这个事件",
+            ),
+          );
     }
     return p;
   }
   function render(raw, source) {
     const { title, look, settings, media } = validate(raw);
     const marker = "/*PLAYX_DRAFT_V1*/{}";
-    if (source.split(marker).length !== 2) throw Error("Invalid template slot");
+    if (source.split(marker).length !== 2)
+      throw Error(tr("Invalid template slot", "无效的模板插槽"));
     return source.replace(marker, () =>
       JSON.stringify({ title, look, settings, media }).replaceAll(
         "<",

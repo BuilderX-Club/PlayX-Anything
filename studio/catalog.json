@@ -1,56 +1,98 @@
 [
   {
     "id": "grind",
-    "events": ["出发 / 跳跃 / 滑铲", "通过障碍", "撞上障碍"],
+    "events": ["Start / Jump / Duck", "Clear obstacle", "Hit obstacle"],
     "version": 1,
     "cover": "grind",
     "name": "Solar Grind",
-    "type": "街机 · 跑酷",
-    "tip": "点击游戏出发，左半屏起跳，右半屏滑铲。起跳后再点一次翻板。",
-    "language": "zh",
+    "type": "Arcade · Runner",
+    "tip": "Tap to start. Tap left to jump, right to duck or tap again in midair to flip.",
+    "language": "en",
     "looks": [
-      ["lemon", "日光印刷", "#ffce28", "#fc5186"],
-      ["dusk", "霓虹暮色", "#aff551", "#7354de"]
+      ["lemon", "Sunprint", "#ffce28", "#fc5186"],
+      ["dusk", "Neon dusk", "#aff551", "#7354de"]
     ],
     "controls": [
-      ["interval", "障碍间隔", 85, 135, 5, 100, "%"],
-      ["lives", "每关机会", 1, 3, 1, 3, "次"]
-    ]
+      ["interval", "Obstacle interval", 85, 135, 5, 100, "%"],
+      ["lives", "Lives per run", 1, 3, 1, 3, ""]
+    ],
+    "zh": {
+      "name": "Solar Grind",
+      "type": "街机 · 跑酷",
+      "tip": "点击游戏出发，左半屏起跳，右半屏滑铲。起跳后再点一次翻板。",
+      "events": ["出发 / 跳跃 / 滑铲", "通过障碍", "撞上障碍"],
+      "looks": {
+        "lemon": "日光印刷",
+        "dusk": "霓虹暮色"
+      },
+      "controls": {
+        "interval": ["障碍间隔", "%"],
+        "lives": ["每关机会", "次"]
+      }
+    }
   },
   {
     "id": "diner",
-    "events": [null, "满足订单", "上错菜"],
+    "events": [null, "Serve an order", "Wrong dish"],
     "version": 1,
     "cover": "diner",
     "name": "Orbit Diner",
-    "type": "3D · 顺序解谜",
-    "tip": "看每位客人最左边的点单。同一道菜可以同时满足多位客人。需要 WebGL 2。",
-    "language": "zh",
+    "type": "3D · Sequencing",
+    "tip": "Read each guest’s leftmost order. One dish can satisfy several guests. Requires WebGL 2.",
+    "language": "en",
     "looks": [
-      ["mint", "薄荷空间站", "#76cfc9", "#fc8368"],
-      ["nova", "紫色星云", "#965abe", "#ff9151"]
+      ["mint", "Mint station", "#76cfc9", "#fc8368"],
+      ["nova", "Violet nebula", "#965abe", "#ff9151"]
     ],
     "controls": [
-      ["start", "开始班次", 1, 4, 1, 1, ""],
-      ["extra", "额外餐盘", 0, 2, 1, 0, "盘"]
-    ]
+      ["start", "Starting shift", 1, 4, 1, 1, ""],
+      ["extra", "Extra trays", 0, 2, 1, 0, ""]
+    ],
+    "zh": {
+      "name": "Orbit Diner",
+      "type": "3D · 顺序解谜",
+      "tip": "看每位客人最左边的点单。同一道菜可以同时满足多位客人。需要 WebGL 2。",
+      "events": [null, "满足订单", "上错菜"],
+      "looks": {
+        "mint": "薄荷空间站",
+        "nova": "紫色星云"
+      },
+      "controls": {
+        "start": ["开始班次", ""],
+        "extra": ["额外餐盘", "盘"]
+      }
+    }
   },
   {
     "id": "rush",
-    "events": ["选择闸机", "通关", "拥堵"],
+    "events": ["Choose gate", "Clear stage", "Congestion"],
     "version": 1,
     "cover": "flow",
-    "name": "换乘潮",
-    "type": "模拟 · 策略",
-    "tip": "观察接下来两波客流。切换闸机方向会损失一轮额外运力。",
-    "language": "zh",
+    "name": "Flow",
+    "type": "Simulation · Strategy",
+    "tip": "Read the next two waves. Reversing the gate costs a turn of extra capacity.",
+    "language": "en",
     "looks": [
-      ["mint", "午后站台", "#8aded8", "#eece9a"],
-      ["after", "末班夜色", "#344378", "#ed8a54"]
+      ["mint", "Afternoon", "#8aded8", "#eece9a"],
+      ["after", "Last train", "#344378", "#ed8a54"]
     ],
     "controls": [
-      ["start", "起始时段", 1, 3, 1, 1, ""],
-      ["margin", "额外排队空间", 0, 4, 1, 0, "人"]
-    ]
+      ["start", "Starting period", 1, 3, 1, 1, ""],
+      ["margin", "Extra queue space", 0, 4, 1, 0, ""]
+    ],
+    "zh": {
+      "name": "换乘潮",
+      "type": "模拟 · 策略",
+      "tip": "观察接下来两波客流。切换闸机方向会损失一轮额外运力。",
+      "events": ["选择闸机", "通关", "拥堵"],
+      "looks": {
+        "mint": "午后站台",
+        "after": "末班夜色"
+      },
+      "controls": {
+        "start": ["起始时段", ""],
+        "margin": ["额外排队空间", "人"]
+      }
+    }
   }
 ]

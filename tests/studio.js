@@ -14,6 +14,7 @@ try {
   const ctx = await b.newContext({
     acceptDownloads: true,
     offline: true,
+    locale: "en-US",
     viewport: { width: 1390, height: 865 },
   });
   try {
@@ -51,6 +52,8 @@ try {
     });
     await p.goto(pathToFileURL("studio/index.html").href);
     await expect(/ready 0 3/);
+    assert.equal(await p.textContent("#load"), "Open project");
+    assert.equal(await p.inputValue("#language"), "en");
     await p.selectOption("#clip", "soar");
     await p.selectOption("#sound", "wing");
     await p.click("#audition");
@@ -58,6 +61,22 @@ try {
       () => window.sampleLength > 1000 && window.poses?.size > 8,
     );
     await p.screenshot({ path: "out/studio.png", fullPage: true });
+    await p.click("#directions summary");
+    await p.fill("#searchStyles", "林地");
+    await p.selectOption("#style", "garden-pixel");
+    assert.match(await p.textContent("#styleNote"), /grass diamonds/);
+    await p.fill("#brief", "private briefing");
+    await p.click("#uiLang");
+    assert.equal(await p.textContent("#load"), "打开项目");
+    assert.equal(await p.inputValue("#language"), "en");
+    assert.equal(await p.inputValue("#clip"), "soar");
+    assert.equal(await p.inputValue("#style"), "garden-pixel");
+    assert.match(await p.textContent("#styleNote"), /菱形/);
+    const cnNote = await download("handoff");
+    assert(cnNote.includes("private briefing") && cnNote.includes("海岛林地"));
+    assert(!cnNote.includes("Island garden"));
+    await p.click("#uiLang");
+    assert.equal(await p.textContent("#load"), "Open project");
     await p.locator("#rigfile").setInputFiles("studio/kite.json");
     await p.selectOption("#clip", "input1");
     await p.locator("#wavfile").setInputFiles("studio/pop.wav");
@@ -81,7 +100,7 @@ try {
     await p.click("#draft");
     await expect(/ready 0 2/);
     await p.click("#ratio");
-    await p.frameLocator("iframe").locator("canvas").click();
+    await p.frameLocator("iframe").locator("canvas").press("Space");
     await expect(/ride/);
     await p.click("#restart");
     await expect(/ready 0 2/);
@@ -100,9 +119,11 @@ try {
     assert.equal(project.look, "dusk");
     const note = await download("handoff");
     assert(note.includes("private briefing"));
+    assert(note.includes("Island garden") && !note.includes("海岛林地"));
     assert(!note.includes(project.media.action.sound));
     const html = await download("export");
     assert(!html.includes("private briefing"));
+    assert(!html.includes("garden-pixel"));
     assert.equal(html, workspace(catalog).render(project, template("grind")));
     fs.writeFileSync("out/studio-export.html", html);
     await p.click("[data-id=diner]");
@@ -119,6 +140,9 @@ try {
         mimeType: "application/json",
         buffer: Buffer.from(buffer),
       });
+    await upload('{"format":"incompatible"}');
+    await p.locator("#status").filter({ hasText: "Import failed" }).waitFor();
+    await p.click("#uiLang");
     await upload('{"format":"incompatible"}');
     await p.locator("#status").filter({ hasText: "未导入" }).waitFor();
     await expect(/1 0 play/);
@@ -140,9 +164,32 @@ try {
       await p.evaluate(() => window.sampleLength),
       Buffer.from(project.media.action.sound, "base64").length / 2,
     );
+    await p.goto(pathToFileURL("examples/stylebook.html").href + "#en");
+    assert.equal(await p.textContent("#name"), "Island garden");
+    await p.selectOption("#medium", "pixel");
+    await p.fill("#q", "night");
+    assert.equal(await p.textContent("#name"), "Moonlit harbor");
+    await p.click("#uiLang");
+    assert.equal(await p.inputValue("#medium"), "pixel");
+    assert.equal(await p.inputValue("#q"), "night");
+    assert.equal(await p.textContent("#name"), "月港星台");
+    assert.equal(JSON.parse(await download("save")).label, "月港星台");
+    await p.reload();
+    assert.equal(await p.getAttribute("html", "lang"), "zh-CN");
+    await p.fill("#q", "夜景");
+    await p.click("#uiLang");
+    assert.equal(JSON.parse(await download("save")).label, "Moonlit harbor");
+    assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth));
+    await p.click("#reset");
+    assert.equal(await p.locator("#strip button").count(), 7);
+    await p.setViewportSize({ width: 1350, height: 846 });
+    await p.evaluate(() =>
+      Promise.all([...document.images].map((im) => im.decode())),
+    );
+    await p.screenshot({ path: "out/stylebook-en.png", fullPage: true });
     assert.deepEqual(errors, []);
     console.log(
-      "Studio: three templates, original/draft, real interaction, versions, reload, import, export, privacy and mobile passed",
+      "Studio: three templates, original/draft, real interaction, versions, reload, import, export, privacy, mobile, bilingual Studio and style cards passed",
     );
   } finally {
     await ctx.close();

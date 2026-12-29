@@ -623,6 +623,7 @@ function createGame({ ctx: g, input, sound, motion }) {
     a = "center",
     weight = 700,
     bg = true,
+    width = W,
   ) {
     g.font =
       weight +
@@ -633,10 +634,10 @@ function createGame({ ctx: g, input, sound, motion }) {
     g.textBaseline = "middle";
     if (bg) {
       g.fillStyle = "#080a20";
-      g.fillText(t, x, y + 2);
+      g.fillText(t, x, y + 2, width);
     }
     g.fillStyle = col;
-    g.fillText(t, x, y);
+    g.fillText(t, x, y, width);
   }
   function plate(x, y, w, h, c = "#151932", b = "#79618a") {
     box(x + 5, y, w - 10, h, b);
@@ -1169,16 +1170,67 @@ function createGame({ ctx: g, input, sound, motion }) {
       box(x - 14, y - e.r - 8, Math.max(0, e.hp / e.max) * 28, 3, coral);
     }
   }
-  const names = [
-    ["炎", "霜", "雷", "星"],
-    ["矢", "扇", "环", "陨"],
-    ["裂变", "穿透", "回响", "汲取"],
-  ];
-  const descriptions = [
-    ["灼烧 2 秒", "减速 60%", "连锁邻敌", "牵引敌群"],
-    ["高速重击", "扇形五发", "周身十二发", "落点爆炸"],
-    ["命中时溅射", "穿过多个目标", "延迟再施放", "每击杀 6 次回复"],
-  ];
+  const langKey = "mistweaver.lang";
+  const preferred = globalThis.location?.hash?.match(/^#(zh|en)$/)?.[1];
+  function preferredLanguage() {
+    if (preferred) return preferred;
+    try {
+      const pinned = localStorage.getItem(langKey);
+      if (["zh", "en"].includes(pinned)) return pinned;
+    } catch {}
+    return /^zh/i.test(globalThis.navigator?.language || "") ? "zh" : "en";
+  }
+  let cn = preferredLanguage() === "zh";
+  const say = (zh, en) => (cn ? zh : en);
+  const names = () =>
+    say(
+      [
+        ["炎", "霜", "雷", "星"],
+        ["矢", "扇", "环", "陨"],
+        ["裂变", "穿透", "回响", "汲取"],
+      ],
+      [
+        ["Fire", "Frost", "Volt", "Star"],
+        ["Bolt", "Fan", "Ring", "Meteor"],
+        ["Burst", "Pierce", "Echo", "Drain"],
+      ],
+    );
+  const descriptions = () =>
+    say(
+      [
+        ["灼烧 2 秒", "减速 60%", "连锁邻敌", "牵引敌群"],
+        ["高速重击", "扇形五发", "周身十二发", "落点爆炸"],
+        ["命中时溅射", "穿过多个目标", "延迟再施放", "每击杀 6 次回复"],
+      ],
+      [
+        ["Burn 2s", "Slow 60%", "Chain hit", "Pull foes"],
+        ["Fast strike", "5 shots", "12 shots", "Area blast"],
+        ["Splash hit", "Hit up to 5", "Cast again", "+5 HP / 6 kills"],
+      ],
+    );
+  const hint = () =>
+    say(
+      "按回车开始，WASD 移动，E 编织，Q 切换，空格闪避，P 暂停",
+      "Enter to start. WASD to move, E to weave, Q to swap, Space to dash, P to pause.",
+    );
+  const keeperName = () => say("无名守灯人", "Keeper");
+  const loadoutName = (i) => (i ? say("乙", "B") : say("甲", "A"));
+  const categories = () =>
+    say(["元素", "形态", "附咒"], ["Element", "Shape", "Mod"]);
+  function switchLanguage() {
+    const anonymous = vault.user === keeperName();
+    cn = !cn;
+    perks = makePerks();
+    if (anonymous) vault.user = keeperName();
+    banner = null;
+    leftToast = 0;
+    document.documentElement.lang = say("zh-CN", "en");
+    document.title = say("雾海织星", "Mistweaver");
+    g.canvas.setAttribute("aria-label", document.title + " · " + hint());
+    try {
+      localStorage.setItem(langKey, say("zh", "en"));
+    } catch {}
+  }
   const colors = ["#ff8050", "#81e6ff", "#d297ff", "#72f2bd"];
   const icons = [
     [
@@ -1317,11 +1369,16 @@ function createGame({ ctx: g, input, sound, motion }) {
   }
 
   // One spell interpreter for the keeper and the enemy. Shapes, elements and modifiers compose.
-  const title = "雾海织星",
+  const title = say("雾海织星", "Mistweaver"),
     saveKey = "mistweaver.v1",
     kOf = (a) => a.join(""),
-    spellName = (a) => names[0][a[0]] + names[1][a[1]] + " · " + names[2][a[2]];
-  let vault = { user: "无名守灯人", pages: {}, best: 0, mute: false },
+    spellName = (a) =>
+      names()[0][a[0]] +
+      say("", " ") +
+      names()[1][a[1]] +
+      " · " +
+      names()[2][a[2]];
+  let vault = { user: keeperName(), pages: {}, best: 0, mute: false },
     persistent = true;
   const valid = (k) => /^[0-3]{3}$/.test(k);
   const clean = (s) =>
@@ -1335,7 +1392,7 @@ function createGame({ ctx: g, input, sound, motion }) {
   try {
     const d = JSON.parse(localStorage.getItem(saveKey));
     if (d?.user) {
-      vault.user = clean(d.user);
+      vault.user = d.defaultName ? keeperName() : clean(d.user);
       vault.mute = !!d.mute;
       vault.best = Number(d.best) || 0;
       for (const [k, v] of Object.entries(d.pages))
@@ -1346,7 +1403,10 @@ function createGame({ ctx: g, input, sound, motion }) {
   }
   function save() {
     try {
-      localStorage.setItem(saveKey, JSON.stringify(vault));
+      localStorage.setItem(
+        saveKey,
+        JSON.stringify({ ...vault, defaultName: vault.user === keeperName() }),
+      );
     } catch {
       persistent = false;
     }
@@ -1437,7 +1497,12 @@ function createGame({ ctx: g, input, sound, motion }) {
       vault.pages[k] = vault.user;
       save();
       newCount++;
-      msg("初刻  ✦  " + spellName(a) + "   /   " + vault.user);
+      msg(
+        say("初刻  ✦  ", "New spell  ✦  ") +
+          spellName(a) +
+          "   /   " +
+          vault.user,
+      );
       sfx("win");
     }
   }
@@ -1508,13 +1573,25 @@ function createGame({ ctx: g, input, sound, motion }) {
     if (wave % 5 === 0) spawn(-Math.PI / 2, 4);
     msg(
       wave % 5 === 0
-        ? "首领 · 夺光者   击破它的抄咒法阵"
+        ? say(
+            "首领 · 夺光者   击破它的抄咒法阵",
+            "Boss · Break the Light Thief's ward",
+          )
         : wave === 1
-          ? "移动躲避，自动施法   ·   点符文可暂停编织"
-          : "第 " +
+          ? say(
+              "移动躲避，自动施法   ·   点符文可暂停编织",
+              "Auto-cast is on. Move to dodge. Tap a rune to weave.",
+            )
+          : say("第 ", "Wave ") +
             wave +
-            " 潮   ·   " +
-            ["雾屿", "潮汐", "陨星", "蚀月", "风暴"][(wave - 1) % 5],
+            say(" 潮   ·   ", "  ·  ") +
+            [
+              say("雾屿", "Fogbound Isle"),
+              say("潮汐", "Rising Tide"),
+              say("陨星", "Starfall"),
+              say("蚀月", "Eclipse"),
+              say("风暴", "Tempest"),
+            ][(wave - 1) % 5],
       3,
     );
   }
@@ -1604,7 +1681,12 @@ function createGame({ ctx: g, input, sound, motion }) {
         revive = 0;
         P.hp = Math.floor(P.max * 0.5);
         inv = 2.4;
-        msg("余烬复燃   ·   重获半数生命");
+        msg(
+          say(
+            "余烬复燃   ·   重获半数生命",
+            "Rekindled  ·  Restored half your HP",
+          ),
+        );
         return;
       }
       P.hp = 0;
@@ -1626,7 +1708,7 @@ function createGame({ ctx: g, input, sound, motion }) {
       mult *= 1.9 * P.shatter;
       e.fire = e.ice = 0;
       pulse(e.x, e.y, milk, 39);
-      floater(e.x, e.y - 14, "碎冰", milk);
+      floater(e.x, e.y - 14, say("碎冰", "Shatter"), milk);
     }
     const d = Math.max(1, Math.round(dmg * mult));
     e.hp -= d;
@@ -1681,7 +1763,13 @@ function createGame({ ctx: g, input, sound, motion }) {
       if (e === thief) {
         thief = null;
         repeat = 0;
-        msg("抄咒者已击破  ·  反制解除", 1.35);
+        msg(
+          say(
+            "抄咒者已击破  ·  反制解除",
+            "Scribe defeated  ·  Resistance gone",
+          ),
+          1.35,
+        );
         sfx("win");
       }
     }
@@ -1759,7 +1847,12 @@ function createGame({ ctx: g, input, sound, motion }) {
         steals++;
         thief.hp += 28 * wave;
         thief.max += 28 * wave;
-        msg("敌人学会了" + spellName(a) + "   ·   切换法术破防", 2.4);
+        msg(
+          say("敌人学会了", "Copied ") +
+            spellName(a) +
+            say("   ·   切换法术破防", "  ·  Swap spells now"),
+          2.4,
+        );
         sfx("cast");
         pulse(thief.x, thief.y, coral, 74);
       }
@@ -1826,30 +1919,55 @@ function createGame({ ctx: g, input, sound, motion }) {
         shots.push(p);
     }
   }
-  const perks = [
-    ["烈日镜", "法术伤害 +28%", () => (P.power *= 1.28)],
-    ["潮汐钟", "施法速度 +22%", () => (P.spa = Math.min(3, P.spa * 1.22))],
+  const makePerks = () => [
     [
-      "永夜灯",
-      "生命上限 +25，回复 35",
+      say("烈日镜", "Sun Mirror"),
+      say("法术伤害 +28%", "+28% spell damage"),
+      () => (P.power *= 1.28),
+    ],
+    [
+      say("潮汐钟", "Tide Clock"),
+      say("施法速度 +22%", "+22% cast speed"),
+      () => (P.spa = Math.min(3, P.spa * 1.22)),
+    ],
+    [
+      say("永夜灯", "Nightlight"),
+      say("生命上限 +25，回复 35", "+25 max HP, heal 35"),
       () => {
         P.max += 25;
         regain(35);
       },
     ],
     [
-      "风行靴",
-      "移速 +18%，闪避更快",
+      say("风行靴", "Wind Boots"),
+      say("移速 +18%，闪避更快", "+18% speed, faster dash"),
       () => {
         P.speed = Math.min(360, P.speed * 1.18);
         P.cd = Math.max(0.9, P.cd * 0.78);
       },
     ],
-    ["白鲸甲", "每次受伤减少 3 点", () => (P.ward += 3)],
-    ["虹吸壶", "每消灭 8 敌回复 4 点", () => (P.regen += 4)],
-    ["沸雪晶", "冰火交替伤害 +80%", () => (P.shatter *= 1.8)],
-    ["不熄芯", "倒下时回半血一次", () => (revive = 1)],
+    [
+      say("白鲸甲", "Whale Plate"),
+      say("每次受伤减少 3 点", "Take 3 less damage"),
+      () => (P.ward += 3),
+    ],
+    [
+      say("虹吸壶", "Siphon"),
+      say("每消灭 8 敌回复 4 点", "Heal 4 HP per 8 kills"),
+      () => (P.regen += 4),
+    ],
+    [
+      say("沸雪晶", "Icefire Gem"),
+      say("冰火交替伤害 +80%", "+80% shatter damage"),
+      () => (P.shatter *= 1.8),
+    ],
+    [
+      say("不熄芯", "Ember Wick"),
+      say("倒下时回半血一次", "Revive once at half HP"),
+      () => (revive = 1),
+    ],
   ];
+  let perks = makePerks();
   function loot() {
     record();
     state = "loot";
@@ -2015,19 +2133,30 @@ function createGame({ ctx: g, input, sound, motion }) {
       gr.addColorStop(0.55, "#ffedac");
       gr.addColorStop(0.56, "#ffd579");
       gr.addColorStop(1, "#ffac57");
-      for (let i = 0; i < 4; i++) {
-        let x = 41 + i * 56,
-          y = i === 0 || i === 3 ? 36 : 32;
+      if (!cn) {
+        h.font = "1000 34px Georgia,serif";
         h.strokeStyle = "#11102e";
         h.lineWidth = 6;
-        h.strokeText(title[i], x, y + 2);
-        h.strokeText(title[i], x, y - 1);
+        h.strokeText("MISTWEAVER", 125, 38, 228);
         h.strokeStyle = "#ae523a";
         h.lineWidth = 2;
-        h.strokeText(title[i], x, y + 2);
+        h.strokeText("MISTWEAVER", 125, 38, 228);
         h.fillStyle = gr;
-        h.fillText(title[i], x, y - 1);
-      }
+        h.fillText("MISTWEAVER", 125, 36, 228);
+      } else
+        for (let i = 0; i < 4; i++) {
+          let x = 41 + i * 56,
+            y = i === 0 || i === 3 ? 36 : 32;
+          h.strokeStyle = "#11102e";
+          h.lineWidth = 6;
+          h.strokeText(title[i], x, y + 2);
+          h.strokeText(title[i], x, y - 1);
+          h.strokeStyle = "#ae523a";
+          h.lineWidth = 2;
+          h.strokeText(title[i], x, y + 2);
+          h.fillStyle = gr;
+          h.fillText(title[i], x, y - 1);
+        }
     }
     const y = port ? H * 0.19 : 124,
       w = port ? 464 : 520;
@@ -2038,7 +2167,13 @@ function createGame({ ctx: g, input, sound, motion }) {
       line(M + j * 124, y + 71, M + j * 174, y + 71, gold, 1);
       star(M + j * 178, y + 71, 4, gold);
     }
-    label("M I S T W E A V E R", M, y + 70, 18, milk);
+    label(
+      say("M I S T W E A V E R", "S P E L L   •   L O O M"),
+      M,
+      y + 70,
+      18,
+      milk,
+    );
   }
   function hot(x, y, w, h, fn) {
     buttons.push({ x, y, w, h, fn });
@@ -2066,6 +2201,7 @@ function createGame({ ctx: g, input, sound, motion }) {
       "center",
       800,
       !primary,
+      w - (primary ? 38 : 10),
     );
     hot(x, y, w, h, fn);
   }
@@ -2137,13 +2273,22 @@ function createGame({ ctx: g, input, sound, motion }) {
     hero(M + 10, y, s, t);
     logo();
     const startY = port ? Math.min(y + 91, H - 181) : 436;
-    button(M - 136, startY, 272, 55, "点亮星灯   ▶", start, true, 23);
+    button(
+      M - 136,
+      startY,
+      272,
+      55,
+      say("点亮星灯   ▶", "Light the lamp   ▶"),
+      start,
+      true,
+      23,
+    );
     button(
       M - 136,
       startY + 65,
       132,
       43,
-      "编织手册",
+      say("编织手册", "How to play"),
       () => help("home"),
       false,
       16,
@@ -2153,20 +2298,37 @@ function createGame({ ctx: g, input, sound, motion }) {
       startY + 65,
       132,
       43,
-      "星谱  " + Object.keys(vault.pages).length + "/64",
+      say("星谱  ", "Book  ") + Object.keys(vault.pages).length + "/64",
       () => book("home"),
       false,
       16,
     );
-    button(W - 84, 17, 66, 36, vault.mute ? "静音" : "声音", mute, false, 14);
+    button(W - 153, 17, 63, 36, say("EN", "中文"), switchLanguage, false, 14);
+    button(
+      W - 84,
+      17,
+      66,
+      36,
+      vault.mute ? say("静音", "Muted") : say("声音", "Sound"),
+      mute,
+      false,
+      14,
+    );
     if (vault.best)
-      label("最远  " + vault.best + " 潮", 23, 35, 16, gold, "left");
+      label(
+        say("最远  ", "Best wave  ") + vault.best + say(" 潮", ""),
+        23,
+        35,
+        16,
+        gold,
+        "left",
+      );
     button(
       M - 131,
       port ? startY + 123 : H - 44,
       262,
       34,
-      "署名   " + vault.user + "    ✎",
+      say("署名   ", "Signed by   ") + vault.user + "    ✎",
       rename,
       false,
       14,
@@ -2223,7 +2385,7 @@ function createGame({ ctx: g, input, sound, motion }) {
     for (let e of F.sort((a, b) => a.y - b.y)) {
       if (e === thief) {
         ring(e.x, e.y, e.r + 8, coral, 3);
-        label("抄咒者", e.x, e.y - e.r - 23, 14, coral);
+        label(say("抄咒者", "Scribe"), e.x, e.y - e.r - 23, 14, coral);
       }
       if ((e === thief || e.type >= 3) && e.cd < 0.62) {
         ring(e.x, e.y, e.r + e.cd * 35, "#ff686c", 2);
@@ -2288,16 +2450,20 @@ function createGame({ ctx: g, input, sound, motion }) {
       "#806880",
     );
     label(
-      "第 " +
+      say("第 ", "Wave ") +
         wave +
-        " 潮   ·   " +
+        say(" 潮   ·   ", "  ·  ") +
         (timer >= dayTime
-          ? "清场 " + F.length
-          : Math.ceil(dayTime - timer) + " 秒"),
+          ? say("清场 ", "Left ") + F.length
+          : Math.ceil(dayTime - timer) + say(" 秒", "s")),
       M + (port ? 18 : 0),
       32,
       port ? 17 : 21,
       milk,
+      "center",
+      700,
+      true,
+      port ? 169 : 234,
     );
     const bar = port ? 155 : 236;
     box(M - bar / 2 + (port ? 18 : 0), 53, bar, 5, "#17112f");
@@ -2308,7 +2474,16 @@ function createGame({ ctx: g, input, sound, motion }) {
       5,
       gold,
     );
-    button(W - 153, 15, 78, 44, "星谱", () => book("fight"), false, 16);
+    button(
+      W - 153,
+      15,
+      78,
+      44,
+      say("星谱", "Book"),
+      () => book("fight"),
+      false,
+      16,
+    );
     button(W - 68, 15, 55, 44, "Ⅱ", pause);
     const boss = F.find((e) => e.type === 4);
     if (boss) {
@@ -2320,14 +2495,27 @@ function createGame({ ctx: g, input, sound, motion }) {
     plate(M - 137, wy - 15, 274, 30, "#11152f", danger ? coral : "#705887");
     if (danger)
       label(
-        "敌已偷学 " + spellName(thief.stolen) + "   ×  抗性 65%",
+        say("敌已偷学 ", "Copied ") +
+          spellName(thief.stolen) +
+          say("   ×  抗性 65%", "  ·  65% resist"),
         M,
         wy,
         14,
         coral,
+        "center",
+        700,
+        true,
+        261,
       );
     else {
-      label("敌方研习", M - 115, wy, 14, repeat >= 4 ? coral : pale, "left");
+      label(
+        say("敌方研习", "Learning"),
+        M - 115,
+        wy,
+        14,
+        repeat >= 4 ? coral : pale,
+        "left",
+      );
       for (let j = 0; j < 6; j++)
         box(
           M - 39 + j * 25,
@@ -2340,8 +2528,15 @@ function createGame({ ctx: g, input, sound, motion }) {
     box(0, y - 9, W, H - y + 10, "#0a0d24fa");
     box(0, y - 9, W, 2, "#7e6397");
     if (!port) {
-      label("编织  " + (slot ? "乙" : "甲"), 24, y + 23, 18, gold, "left");
-      label("E  编辑符文", 24, y + 49, 14, pale, "left");
+      label(
+        say("编织  ", "Spell  ") + loadoutName(slot),
+        24,
+        y + 23,
+        18,
+        gold,
+        "left",
+      );
+      label(say("E  编辑符文", "E  Edit runes"), 24, y + 49, 14, pale, "left");
     }
     const tw = port ? 155 : 146;
     for (let j = 0; j < 3; j++) {
@@ -2349,28 +2544,52 @@ function createGame({ ctx: g, input, sound, motion }) {
         col = j === 0 ? colors[a[0]] : j === 1 ? gold : mint;
       plate(x, y, tw, 68, "#191d3e", col);
       rune(j, a[j], x + 29, y + 34, 4, col);
-      label(["元素", "形态", "附咒"][j], x + 56, y + 19, 13, muted, "left");
-      label(names[j][a[j]], x + 56, y + 46, 21, col, "left");
+      label(categories()[j], x + 56, y + 19, 13, muted, "left");
+      label(
+        names()[j][a[j]],
+        x + 56,
+        y + 46,
+        21,
+        col,
+        "left",
+        700,
+        true,
+        tw - 65,
+      );
       hot(x, y, tw, 68, forge);
     }
     let by = port ? y + 78 : y;
     const ax = port ? 20 : 639,
       aw = port ? 235 : 152;
     button(ax, by, aw, 66, "", swap);
-    label(port ? "换咒" : "Q  换咒", ax + aw / 2, by + 19, 14, pale);
+    label(
+      port ? say("换咒", "Swap") : say("Q  换咒", "Q  Swap"),
+      ax + aw / 2,
+      by + 19,
+      14,
+      pale,
+    );
     label(
       spellName(loadout[1 - slot]),
       ax + aw / 2,
       by + 44,
       17,
       colors[loadout[1 - slot][0]],
+      "center",
+      700,
+      true,
+      aw - 12,
     );
     button(
       port ? 265 : 804,
       by,
       port ? 255 : 139,
       66,
-      P.dash > 0 ? "冷却 " + P.dash.toFixed(1) : port ? "闪避" : "空格  闪避",
+      P.dash > 0
+        ? say("冷却 ", "Ready in ") + P.dash.toFixed(1)
+        : port
+          ? say("闪避", "Dash")
+          : say("空格  闪避", "Space  Dash"),
       dash,
       P.dash <= 0,
       17,
@@ -2382,7 +2601,7 @@ function createGame({ ctx: g, input, sound, motion }) {
       w = Math.min(W - 14, Math.max(245, toast.length * s + 35)),
       y = state === "fight" ? bottom() + 2 : H - 34;
     plate(M - w / 2, y - 17, w, 34, "#0e122dfa", "#86769b");
-    label(toast, M, y, s, milk);
+    label(toast, M, y, s, milk, "center", 700, true, w - 18);
   }
 
   function mute() {
@@ -2392,19 +2611,22 @@ function createGame({ ctx: g, input, sound, motion }) {
   }
   function rename() {
     const s = prompt(
-      "新发现会用这个名字署名，旧记录不变。最多 8 个字。",
+      say(
+        "新发现会用这个名字署名，旧记录不变。最多 8 个字。",
+        "Sign new spells with up to 8 characters. Existing credits stay unchanged.",
+      ),
       vault.user,
     );
     if (s && clean(s)) {
       vault.user = clean(s);
       save();
-      msg("新的署名  ·  " + vault.user);
+      msg(say("新的署名  ·  ", "Signed by  ") + vault.user);
     }
   }
   function swap() {
     if (state !== "fight") return;
     slot = 1 - slot;
-    msg("切换  ·  " + spellName(loadout[slot]), 0.8);
+    msg(say("切换  ·  ", "Equipped  ") + spellName(loadout[slot]), 0.8);
     sfx("hit");
   }
   function forge() {
@@ -2450,8 +2672,8 @@ function createGame({ ctx: g, input, sound, motion }) {
     plate(x + 6, y + 6, w - 12, h - 12, "#171b38", "#483964");
     for (let dx of [15, w - 15])
       for (let dy of [15, h - 15]) star(x + dx, y + dy, 6, gold);
-    label(name, M, y + 39, 28, gold);
-    if (sub) label(sub, M, y + 77, 15, pale);
+    label(name, M, y + 39, 28, gold, "center", 700, true, w - 48);
+    if (sub) label(sub, M, y + 77, 15, pale, "center", 700, true, w - 40);
     return y;
   }
   function workshop() {
@@ -2461,8 +2683,11 @@ function createGame({ ctx: g, input, sound, motion }) {
       y = panel(
         w,
         h,
-        "织 星 台",
-        "选择三个符文，战斗已暂停。确认后立即刻入星谱。",
+        say("织 星 台", "Spell Loom"),
+        say(
+          "选择三个符文，战斗已暂停。确认后立即刻入星谱。",
+          "Paused. Choose three runes to add a spell to your book.",
+        ),
       );
     for (let i = 0; i < 2; i++) {
       let x = M + (i - 1) * (w / 2 - 28) + 4;
@@ -2471,7 +2696,7 @@ function createGame({ ctx: g, input, sound, motion }) {
         y + 101,
         w / 2 - 36,
         42,
-        (i ? "乙" : "甲") + "   " + spellName(recipe[i]),
+        loadoutName(i) + "   " + spellName(recipe[i]),
         () => (editSlot = i),
         i === editSlot,
         16,
@@ -2482,7 +2707,7 @@ function createGame({ ctx: g, input, sound, motion }) {
     for (let j = 0; j < 3; j++) {
       let ty = y + (port ? 183 : 160) + dy * j;
       label(
-        ["元素", "形态", "附咒"][j],
+        categories()[j],
         M - w / 2 + 25,
         ty + (port ? -18 : 30),
         15,
@@ -2502,9 +2727,19 @@ function createGame({ ctx: g, input, sound, motion }) {
           b ? col : "#484367",
         );
         rune(j, k, x + 23, ty + 21, 3, col);
-        label(names[j][k], x + cw * 0.61, ty + 21, 17, b ? milk : pale);
         label(
-          descriptions[j][k],
+          names()[j][k],
+          x + cw * 0.64,
+          ty + 21,
+          17,
+          b ? milk : pale,
+          "center",
+          700,
+          true,
+          cw - 50,
+        );
+        label(
+          descriptions()[j][k],
           x + cw / 2,
           ty + (port ? 54 : 46),
           port ? 12 : 13,
@@ -2520,20 +2755,30 @@ function createGame({ ctx: g, input, sound, motion }) {
     let credited = vault.pages[kOf(a)];
     label(
       credited
-        ? "初刻者  ·  " + credited
-        : "未收录   ✦   首次编织将署名 " + vault.user,
+        ? say("初刻者  ·  ", "Discovered by  ") + credited
+        : say(
+            "未收录   ✦   首次编织将署名 ",
+            "New discovery  ✦  Credit goes to ",
+          ) + vault.user,
       M,
       y + h - 108,
       16,
       credited ? pale : mint,
     );
-    button(M - 217, y + h - 78, 132, 51, "取消", () => (state = "fight"));
+    button(
+      M - 217,
+      y + h - 78,
+      132,
+      51,
+      say("取消", "Cancel"),
+      () => (state = "fight"),
+    );
     button(
       M - 75,
       y + h - 78,
       292,
       51,
-      "编织并装备  " + (editSlot ? "乙" : "甲"),
+      say("编织并装备  ", "Weave and equip  ") + loadoutName(editSlot),
       apply,
       true,
       18,
@@ -2547,14 +2792,29 @@ function createGame({ ctx: g, input, sound, motion }) {
       y = panel(
         w,
         h,
-        "守灯人的星谱   " + all.length + " / 64",
+        say("守灯人的星谱   ", "Spellbook   ") + all.length + " / 64",
         persistent
-          ? "初刻署名保存在本机 · 用星码与朋友交换发现"
-          : "本次浏览器无法持久保存，请记下星码",
+          ? say(
+              "初刻署名保存在本机 · 用星码与朋友交换发现",
+              "Local discoveries. Share a spell code with a friend.",
+            )
+          : say(
+              "本次浏览器无法持久保存，请记下星码",
+              "Storage unavailable. Copy your codes before leaving.",
+            ),
       );
     if (!all.length) {
       rune(0, 1, M, C - 29, 10, blue);
-      label("第一次施法后，星谱会记住你的名字。", M, C + 49, 18, pale);
+      label(
+        say(
+          "第一次施法后，星谱会记住你的名字。",
+          "Cast your first spell to sign the book.",
+        ),
+        M,
+        C + 49,
+        18,
+        pale,
+      );
     }
     const list = all.slice(page * 6, page * 6 + 6);
     if (!list.includes(chosen)) chosen = list[0];
@@ -2580,6 +2840,9 @@ function createGame({ ctx: g, input, sound, motion }) {
         16,
         colors[a[0]],
         "left",
+        700,
+        true,
+        w - 342,
       );
       label(
         vault.pages[k],
@@ -2588,6 +2851,9 @@ function createGame({ ctx: g, input, sound, motion }) {
         15,
         milk,
         "right",
+        700,
+        true,
+        130,
       );
       hot(x, dy, w - 50, port ? 55 : 41, () => (chosen = k));
     }
@@ -2597,28 +2863,35 @@ function createGame({ ctx: g, input, sound, motion }) {
     button(M + 76, yy, 44, 37, "＞", () => (page = (page + 1) % n));
     let xx = M - 222;
     const options = [
-      ["返回", () => (state = prev)],
-      ["读星码", importCode],
+      [say("返回", "Back"), () => (state = prev)],
+      [say("读星码", "Import"), importCode],
       [
-        "分享",
+        say("分享", "Share"),
         () => {
           if (chosen)
             prompt(
-              "复制星码给朋友，在星谱里选择「读星码」。",
+              say(
+                "复制星码给朋友，在星谱里选择「读星码」。",
+                "Copy this code. Your friend can select Import in the spellbook.",
+              ),
               "MW1|" + chosen + "|" + vault.pages[chosen],
             );
-          else msg("先编织第一条法术");
+          else msg(say("先编织第一条法术", "Weave a spell first"));
         },
       ],
       [
-        "装备",
+        say("装备", "Equip"),
         () => {
-          if (!chosen) return msg("星谱尚无收录");
+          if (!chosen)
+            return msg(say("星谱尚无收录", "No spells recorded yet"));
           if (prev === "home" || prev === "dead") start();
           loadout[slot] = [...chosen].map(Number);
           state = "fight";
           msg(
-            "装备了 " + vault.pages[chosen] + " 的 " + spellName(loadout[slot]),
+            say("装备了 ", "Equipped ") +
+              vault.pages[chosen] +
+              say(" 的 ", "'s ") +
+              spellName(loadout[slot]),
           );
           sfx("win");
         },
@@ -2629,11 +2902,16 @@ function createGame({ ctx: g, input, sound, motion }) {
     );
   }
   function importCode() {
-    const code = prompt("粘贴朋友发来的星码。只会收录本机尚未发现的法术。");
+    const code = prompt(
+      say(
+        "粘贴朋友发来的星码。只会收录本机尚未发现的法术。",
+        "Paste a spell code. Existing local discoveries stay unchanged.",
+      ),
+    );
     if (!code) return;
     const [v, k, name, ...extra] = code.trim().split("|");
     if (v !== "MW1" || !valid(k) || !name || !clean(name) || extra.length)
-      return msg("无法识别星码");
+      return msg(say("无法识别星码", "Invalid spell code"));
     const old = !!vault.pages[k];
     if (!old) {
       vault.pages[k] = clean(name);
@@ -2641,36 +2919,72 @@ function createGame({ ctx: g, input, sound, motion }) {
     }
     page = Math.floor(Object.keys(vault.pages).sort().indexOf(k) / 6);
     chosen = k;
-    msg(old ? "已收录，保留原有署名" : "已收录 " + vault.pages[k] + " 的法术");
+    msg(
+      old
+        ? say(
+            "已收录，保留原有署名",
+            "Already discovered. Original credit kept.",
+          )
+        : say("已收录 ", "Added ") +
+            vault.pages[k] +
+            say(" 的法术", "'s spell"),
+    );
   }
   function helpPanel() {
     const h = port ? 656 : 520,
       y = panel(
         port ? 516 : 694,
         h,
-        "守灯手册",
-        "守住观星台。每五潮迎战夺光者，胜利后可继续挑战。",
+        say("守灯手册", "Keeper's Guide"),
+        say(
+          "守住观星台。每五潮迎战夺光者，胜利后可继续挑战。",
+          "Defend the tower. A boss arrives every fifth wave.",
+        ),
       );
     const rows = [
       [
-        "移动与闪避",
-        "自动攻击最近的敌人。拖动或用 WASD 移动，",
-        "按空格或点闪避，沿移动方向短暂无敌。",
+        say("移动与闪避", "Move and dodge"),
+        say(
+          "自动攻击最近的敌人。拖动或用 WASD 移动，",
+          "You auto-cast at foes. Drag or use WASD to move.",
+        ),
+        say(
+          "按空格或点闪避，沿移动方向短暂无敌。",
+          "Press Space or tap Dash to dodge an attack.",
+        ),
       ],
       [
-        "编织法术",
-        "点底部符文或按 E，自选元素、形态和附咒。",
-        "用 Q 换招。霜与炎交替命中可触发碎冰。",
+        say("编织法术", "Weave spells"),
+        say(
+          "点底部符文或按 E，自选元素、形态和附咒。",
+          "Tap a rune or press E to combine three runes.",
+        ),
+        say(
+          "用 Q 换招。霜与炎交替命中可触发碎冰。",
+          "Q swaps spells. Alternate frost and fire to shatter.",
+        ),
       ],
       [
-        "识破抄咒",
-        "同一招连续施放 6 次，敌人就能复制并抵抗它。",
-        "避开红弹，换招击破带红圈的抄咒者。",
+        say("识破抄咒", "Counter a scribe"),
+        say(
+          "同一招连续施放 6 次，敌人就能复制并抵抗它。",
+          "Cast a spell six times and a foe learns to resist it.",
+        ),
+        say(
+          "避开红弹，换招击破带红圈的抄咒者。",
+          "Dodge red shots. Swap spells to beat the scribe.",
+        ),
       ],
       [
-        "记录与成长",
-        "清场后选一件遗物。战败时遗物清空，星谱保留。",
-        "点星谱分享署名星码。按 P 暂停，按 M 切换声音。",
+        say("记录与成长", "Keep a record"),
+        say(
+          "清场后选一件遗物。战败时遗物清空，星谱保留。",
+          "Earn relics each wave. Only your book survives.",
+        ),
+        say(
+          "点星谱分享署名星码。按 P 暂停，按 M 切换声音。",
+          "Share codes in Book. P pauses, M mutes.",
+        ),
       ],
     ];
     rows.forEach(([s, a, b], i) => {
@@ -2678,10 +2992,38 @@ function createGame({ ctx: g, input, sound, motion }) {
         dy = y + 118 + i * (port ? 118 : 79);
       rune(0, i, x + 13, dy, 3);
       label(s, x + 42, dy, 18, gold, "left");
-      label(a, x + 42, dy + 27, port ? 15 : 16, pale, "left");
-      label(b, x + 42, dy + 49, port ? 15 : 16, pale, "left");
+      label(
+        a,
+        x + 42,
+        dy + 27,
+        port ? 15 : 16,
+        pale,
+        "left",
+        700,
+        true,
+        port ? 405 : 550,
+      );
+      label(
+        b,
+        x + 42,
+        dy + 49,
+        port ? 15 : 16,
+        pale,
+        "left",
+        700,
+        true,
+        port ? 405 : 550,
+      );
     });
-    button(M - 109, y + h - 69, 218, 45, "明白了", () => (state = prev), true);
+    button(
+      M - 109,
+      y + h - 69,
+      218,
+      45,
+      say("明白了", "Got it"),
+      () => (state = prev),
+      true,
+    );
   }
   function award() {
     const h = port ? 632 : 434,
@@ -2689,8 +3031,13 @@ function createGame({ ctx: g, input, sound, motion }) {
       y = panel(
         w,
         h,
-        wave % 5 === 0 ? "夺光者陨落" : "第 " + wave + " 潮  ·  天光暂歇",
-        "选择一件遗物，回复 10 点生命，进入下一潮。",
+        wave % 5 === 0
+          ? say("夺光者陨落", "Light Thief defeated")
+          : say("第 ", "Wave ") + wave + say(" 潮  ·  天光暂歇", " cleared"),
+        say(
+          "选择一件遗物，回复 10 点生命，进入下一潮。",
+          "Pick a relic and recover 10 HP before the next wave.",
+        ),
       );
     offers.forEach((k, i) => {
       const x = port ? M - 216 : M - 360 + i * 245,
@@ -2703,17 +3050,27 @@ function createGame({ ctx: g, input, sound, motion }) {
       rune(1 + (k % 2), Math.floor(k / 2), ic, iy, 7, c);
       const tx = x + (port ? 256 : 115);
       label(i + 1 + "   " + perks[k][0], tx, ty + (port ? 42 : 130), 21, c);
-      label(perks[k][1], tx, ty + (port ? 81 : 174), 15, milk);
+      label(
+        perks[k][1],
+        tx,
+        ty + (port ? 81 : 174),
+        15,
+        milk,
+        "center",
+        700,
+        true,
+        port ? 288 : 216,
+      );
       hot(x, ty, port ? 432 : 230, port ? 122 : 217, () => choose(i));
     });
     label(
-      "生命 " +
+      say("生命 ", "HP ") +
         P.hp +
         " / " +
         P.max +
-        "     ·     已持有 " +
+        say("     ·     已持有 ", "     ·     ") +
         skills.length +
-        " 件遗物",
+        say(" 件遗物", " relics"),
       M,
       y + h - 49,
       16,
@@ -2729,21 +3086,21 @@ function createGame({ ctx: g, input, sound, motion }) {
       let y = panel(
         480,
         405,
-        "暂停守夜",
-        "第 " +
+        say("暂停守夜", "Paused"),
+        say("第 ", "Wave ") +
           wave +
-          " 潮   ·   " +
+          say(" 潮   ·   ", "  ·  ") +
           total +
-          " 击破   ·   " +
+          say(" 击破   ·   ", " kills   ·   ") +
           skills.length +
-          " 件遗物",
+          say(" 件遗物", " relics"),
       );
       label(
-        "伤害 ×" +
+        say("伤害 ×", "Damage ×") +
           P.power.toFixed(2) +
-          "    施法 ×" +
+          say("    施法 ×", "    Cast ×") +
           P.spa.toFixed(2) +
-          "    护甲 " +
+          say("    护甲 ", "    Armor ") +
           P.ward,
         M,
         y + 118,
@@ -2755,42 +3112,73 @@ function createGame({ ctx: g, input, sound, motion }) {
         y + 155,
         344,
         50,
-        "继续战斗",
+        say("继续战斗", "Resume"),
         () => (state = "fight"),
         true,
       );
-      button(M - 172, y + 219, 165, 45, "手册", () => help("pause"));
+      button(
+        M + 141,
+        y + 24,
+        64,
+        32,
+        say("EN", "中文"),
+        switchLanguage,
+        false,
+        14,
+      );
+      button(M - 172, y + 219, 165, 45, say("手册", "Guide"), () =>
+        help("pause"),
+      );
       button(
         M + 7,
         y + 219,
         165,
         45,
-        vault.mute ? "打开音效" : "关闭音效",
+        vault.mute ? say("打开音效", "Sound on") : say("关闭音效", "Mute"),
         mute,
       );
-      button(M - 172, y + 277, 165, 45, "星谱", () => book("pause"));
-      button(M + 7, y + 277, 165, 45, "更改署名", rename);
-      button(M - 172, y + 335, 344, 43, "结束本局并返回", reset);
+      button(M - 172, y + 277, 165, 45, say("星谱", "Book"), () =>
+        book("pause"),
+      );
+      button(M + 7, y + 277, 165, 45, say("更改署名", "Rename"), rename);
+      button(
+        M - 172,
+        y + 335,
+        344,
+        43,
+        say("结束本局并返回", "End run"),
+        reset,
+      );
     }
     if (state === "dead") {
       const y = panel(
         480,
         424,
-        "星灯熄灭",
-        "守到了第 " + wave + " 潮    ·    本机最远 " + vault.best + " 潮",
+        say("星灯熄灭", "Lights out"),
+        say("守到了第 ", "Wave ") +
+          wave +
+          say(" 潮    ·    本机最远 ", "    ·    Best wave ") +
+          vault.best +
+          say(" 潮", ""),
       );
       label("✦   " + points + "   ✦", M, y + 139, 38, gold);
       label(
-        "击破 " + total + "    施法 " + casts + "    被偷学 " + steals + " 次",
+        say("击破 ", "Kills ") +
+          total +
+          say("    施法 ", "    Casts ") +
+          casts +
+          say("    被偷学 ", "    Copies ") +
+          steals +
+          say(" 次", ""),
         M,
         y + 196,
         18,
         pale,
       );
       label(
-        "本局初刻 " +
+        say("本局初刻 ", "Discovered ") +
           newCount +
-          " 条   ·   星谱共 " +
+          say(" 条   ·   星谱共 ", "   ·   Book ") +
           Object.keys(vault.pages).length +
           " / 64",
         M,
@@ -2798,9 +3186,18 @@ function createGame({ ctx: g, input, sound, motion }) {
         17,
         mint,
       );
-      button(M - 175, y + 276, 350, 52, "再守一夜", start, true, 21);
-      button(M - 175, y + 344, 167, 44, "返回灯塔", reset);
-      button(M + 8, y + 344, 167, 44, "星谱", () => book("dead"));
+      button(
+        M - 175,
+        y + 276,
+        350,
+        52,
+        say("再守一夜", "Try again"),
+        start,
+        true,
+        21,
+      );
+      button(M - 175, y + 344, 167, 44, say("返回灯塔", "Home"), reset);
+      button(M + 8, y + 344, 167, 44, say("星谱", "Book"), () => book("dead"));
     }
   }
   function draw() {
@@ -2863,6 +3260,10 @@ function createGame({ ctx: g, input, sound, motion }) {
       }
     }
     if (e !== "key") return;
+    if (k === "KeyL") {
+      switchLanguage();
+      return;
+    }
     if (k === "KeyM") {
       mute();
       return;
@@ -2902,7 +3303,8 @@ function createGame({ ctx: g, input, sound, motion }) {
   }
   return {
     title,
-    hint: "按回车开始，WASD 移动，E 编织，Q 切换，空格闪避，P 暂停",
+    hint: hint(),
+    lang: say("zh-CN", "en"),
     width: W,
     height: H,
     layout,

@@ -642,11 +642,13 @@ export function field(travel = false) {
     objects: plaza(),
     speed: 5,
     label: travel ? "FIELD JOURNAL" : "SOLAR RUN",
+    winEn: travel ? "Journal complete" : "Light delivered",
     win: travel ? "图鉴已收齐" : "光已送达",
     tool: travel
       ? {
           mode: "observe",
           name: "野外观察镜",
+          nameEn: "Field scope",
           model: "lens",
           pose: [0.301, -0.224, -0.634],
           scale: 0.79,
@@ -655,6 +657,7 @@ export function field(travel = false) {
       : {
           model: "pulse",
           name: "光束调节器",
+          nameEn: "Pulse caster",
           pose: [0.254, -0.221, -0.688],
           scale: 0.78,
           lift: 0.059,
@@ -669,6 +672,7 @@ export function field(travel = false) {
           {
             id: "one",
             title: "记录浮空花",
+            titleEn: "Record the floating blossom",
             kind: "scan",
             at: [-3.2, 2],
             model: "moth",
@@ -682,6 +686,7 @@ export function field(travel = false) {
           {
             id: "two",
             title: "记录风鸣钟",
+            titleEn: "Record the wind chime",
             kind: "scan",
             at: [4, -1],
             model: "bell",
@@ -692,6 +697,7 @@ export function field(travel = false) {
           {
             id: "three",
             title: "记录远方的星晶",
+            titleEn: "Record the distant crystal",
             kind: "scan",
             at: [0, -9],
             model: "crystals",
@@ -705,6 +711,7 @@ export function field(travel = false) {
           {
             id: "charge",
             title: "为棱镜充能",
+            titleEn: "Charge the prism",
             kind: "hold",
             at: [0, 1],
             height: 1.35,
@@ -719,6 +726,7 @@ export function field(travel = false) {
           {
             id: "exit",
             title: "向东北穿过传送门",
+            titleEn: "Reach the northeast gate",
             kind: "reach",
             at: [7.5, -11],
             radius: 1.8,
@@ -763,12 +771,24 @@ export function field(travel = false) {
       initial: ["skiff", "runner"],
     });
   return {
+    titleEn: travel ? "Wind Journal" : "Before Eclipse",
+    introEn: travel
+      ? "Find three unusual objects. Move close, center the lens and hold Record."
+      : "Follow the stone path. Hold Interact at the prism, then reach the gate on the right. You can evade the drones.",
     title: travel ? "风的图鉴" : "日蚀之前",
     intro: travel
       ? "寻找三种奇异的造物。靠近后，把镜头对准它们，按住记录。"
       : "沿石道找到棱镜，长按交互为它充能，再向右侧的传送门撤离。可以绕过巡游机。",
     scene,
     models: forms(),
-    looks: directions(),
+    looks: directions().map((look, i) => ({
+      ...look,
+      nameEn: ["Solar Observatory", "Storm Hangar", "Firefly Court"][i],
+      descriptionEn: [
+        "Follow the bright buoys past weathered stone arches and brass instruments.",
+        "Cold lights and wet reflections guide you through suspended arches.",
+        "Lanterns light timber eaves and groves of pine. The hand tool is wood and copper.",
+      ][i],
+    })),
   };
 }

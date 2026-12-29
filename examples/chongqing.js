@@ -134,17 +134,59 @@ function createGame({
     white = "#fff9e8",
     carmine = "#f4442f",
     aqua = "#7ef3de";
-  const labels = ["江边", "半山", "山顶"],
-    bold = "bold 15px system-ui",
+  const hash = globalThis.location?.hash;
+  let cn =
+    hash === "#zh" ||
+    (hash !== "#en" && /^zh/i.test(globalThis.navigator?.language || ""));
+  const say = (zh, en) => (cn ? zh : en);
+  const gameTitle = () =>
+    say("一楼见！· 重庆山城换乘", "Meet at 1F! · Chongqing");
+  const controls = () =>
+    say(
+      "去山顶一楼，点亮起的楼层，数字键可按顺序选下一站。H 指路，退格撤销。",
+      "Reach Peak 1F. Tap a lit floor or use number keys. H for hints, Backspace to undo, L to switch languages.",
+    );
+  const itemNames = {
+    汽水: "Soda",
+    雨伞: "Umbrella",
+    花椒: "Spice",
+    莴笋: "Celtuce",
+    毛肚: "Tripe",
+    藕片: "Lotus",
+  };
+  const itemName = (name) => say(name, itemNames[name]);
+  const stageNames = ["Two 1Fs", "Cold soda", "Detour", "Hot pot"];
+  const voices = [
+    "I'm at Peak 1F. Which 1F are you on?",
+    "Grab a cold soda on the way up!",
+    "Bring my umbrella and Sichuan pepper.",
+    "Get all 3 items. Tripe lasts 3 moves!",
+  ];
+  const labels = () => say(["江边", "半山", "山顶"], ["River", "Hill", "Peak"]);
+  const bold = "bold 15px system-ui",
     data = "bold 13px monospace";
   const floor = (id) => {
     const n = 1 + 3 * (Number(id[1]) - 2 * Number(id[0]));
     return n > 0 ? n + "F" : "B" + (1 - n);
   };
   const coord = (id) => [72 + Number(id[0]) * 144, 563 - Number(id[1]) * 66];
-  const words = (s, x, y, font = bold, col = cream, align = "left") =>
-    text(s, x, y, font, col, align);
-  const place = (id) => labels[Number(id[0])] + " " + floor(id);
+  const words = (
+    s,
+    x,
+    y,
+    font = bold,
+    col = cream,
+    align = "left",
+    maxWidth = Infinity,
+  ) => {
+    if (!Number.isFinite(maxWidth)) return text(s, x, y, font, col, align);
+    c.fillStyle = col;
+    c.font = font;
+    c.textAlign = align;
+    c.textBaseline = "middle";
+    c.fillText(s, x, y, maxWidth);
+  };
+  const place = (id) => labels()[Number(id[0])] + " " + floor(id);
   const optima = stops.map((stage) => shortest(stage, "00", []).length);
   let wide = false,
     fresh = -1;
@@ -160,7 +202,9 @@ function createGame({
     win,
     day,
     score = [];
-  function flash(s, d = 2.5) {
+  let blocked = false;
+  function flash(s, d = 2.5, invalid = false) {
+    blocked = invalid;
     notice = s;
     until = time + d;
   }
@@ -179,6 +223,7 @@ function createGame({
     move = null;
     hint = null;
     notice = "";
+    blocked = false;
     until = 0;
     day = look === "night" ? level % 2 === 1 : level % 2 === 0;
     refresh();
@@ -187,7 +232,14 @@ function createGame({
   function travel(id) {
     if (!neighbors(stops[level], current).includes(id)) {
       if (id !== current) {
-        flash("先找相连的楼层，点亮着的按钮。");
+        flash(
+          say(
+            "先找相连的楼层，点亮着的按钮。",
+            "Pick a lit floor connected to yours.",
+          ),
+          2.5,
+          true,
+        );
         cue(133, 87);
       }
       return;
@@ -223,19 +275,41 @@ function createGame({
       score[level] = Math.min(score[level] ?? Infinity, trail.length - 1);
       cue(462, 923, 235);
     } else if (expired) {
-      flash("超时了，回半山 4F 重新取毛肚。", 3.6);
+      flash(
+        say(
+          "超时了，回半山 4F 重新取毛肚。",
+          "Too late! Get fresh tripe at Hill 4F.",
+        ),
+        3.6,
+      );
     } else if (item) {
-      flash("拿到了" + item[1] + "！");
+      flash(say("拿到了", "Picked up ") + itemName(item[1]) + say("！", "!"));
       cue(560, 760);
     } else if (id === "24") {
-      flash("东西还没拿齐，找标着橙色标签的楼层。");
-    } else if (rail) flash("轻轨穿楼，到" + place(id) + "了。", 1.6);
+      flash(
+        say(
+          "东西还没拿齐，找标着橙色标签的楼层。",
+          "Still missing items. Find the orange tags.",
+        ),
+      );
+    } else if (rail)
+      flash(
+        say("轻轨穿楼，到", "Rail to ") + place(id) + say("了。", "."),
+        1.6,
+      );
     else if (id[0] !== from[0])
-      flash("同一条连廊，" + floor(from) + " 走到 " + floor(id) + "。", 1.65);
+      flash(
+        say("同一条连廊，", "One bridge, ") +
+          floor(from) +
+          say(" 走到 ", " to ") +
+          floor(id) +
+          say("。", "."),
+        1.65,
+      );
   }
   function help() {
     hint = shortest(stops[level], current, got, fresh)[0];
-    flash("下一步，去" + place(hint) + "。", 4);
+    flash(say("下一步，去", "Next stop · ") + place(hint) + say("。", "."), 4);
     cue(480, 580);
   }
   function undo() {
@@ -256,6 +330,23 @@ function createGame({
     if (type !== "down" && type !== "key") return;
     let { x, y } = input;
     const k = type === "key";
+    if (
+      (k && key === "KeyL") ||
+      (!win &&
+        !k &&
+        (wide
+          ? x >= 218 && x <= 257 && y >= 51 && y <= 90
+          : x >= 308 && x <= 366 && y >= 73 && y <= 111))
+    ) {
+      cn = !cn;
+      until = 0;
+      notice = "";
+      blocked = false;
+      document.title = gameTitle();
+      document.documentElement.lang = say("zh-CN", "en");
+      c.canvas.setAttribute("aria-label", gameTitle() + " · " + controls());
+      return;
+    }
     if (!k && wide) {
       if (win) {
         x -= 264;
@@ -316,7 +407,13 @@ function createGame({
         Math.abs(x - 72 - 144 * i) < 50
       )
         travel("" + i + j);
-      else flash("竖着坐电梯，横着过连廊或轻轨。");
+      else
+        flash(
+          say(
+            "竖着坐电梯，横着过连廊或轻轨。",
+            "Ride lifts vertically. Cross by rail or bridge.",
+          ),
+        );
     }
   }
   function tick(dt) {
@@ -500,7 +597,7 @@ function createGame({
     rect(x - 52, y - 5, 113, 8, shade, 2);
     rect(x - 52, y - 6, 113, 3, "#e1ab72", 1);
     rect(x - 27, y - 19, 56, 23, cream, 4);
-    words(labels[i], x, y - 8, "bold 15px system-ui", navy, "center");
+    words(labels()[i], x, y - 8, "bold 15px system-ui", navy, "center");
     line(x + 38, y, x + 38, y - 32, navy, 2);
     dot(x + 38, y - 32, 3, day ? "#ff6844" : gold);
     c.setLineDash([3, 4]);
@@ -596,11 +693,26 @@ function createGame({
     if (dest && !win) {
       person(x + 35, y, true);
       rect(x - 28, y - 38, 56, 18, carmine, 5);
-      words("等你哟", x, y - 29, "700 12px system-ui", white, "center");
+      words(
+        say("等你哟", "Here!"),
+        x,
+        y - 29,
+        "700 12px system-ui",
+        white,
+        "center",
+      );
     }
     if (item) {
       rect(x - 29, y - 38, 58, 21, "#ff8246", 6);
-      words(item[1], x, y - 28, "bold 12px system-ui", navy, "center");
+      words(
+        itemName(item[1]),
+        x,
+        y - 28,
+        "bold 12px system-ui",
+        navy,
+        "center",
+        53,
+      );
     }
     if (tag) {
       path("M" + (x - 7) + " " + (y + 24) + "l7 -7 7 7Z", aqua);
@@ -630,12 +742,26 @@ function createGame({
       c.save();
       c.shadowColor = "#632c41a3";
       c.shadowBlur = 8;
-      words("一楼见！", 20, 58, "900 46px system-ui", cream);
+      words(
+        say("一楼见！", "Meet at 1F!"),
+        20,
+        58,
+        say("900 46px system-ui", "900 31px system-ui"),
+        cream,
+      );
       c.restore();
-      words("重庆  ·  山城换乘", 23, 95, "bold 15px system-ui", cream);
+      words(
+        say("重庆  ·  山城换乘", "Chongqing · Hillside transit"),
+        23,
+        95,
+        "bold 15px system-ui",
+        cream,
+      );
+      rect(310, 75, 55, 32, navy, 12);
+      words(say("EN", "中文"), 337, 91, bold, cream, "center");
       rect(231, 30, 123, 33, navy + "d6", 17);
       words(
-        level + 1 + " / 4　" + stage.name,
+        level + 1 + " / 4　" + say(stage.name, stageNames[level]),
         292,
         47,
         "bold 13px system-ui",
@@ -643,9 +769,24 @@ function createGame({
         "center",
       );
       dot(392, 46, 20, navy);
-      words(day ? "夜" : "昼", 392, 46, bold, cream, "center");
+      words(
+        day ? say("夜", "☾") : say("昼", "☀"),
+        392,
+        46,
+        bold,
+        cream,
+        "center",
+      );
       rect(22, 115, 388, 42, "#fff3d9", 11);
-      words(stage.voice, 35, 136, "bold 16px system-ui", navy);
+      words(
+        say(stage.voice, voices[level]),
+        35,
+        136,
+        "bold 16px system-ui",
+        navy,
+        "left",
+        360,
+      );
     }
     for (let i = 0; i < 3; i++) building(i, stage.levels[i]);
     for (const [a, y, r] of stage.links) {
@@ -669,14 +810,19 @@ function createGame({
     if (wide) c.restore();
     const todo = stage.items
       .filter(([id]) => !got.includes(id))
-      .map(([id, n]) => n);
+      .map(([, n]) => itemName(n));
     const tip = hint
-      ? "去 " + place(hint) + "，点青色按钮"
+      ? say("去 ", "Tap ") + place(hint) + say("，点青色按钮", " in teal")
       : time < until
         ? notice
         : todo.length
-          ? "待取　" + todo.join(" · ") + "　｜　取齐后去山顶 1F"
-          : "点亮着的楼层，坐电梯或横穿到邻楼。";
+          ? say("待取　", "Get ") +
+            todo.join(" · ") +
+            say("　｜　取齐后去山顶 1F", " then Peak 1F")
+          : say(
+              "点亮着的楼层，坐电梯或横穿到邻楼。",
+              "Tap lit floors to ride or cross.",
+            );
     if (wide) {
       c.save();
       c.shadowColor = "#211f4855";
@@ -686,32 +832,49 @@ function createGame({
       c.restore();
       rect(24, 28, 303, 136, navy, 16);
       rect(24, 110, 303, 54, navy);
-      words("CHONGQING   /   8D CITY", 48, 60, data, aqua);
-      words("一楼见！", 44, 109, "900 50px system-ui", cream);
+      words("CHONGQING / 8D CITY", 48, 60, data, aqua);
+      words(
+        say("一楼见！", "Meet at 1F!"),
+        44,
+        109,
+        say("900 50px system-ui", "900 31px system-ui"),
+        cream,
+      );
+      rect(218, 52, 39, 36, cream, 9);
+      words(say("EN", "中文"), 237, 70, "bold 13px system-ui", navy, "center");
       dot(283, 77, 21, gold);
-      words(day ? "夜" : "昼", 283, 77, bold, navy, "center");
-      words("重庆   山城换乘", 48, 145, bold, white);
+      words(
+        day ? say("夜", "☾") : say("昼", "☀"),
+        283,
+        77,
+        bold,
+        navy,
+        "center",
+      );
+      words(say("重庆   山城换乘", "Hillside transit"), 48, 145, bold, white);
       for (let j = 0; j < 4; j++)
         rect(194 + j * 26, 141, 21, 6, j <= level ? gold : "#486279", 3);
       words(
-        "0" + (level + 1) + "   " + stage.name,
+        "0" + (level + 1) + "   " + say(stage.name, stageNames[level]),
         46,
         197,
         "bold 23px system-ui",
         navy,
       );
       words(
-        stage.voice.replace(/[「」]/g, ""),
+        say(stage.voice, voices[level]).replace(/[「」]/g, ""),
         46,
         233,
         "600 14px system-ui",
         navy,
+        "left",
+        260,
       );
       line(46, 257, 300, 257, "#d2b885");
-      words("当前位置", 46, 283, bold, "#845643");
+      words(say("当前位置", "Current stop"), 46, 283, bold, "#845643");
       words(place(current), 46, 314, "900 27px system-ui", navy);
       words(
-        trail.length - 1 + " 步",
+        trail.length - 1 + say(" 步", trail.length === 2 ? " step" : " steps"),
         303,
         312,
         "bold 19px system-ui",
@@ -719,38 +882,58 @@ function createGame({
         "right",
       );
       rect(43, 347, 265, 73, "#ffe0a3", 10);
-      const caption =
-        tip.length > 15
+      const caption = !cn
+        ? tip.length > 26
+          ? tip.slice(0, tip.lastIndexOf(" ", 26) + 1)
+          : tip
+        : tip.length > 15
           ? tip.slice(0, tip.includes("，") ? tip.indexOf("，") + 1 : 10)
           : tip;
-      words(caption, 56, 371, "600 15px system-ui", navy);
+      words(caption, 56, 371, "600 15px system-ui", navy, "left", 239);
       words(
-        tip.slice(caption.length) || "目标　山顶 1F",
+        tip.slice(caption.length) || say("目标　山顶 1F", "Goal · Peak 1F"),
         56,
         396,
         "600 15px system-ui",
         navy,
+        "left",
+        239,
       );
       words(
         fresh >= 0
-          ? "毛肚剩余 " + fresh + " 步　/　重新取可续时"
-          : "金色是你，白色是可达的楼层",
+          ? say("毛肚剩余 ", "Tripe · ") +
+              fresh +
+              say(
+                " 步　/　重新取可续时",
+                fresh === 1
+                  ? " step left. Revisit to reset."
+                  : " steps left. Revisit to reset.",
+              )
+          : say(
+              "金色是你，白色是可达的楼层",
+              "Gold is you. White is reachable.",
+            ),
         46,
         449,
         bold,
         "#7d412b",
+        "left",
+        260,
       );
       words(
-        "点楼层移动　·　H 指路　·　R 重来",
+        say(
+          "点楼层移动　·　H 指路　·　R 重来",
+          "Tap floors  ·  H hint  ·  R reset",
+        ),
         46,
         476,
         "14px system-ui",
         navy,
       );
       for (const [x, n] of [
-        [44, "退一步"],
-        [133, "重来"],
-        [222, "指个路"],
+        [44, say("退一步", "Undo")],
+        [133, say("重来", "Reset")],
+        [222, say("指个路", "Hint")],
       ]) {
         rect(x, 501, 81, 43, x === 222 ? carmine : navy, 7);
         words(n, x + 40, 523, bold, cream, "center");
@@ -762,23 +945,31 @@ function createGame({
       }
     } else {
       rect(0, 622, W, 168, navy);
-      words("你在　" + place(current), 22, 652, "bold 20px system-ui", white);
       words(
-        (fresh >= 0 ? "毛肚剩 " + fresh + " 步　" : "") +
-          "走了 " +
+        say("你在　", "At ") + place(current),
+        22,
+        652,
+        "bold 20px system-ui",
+        white,
+      );
+      words(
+        (fresh >= 0
+          ? say("毛肚剩 ", "Tripe · ") + fresh + say(" 步　", " left   ·   ")
+          : "") +
+          say("走了 ", "") +
           (trail.length - 1) +
-          " 步",
+          say(" 步", trail.length === 2 ? " step" : " steps"),
         408,
         652,
         "bold 15px system-ui",
         gold,
         "right",
       );
-      words(tip, 22, 691, "15px system-ui", aqua);
+      words(tip, 22, 691, "15px system-ui", aqua, "left", 382);
       for (const [x, w, name] of [
-        [22, 118, "↶ 退一步"],
-        [152, 118, "重来"],
-        [282, 128, "指个路"],
+        [22, 118, say("↶ 退一步", "↶ Undo")],
+        [152, 118, say("重来", "Reset")],
+        [282, 128, say("指个路", "Hint")],
       ]) {
         rect(x, 718, w, 45, x === 282 ? gold : "#29425b", 10);
         words(name, x + w / 2, 741, bold, x === 282 ? navy : white, "center");
@@ -813,11 +1004,23 @@ function createGame({
         person(187, 291);
         person(236, 291, true);
       }
-      words("碰头啦！", 216, 341, "900 34px system-ui", navy, "center");
+      words(
+        say("碰头啦！", "Found you!"),
+        216,
+        341,
+        "900 34px system-ui",
+        navy,
+        "center",
+      );
       const best = optima[level],
         steps = trail.length - 1;
       words(
-        level === 3 ? "毛肚七上八下，开吃！" : "「嘿，你那个一楼在底下呀！」",
+        level === 3
+          ? say("毛肚七上八下，开吃！", "Hot pot's ready. Dig in!")
+          : say(
+              "「嘿，你那个一楼在底下呀！」",
+              "“Oh, your 1F is way down there!”",
+            ),
         216,
         381,
         bold,
@@ -825,12 +1028,12 @@ function createGame({
         "center",
       );
       words(
-        "走了 " +
+        say("走了 ", "") +
           steps +
-          " 步  ·  最短 " +
+          say(" 步  ·  最短 ", " steps  ·  Best ") +
           best +
-          " 步" +
-          (steps === best ? "  ·  山城活地图" : ""),
+          say(" 步", " steps") +
+          (steps === best ? say("  ·  山城活地图", "  ·  Perfect!") : ""),
         216,
         410,
         "bold 14px system-ui",
@@ -839,11 +1042,11 @@ function createGame({
       );
       if (level === 3)
         words(
-          "四关最佳合计 " +
+          say("四关最佳合计 ", "Your best ") +
             score.reduce((sum, v) => sum + v, 0) +
-            " 步 · 全程最短 " +
+            say(" 步 · 全程最短 ", " steps · Optimal ") +
             optima.reduce((sum, v) => sum + v, 0) +
-            " 步",
+            say(" 步", " steps"),
           216,
           435,
           "bold 13px system-ui",
@@ -852,9 +1055,11 @@ function createGame({
         );
       rect(60, 455, 128, 47, "#e2cfa8", 10);
       rect(202, 455, 169, 47, carmine, 10);
-      words("再走一遍", 124, 479, bold, navy, "center");
+      words(say("再走一遍", "Retry"), 124, 479, bold, navy, "center");
       words(
-        level === 3 ? "从第一关再来" : "下一关　→",
+        level === 3
+          ? say("从第一关再来", "Play all again")
+          : say("下一关　→", "Next  →"),
         286,
         479,
         bold,
@@ -871,14 +1076,23 @@ function createGame({
       wide = w / h > 1.13;
       return wide ? { width: 960, height: 600 } : { width: W, height: H };
     },
-    title: "一楼见！· 重庆山城换乘",
-    hint: "去山顶一楼，点亮起的楼层，数字键可按顺序选下一站。H 指路，退格撤销。",
+    title: gameTitle(),
+    lang: say("zh-CN", "en"),
+    hint: controls(),
     background: "#112641",
     draw,
     tick,
     action,
     reset,
     status: () =>
-      [level + 1, current, win ? "碰头啦" : "找朋友", ...got, notice].join(" "),
+      [
+        level + 1,
+        current,
+        win ? "met" : "search",
+        ...got,
+        win ? say("碰头啦", "Together") : say("找朋友", "Meet your friend"),
+        blocked && time < until ? "blocked" : "",
+        time < until ? notice : "",
+      ].join(" "),
   };
 }

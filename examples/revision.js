@@ -12,6 +12,12 @@ const directions = [
   },
 ];
 function createGame({ ctx: c, rect, dot, text, path, input, cue, look }) {
+  const hash = globalThis.location?.hash;
+  const cn =
+    hash === "#zh" ||
+    (hash !== "#en" && /^zh/i.test(globalThis.navigator?.language || "zh"));
+  const say = (zh, en) => (cn ? zh : en);
+
   const night = look === "atlas";
   const paper = night ? "#0f2733" : "#f6efda",
     ink = night ? "#eff4cd" : "#201d1a",
@@ -30,9 +36,18 @@ function createGame({ ctx: c, rect, dot, text, path, input, cue, look }) {
     [195, 279],
   ];
   const asks = [
-    "月亮再大一点，占画面宽度的四成。",
-    "再大一点，到 54%。三颗星一定要露出来。",
-    "最后一版！月亮占七成宽，油墨别超过两成。",
+    say(
+      "月亮再大一点，占画面宽度的四成。",
+      "Make the moon 40% of the poster width.",
+    ),
+    say(
+      "再大一点，到 54%。三颗星一定要露出来。",
+      "Now 54%. Keep all three stars visible.",
+    ),
+    say(
+      "最后一版！月亮占七成宽，油墨别超过两成。",
+      "Last one! 70% wide, at most 20% ink.",
+    ),
   ];
   let x, y, r, version, shape, grip, msg, finished, clock;
   function reset() {
@@ -61,28 +76,32 @@ function createGame({ ctx: c, rect, dot, text, path, input, cue, look }) {
       return d <= r + 6 && (!shape || d >= r - 19);
     };
     const hidden = version ? protect.map(blocked) : [];
-    return {
-      size,
-      area,
-      hidden,
-      error:
-        size < [0.4, 0.54, 0.7][version]
-          ? "还不够大，向右拖动尺寸杆"
-          : hidden.some(Boolean)
-            ? "星星被挡了，拖动月亮换位置"
-            : version === 2 && area > 0.2
-              ? "试试换一种印法，减少实心面积"
-              : "",
-    };
+    const issue =
+      size < [0.4, 0.54, 0.7][version]
+        ? "small"
+        : hidden.some(Boolean)
+          ? "covered"
+          : version === 2 && area > 0.2
+            ? "ink"
+            : "";
+    return { size, area, hidden, issue };
   }
+  const advice = {
+    small: say("还不够大，向右拖动尺寸杆", "Too small. Drag the slider right."),
+    covered: say("星星被挡了，拖动月亮换位置", "Star covered. Move the moon."),
+    ink: say(
+      "试试换一种印法，减少实心面积",
+      "Change the print style to save ink.",
+    ),
+  };
   function send() {
     if (finished) {
       reset();
       return;
     }
     const q = check();
-    if (q.error) {
-      msg = q.error;
+    if (q.issue) {
+      msg = q.issue;
       cue(150, 98);
       return;
     }
@@ -142,18 +161,31 @@ function createGame({ ctx: c, rect, dot, text, path, input, cue, look }) {
   function draw() {
     const q = check();
     rect(0, 0, 396, 728, paper);
-    text("再改最后一版", 24, 42, "900 30px system-ui", ink);
+    text(
+      say("再改最后一版", "One last revision"),
+      24,
+      42,
+      say("900 30px system-ui", "900 23px system-ui"),
+      ink,
+    );
     text("V.0" + (version + 1), 371, 45, "bold 16px monospace", ink, "right");
     rect(24, 73, 348, 1, ink);
     text(
-      finished ? "甲方 · 18:01" : "甲方 · 17:5" + (version + 7),
+      finished
+        ? say("甲方 · 18:01", "Client · 18:01")
+        : say("甲方 · 17:5", "Client · 17:5") + (version + 7),
       24,
       93,
       mono,
       muted,
     );
     text(
-      finished ? "不错！对了，能不能再看下第一版？" : asks[version],
+      finished
+        ? say(
+            "不错！对了，能不能再看下第一版？",
+            "Nice! Can we see version one again?",
+          )
+        : asks[version],
       24,
       122,
       "600 14px system-ui",
@@ -212,19 +244,31 @@ function createGame({ ctx: c, rect, dot, text, path, input, cue, look }) {
         rect((i * 87.235) % 348, (i * 23.91) % 348, 1, 1, "#ffeecc22");
       text("MOON", 16, 34, "italic bold 42px Georgia", "#fbebc9");
       text("WALK", 15, 76, "italic bold 42px Georgia", "#fbebc9");
-      text("月 亮 散 步", 16, 321, "bold 20px system-ui", "#f5e8c6");
+      text(
+        say("月 亮 散 步", "MOON WALK"),
+        16,
+        321,
+        "bold 20px system-ui",
+        "#f5e8c6",
+      );
       text("10.04   —   10.12", 330, 322, mono, "#f5e8c6", "right");
     } else {
-      text("月 相  04", 22, 27, "bold 17px serif", "#d2eaba");
+      text(say("月 相  04", "PHASE  04"), 22, 27, "bold 17px serif", "#d2eaba");
       text("ATLAS   /   LUNAR ORBITS", 22, 316, mono, "#d2eaba");
       star(304, 308, 2.4, "#d3ed99");
     }
     c.restore();
-    text("月径 " + Math.floor(q.size * 100) + "%", 24, 524, body, ink);
+    text(
+      say("月径 ", "Size ") + Math.floor(q.size * 100) + "%",
+      24,
+      524,
+      body,
+      ink,
+    );
     text(
       version
-        ? "星星 " + q.hidden.filter((a) => !a).length + " / 3"
-        : "拖动月亮",
+        ? say("星星 ", "Stars ") + q.hidden.filter((a) => !a).length + " / 3"
+        : say("拖动月亮", "Drag moon"),
       198,
       524,
       body,
@@ -232,7 +276,7 @@ function createGame({ ctx: c, rect, dot, text, path, input, cue, look }) {
       "center",
     );
     text(
-      "油墨 " + (q.area * 100).toFixed(1) + "%",
+      say("油墨 ", "Ink ") + (q.area * 100).toFixed(1) + "%",
       372,
       524,
       body,
@@ -255,7 +299,7 @@ function createGame({ ctx: c, rect, dot, text, path, input, cue, look }) {
           4,
         );
         text(
-          i ? "镂空印" : "实心印",
+          i ? say("镂空印", "Outline") : say("实心印", "Solid"),
           109 + i * 177,
           618,
           body,
@@ -265,7 +309,12 @@ function createGame({ ctx: c, rect, dot, text, path, input, cue, look }) {
       }
     } else
       text(
-        finished ? "你的设计已交付。" : "拖动尺寸杆调整月径，拖动画面改变位置",
+        finished
+          ? say("你的设计已交付。", "Delivered.")
+          : say(
+              "拖动尺寸杆调整月径，拖动画面改变位置",
+              "Drag the slider to resize. Drag the moon to move.",
+            ),
         198,
         610,
         "14px system-ui",
@@ -274,7 +323,9 @@ function createGame({ ctx: c, rect, dot, text, path, input, cue, look }) {
       );
     rect(24, 649, 348, 48, night ? moon : ink, 8);
     text(
-      finished ? "回到第一版 ↺" : "发给甲方　↗",
+      finished
+        ? say("回到第一版 ↺", "Version one ↺")
+        : say("发给甲方　↗", "Send to client ↗"),
       198,
       673,
       "bold 17px system-ui",
@@ -282,7 +333,7 @@ function createGame({ ctx: c, rect, dot, text, path, input, cue, look }) {
       "center",
     );
     text(
-      msg,
+      advice[msg] || "",
       198,
       712,
       "bold 13px system-ui",
@@ -293,8 +344,12 @@ function createGame({ ctx: c, rect, dot, text, path, input, cue, look }) {
   return {
     width: 396,
     height: 728,
-    title: "再改最后一版",
-    hint: "拖动月亮和尺寸杆，满足客户的全部意见。键盘可用方向键、加减、空格和回车。",
+    title: say("再改最后一版", "One last revision"),
+    lang: say("zh-CN", "en"),
+    hint: say(
+      "拖动月亮和尺寸杆，满足客户的全部意见。键盘可用方向键、加减、空格和回车。",
+      "Drag to move and resize the moon. Keyboard: arrows, plus, minus, Space and Enter.",
+    ),
     action,
     draw,
     reset,
@@ -302,6 +357,8 @@ function createGame({ ctx: c, rect, dot, text, path, input, cue, look }) {
       clock += dt;
     },
     status: () =>
-      finished ? "收到第一版请求" : "v" + (version + 1) + " " + msg,
+      finished
+        ? "recalled " + say("收到第一版请求", "Back to version one")
+        : "v" + (version + 1) + " " + msg + " " + (advice[msg] || ""),
   };
 }

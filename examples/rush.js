@@ -102,7 +102,12 @@ function createGame({
   let en = Number(
     settings.lang
       ? settings.lang === "en"
-      : new URLSearchParams(location.search).get("lang") === "en",
+      : location.hash === "#en" ||
+          (location.hash !== "#zh" &&
+            (new URLSearchParams(location.search).get("lang") ||
+              (/^zh/i.test(globalThis.navigator?.language || "")
+                ? "zh"
+                : "en")) === "en"),
   );
   const ink = "#112e39",
     cream = "#fff3cd",
@@ -183,6 +188,8 @@ function createGame({
     if (key) {
       if (k === "KeyL") {
         en = 1 - en;
+        if (globalThis.document)
+          document.documentElement.lang = !en ? "zh-CN" : "en";
         return;
       }
       if (k === "Backspace") {
@@ -196,6 +203,8 @@ function createGame({
     }
     if (y < 60 && x > (wide ? 880 : 367)) {
       en = 1 - en;
+      if (globalThis.document)
+        document.documentElement.lang = !en ? "zh-CN" : "en";
       return;
     }
     if (fin) {
@@ -651,7 +660,10 @@ function createGame({
     width: 432,
     height: 800,
     title: "换乘潮 · Flow",
-    hint: "点击橙线或青线，给下一波客流分配通道。",
+    lang: !en ? "zh-CN" : "en",
+    hint: !en
+      ? "点击橙线或青线，给下一波客流分配通道。"
+      : "Pick the orange or teal line for each wave. L switches languages.",
     background: ink,
     action,
     reset: restart,

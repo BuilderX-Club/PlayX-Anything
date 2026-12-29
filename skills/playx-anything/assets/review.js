@@ -8,13 +8,16 @@ export function review(recipe, preferred, page, finish) {
   const scene = recipe.scene,
     models = recipe.models,
     looks = recipe.looks;
-  document.querySelector("h1").textContent = recipe.title;
-  $("tag").textContent = looks.length + " 个方向";
-  $("intro").textContent = scene
-    ? "对比同一局的视觉方向。切换到模型，可拖动旋转，检查部件，修改选中方案。"
-    : "拖动旋转，滚轮缩放。选择一个方向调整材质和部件，导出模型或保存可编辑配方。";
-  if (scene) $("model").add(new Option("首屏实景", "@scene"));
-  for (const k of Object.keys(models)) $("model").add(new Option(k, k));
+  let zh = playxZh;
+  const tr = (en, cn) => (zh ? cn : en);
+  const textOf = (item, field) =>
+    zh ? item[field] : item[field + "En"] || item[field];
+  const displayId = (id) =>
+    (zh ? recipe.labelsZh : recipe.labelsEn)?.[id] || id;
+  const sceneName = () => tr("Opening scene", "首屏实景");
+  if (scene) $("model").add(new Option(sceneName(), "@scene"));
+  for (const k of Object.keys(models))
+    $("model").add(new Option(displayId(k), k));
   $("model").value = preferred || $("model").options[0].value;
   const state = {
     yaw: 0.7,
@@ -54,17 +57,19 @@ export function review(recipe, preferred, page, finish) {
     if (!file) return;
     e.target.value = "";
     try {
-      if (file.size > 8000000) throw Error("配方超过 8 MB");
+      if (file.size > 8000000)
+        throw Error(tr("Recipe exceeds 8 MB", "配方超过 8 MB"));
       const other = JSON.parse(await file.text()),
         copy = structuredClone(recipe);
       for (const [key, parts] of Object.entries(copy.models)) {
         const edited = other.models[key];
         if (!Array.isArray(edited) || parts.length !== edited.length)
-          throw Error("部件数量不同");
+          throw Error(tr("Part counts differ", "部件数量不同"));
         parts.forEach((part, i) => {
           const from = edited[i];
           for (const field of ["shape", "ref", "socket", "name", "mat"])
-            if (from[field] !== part[field]) throw Error("模型不同");
+            if (from[field] !== part[field])
+              throw Error(tr("Model does not match", "模型不同"));
           for (const field of ["at", "rot", "size", "scale"]) {
             const v = from[field];
             if (v == null) {
@@ -85,19 +90,21 @@ export function review(recipe, preferred, page, finish) {
               v.length !== 3 ||
               v.some((n) => !Number.isFinite(n) || Math.abs(n) > 360)
             )
-              throw Error("部件参数不正确");
+              throw Error(tr("Invalid part settings", "部件参数不正确"));
             part[field] = v;
           }
         });
       }
       for (const opt of copy.looks) {
         const incoming = other.looks.find((l) => l.id === opt.id);
-        if (!incoming) throw Error("不是同一套方案");
+        if (!incoming)
+          throw Error(tr("Different set of looks", "不是同一套方案"));
         for (const [key, entry] of Object.entries(opt.materials)) {
           const v = incoming.materials[key];
           if (v == null) continue;
           const hex = v.color || v;
-          if (!/^#[a-f0-9]{6}$/i.test(hex)) throw Error("颜色格式不正确");
+          if (!/^#[a-f0-9]{6}$/i.test(hex))
+            throw Error(tr("Invalid color format", "颜色格式不正确"));
           if (typeof entry === "object") entry.color = hex;
           else opt.materials[key] = hex;
         }
@@ -113,9 +120,14 @@ export function review(recipe, preferred, page, finish) {
           looks.findIndex((l) => l.id === other.selected),
         ),
       });
-      $("note").textContent = "已读回配方中的尺寸、旋转和颜色";
+      $("note").textContent = tr(
+        "Loaded dimensions, rotations and colors from the recipe",
+        "已读回配方中的尺寸、旋转和颜色",
+      );
     } catch (err) {
-      $("note").textContent = "请读取同一项目的配方 · " + err.message;
+      $("note").textContent =
+        tr("Choose a recipe from this project · ", "请读取同一项目的配方 · ") +
+        err.message;
     }
   };
   $("game").hidden = !scene;
@@ -153,9 +165,9 @@ export function review(recipe, preferred, page, finish) {
     const panel = create("section", root),
       line = create("div", panel);
     line.className = "row";
-    create("b", line, look.name);
-    const choose = create("button", line, "选用");
-    create("p", panel, look.description);
+    const name = create("b", line);
+    const choose = create("button", line);
+    const description = create("p", panel);
     const summary = create("small", panel);
     choose.onclick = () => {
       state.selection = i;
@@ -185,7 +197,7 @@ export function review(recipe, preferred, page, finish) {
         paint();
       }
     };
-    return { root, choose, canvas, look, summary, fx };
+    return { root, choose, canvas, look, summary, fx, name, description };
   });
   function setup(v) {
     v.renderer?.dispose();
@@ -198,17 +210,29 @@ export function review(recipe, preferred, page, finish) {
         const f = v.renderer.draw(0, true);
         const hud = v.fx.getContext("2d");
         hud.fillStyle = "#09172899";
-        hud.fillRect(30, 30, 229, 64);
+        hud.fillRect(30, 30, zh ? 229 : 340, 64);
         hud.fillStyle = look.accent;
         hud.fillRect(30, 30, 4, 64);
         hud.font = "bold 15px monospace";
-        hud.fillText("目标  0 / " + sim.s.objectives.length, 47, 54);
+        hud.fillText(
+          tr("GOALS  0 / ", "目标  0 / ") + sim.s.objectives.length,
+          47,
+          54,
+        );
         hud.fillStyle = "#fff";
         hud.font =
           "bold 22px " + (look.type === "book" ? "serif" : "system-ui");
-        hud.fillText(sim.s.objectives[0].title, 47, 82);
+        hud.fillText(
+          textOf(sim.s.objectives[0], "title"),
+          47,
+          82,
+          zh ? 196 : 307,
+        );
         summary.textContent =
-          "首帧 · " + f.triangles.toLocaleString() + " 三角面 · " + look.id;
+          tr("Opening scene · ", "首帧 · ") +
+          f.triangles.toLocaleString() +
+          tr(" triangles · ", " 三角面 · ") +
+          look.id;
       };
       return;
     }
@@ -237,9 +261,9 @@ export function review(recipe, preferred, page, finish) {
       size.map((x) => +x.toFixed(3)).join(" × ") +
       " m  ·  " +
       f.groups.length +
-      " 件  ·  " +
+      tr(" parts  ·  ", " 件  ·  ") +
       (f.vertices.length / 39).toLocaleString() +
-      " 面";
+      tr(" triangles", " 面");
     v.draw = () => {
       const { yaw, tilt, zoom, split } = state;
       const dir = [
@@ -263,7 +287,16 @@ export function review(recipe, preferred, page, finish) {
   function paint() {
     views.forEach((v, i) => {
       v.root.dataset.chosen = String(i === state.selection);
-      v.choose.textContent = i === state.selection ? "已选" : "选用";
+      v.name.textContent = textOf(v.look, "name");
+      v.description.textContent = textOf(v.look, "description") || "";
+      v.canvas.setAttribute(
+        "aria-label",
+        v.name.textContent +
+          " · " +
+          (pane() === "@scene" ? sceneName() : displayId(pane())),
+      );
+      v.choose.textContent =
+        i === state.selection ? tr("Selected", "已选") : tr("Choose", "选用");
       v.choose.setAttribute("aria-pressed", String(i === state.selection));
       v.draw();
     });
@@ -272,11 +305,14 @@ export function review(recipe, preferred, page, finish) {
     for (const v of views) setup(v);
     paint();
   }
-  function updateEditor() {
+  function updateEditor(partIndex = 0) {
     const model = pane() !== "@scene",
       look = chosen();
     $("selection").textContent =
-      look.name + "  /  " + (model ? pane() : "场景") + "   ·   编辑";
+      textOf(look, "name") +
+      "  /  " +
+      (model ? displayId(pane()) : tr("Scene", "场景")) +
+      tr("   ·   Edit", "   ·   编辑");
     $("parts").replaceChildren();
     $("palette").replaceChildren();
     for (const id of ["split", "export", "return"]) $(id).hidden = !model;
@@ -286,7 +322,7 @@ export function review(recipe, preferred, page, finish) {
       : new Set(Object.keys(look.materials));
     for (const id of colors) {
       if (!Object.hasOwn(look.materials, id)) continue;
-      const label = create("label", $("palette"), id),
+      const label = create("label", $("palette"), displayId(id)),
         picker = create("input", label);
       picker.type = "color";
       const entry = look.materials[id];
@@ -300,7 +336,7 @@ export function review(recipe, preferred, page, finish) {
       };
     }
     if (model) {
-      const label = create("label", $("parts"), "共享几何"),
+      const label = create("label", $("parts"), tr("Shared part", "共享几何")),
         parts = models[current()];
       const select = create("select", label);
       const sliders = create("div", $("parts"));
@@ -308,7 +344,10 @@ export function review(recipe, preferred, page, finish) {
       parts.forEach((p, i) =>
         select.add(
           new Option(
-            i + 1 + " · " + (p.name || p.ref || p.socket || p.shape || "box"),
+            i +
+              1 +
+              " · " +
+              displayId(p.name || p.ref || p.socket || p.shape || "box"),
             i,
           ),
         ),
@@ -317,12 +356,12 @@ export function review(recipe, preferred, page, finish) {
         const p = parts[select.value];
         sliders.replaceChildren();
         for (const [key, title] of [
-          ["at", "位置"],
-          [p.size ? "size" : "scale", "大小"],
-          ["rot", "旋转"],
+          ["at", tr("Position", "位置")],
+          [p.size ? "size" : "scale", tr("Size", "大小")],
+          ["rot", tr("Rotation", "旋转")],
         ]) {
           for (let i = 0; i < 3; i++) {
-            const l = create("label", sliders, title + "XYZ"[i]),
+            const l = create("label", sliders, title + " " + "XYZ"[i]),
               n = create("input", l);
             const def = key === "at" || key === "rot" ? 0 : 1;
             const val = Array.isArray(p[key]) ? p[key][i] : (p[key] ?? def);
@@ -350,33 +389,41 @@ export function review(recipe, preferred, page, finish) {
           }
         }
       }
+      select.selectedIndex = partIndex;
       select.onchange = slidersFor;
       slidersFor();
       create(
         "small",
         $("parts"),
-        "几何修改会作用于引用此部件的方案。颜色仅修改已选方案。",
+        tr(
+          "Geometry changes affect every look that uses this part. Colors apply to the selected look only.",
+          "几何修改会作用于引用此部件的方案。颜色仅修改已选方案。",
+        ),
       );
     }
   }
   function reset() {
     Object.assign(state, { yaw: 0.7, tilt: 0.32, zoom: 0.84, split: false });
-    $("split").textContent = "拆开部件";
+    $("split").textContent = tr("Explode parts", "拆开部件");
     paint();
   }
   $("return").onclick = reset;
   $("split").onclick = () => {
     state.split = !state.split;
-    $("split").textContent = state.split ? "合起部件" : "拆开部件";
+    $("split").textContent = state.split
+      ? tr("Assemble parts", "合起部件")
+      : tr("Explode parts", "拆开部件");
     paint();
   };
-  for (const [text, yaw, tilt] of [
-    ["正面", 0, 0],
-    ["侧面", 1.571, 0],
-    ["背面", Math.PI, 0],
-    ["俯视", 0, 1.568],
+  for (const [text, cn, yaw, tilt] of [
+    ["Front", "正面", 0, 0],
+    ["Side", "侧面", 1.571, 0],
+    ["Back", "背面", Math.PI, 0],
+    ["Top", "俯视", 0, 1.568],
   ]) {
-    create("button", $("axis"), text).onclick = () => {
+    const button = create("button", $("axis"), text);
+    button.dataset.zh = cn;
+    button.onclick = () => {
       Object.assign(state, { yaw, tilt });
       paint();
     };
@@ -399,6 +446,45 @@ export function review(recipe, preferred, page, finish) {
       glb(makeForm(models, pane(), chosen()), pane()),
       "model/gltf-binary",
     );
-  updateEditor();
-  update();
+  const staticText = [...document.querySelectorAll("[data-zh]")].map((el) => [
+    el,
+    el.textContent,
+  ]);
+  function translate() {
+    const partIndex = $("parts").querySelector("select")?.selectedIndex ?? 0;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.title = "PlayX-Anything · " + tr("Art direction", "选稿");
+    for (const [el, en] of staticText) el.textContent = tr(en, el.dataset.zh);
+    $("uiLang").textContent = tr("中文", "English");
+    $("uiLang").lang = tr("zh-CN", "en");
+    $("uiLang").setAttribute(
+      "aria-label",
+      tr("切换到中文", "Switch to English"),
+    );
+    $("model").setAttribute("aria-label", tr("View model", "查看对象"));
+    for (const opt of $("model").options)
+      opt.textContent =
+        opt.value === "@scene" ? sceneName() : displayId(opt.value);
+    document.querySelector("h1").textContent = textOf(recipe, "title");
+    $("tag").textContent =
+      looks.length +
+      tr(looks.length === 1 ? " direction" : " directions", " 个方向");
+    $("intro").textContent = scene
+      ? tr(
+          "Compare the same scene in different styles. Choose a model to rotate it, inspect its parts and edit the selected look.",
+          "对比同一局的视觉方向。切换到模型，可拖动旋转，检查部件，修改选中方案。",
+        )
+      : tr(
+          "Drag to rotate and scroll to zoom. Choose a look, adjust materials and parts, then export a model or save an editable recipe.",
+          "拖动旋转，滚轮缩放。选择一个方向调整材质和部件，导出模型或保存可编辑配方。",
+        );
+    if (state.split) $("split").textContent = tr("Assemble parts", "合起部件");
+    updateEditor(partIndex);
+    update();
+  }
+  $("uiLang").onclick = () => {
+    zh = !zh;
+    translate();
+  };
+  translate();
 }
