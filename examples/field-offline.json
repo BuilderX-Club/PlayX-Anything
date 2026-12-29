@@ -1,5 +1,5 @@
-{"fixedClock":true,"steps":[
- {"click":"#audio"},{"click":"#play"},{"down":"Enter"},{"tick":20},{"up":"Enter"},
+{"mobile":true, "fixedClock":true,"steps":[
+ {"tap":"#audio"},{"tap":"#play"},{"down":"Enter"},{"tick":20},{"up":"Enter"},
  {"down":"w"},{"tick":98},{"up":"w"},{"tick":3},{"expect":{"selector":"#prompt","text":"%"}},
  {"down":"e"},{"tick":100},{"up":"e"},{"expect":{"selector":"#objective .sub","text":"1 / 2"}},
  {"down":"w"},{"tick":145},{"up":"w"},{"down":"d"},{"tick":96},{"up":"d"},{"expect":{"selector":"#menu[data-state=won] #message","text":"2 / 2"}},
