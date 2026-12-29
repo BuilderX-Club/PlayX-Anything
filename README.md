@@ -16,7 +16,7 @@ You direct the idea, gameplay and art. Your coding agent builds, tests and packa
 
 [**Get Studio**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)　·　[**Get the arcade · 12 games**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[**Get the style library**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html)　·　[Install guide](docs/install.md)　·　[Creator workflow](skills/playx-anything/SKILL.md)　·　[Checks](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
 
-[Roadmap](ROADMAP.md)　·　[Pick a task](ROADMAP.md#tasks)　·　[Contribute](CONTRIBUTING.md)　·　[Model evaluation](ROADMAP.md#models)
+[Tide Lantern · Interactive model](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/tide-lantern.html)　·　[Roadmap](ROADMAP.md)　·　[Pick a task](ROADMAP.md#tasks)　·　[Contribute](CONTRIBUTING.md)　·　[Model evaluation](ROADMAP.md#models)
 
 </div>
 
@@ -91,6 +91,12 @@ Save the draft as editable JSON, hand your instructions to your coding agent, or
 
 [Project format and templates](studio/README.md) · [Studio contribution queue](ROADMAP.md#studio)
 
+### Direct in one language and ship in another
+
+Set the Studio interface to Chinese, choose English for the game and export the HTML. Switching the editor language preserves your draft, palette and assets. The arcade passes its language choice to the games. The style library accepts both `forest` and `林地` for the same style card.
+
+The [CLI](docs/install.md) defaults to English. Compare `node cli.js styles forest --lang zh` with `node cli.js styles 林地 --lang en`. Authored text, player signatures and IDs stay intact.
+
 ## Install in a game workspace
 
 Open a terminal in your game folder. With Node.js 22+ and npm, install from this repository's current main branch.
@@ -142,11 +148,25 @@ Compare the same mission with different architecture, lighting, props and UI acc
 
 Try [Flow](examples/rush.js) for a forecasting puzzle and [Before Eclipse](examples/field.js) for a first-person mission. [Last Light](examples/harbor) turns a trip planner into four views of the same route. [Sunbeam](examples/flight) makes altitude matter. Wind Journal uses the first-person controls to observe moving objects. The arcade passes its English or Chinese selection to the bundled experiences. Some artwork, proper names and authored content retain their original language.
 
-### Blender production checks
+### Tide Lantern · Inspect a model in PlayX and Blender
 
-![Tide Lantern with an unobstructed core](docs/images/tide.png)
+The beacon looked clear from the front. From behind, a post hid its core. Four offset posts opened the sight line, and a ground check caught a part protruding through the base.
 
-Build one reusable part, review it at the intended player size, then check other angles and measure actual cost. The [Tide Lantern recipe](examples/tide-lantern.json) has a shared roof assembly, separate trim and attachment points. [Run the optional Blender review](skills/playx-anything/references/blender.md) to save an editable copy, render matched views and compare scene budgets. [Read the illustrated case study in Chinese](docs/blender-workflow.zh-CN.md).
+<table>
+<tr><td width="65%"><a href="https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/tide-lantern.html"><img width="100%" alt="Live PlayX capture of the Tide Lantern rotating, exploding into parts and reassembling" src="docs/images/tide-lantern.gif"></a></td><td width="35%"><img width="100%" alt="Cycles preview of the same recipe in Blender" src="docs/images/tide.png"></td></tr>
+<tr><td>PlayX viewer capture · Rotate, explode and reassemble</td><td>Blender 5.1.2 · Cycles preview</td></tr>
+</table>
+
+[**Download the interactive viewer**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/tide-lantern.html) · [Linked GLB](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/tide-lantern.glb) · [Editable recipe](examples/tide-lantern.json) · [Review settings](examples/tide-review.json) · [Blender workflow](skills/playx-anything/references/blender.md) · [Before and after](docs/blender-workflow.zh-CN.md)
+
+Open the HTML offline in a WebGL 2 browser. Drag to orbit, scroll to zoom and select **Explode parts** to inspect the eaves and pendants. To edit the asset in Blender, download the linked GLB or run these commands from the checkout.
+
+```sh
+node cli.js model examples/tide-lantern.json linked.glb lantern copper --instances
+node cli.js blender linked.glb tide-review examples/tide-review.json
+```
+
+Local Blender produces an editable copy, three views, an 80 px thumbnail and a budget report. **97 objects share 23 meshes** in this example. Both exports have 2,652 triangles. The linked GLB is **47.9% smaller**, down from 257,800 to 134,296 bytes. Frame rate and memory use require separate measurements.
 
 ## Build from source
 

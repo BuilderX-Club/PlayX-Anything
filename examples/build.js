@@ -1,5 +1,9 @@
 import { field } from "./field.js";
-import { compile } from "../skills/playx-anything/scripts/playx.mjs";
+import {
+  compile,
+  linkedForm,
+  resolve,
+} from "../skills/playx-anything/scripts/playx.mjs";
 import { makeForm } from "../skills/playx-anything/assets/forms.js";
 import { glb } from "../skills/playx-anything/assets/glb.js";
 import fs from "node:fs";
@@ -43,6 +47,20 @@ for (const name of [
     canvasGame(source, "", true),
   );
 }
+
+// Keep the editable viewer and the linked mesh download on the same source recipe.
+const tide = resolve(
+  JSON.parse(fs.readFileSync("examples/tide-lantern.json", "utf8")),
+);
+const copper = tide.looks.find((look) => look.id === "copper");
+fs.writeFileSync(
+  "examples/tide-lantern.html",
+  compile(tide, { review: true, model: "lantern" }),
+);
+fs.writeFileSync(
+  "examples/tide-lantern.glb",
+  glb(linkedForm(tide.models, "lantern", copper), "lantern"),
+);
 
 const firefly = JSON.parse(fs.readFileSync("examples/firefly.json", "utf8"));
 fs.writeFileSync(

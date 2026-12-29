@@ -16,7 +16,7 @@ BuilderX 社区共建的 AI 原生游戏制作平台
 
 [**下载工作台**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/studio/index.html)　·　[**下载试玩馆 · 12 款游戏**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/arcade.html)　·　[**下载美术风格库**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html)　·　[安装教程](docs/install.md)　·　[创作流程](skills/playx-anything/SKILL.md)　·　[测试结果](https://github.com/BuilderX-Club/PlayX-Anything/actions/workflows/verify.yml)
 
-[社区路线图](ROADMAP.md)　·　[认领任务](ROADMAP.md#tasks)　·　[贡献指南](CONTRIBUTING.md)　·　[模型评测](ROADMAP.md#models)
+[八方潮灯 · 交互模型](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/tide-lantern.html)　·　[社区路线图](ROADMAP.md)　·　[认领任务](ROADMAP.md#tasks)　·　[贡献指南](CONTRIBUTING.md)　·　[模型评测](ROADMAP.md#models)
 
 </div>
 
@@ -91,6 +91,12 @@ BuilderX 社区共建的 AI 原生游戏制作平台
 
 [项目格式与新增模板](studio/README.md) · [认领 Studio 任务](ROADMAP.md#studio)
 
+### 用中文创作，也能交付英文游戏
+
+在 Studio 用中文写交互说明，把**游戏语言**选成 English，再导出 HTML。切换编辑器语言会保留草稿、配色和素材。试玩馆将界面语言传给作品，风格库用「林地」或 `forest` 都能找到同一张风格卡。
+
+[命令行](docs/install.md)默认英文。试试 `node cli.js styles forest --lang zh`，再用 `node cli.js styles 林地 --lang en` 比较同一方向。项目名、玩家署名和自定义文案保持原文。
+
 ## 安装到你的项目
 
 在打算做游戏的工作区打开终端，使用 Node.js 22 以上版本和 npm。下面的命令从 GitHub 获取当前主分支并在该工作区安装。
@@ -142,13 +148,25 @@ npx --yes --package=https://github.com/BuilderX-Club/PlayX-Anything/archive/refs
 
 [《换乘潮》](examples/rush.js)让你预判客流，[《日蚀之前》](examples/field.js)让你在第一人称任务中选择交战或绕行。[末班渡轮](examples/harbor)把一份行程表做成四种画风的路线游戏。[Sunbeam](examples/flight)让高度决定你能否穿过飞行环。《风的图鉴》复用第一人称控制器，用观察和取景完成任务。
 
-### Blender 建模与审查
+### 八方潮灯 · 从可旋转模型到 Blender
 
-![八方潮灯](docs/images/tide.png)
+灯芯在正面看得清，转到背面却被立柱挡住。把八根立柱改成四根错位立柱，灯芯就能从柱间露出来。再检查底座的最低点，修掉穿过地面的部件。
 
-[八方潮灯](examples/tide-lantern.json)演示如何复用两层屋檐、分开吊饰与立柱、保留灯芯挂点。用游戏视角和背面检查光窗，再对照导出体积与三角面数。[查看建模方法、可复用提示词与实测对照](docs/blender-workflow.zh-CN.md) · [Agent 英文指南](skills/playx-anything/references/blender.md)
+<table>
+<tr><td width="65%"><a href="https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/tide-lantern.html"><img width="100%" alt="PlayX 实机录屏：拖动八方潮灯，拆开部件，旋转并重新组装" src="docs/images/tide-lantern.gif"></a></td><td width="35%"><img width="100%" alt="同一配方在 Blender 中的 Cycles 试渲" src="docs/images/tide.png"></td></tr>
+<tr><td>PlayX 模型查看器实录 · 拖动、拆解、复位</td><td>Blender 5.1.2 · Cycles 试渲</td></tr>
+</table>
 
-工作台、风格库和试玩馆支持简体中文和英文。命令行默认英文，可用 `--lang zh` 切换。项目名、署名和用户原文按原样保留。
+[**下载交互模型**](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/tide-lantern.html) · [共享网格 GLB](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/tide-lantern.glb) · [可编辑配方](examples/tide-lantern.json) · [审查配置](examples/tide-review.json) · [改稿前后对照](docs/blender-workflow.zh-CN.md)
+
+打开 HTML，在支持 WebGL 2 的浏览器里拖动旋转、滚轮缩放，点「拆开部件」查看屋檐和吊饰。查看器可以离线运行。需要在 Blender 中继续编辑时，下载上方 GLB，或在仓库里运行下列命令。
+
+```sh
+node cli.js model examples/tide-lantern.json linked.glb lantern copper --instances
+node cli.js blender linked.glb tide-review examples/tide-review.json --lang zh
+```
+
+本机 Blender 会生成可编辑副本、三个视角的预览、80 像素缩略图和预算报告。此配方的 **97 个可见物体共享 23 份网格**，两种导出均为 2,652 个三角面。GLB 从 257,800 字节减至 134,296 字节，**缩小 47.9%**。帧率与内存收益需要单独测量。
 
 ## 从源码复现
 

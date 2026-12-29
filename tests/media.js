@@ -72,7 +72,11 @@ try {
           "-i",
           dir + "/%04d.png",
           "-filter_complex",
-          (name === "mistweaver" ? "scale=672:420" : "scale=432:270") +
+          (name === "tide-lantern"
+            ? "scale=736:-2"
+            : name === "mistweaver"
+              ? "scale=672:420"
+              : "scale=432:270") +
             ":flags=lanczos,split[a][b];[a]palettegen=max_colors=190[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle",
           "-loop",
           "0",
@@ -86,6 +90,54 @@ try {
     }
     const still = async (n) =>
       p.screenshot({ path: "docs/images/" + n + ".png" });
+    if (wants("tide-lantern")) {
+      await p.setViewportSize({ width: 1040, height: 1050 });
+      await p.goto(pathToFileURL("examples/tide-lantern.html").href + "#en");
+      await step(3);
+      const canvas = p.locator("#grid article canvas").first();
+      const area = await canvas.boundingBox(),
+        controls = await p.locator("nav").boundingBox();
+      const clip = {
+        x: Math.floor(area.x),
+        y: Math.floor(controls.y) - 8,
+        width: Math.floor(area.width),
+        height: Math.ceil(area.y + area.height - controls.y) + 8,
+      };
+      dir = fs.mkdtempSync("out/movie-");
+      count = 0;
+      const frame = async () => {
+        await step(6);
+        await p.screenshot({
+          clip,
+          path: path.join(dir, String(count++).padStart(4, "0") + ".png"),
+        });
+      };
+      const hold = async (n) => {
+        for (let j = 0; j < n; j++) await frame();
+      };
+      async function turn(dx, dy, n) {
+        const x = area.x + area.width / 2,
+          y = area.y + area.height / 2;
+        await p.mouse.move(x, y);
+        await p.mouse.down();
+        for (let i = 1; i <= n; i++) {
+          const q = (1 - Math.cos((Math.PI * i) / n)) * 0.5;
+          await p.mouse.move(x + dx * q, y + dy * q);
+          await frame();
+        }
+        await p.mouse.up();
+      }
+      await hold(5);
+      await turn(177, 28, 20);
+      await p.locator("#split").evaluate((button) => button.click());
+      await hold(6);
+      await turn(-200, -12, 20);
+      await p.locator("#split").evaluate((button) => button.click());
+      await hold(5);
+      await turn(23, -16, 8);
+      finish("tide-lantern");
+      await p.setViewportSize({ width: 960, height: 600 });
+    }
     if (requested.includes("styleproofs")) {
       await p.addInitScript(() => {
         let seed = 327;

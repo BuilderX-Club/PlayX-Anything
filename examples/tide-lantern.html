@@ -1,0 +1,1626 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
+<title>PlayX-Anything · Art direction</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12171e;color:#eef0e8;font:15px/1.55 system-ui}main{max-width:1540px;margin:auto;padding:3vw 4vw}
+header,nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #ffffff26;padding:0 0 16px;letter-spacing:.12em;font:600 13px monospace}
+h1{font-size:clamp(23px,3vw,44px);margin:20px 0 4px}p{margin:6px 0 16px;color:#b9c4ce}
+button,select{border:1px solid #48505a;background:#202830;color:inherit;border-radius:7px;padding:9px 13px;font:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}button:hover,button[aria-pressed=true],button:focus-visible{color:#101719;background:#e9f89a;border-color:#e9f89a}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,316px),1fr));gap:16px;margin:18px 0}
+article{position:relative;background:#1c232c;border-radius:12px;overflow:hidden;border:1px solid #424951}
+article[data-chosen=true]{border-color:#dffb99}
+canvas{display:block;touch-action:none;width:100%}.fx{position:absolute;inset:0;pointer-events:none}input[type=number]{background:#11161c;color:#f7f5dc;border:1px solid #566575;padding:6px;border-radius:4px}section{padding:14px 19px}
+article b{font-size:19px}article p{font-size:14px;margin:7px 0}
+small{color:#b3c2ca;font:12px monospace}
+label{display:flex;align-items:center;gap:7px;color:#c0c6cc;max-width:100%;flex-wrap:wrap}select{max-width:100%}#uiLang{font-size:13px;letter-spacing:0}#parts .row{justify-content:flex-start}input{accent-color:#dffb99;cursor:pointer;width:110px}
+input[type=color]{width:42px;height:32px;padding:0;border:none;background:transparent}
+aside{display:flex;gap:15px;flex-wrap:wrap;padding:16px 0}#edit{border-bottom:1px solid #ffffff28}
+footer{margin-top:17px}footer>div{display:flex;flex-wrap:wrap;gap:6px}#save{background:#e1f797;color:#10211d}#selection{color:#e1f797}
+@media(max-width:590px){header{letter-spacing:0}header .row{width:100%}nav .row{width:100%;justify-content:flex-start}main{padding:20px 12px}nav{justify-content:flex-start}button,select{font-size:14px}article b{font-size:17px}}
+</style>
+<main>
+<header><span>PLAYX-ANYTHING　 /　 ART DIRECTION</span><div class="row"><span id="tag"></span><button id="uiLang" type="button">中文</button></div></header>
+<h1></h1><p id="intro"></p>
+<nav><div class="row"><select aria-label="View model" id="model"></select><button id="return" data-zh="复位视角">Reset view</button><button id="split" data-zh="拆开部件">Explode parts</button></div><div id="axis" class="row"></div></nav>
+<div id="grid"></div>
+<section id="edit"><b id="selection"></b><aside id="palette"></aside><aside id="parts"></aside></section>
+<footer><div><input id="recipeFile" type="file" accept=".json" hidden>
+<button id="load" data-zh="读回配方">Load recipe</button> <button id="undo" disabled data-zh="撤销修改">Undo</button>
+<button id="save" data-zh="保存选择与配方">Save recipe</button> <button id="game" data-zh="导出游戏 HTML">Export game HTML</button> <button id="export" data-zh="导出当前模型 GLB">Export model GLB</button></div><small id="note" data-zh="仅保存在本机">Local files only</small></footer>
+</main>
+<script>
+const playxZh=location.hash==='#zh'||(location.hash!=='#en'&&navigator.language.toLowerCase().startsWith('zh'));document.documentElement.lang=playxZh?'zh-CN':'en';
+const {V,basis,compose,point,rgb,bounds,material,makeForm}=(()=>{
+// Solids in metres. +Y up, camera looks down -Z. A local transform uses scale, XYZ degrees, translation.
+const V = {
+  add: (a, b) => a.map((x, i) => x + b[i]),
+  sub: (a, b) => a.map((x, i) => x - b[i]),
+  mul: (a, s) => a.map((x) => x * s),
+  dot: (a, b) => a.reduce((n, x, i) => n + x * b[i], 0),
+  cross: ([x, y, z], [u, v, w]) => [
+    y * w - z * v,
+    z * u - x * w,
+    x * v - y * u,
+  ],
+  unit: (a) => V.mul(a, 1 / (Math.hypot(...a) || 1)),
+  bound: (a, min, max) => Math.max(min, Math.min(max, a)),
+};
+function basis(p = {}) {
+  const [a, b, c] = (p.rot || [0, 0, 0]).map((x) => (x * Math.PI) / 180);
+  const [u, v, w] = [Math.sin(a), Math.sin(b), Math.sin(c)],
+    [i, j, k] = [Math.cos(a), Math.cos(b), Math.cos(c)];
+  const scale = p.scale ?? 1,
+    [x, y, z] = typeof scale === "number" ? [scale, scale, scale] : scale;
+  const t = p.at || [0, 0, 0];
+  return [
+    j * k * x,
+    j * w * x,
+    -v * x,
+    0,
+    (u * v * k - i * w) * y,
+    (u * v * w + i * k) * y,
+    u * j * y,
+    0,
+    (i * v * k + u * w) * z,
+    (i * v * w - u * k) * z,
+    i * j * z,
+    0,
+    ...t,
+    1,
+  ];
+}
+function compose(m, n) {
+  const r = [];
+  for (let j = 0; j < 16; j += 4)
+    for (let i = 0; i < 4; i++)
+      r.push(
+        m[i] * n[j] +
+          m[4 + i] * n[j + 1] +
+          m[8 + i] * n[j + 2] +
+          m[12 + i] * n[j + 3],
+      );
+  return r;
+}
+function point(m, [x, y, z]) {
+  return [0, 1, 2].map(
+    (i) => m[i] * x + m[4 + i] * y + m[8 + i] * z + m[12 + i],
+  );
+}
+function rgb(hex) {
+  if (!/^#[\da-f]{6}$/i.test(hex)) throw Error("Use #rrggbb: " + hex);
+  return hex
+    .slice(1)
+    .match(/../g)
+    .map((h) => parseInt(h, 16) / 255);
+}
+function bounds(data, stride = 13) {
+  const min = [Infinity, Infinity, Infinity],
+    max = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < data.length; i += stride)
+    for (let j = 0; j < 3; j++) {
+      min[j] = Math.min(min[j], data[i + j]);
+      max[j] = Math.max(max[j], data[i + j]);
+    }
+  return {
+    min,
+    max,
+    center: V.mul(V.add(min, max), 0.5),
+    size: V.sub(max, min),
+  };
+}
+const check = (ok, why) => {
+  if (!ok) throw Error(why);
+};
+const triple = (v) =>
+  Array.isArray(v) && v.length === 3 && v.every(Number.isFinite);
+const get = (dict, name) => (Object.hasOwn(dict, name) ? dict[name] : null);
+function material(palette, id) {
+  const entry = get(palette, id) ?? id;
+  const obj = typeof entry === "string" ? { color: entry } : entry;
+  check(obj, "Missing material " + id);
+  const { color, rough = 0.65, metal = 0, glow = 0, pattern = 0 } = obj;
+  check(
+    [rough, metal, glow, pattern].every(Number.isFinite) &&
+      rough >= 0 &&
+      rough <= 1 &&
+      metal >= 0 &&
+      metal <= 1 &&
+      glow >= 0 &&
+      glow <= 8 &&
+      Number.isInteger(pattern) &&
+      pattern >= 0 &&
+      pattern <= 4,
+    "Invalid material " + id,
+  );
+  return [...rgb(color), rough, metal, glow, pattern];
+}
+// Returns a reusable triangle buffer and named part ranges. No model-specific identifiers.
+function makeForm(models, name, look, transform = {}, onPart) {
+  const data = [],
+    groups = [],
+    sockets = {};
+  const palette = look.materials;
+  const variants = look.variants || {};
+  let instances = 0;
+  function expand(p, parent, stack, path) {
+    check(
+      ++instances <= 4096 && stack.length < 28,
+      "Model is too large or recursive: " + path,
+    );
+    for (const k of ["at", "rot", "step"])
+      if (p[k] != null)
+        check(triple(p[k]), "Expected XYZ " + k + " at " + path);
+    if (p.scale != null)
+      check(
+        typeof p.scale === "number"
+          ? p.scale > 0
+          : triple(p.scale) && p.scale.every((x) => x > 0),
+        "Invalid scale " + path,
+      );
+    const count = p.repeat ?? 1;
+    check(
+      Number.isInteger(count) && count > 0 && count <= 128,
+      "Invalid repeat",
+    );
+    if (count > 1) {
+      check(p.step || p.orbit, "Specify step or orbit");
+      for (let n = 0; n < count; n++) {
+        const a = (p.orbit || 0) * n;
+        const m = p.orbit ? compose(parent, basis({ rot: [0, a, 0] })) : parent;
+        expand(
+          {
+            ...p,
+            repeat: 1,
+            at: V.add(p.at || [0, 0, 0], V.mul(p.step || [0, 0, 0], n)),
+          },
+          m,
+          stack,
+          path + "[" + n + "]",
+        );
+      }
+      return;
+    }
+    const mat = compose(parent, basis(p));
+    if (p.socket) {
+      check(
+        !Object.hasOwn(sockets, p.socket) && p.socket !== "__proto__",
+        "Duplicate socket " + p.socket,
+      );
+      sockets[p.socket] = point(mat, [0, 0, 0]);
+      return;
+    }
+    if (p.ref) {
+      const key = get(variants, p.ref) ?? p.ref;
+      check(!stack.includes(key), "Recursive model " + key);
+      const parts = get(models, key);
+      check(Array.isArray(parts) && parts.length, "Missing model " + key);
+      parts.forEach((child, i) =>
+        expand(
+          child,
+          mat,
+          [...stack, key],
+          path +
+            "/" +
+            (child.name || child.ref || child.shape || "piece") +
+            "-" +
+            i,
+        ),
+      );
+      return;
+    }
+    const [sx, sy, sz] = p.size || [1, 1, 1];
+    check(
+      triple([sx, sy, sz]) && Math.min(sx, sy, sz) > 0,
+      "Invalid size " + path,
+    );
+    const style = material(palette, p.mat),
+      start = data.length / 13;
+    const tr = ([x, y, z]) => point(mat, [x * sx, y * sy, z * sz]);
+    function tri(a, b, c) {
+      const normal = V.cross(V.sub(b, a), V.sub(c, a));
+      if (Math.hypot(...normal) < 1e-10) return;
+      const n = V.unit(normal);
+      for (const v of [a, b, c]) data.push(...v, ...n, ...style);
+      check(data.length <= 13 * 3 * 180000, "Model exceeds 180k triangles");
+    }
+    function bridge(lo, hi) {
+      for (let n = 0; n < lo.length; n++) {
+        const k = (n + 1) % lo.length;
+        tri(lo[n], hi[n], hi[k]);
+        tri(lo[n], hi[k], lo[k]);
+      }
+    }
+    const sides = p.sides ?? (look.facets || 12);
+    check(
+      Number.isInteger(sides) && sides >= 3 && sides <= 96,
+      "Invalid sides",
+    );
+    const shape = p.shape || "box";
+    const radial = (a, r, y) => tr([Math.cos(a) * r, y, Math.sin(a) * r]);
+    if (shape === "ring") {
+      const tube = p.tube ?? 0.09;
+      check(tube > 0 && tube < 0.25, "Ring tube must be in (0, .25)");
+      const hoop = (t) =>
+        Array.from({ length: sides }, (_, j) =>
+          radial(
+            (j * Math.PI * 2) / sides,
+            0.5 - tube + tube * Math.cos(t),
+            tube * Math.sin(t),
+          ),
+        );
+      for (let k = 0; k < 8; k++)
+        bridge(hoop((k * Math.PI) / 4), hoop(((k + 1) * Math.PI) / 4));
+    } else {
+      let loops;
+      if (shape === "box") {
+        const b = p.bevel ?? 0;
+        check(
+          Number.isFinite(b) && b >= 0 && b < 0.45,
+          "Box bevel is a size fraction",
+        );
+        function box(y, s, r) {
+          const l = s - r;
+          return (
+            r
+              ? [
+                  [s, -l],
+                  [s, l],
+                  [l, s],
+                  [-l, s],
+                  [-s, l],
+                  [-s, -l],
+                  [-l, -s],
+                  [l, -s],
+                ]
+              : [
+                  [s, -s],
+                  [s, s],
+                  [-s, s],
+                  [-s, -s],
+                ]
+          ).map(([x, z]) => tr([x, y, z]));
+        }
+        loops = b
+          ? [
+              box(-0.5, 0.5 - b * 0.65, b * 0.35),
+              box(b - 0.5, 0.5, b),
+              box(0.5 - b, 0.5, b),
+              box(0.5, 0.5 - b * 0.65, b * 0.35),
+            ]
+          : [box(-0.5, 0.5, 0), box(0.5, 0.5, 0)];
+      } else if (shape === "prism") {
+        // Convex outline, x,z pairs in normalized space
+        let outline = p.outline;
+        check(
+          Array.isArray(outline) &&
+            outline.length >= 3 &&
+            outline.length <= 96 &&
+            outline.every(
+              (a) =>
+                Array.isArray(a) && a.length === 2 && a.every(Number.isFinite),
+            ),
+          "Invalid outline",
+        );
+        const turns = outline.map(([x, y], i) => {
+          const [a, b] = outline[(i + 1) % outline.length],
+            [c, d] = outline[(i + 2) % outline.length];
+          return (a - x) * (d - y) - (b - y) * (c - x);
+        });
+        if (turns.every((v) => v < 0)) outline = [...outline].reverse();
+        else
+          check(
+            turns.every((v) => v > 0),
+            "Use a convex ordered outline",
+          );
+        loops = [-0.5, 0.5].map((y) => outline.map(([x, z]) => tr([x, y, z])));
+      } else {
+        let rows;
+        if (shape === "ball") {
+          const half = Math.max(4, Math.ceil(sides / 2));
+          rows = Array.from({ length: half + 1 }, (_, i) => [
+            -0.5 * Math.cos((i * Math.PI) / half),
+            0.5 * Math.sin((i * Math.PI) / half),
+          ]);
+        } else if (shape === "lathe") rows = p.profile;
+        else if (shape === "cylinder")
+          rows = [
+            [-0.5, 0.5],
+            [0.5, (p.top ?? 1) / 2],
+          ];
+        else throw Error("Unknown shape " + shape);
+        check(
+          Array.isArray(rows) &&
+            rows.length >= 2 &&
+            rows.length <= 96 &&
+            rows.every(
+              (row, i) =>
+                Array.isArray(row) &&
+                row.length === 2 &&
+                row.every(Number.isFinite) &&
+                row[1] >= 0 &&
+                (!i || row[0] >= rows[i - 1][0]),
+            ),
+          "Invalid lathe profile",
+        );
+        loops = rows.map(([y, r]) =>
+          Array.from({ length: sides }, (_, i) =>
+            radial((2 * Math.PI * i) / sides, r, y),
+          ),
+        );
+      }
+      for (let j = 1; j < loops.length; j++) bridge(loops[j - 1], loops[j]);
+      const bottom = loops[0],
+        top = loops.at(-1);
+      for (let j = 1; j + 1 < bottom.length; j++) {
+        tri(bottom[0], bottom[j], bottom[j + 1]);
+        tri(top[0], top[j + 1], top[j]);
+      }
+    }
+    check(data.length / 13 > start, "Empty part " + path);
+    onPart?.(p, mat);
+    groups.push({
+      name: path,
+      mat: p.mat,
+      start,
+      count: data.length / 13 - start,
+    });
+  }
+  expand({ ...transform, ref: name }, basis(), [], name);
+  const vertices = new Float32Array(data);
+  check(
+    vertices.length > 0 && vertices.every(Number.isFinite),
+    "Empty or invalid geometry " + name,
+  );
+  return { vertices, groups, sockets, box: bounds(vertices) };
+}
+
+return {V,basis,compose,point,rgb,bounds,material,makeForm};})();
+const {createRenderer}=(()=>{
+const identity = basis();
+function view(eye, dir) {
+  const f = V.unit(dir),
+    s = V.unit(V.cross(f, [0, 1, 0])),
+    u = V.cross(s, f);
+  return [
+    s[0],
+    u[0],
+    -f[0],
+    0,
+    s[1],
+    u[1],
+    -f[1],
+    0,
+    s[2],
+    u[2],
+    -f[2],
+    0,
+    -V.dot(s, eye),
+    -V.dot(u, eye),
+    V.dot(f, eye),
+    1,
+  ];
+}
+function perspective(fov, aspect, near, far) {
+  const t = 1 / Math.tan((fov * Math.PI) / 360),
+    q = near - far;
+  return [
+    t / aspect,
+    0,
+    0,
+    0,
+    0,
+    t,
+    0,
+    0,
+    0,
+    0,
+    (far + near) / q,
+    -1,
+    0,
+    0,
+    (2 * near * far) / q,
+    0,
+  ];
+}
+const vs = `
+layout(location=0) in vec3 pos;
+layout(location=1) in vec3 normal;
+layout(location=2) in vec3 albedo;
+layout(location=3) in vec4 material;
+uniform mat4 world, vp, lamp;
+out vec3 P,N,color;
+out vec4 M, lightPos;
+void main(){
+ vec4 w=world*vec4(pos,1.);
+ P=w.xyz;
+ N=mat3(transpose(inverse(world)))*normal;
+ color=albedo; M=material;
+ lightPos=lamp*w;
+ gl_Position=vp*w;
+}`;
+const fs = `
+in vec3 P,N,color;
+in vec4 M,lightPos;
+uniform vec3 eye,sun,sky,air,lightColor,ambient,accent;
+uniform float mist,wet,time,flash,steps,detail;
+uniform sampler2D shade;
+uniform int showShadow,hand;
+out vec4 pixel;
+float hash(vec2 a){
+ vec3 p=fract(vec3(a.xyx)*vec3(.1031,.1030,.0973));
+ p+=dot(p,p.yzx+33.33);
+ return fract((p.x+p.y)*p.z);
+}
+float noise(vec2 p){
+ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);
+}
+float vis(vec3 normal){
+ vec3 q=lightPos.xyz*.5+.5;
+ if(showShadow==0||hand==1||any(greaterThan(abs(q-.5),vec3(.496))))return 1.;
+ float bias=.00122+.00175*(1.-clamp(dot(normal,sun),0.,1.));
+ vec2 size=1./vec2(textureSize(shade,0));
+ float total=0.;
+ for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+  total+=step(q.z-bias,texture(shade,q.xy+vec2(float(i),float(j))*size).r);
+ }
+ return .2+.8*total/9.;
+}
+void main(){
+ vec3 n=normalize(N),v=normalize(eye-P);
+ float d=length(eye-P),rough=M.x,metal=M.y,glow=M.z;
+ vec3 base=color;
+ float puddle=0.;
+ if(M.w>.5&&detail>.0){
+  vec2 uv=abs(n.y)>.65?P.xz:(abs(n.z)>.65?P.xy:P.zy);
+  float a=noise(uv*2.3),b=noise(uv*39.),c=noise(uv*9.);
+  if(M.w<1.5){
+   float cut=step(.989,max(fract(uv.x*.5),fract(uv.y*.5)));
+   base*=.78+.18*a+.1*b+.13*c-.27*cut;
+   puddle=wet*smoothstep(.35,.67,a*.7+c*.3)*max(0.,n.y);
+   n=normalize(n+vec3(.025*(b-.5),0.,.023*(c-.5)));
+  }else if(M.w<2.5){
+   float flake=smoothstep(.73,.86,a*.28+b*.45+c*.27);
+   base=mix(base*(.8+.18*c+.1*b),vec3(.36,.2,.12),flake*.7);
+   rough+=flake*.2;
+  }else if(M.w<3.5){
+   float ripple=sin(uv.x*5.+time)*sin(uv.y*8.+time*.48);
+   n=normalize(n+vec3(.08*ripple,0.,.16*(noise(uv*4.+time*.3)-.5)));
+   puddle=.95;
+  }else{
+   base*=.86+.12*c+.07*sin(uv.x*55.+a*9.)+.06*b;
+  }
+ }
+ float occ=vis(n),diff=max(dot(n,sun),0.);
+ if(steps>0.)diff=floor(diff*steps+.5)/steps;
+ vec3 h=normalize(sun+v);
+ rough=mix(rough,.11,puddle);
+ float spec=pow(max(0.,dot(n,h)),mix(146.,5.,rough))*(.22+.78*metal+puddle)*occ;
+ float rim=pow(1.-clamp(dot(n,v),0.,1.),3.);
+ vec3 amb=ambient*(.74+.26*n.y);
+ vec3 lit=base*(amb+lightColor*diff*occ)+mix(lightColor,base,metal)*spec;
+ lit+=sky*rim*(.07+.28*metal);
+ vec3 reflected=reflect(-v,n);
+ lit=mix(lit,mix(air,sky,clamp(reflected.y,0.,1.)),puddle*(.13+.48*rim));
+ lit+=glow*base+flash*accent*exp(-d*.72)*.95;
+ float fog=hand==1?0.:1.-exp(-d*mist);
+ vec3 col=mix(lit,air,fog)+lightColor*pow(max(0.,dot(sun,-v)),8.)*fog*.4;
+ pixel=vec4(col,1.);
+}`;
+const skyVS = `
+out vec2 coord;
+void main(){coord=vec2((gl_VertexID<<1)&2,gl_VertexID&2)*2.-1.;gl_Position=vec4(coord,.999999,1.);}`;
+const skyFS = `
+in vec2 coord;
+uniform mat4 vp;
+uniform vec3 eye,sun,sky,air,lightColor;
+out vec4 pixel;
+void main(){
+ vec4 end=inverse(vp)*vec4(coord,1.,1.);
+ vec3 dir=normalize(end.xyz/end.w-eye);
+ float q=max(dot(dir,sun),0.);
+ vec3 col=mix(air,sky,pow(clamp(dir.y*1.72,0.,1.),.64));
+ col+=lightColor*(pow(q,12.)*.17+pow(q,160.)*.4+smoothstep(.9981,.9987,q)*.9);
+ pixel=vec4(col,1.);
+}`;
+function createRenderer(
+  canvas,
+  look,
+  { shadowSize = 1024, detail = true, focus = [0, 0, 0], span = 24 } = {},
+) {
+  const gl = canvas.getContext("webgl2", {
+    alpha: false,
+    antialias: true,
+    preserveDrawingBuffer: true,
+  });
+  if (!gl) throw Error("WebGL 2 unavailable on this device");
+  const resources = [];
+  function program(v, f) {
+    const p = gl.createProgram();
+    for (const [src, type] of [
+      [v, gl.VERTEX_SHADER],
+      [f, gl.FRAGMENT_SHADER],
+    ]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(
+        shader,
+        "#version 300 es\nprecision highp float;\n" + src,
+      );
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+        throw Error(gl.getShaderInfoLog(shader));
+      gl.attachShader(p, shader);
+      gl.deleteShader(shader);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS))
+      throw Error(gl.getProgramInfoLog(p));
+    resources.push(() => gl.deleteProgram(p));
+    const map = {};
+    for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) {
+      const { name } = gl.getActiveUniform(p, i);
+      map[name] = gl.getUniformLocation(p, name);
+    }
+    return { p, ...map };
+  }
+  const surface = program(vs, fs),
+    sky = program(skyVS, skyFS);
+  const depth = program(
+    "layout(location=0) in vec3 pos;uniform mat4 world,vp;void main(){gl_Position=vp*world*vec4(pos,1.);}",
+    "void main(){}",
+  );
+  const models = new Map();
+  function upload(key, vertices) {
+    const vao = gl.createVertexArray(),
+      buf = gl.createBuffer();
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+    for (let n = 0; n < 4; n++) {
+      gl.enableVertexAttribArray(n);
+      gl.vertexAttribPointer(n, n === 3 ? 4 : 3, gl.FLOAT, false, 52, n * 12);
+    }
+    models.set(key, { vao, count: vertices.length / 13 });
+    resources.push(() => {
+      gl.deleteVertexArray(vao);
+      gl.deleteBuffer(buf);
+    });
+  }
+  const sun = V.unit(look.sun || [-0.55, 0.85, -0.43]);
+  const lightEye = V.add(focus, V.mul(sun, span * 2));
+  const lamp = compose(
+    [
+      1 / span,
+      0,
+      0,
+      0,
+      0,
+      1 / span,
+      0,
+      0,
+      0,
+      0,
+      -1 / (span * 2),
+      0,
+      0,
+      0,
+      -1,
+      1,
+    ],
+    view(lightEye, V.mul(sun, -1)),
+  );
+  const shadow = gl.createTexture(),
+    fb = gl.createFramebuffer();
+  gl.bindTexture(gl.TEXTURE_2D, shadow);
+  const res = shadowSize || 1;
+  gl.texImage2D(
+    gl.TEXTURE_2D,
+    0,
+    gl.DEPTH_COMPONENT24,
+    res,
+    res,
+    0,
+    gl.DEPTH_COMPONENT,
+    gl.UNSIGNED_INT,
+    null,
+  );
+  for (const k of [gl.TEXTURE_MAG_FILTER, gl.TEXTURE_MIN_FILTER])
+    gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
+  for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T])
+    gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+  gl.framebufferTexture2D(
+    gl.FRAMEBUFFER,
+    gl.DEPTH_ATTACHMENT,
+    gl.TEXTURE_2D,
+    shadow,
+    0,
+  );
+  gl.drawBuffers([gl.NONE]);
+  gl.readBuffer(gl.NONE);
+  if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE)
+    throw Error("Depth target unavailable");
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  resources.push(() => {
+    gl.deleteTexture(shadow);
+    gl.deleteFramebuffer(fb);
+  });
+  for (const p of [surface, sky]) {
+    gl.useProgram(p.p);
+    gl.uniform3fv(p.sun, sun);
+    for (const [k, def] of [
+      ["sky", "#6292b8"],
+      ["air", "#ffe2bc"],
+      ["lightColor", "#ffe5c5"],
+    ])
+      gl.uniform3fv(p[k], rgb(look[k] || def));
+  }
+  gl.useProgram(surface.p);
+  gl.uniform3fv(surface.ambient, rgb(look.ambient || "#888b9a"));
+  gl.uniform3fv(surface.accent, rgb(look.accent || "#ffc54b"));
+  gl.uniformMatrix4fv(surface.lamp, false, lamp);
+  gl.uniform1f(surface.mist, look.mist ?? 0.02);
+  gl.uniform1f(surface.wet, look.wet ?? 0);
+  gl.uniform1f(surface.steps, look.steps ?? 0);
+  gl.uniform1f(surface.detail, Number(detail));
+  gl.uniform1i(surface.showShadow, shadowSize ? 1 : 0);
+  gl.uniform1i(surface.shade, 0);
+  gl.enable(gl.DEPTH_TEST);
+  gl.depthFunc(gl.LEQUAL);
+  let stats,
+    dirty = true;
+  function draw(p, list) {
+    for (const item of list) {
+      const m = models.get(item.id);
+      if (!m) throw Error("Geometry was not uploaded: " + item.id);
+      gl.uniformMatrix4fv(p.world, false, item.matrix || identity);
+      gl.bindVertexArray(m.vao);
+      gl.drawArrays(gl.TRIANGLES, 0, m.count);
+      stats.calls++;
+      stats.triangles += m.count / 3;
+    }
+  }
+  function frame({
+    eye,
+    dir,
+    fov = 70,
+    world = [],
+    fixed = [],
+    held = [],
+    handFov = 53,
+    time = 0,
+    flash = 0,
+    near = 0.045,
+    far = 160,
+    shadowsDirty = false,
+  }) {
+    stats = { calls: 0, triangles: 0 };
+    const aspect = canvas.width / canvas.height;
+    if (shadowSize && (dirty || shadowsDirty)) {
+      gl.useProgram(depth.p);
+      gl.bindTexture(gl.TEXTURE_2D, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.viewport(0, 0, res, res);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.uniformMatrix4fv(depth.vp, false, lamp);
+      draw(depth, fixed);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.bindTexture(gl.TEXTURE_2D, shadow);
+      dirty = false;
+    }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    const vp = compose(perspective(fov, aspect, near, far), view(eye, dir));
+    for (const p of [sky, surface]) {
+      gl.useProgram(p.p);
+      gl.uniformMatrix4fv(p.vp, false, vp);
+      gl.uniform3fv(p.eye, eye);
+      if (p === sky) {
+        gl.bindVertexArray(null);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+    }
+    gl.uniform1i(surface.hand, 0);
+    gl.uniform1f(surface.time, time);
+    gl.uniform1f(surface.flash, flash);
+    draw(surface, fixed);
+    draw(surface, world);
+    if (held.length) {
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.uniform1i(surface.hand, 1);
+      gl.uniform3fv(surface.eye, [0, 0, 0]);
+      gl.uniformMatrix4fv(
+        surface.vp,
+        false,
+        perspective(handFov, aspect, 0.012, 10),
+      );
+      draw(surface, held);
+    }
+    gl.bindVertexArray(null);
+    return { ...stats, vp };
+  }
+  return {
+    upload,
+    frame,
+    dispose: () => {
+      for (const fn of resources) fn();
+    },
+  };
+}
+
+return {createRenderer};})();
+const {glb}=(()=>{
+// glTF 2.0 binary export. One named node per editable part, positions in metres.
+function glb(form, name = "PlayX model") {
+  const doc = {
+    asset: { version: "2.0", generator: "PlayX-Anything" },
+    scene: 0,
+    scenes: [{ name, nodes: [] }],
+    nodes: [],
+    meshes: [],
+    materials: [],
+    buffers: [],
+    bufferViews: [],
+    accessors: [],
+  };
+  const chunks = [],
+    materialIds = new Map();
+  let size = 0;
+  const shared = new Map();
+  function attribute(vertices, i, count, offset) {
+    const values = new Float32Array(count * 3);
+    const min = [Infinity, Infinity, Infinity],
+      max = [-Infinity, -Infinity, -Infinity];
+    for (let n = 0; n < count; n++)
+      for (let k = 0; k < 3; k++) {
+        const v = vertices[(i + n) * 13 + offset + k];
+        min[k] = Math.min(min[k], v);
+        max[k] = Math.max(max[k], v);
+        values[n * 3 + k] = v;
+      }
+    const bufferView =
+      doc.bufferViews.push({
+        buffer: 0,
+        byteLength: values.byteLength,
+        byteOffset: size,
+        target: 34962,
+      }) - 1;
+    size += values.byteLength;
+    chunks.push(new Uint8Array(values.buffer));
+    return (
+      doc.accessors.push({
+        type: "VEC3",
+        componentType: 5126,
+        bufferView,
+        count,
+        min,
+        max,
+      }) - 1
+    );
+  }
+  for (const group of form.groups) {
+    const { start, count, mat } = group;
+    if (!materialIds.has(mat)) {
+      const [r, g, b, rough, metal, glow] = form.vertices.slice(
+        start * 13 + 6,
+        start * 13 + 12,
+      );
+      const col = [r, g, b].map((x) =>
+        x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4,
+      );
+      const id =
+        doc.materials.push({
+          name: mat,
+          pbrMetallicRoughness: {
+            baseColorFactor: [...col, 1],
+            roughnessFactor: rough,
+            metallicFactor: metal,
+          },
+          emissiveFactor: col.map((x) => Math.min(1, x * glow)),
+        }) - 1;
+      materialIds.set(mat, id);
+    }
+    const vertices = group.local || form.vertices;
+    let mesh = shared.get(group.local);
+    if (mesh === undefined) {
+      mesh =
+        doc.meshes.push({
+          name: group.name,
+          primitives: [
+            {
+              attributes: {
+                POSITION: attribute(
+                  vertices,
+                  group.local ? 0 : start,
+                  count,
+                  0,
+                ),
+                NORMAL: attribute(vertices, group.local ? 0 : start, count, 3),
+              },
+              material: materialIds.get(mat),
+            },
+          ],
+        }) - 1;
+      if (group.local) shared.set(group.local, mesh);
+    }
+    doc.scenes[0].nodes.push(
+      doc.nodes.push({ name: group.name, mesh, matrix: group.matrix }) - 1,
+    );
+  }
+  for (const [key, translation] of Object.entries(form.sockets))
+    doc.scenes[0].nodes.push(
+      doc.nodes.push({ name: "socket:" + key, translation }) - 1,
+    );
+  doc.buffers = [{ byteLength: size }];
+  const json = new TextEncoder().encode(JSON.stringify(doc));
+  const padded = Math.ceil(json.length / 4) * 4;
+  const result = new Uint8Array(28 + padded + size),
+    view = new DataView(result.buffer);
+  const word = (i, n) => view.setUint32(i, n, true);
+  word(0, 0x46546c67);
+  word(4, 2);
+  word(8, result.length);
+  word(12, padded);
+  word(16, 0x4e4f534a);
+  result.fill(32, 20, 20 + padded);
+  result.set(json, 20);
+  word(20 + padded, size);
+  word(24 + padded, 0x004e4942);
+  let off = 28 + padded;
+  for (const chunk of chunks) {
+    result.set(chunk, off);
+    off += chunk.length;
+  }
+  return result;
+}
+
+return {glb};})();
+const {review}=(()=>{
+function review(recipe, preferred, page, finish) {
+  const $ = (id) => document.getElementById(id);
+  const scene = recipe.scene,
+    models = recipe.models,
+    looks = recipe.looks;
+  let zh = playxZh;
+  const tr = (en, cn) => (zh ? cn : en);
+  const textOf = (item, field) =>
+    zh ? item[field] : item[field + "En"] || item[field];
+  const displayId = (id) =>
+    (zh ? recipe.labelsZh : recipe.labelsEn)?.[id] || id;
+  const sceneName = () => tr("Opening scene", "首屏实景");
+  if (scene) $("model").add(new Option(sceneName(), "@scene"));
+  for (const k of Object.keys(models))
+    $("model").add(new Option(displayId(k), k));
+  $("model").value = preferred || $("model").options[0].value;
+  const state = {
+    yaw: 0.7,
+    tilt: 0.32,
+    zoom: 0.84,
+    split: false,
+    selection: Math.max(
+      0,
+      looks.findIndex((look) => look.id === recipe.selected),
+    ),
+  };
+  const pane = () => $("model").value;
+  const chosen = () => looks[state.selection];
+  const current = () => chosen().variants?.[pane()] || pane();
+  const history = [];
+  const remember = () => {
+    history.push(
+      structuredClone({ models, looks, selection: state.selection }),
+    );
+    if (history.length > 12) history.shift();
+    $("undo").disabled = false;
+  };
+  function restore(snapshot) {
+    Object.assign(models, snapshot.models);
+    looks.forEach((v, i) => Object.assign(v, snapshot.looks[i]));
+    state.selection = snapshot.selection;
+    update();
+    updateEditor();
+  }
+  $("undo").onclick = () => {
+    if (history.length) restore(history.pop());
+    $("undo").disabled = !history.length;
+  };
+  $("load").onclick = () => $("recipeFile").click();
+  $("recipeFile").onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    e.target.value = "";
+    try {
+      if (file.size > 8000000)
+        throw Error(tr("Recipe exceeds 8 MB", "配方超过 8 MB"));
+      const other = JSON.parse(await file.text()),
+        copy = structuredClone(recipe);
+      for (const [key, parts] of Object.entries(copy.models)) {
+        const edited = other.models[key];
+        if (!Array.isArray(edited) || parts.length !== edited.length)
+          throw Error(tr("Part counts differ", "部件数量不同"));
+        parts.forEach((part, i) => {
+          const from = edited[i];
+          for (const field of ["shape", "ref", "socket", "name", "mat"])
+            if (from[field] !== part[field])
+              throw Error(tr("Model does not match", "模型不同"));
+          for (const field of ["at", "rot", "size", "scale"]) {
+            const v = from[field];
+            if (v == null) {
+              delete part[field];
+              continue;
+            }
+            if (
+              field === "scale" &&
+              typeof v === "number" &&
+              v > 0 &&
+              v <= 200
+            ) {
+              part[field] = v;
+              continue;
+            }
+            if (
+              !Array.isArray(v) ||
+              v.length !== 3 ||
+              v.some((n) => !Number.isFinite(n) || Math.abs(n) > 360)
+            )
+              throw Error(tr("Invalid part settings", "部件参数不正确"));
+            part[field] = v;
+          }
+        });
+      }
+      for (const opt of copy.looks) {
+        const incoming = other.looks.find((l) => l.id === opt.id);
+        if (!incoming)
+          throw Error(tr("Different set of looks", "不是同一套方案"));
+        for (const [key, entry] of Object.entries(opt.materials)) {
+          const v = incoming.materials[key];
+          if (v == null) continue;
+          const hex = v.color || v;
+          if (!/^#[a-f0-9]{6}$/i.test(hex))
+            throw Error(tr("Invalid color format", "颜色格式不正确"));
+          if (typeof entry === "object") entry.color = hex;
+          else opt.materials[key] = hex;
+        }
+        for (const name of Object.keys(copy.models))
+          makeForm(copy.models, name, opt);
+      }
+      remember();
+      restore({
+        models: copy.models,
+        looks: copy.looks,
+        selection: Math.max(
+          0,
+          looks.findIndex((l) => l.id === other.selected),
+        ),
+      });
+      $("note").textContent = tr(
+        "Loaded dimensions, rotations and colors from the recipe",
+        "已读回配方中的尺寸、旋转和颜色",
+      );
+    } catch (err) {
+      $("note").textContent =
+        tr("Choose a recipe from this project · ", "请读取同一项目的配方 · ") +
+        err.message;
+    }
+  };
+  $("game").hidden = !scene;
+  $("game").onclick = () =>
+    save(
+      "play-" + chosen().id + ".html",
+      finish(recipe, chosen(), page),
+      "text/html",
+    );
+  let drag;
+  function create(tag, parent, text) {
+    const elem = document.createElement(tag);
+    if (text) elem.textContent = text;
+    parent.append(elem);
+    return elem;
+  }
+  function save(name, data, type) {
+    const blob = new Blob([data], { type }),
+      url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+  }
+  const views = looks.map((look, i) => {
+    const root = create("article", $("grid")),
+      canvas = create("canvas", root);
+    canvas.width = 920;
+    canvas.height = 552;
+    const fx = create("canvas", root);
+    fx.className = "fx";
+    fx.width = 920;
+    fx.height = 552;
+    const panel = create("section", root),
+      line = create("div", panel);
+    line.className = "row";
+    const name = create("b", line);
+    const choose = create("button", line);
+    const description = create("p", panel);
+    const summary = create("small", panel);
+    choose.onclick = () => {
+      state.selection = i;
+      updateEditor();
+      paint();
+    };
+    canvas.onpointerdown = (e) => {
+      if (pane() === "@scene") return;
+      canvas.setPointerCapture(e.pointerId);
+      drag = [e.clientX, e.clientY, state.yaw, state.tilt];
+    };
+    canvas.onlostpointercapture = () => (drag = null);
+    canvas.onpointermove = (e) => {
+      if (!drag) return;
+      state.yaw = drag[2] - (e.clientX - drag[0]) * 0.012;
+      state.tilt = V.bound(
+        drag[3] + (e.clientY - drag[1]) * 0.012,
+        -1.47,
+        1.47,
+      );
+      paint();
+    };
+    canvas.onwheel = (e) => {
+      if (pane() !== "@scene") {
+        e.preventDefault();
+        state.zoom = V.bound(state.zoom + e.deltaY * 0.001, 0.55, 2);
+        paint();
+      }
+    };
+    return { root, choose, canvas, look, summary, fx, name, description };
+  });
+  function setup(v) {
+    v.renderer?.dispose();
+    const { look, canvas, summary } = v;
+    v.fx.hidden = pane() !== "@scene";
+    if (pane() === "@scene") {
+      const sim = createWorld(scene);
+      v.renderer = display(canvas, v.fx, recipe, look, sim, "normal");
+      v.draw = () => {
+        const f = v.renderer.draw(0, true);
+        const hud = v.fx.getContext("2d");
+        hud.fillStyle = "#09172899";
+        hud.fillRect(30, 30, zh ? 229 : 340, 64);
+        hud.fillStyle = look.accent;
+        hud.fillRect(30, 30, 4, 64);
+        hud.font = "bold 15px monospace";
+        hud.fillText(
+          tr("GOALS  0 / ", "目标  0 / ") + sim.s.objectives.length,
+          47,
+          54,
+        );
+        hud.fillStyle = "#fff";
+        hud.font =
+          "bold 22px " + (look.type === "book" ? "serif" : "system-ui");
+        hud.fillText(
+          textOf(sim.s.objectives[0], "title"),
+          47,
+          82,
+          zh ? 196 : 307,
+        );
+        summary.textContent =
+          tr("Opening scene · ", "首帧 · ") +
+          f.triangles.toLocaleString() +
+          tr(" triangles · ", " 三角面 · ") +
+          look.id;
+      };
+      return;
+    }
+    const f = makeForm(models, pane(), look);
+    const { size, center } = f.box;
+    const radius = Math.max(0.01, Math.hypot(...size) * 0.5);
+    const renderer = createRenderer(
+      canvas,
+      { ...look, mist: 0 },
+      { shadowSize: 0 },
+    );
+    v.renderer = renderer;
+    renderer.upload("mesh", f.vertices);
+    const exploded = f.vertices.slice();
+    for (const group of f.groups) {
+      const avg = [0, 0, 0];
+      for (let j = group.start; j < group.start + group.count; j++)
+        for (let k = 0; k < 3; k++)
+          avg[k] += exploded[j * 13 + k] / group.count;
+      for (let j = group.start; j < group.start + group.count; j++)
+        for (let k = 0; k < 3; k++)
+          exploded[j * 13 + k] += 0.7 * (avg[k] - center[k]);
+    }
+    renderer.upload("parts", exploded);
+    summary.textContent =
+      size.map((x) => +x.toFixed(3)).join(" × ") +
+      " m  ·  " +
+      f.groups.length +
+      tr(" parts  ·  ", " 件  ·  ") +
+      (f.vertices.length / 39).toLocaleString() +
+      tr(" triangles", " 面");
+    v.draw = () => {
+      const { yaw, tilt, zoom, split } = state;
+      const dir = [
+        -Math.sin(yaw) * Math.cos(tilt),
+        -Math.sin(tilt),
+        -Math.cos(yaw) * Math.cos(tilt),
+      ];
+      renderer.frame({
+        eye: V.sub(
+          center,
+          V.mul(dir, radius * 2.85 * zoom * (split ? 1.5 : 1)),
+        ),
+        dir,
+        world: [{ id: split ? "parts" : "mesh" }],
+        fov: 45,
+        near: radius * 0.015,
+        far: radius * 14,
+      });
+    };
+  }
+  function paint() {
+    views.forEach((v, i) => {
+      v.root.dataset.chosen = String(i === state.selection);
+      v.name.textContent = textOf(v.look, "name");
+      v.description.textContent = textOf(v.look, "description") || "";
+      v.canvas.setAttribute(
+        "aria-label",
+        v.name.textContent +
+          " · " +
+          (pane() === "@scene" ? sceneName() : displayId(pane())),
+      );
+      v.choose.textContent =
+        i === state.selection ? tr("Selected", "已选") : tr("Choose", "选用");
+      v.choose.setAttribute("aria-pressed", String(i === state.selection));
+      v.draw();
+    });
+  }
+  function update() {
+    for (const v of views) setup(v);
+    paint();
+  }
+  function updateEditor(partIndex = 0) {
+    const model = pane() !== "@scene",
+      look = chosen();
+    $("selection").textContent =
+      textOf(look, "name") +
+      "  /  " +
+      (model ? displayId(pane()) : tr("Scene", "场景")) +
+      tr("   ·   Edit", "   ·   编辑");
+    $("parts").replaceChildren();
+    $("palette").replaceChildren();
+    for (const id of ["split", "export", "return"]) $(id).hidden = !model;
+    $("axis").style.display = model ? "flex" : "none";
+    const colors = model
+      ? new Set(makeForm(models, pane(), look).groups.map((g) => g.mat))
+      : new Set(Object.keys(look.materials));
+    for (const id of colors) {
+      if (!Object.hasOwn(look.materials, id)) continue;
+      const label = create("label", $("palette"), displayId(id)),
+        picker = create("input", label);
+      picker.type = "color";
+      const entry = look.materials[id];
+      picker.value = entry.color || entry;
+      picker.onchange = () => {
+        remember();
+        if (typeof entry === "string") look.materials[id] = picker.value;
+        else entry.color = picker.value;
+        setup(views[state.selection]);
+        paint();
+      };
+    }
+    if (model) {
+      const label = create("label", $("parts"), tr("Shared part", "共享几何")),
+        parts = models[current()];
+      const select = create("select", label);
+      const sliders = create("div", $("parts"));
+      sliders.className = "row";
+      parts.forEach((p, i) =>
+        select.add(
+          new Option(
+            i +
+              1 +
+              " · " +
+              displayId(p.name || p.ref || p.socket || p.shape || "box"),
+            i,
+          ),
+        ),
+      );
+      function slidersFor() {
+        const p = parts[select.value];
+        sliders.replaceChildren();
+        for (const [key, title] of [
+          ["at", tr("Position", "位置")],
+          [p.size ? "size" : "scale", tr("Size", "大小")],
+          ["rot", tr("Rotation", "旋转")],
+        ]) {
+          for (let i = 0; i < 3; i++) {
+            const l = create("label", sliders, title + " " + "XYZ"[i]),
+              n = create("input", l);
+            const def = key === "at" || key === "rot" ? 0 : 1;
+            const val = Array.isArray(p[key]) ? p[key][i] : (p[key] ?? def);
+            n.type = "number";
+            n.step = key === "rot" ? "1" : ".001";
+            n.value = val;
+            n.min = key === "rot" ? -360 : key === "at" ? -200 : 0.001;
+            n.max = key === "rot" ? 360 : 200;
+            n.style.width = "71px";
+            n.onchange = () => {
+              if (
+                !n.value ||
+                !Number.isFinite(Number(n.value)) ||
+                n.validity.rangeOverflow ||
+                n.validity.rangeUnderflow
+              ) {
+                n.value = Array.isArray(p[key]) ? p[key][i] : val;
+                return;
+              }
+              remember();
+              if (!Array.isArray(p[key])) p[key] = Array(3).fill(p[key] ?? def);
+              p[key][i] = Number(n.value);
+              update();
+            };
+          }
+        }
+      }
+      select.selectedIndex = partIndex;
+      select.onchange = slidersFor;
+      slidersFor();
+      create(
+        "small",
+        $("parts"),
+        tr(
+          "Geometry changes affect every look that uses this part. Colors apply to the selected look only.",
+          "几何修改会作用于引用此部件的方案。颜色仅修改已选方案。",
+        ),
+      );
+    }
+  }
+  function reset() {
+    Object.assign(state, { yaw: 0.7, tilt: 0.32, zoom: 0.84, split: false });
+    $("split").textContent = tr("Explode parts", "拆开部件");
+    paint();
+  }
+  $("return").onclick = reset;
+  $("split").onclick = () => {
+    state.split = !state.split;
+    $("split").textContent = state.split
+      ? tr("Assemble parts", "合起部件")
+      : tr("Explode parts", "拆开部件");
+    paint();
+  };
+  for (const [text, cn, yaw, tilt] of [
+    ["Front", "正面", 0, 0],
+    ["Side", "侧面", 1.571, 0],
+    ["Back", "背面", Math.PI, 0],
+    ["Top", "俯视", 0, 1.568],
+  ]) {
+    const button = create("button", $("axis"), text);
+    button.dataset.zh = cn;
+    button.onclick = () => {
+      Object.assign(state, { yaw, tilt });
+      paint();
+    };
+  }
+  $("model").onchange = () => {
+    state.split = false;
+    update();
+    reset();
+    updateEditor();
+  };
+  $("save").onclick = () =>
+    save(
+      "direction-" + chosen().id + ".json",
+      JSON.stringify({ ...recipe, selected: chosen().id }, null, 2),
+      "application/json",
+    );
+  $("export").onclick = () =>
+    save(
+      pane() + "-" + chosen().id + ".glb",
+      glb(makeForm(models, pane(), chosen()), pane()),
+      "model/gltf-binary",
+    );
+  const staticText = [...document.querySelectorAll("[data-zh]")].map((el) => [
+    el,
+    el.textContent,
+  ]);
+  function translate() {
+    const partIndex = $("parts").querySelector("select")?.selectedIndex ?? 0;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.title = "PlayX-Anything · " + tr("Art direction", "选稿");
+    for (const [el, en] of staticText) el.textContent = tr(en, el.dataset.zh);
+    $("uiLang").textContent = tr("中文", "English");
+    $("uiLang").lang = tr("zh-CN", "en");
+    $("uiLang").setAttribute(
+      "aria-label",
+      tr("切换到中文", "Switch to English"),
+    );
+    $("model").setAttribute("aria-label", tr("View model", "查看对象"));
+    for (const opt of $("model").options)
+      opt.textContent =
+        opt.value === "@scene" ? sceneName() : displayId(opt.value);
+    document.querySelector("h1").textContent = textOf(recipe, "title");
+    $("tag").textContent =
+      looks.length +
+      tr(looks.length === 1 ? " direction" : " directions", " 个方向");
+    $("intro").textContent = scene
+      ? tr(
+          "Compare the same scene in different styles. Choose a model to rotate it, inspect its parts and edit the selected look.",
+          "对比同一局的视觉方向。切换到模型，可拖动旋转，检查部件，修改选中方案。",
+        )
+      : tr(
+          "Drag to rotate and scroll to zoom. Choose a look, adjust materials and parts, then export a model or save an editable recipe.",
+          "拖动旋转，滚轮缩放。选择一个方向调整材质和部件，导出模型或保存可编辑配方。",
+        );
+    if (state.split) $("split").textContent = tr("Assemble parts", "合起部件");
+    updateEditor(partIndex);
+    update();
+  }
+  $("uiLang").onclick = () => {
+    zh = !zh;
+    translate();
+  };
+  translate();
+}
+
+return {review};})();
+
+function data(value) {
+  return (
+    "JSON.parse(" +
+    JSON.stringify(JSON.stringify(value)).replaceAll("<", "\\u003c") +
+    ")"
+  );
+}
+function finish(spec, look, page) {
+  const { scene, title, intro } = spec,
+    models = Object.create(null);
+  function collect(name) {
+    if (!name) return;
+    const key = Object.hasOwn(look.variants || {}, name)
+      ? look.variants[name]
+      : name;
+    if (Object.hasOwn(models, key)) return;
+    if (!Object.hasOwn(spec.models, key)) throw Error("Missing " + key);
+    models[key] = spec.models[key];
+    for (const part of models[key]) collect(part.ref);
+  }
+  for (const item of [
+    ...(scene.objects || []),
+    ...Object.values(scene.actors || {}),
+    ...scene.objectives,
+    scene.tool || {},
+  ])
+    collect(item.model);
+  return page.replace(
+    "/*START*/",
+    () =>
+      "launch(" +
+      data({
+        scene,
+        title,
+        intro,
+        titleEn: spec.titleEn,
+        introEn: spec.introEn,
+        models,
+      }) +
+      "," +
+      data(look) +
+      ")",
+  );
+}
+review(JSON.parse("{\"title\":\"雾港 · 八方潮灯\",\"titleEn\":\"Mistport · Tide Lantern\",\"selected\":\"copper\",\"looks\":[{\"id\":\"copper\",\"name\":\"琥珀灯芯\",\"nameEn\":\"Amber core\",\"description\":\"用暖色灯芯与青铜双层檐区分目标，侧面保留通透的光窗。\",\"descriptionEn\":\"An amber beacon under two bronze eaves. Keep the light visible from the side.\",\"accent\":\"#ffbf61\",\"materials\":{\"ground\":{\"color\":\"#56707d\",\"pattern\":1},\"marker\":{\"color\":\"#ffbf61\",\"glow\":0.7},\"base\":\"#345263\",\"neutral\":\"#b9c6c9\",\"slate\":\"#1f3146\",\"ceramic\":\"#246d72\",\"rim\":{\"color\":\"#efa34e\",\"rough\":0.32,\"metal\":0.6},\"post\":\"#6a342e\",\"stone\":\"#8299aa\",\"signal\":{\"color\":\"#ffac30\",\"glow\":2.1},\"core\":{\"color\":\"#ffd773\",\"glow\":2.45}}}],\"models\":{\"lantern\":[{\"name\":\"quay\",\"shape\":\"lathe\",\"mat\":\"slate\",\"sides\":8,\"profile\":[[0,1.21],[0.08,1.23],[0.14,1.15],[0.44,1.06],[0.48,1.17],[0.55,1.17]]},{\"name\":\"plinth\",\"shape\":\"cylinder\",\"mat\":\"stone\",\"sides\":8,\"at\":[0,0.6,0],\"size\":[2.28,0.11,2.28]},{\"name\":\"brass inlay\",\"shape\":\"cylinder\",\"mat\":\"rim\",\"sides\":8,\"at\":[0,0.31,0],\"size\":[2.248,0.045,2.248]},{\"ref\":\"windowRing\",\"rot\":[0,45,0]},{\"ref\":\"canopy\",\"at\":[0,2.03,0]},{\"ref\":\"canopy\",\"at\":[0,2.54,0],\"scale\":0.64},{\"name\":\"crown\",\"shape\":\"lathe\",\"mat\":\"rim\",\"sides\":12,\"at\":[0,2.82,0],\"profile\":[[0,0.22],[0.12,0.11],[0.26,0.05],[0.44,0.02]]},{\"name\":\"socket collar\",\"shape\":\"lathe\",\"mat\":\"slate\",\"profile\":[[0.65,0.4],[0.7,0.4],[0.76,0.29],[0.84,0.2],[0.95,0.14],[0.99,0.22]],\"sides\":8},{\"name\":\"beacon\",\"shape\":\"lathe\",\"mat\":\"core\",\"sides\":8,\"profile\":[[-0.5,0.065],[-0.24,0.38],[0.15,0.5],[0.34,0.36],[0.5,0.06]],\"size\":[0.78,0.93,0.78],\"at\":[0,1.37,0]},{\"name\":\"lens\",\"shape\":\"ring\",\"mat\":\"rim\",\"tube\":0.034,\"at\":[0,1.37,0],\"rot\":[90,18,0],\"size\":[1.25,1.25,1.25],\"sides\":24},{\"name\":\"finial\",\"shape\":\"ball\",\"mat\":\"rim\",\"at\":[0,3.15,0],\"size\":[0.18,0.18,0.18]},{\"name\":\"upper cap\",\"mat\":\"rim\",\"shape\":\"cylinder\",\"size\":[0.31,0.15,0.31],\"at\":[0,1.87,0]},{\"name\":\"bottom collar\",\"mat\":\"rim\",\"shape\":\"cylinder\",\"size\":[0.44,0.07,0.44],\"at\":[0,0.99,0]},{\"ref\":\"pendant\",\"repeat\":8,\"orbit\":45},{\"name\":\"lit band\",\"mat\":\"signal\",\"shape\":\"cylinder\",\"size\":[0.68,0.05,0.68],\"at\":[0,0.765,0]},{\"socket\":\"mount\",\"at\":[0,0,0]},{\"socket\":\"emission\",\"at\":[0,1.37,0]}],\"window\":[{\"mat\":\"post\",\"shape\":\"cylinder\",\"sides\":8,\"at\":[0.87,1.32,0],\"size\":[0.102,1.45,0.102]},{\"mat\":\"rim\",\"shape\":\"cylinder\",\"sides\":8,\"at\":[0.87,0.8,0],\"size\":[0.14,0.22,0.14]},{\"mat\":\"rim\",\"at\":[0.87,1.91,0],\"size\":[0.22,0.12,0.22]},{\"mat\":\"ceramic\",\"at\":[0.87,1.998,0],\"size\":[0.25,0.09,0.32]}],\"canopy\":[{\"shape\":\"lathe\",\"sides\":8,\"mat\":\"rim\",\"profile\":[[0,1.24],[0.046,1.27],[0.085,1.24],[0.23,0.67]]},{\"shape\":\"lathe\",\"sides\":8,\"mat\":\"ceramic\",\"profile\":[[0.08,1.27],[0.14,1.06],[0.29,0.74],[0.48,0.51],[0.59,0.45]]},{\"shape\":\"cylinder\",\"sides\":8,\"mat\":\"slate\",\"at\":[0,0.48,0],\"size\":[1.21,0.089,1.21]},{\"ref\":\"rib\",\"repeat\":8,\"orbit\":45}],\"rib\":[{\"mat\":\"rim\",\"at\":[1.024,0.202,0],\"size\":[0.612,0.046,0.052],\"rot\":[0,0,-19]},{\"mat\":\"rim\",\"at\":[0.599,0.408,0],\"size\":[0.392,0.046,0.052],\"rot\":[0,0,-41]},{\"mat\":\"rim\",\"at\":[1.256,0.16,0],\"size\":[0.223,0.048,0.054],\"rot\":[0,0,32]}],\"windowRing\":[{\"ref\":\"window\",\"repeat\":4,\"orbit\":90}],\"pendant\":[{\"mat\":\"rim\",\"at\":[1.17,1.91,0],\"size\":[0.028,0.44,0.028]},{\"mat\":\"rim\",\"shape\":\"ball\",\"sides\":6,\"at\":[1.17,1.67,0],\"size\":[0.105,0.18,0.105]}]}}"),JSON.parse("\"lantern\""),JSON.parse("null"),finish)
+</script></html>
+
+<!--
+PlayX runtime and template only · SPDX-License-Identifier: Apache-2.0
+PlayX-Anything
+Copyright 2026 PlayX-Anything contributors
+A BuilderX community project
+https://github.com/BuilderX-Club/PlayX-Anything
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+-->

@@ -56,6 +56,8 @@
     "docs/images/field.png",
     "docs/images/*-en.png",
     "examples/tide-lantern.json",
+    "examples/tide-lantern.html",
+    "examples/tide-lantern.glb",
     "examples/tide-review.json",
     "examples/kite.js",
     "examples/kite-offline.json",

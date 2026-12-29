@@ -1,6 +1,6 @@
 # PlayX-Anything · Community roadmap / 社区路线图
 
-[Studio 贡献入口](#studio) · [领取任务 · Pick a task](#tasks) · [提交方式 · Contribute](CONTRIBUTING.md) · [模型对照实验 · Evaluation](#models) · [作品传播 · Showcase](#showcase) · [Issues](https://github.com/BuilderX-Club/PlayX-Anything/issues)
+[国际化与建模 · Languages and Blender](#languages-blender) · [Studio 贡献入口](#studio) · [领取任务 · Pick a task](#tasks) · [提交方式 · Contribute](CONTRIBUTING.md) · [模型对照实验 · Evaluation](#models) · [作品传播 · Showcase](#showcase) · [Issues](https://github.com/BuilderX-Club/PlayX-Anything/issues)
 
 **目标是让每个人都能把自己的经历、创意或项目变成游戏，并保留创作决定权。** BuilderX 维护一个入口、一套可替换的工具和一组可以复验的作品。贡献可以是一条失败录像、一张分镜、一条测试或一个小型可玩作品。
 
@@ -87,7 +87,28 @@ node evals/compare.mjs baseline.json candidate.json
 <a id="studio"></a>
 ## PlayX Studio · 从本地样例走向社区工作台
 
-**双语与 Blender 制作流程**　工作台、试玩馆、风格库和命令行可在中英文间切换。[建模流程与实测](docs/blender-workflow.zh-CN.md)覆盖共享 GLB、可编辑副本、取景和资源预算。下一步验证不同版本的 Blender、复杂贴图与动画依赖、目标设备帧时间以及跨任务的渲染排队。只有真实复测后才记录通过。
+<a id="languages-blender"></a>
+### 国际化与 Blender · Languages and Blender
+
+**已完成 / Shipped**　创作者可以用中文编辑并交付英文游戏。Studio 的界面语言、游戏语言和 Agent 任务说明各自保留。试玩馆向作品传递语言选择，七张风格卡可用中英文检索。CLI 支持 `--lang zh`、`--lang en` 和 `PLAYX_LANG`。项目标识、作者署名和自定义原文保持不变。
+
+Studio separates editor and game languages. The arcade, style library and model viewer support English and Simplified Chinese. [CLI language settings](docs/install.md) · [Bilingual Studio tests](tests/studio.js) · [Style card tests](tests/studio-i18n.test.js)
+
+[![八方潮灯 · PlayX 模型查看器旋转与拆解实录](docs/images/tide-lantern.gif)](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/tide-lantern.html)
+
+[八方潮灯 · Interactive HTML](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/tide-lantern.html) · [GLB](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/tide-lantern.glb) · [Recipe](examples/tide-lantern.json) · [Blender review](skills/playx-anything/references/blender.md) · [改稿对照](docs/blender-workflow.zh-CN.md)
+
+**建模基线 / Model baseline**　共享导出保留 97 个可见物体、2,652 个三角面和两个挂点，使用 23 份独立网格。与同配方普通 GLB 对照，文件缩小 47.9%。Blender 后台检查覆盖保存、重开、多视角渲染、接地高度和预算告警。浏览器检查覆盖查看器的视角切换、拆解、语言切换与导出。
+
+Run `npm run build` to rebuild the viewer and GLB. With Blender installed, set `PLAYX_TEST_BLENDER=1` when running `npm test` for the optional native checks. Run `npm run verify` for the offline browser path and `npm run showcase -- tide-lantern` with Chrome and FFmpeg to refresh the capture.
+
+| 下一步 / Open work | 验收条件 / Acceptance |
+|---|---|
+| L10N-01 · 语言回退与第三语言 / Locale fallback | 增加一套社区语言包。字段缺失时回退到英文，保存再读回后不改动用户原文、游戏语言和稳定 ID |
+| L10N-02 · 长文本与触屏 / Text expansion | 用长文本在 375 px 和桌面检查菜单、控制提示及工作台。提供键盘焦点和切换语言前后的对照截图 |
+| BL-01 · 跨版本工程 / Blender portability | 在另一台设备或另一个 Blender 版本打开含贴图和动画的工程，记录缺失依赖、材质和连续帧差异 |
+| BL-02 · 真机性能 / Device benchmarks | 固定模型、镜头和动作，比较普通与共享网格的加载时间、峰值内存、帧时间和画面误差。文件大小单独列出 |
+| BL-03 · 批次恢复 / Render recovery | 两个任务争用资源时限制并发。模拟中断，只补缺失帧，保留原工程和成功帧 |
 
 **0.7 · 本地制作与美术方向**　[美术风格库](docs/art-direction.md)支持分面搜索与导出。Studio 项目和 Agent 任务单可以保留创作者选择的风格。Rigby2D 外部编辑器、IK 和纯色形变网格、Earshot 本地测量与听感匹配已有入口。[连接与验证说明](studio/README.md#connections)
 
@@ -114,7 +135,7 @@ node evals/compare.mjs baseline.json candidate.json
 | 顺序 | 任务与提案入口 | 合并前的验收条件 |
 |---|---|---|
 | Now · 入门 | [ST-01 新增一个模板 / Template](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=ST-01%20Template%20proposal) | 用现有注册表增加一款有授权的作品。至少一个玩法参数影响结果，两种视觉方向，原作可复原，含离线回放 |
-| Now · 入门 | [ST-02 国际化与无障碍 / Accessibility](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=ST-02%20Studio%20accessibility) | 编辑器中英文切换，键盘可操作，窄屏无溢出，焦点不困在预览区 |
+| Now · 入门 | [ST-02 国际化与无障碍 / Accessibility](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=ST-02%20Studio%20accessibility) | 双语界面下验证键盘操作、窄屏排版和预览焦点退出。与 L10N-02 共用截图 |
 | Now · 入门 | [ST-03 首次改编盲测 / First remix](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=ST-03%20First%20remix) | 一位新人从试玩到导出，记录用时、第一处误解和改前改后的实际差异。先征得记录授权 |
 | Next | [ST-04 项目迁移与分支 / Project migration](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=ST-04%20Project%20migration) | 两个版本的项目可显式迁移，保留原件、来源与改动对比。旧项目遇到未知模板能恢复 |
 | Next | [ST-05 项目变游戏 / Project to Game](https://github.com/BuilderX-Club/PlayX-Anything/issues/new?title=ST-05%20Project%20to%20game) | 用户选择允许读取的文档与数据，给出不同玩法并确认一条核心规则。反例能改变结果，私有输入不进入分享包 |

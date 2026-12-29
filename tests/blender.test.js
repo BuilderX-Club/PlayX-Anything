@@ -138,3 +138,27 @@ test(
     }
   },
 );
+
+test("Tide Lantern viewer and downloadable GLB use the same named recipe", async () => {
+  const { compile, resolve } =
+    await import("../skills/playx-anything/scripts/playx.mjs");
+  const recipe = resolve(
+    JSON.parse(fs.readFileSync("examples/tide-lantern.json")),
+  );
+  const look = recipe.looks.find((s) => s.id === "copper");
+  const viewer = compile(recipe, { review: true, model: "lantern" });
+  assert(viewer === fs.readFileSync("examples/tide-lantern.html", "utf8"));
+  const linked = glb(linkedForm(recipe.models, "lantern", look), "lantern");
+  const flat = glb(makeForm(recipe.models, "lantern", look), "lantern");
+  assert(
+    Buffer.from(linked).equals(fs.readFileSync("examples/tide-lantern.glb")),
+  );
+  const { doc, world } = read(linked);
+  assert.equal(doc.meshes.length, 23);
+  assert.equal(doc.nodes.filter((n) => n.mesh !== undefined).length, 97);
+  assert.equal(world.length / 9, 2652);
+  assert(linked.length < flat.length);
+  const original = read(flat).world;
+  assert.equal(original.length, world.length);
+  assert(world.every((v, i) => Math.abs(v - original[i]) < 1e-6));
+});

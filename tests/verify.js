@@ -89,8 +89,7 @@ try {
     p.setDefaultTimeout(9000);
     p.on("pageerror", (err) => errors.push(err.message));
     const go = (f) => p.goto(pathToFileURL("out/" + f + ".html").href);
-    await p.goto(pathToFileURL("out/board.html").href + "#zh");
-    assert.equal(await p.locator("article").count(), 3);
+    await p.goto(pathToFileURL("examples/tide-lantern.html").href + "#en");
     const download = async (id, name) => {
       const promise = p.waitForEvent("download");
       await p.click("#" + id);
@@ -99,6 +98,24 @@ try {
       await d.saveAs(file);
       return fs.readFileSync(file);
     };
+    const lamp = p.locator("#grid canvas").first();
+    assert.equal(await p.inputValue("#model"), "lantern");
+    assert.equal(await p.innerText("h1"), "Mistport · Tide Lantern");
+    const assembled = await lamp.screenshot();
+    await p.click("#split");
+    assert(!assembled.equals(await lamp.screenshot()));
+    await p.click("#uiLang");
+    assert.equal(await p.innerText("#split"), "合起部件");
+    await p.click("#split");
+    assert.equal(await p.innerText("#split"), "拆开部件");
+    await p.getByText("背面", { exact: true }).click();
+    assert(!assembled.equals(await lamp.screenshot()));
+    assert.equal(
+      (await download("export", "lantern.glb")).readUInt32LE(0),
+      0x46546c67,
+    );
+    await p.goto(pathToFileURL("out/board.html").href + "#zh");
+    assert.equal(await p.locator("article").count(), 3);
     await p.locator("article button").nth(1).click();
     await p.selectOption("#model", "pulse");
     await p.click("#split");
