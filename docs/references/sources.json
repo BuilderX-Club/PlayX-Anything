@@ -574,9 +574,9 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 11,
-        "topic": "独立三维生物角色制作实验 · 变色龙（第一次审核记录）",
-        "section": "公开文献与技术规范来源（合法公开参考及使用范围）",
+        "line": 13,
+        "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
+        "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
         "context": "Diaz & Trainor 2015 · *Anatomical Record*（变色龙对生趾发育解剖）|确认变色龙前后足对生钳状趾束呈**前后反转对称**：前足为**内 3 趾、外 2 趾**，后足为**内 2 趾、外 3 趾**。仅用于独立参数化足部钳瓣与爪尖拓扑生成。"
       }
     ]
@@ -589,9 +589,9 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 12,
-        "topic": "独立三维生物角色制作实验 · 变色龙（第一次审核记录）",
-        "section": "公开文献与技术规范来源（合法公开参考及使用范围）",
+        "line": 14,
+        "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
+        "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
         "context": "Fischer et al. 2010 · *Zoology* / XROMM 变色龙树栖运动生物力学、Higham & Jayne 2004 · *J. Exp. Biol.*|确认变色龙采用高占空比（`0.62–0.70`）对角偶步态（`LH+RF` 与 `RH+LF` 交替支撑）、肘向后/膝向前的矢状面夹持姿态、骨盆侧倾与躯干 S 形侧屈以及头部陀螺稳定机制。用于步态相位与解析 IK 求解。"
       }
     ]
@@ -604,9 +604,9 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 12,
-        "topic": "独立三维生物角色制作实验 · 变色龙（第一次审核记录）",
-        "section": "公开文献与技术规范来源（合法公开参考及使用范围）",
+        "line": 14,
+        "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
+        "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
         "context": "Fischer et al. 2010 · *Zoology* / XROMM 变色龙树栖运动生物力学、Higham & Jayne 2004 · *J. Exp. Biol.*|确认变色龙采用高占空比（`0.62–0.70`）对角偶步态（`LH+RF` 与 `RH+LF` 交替支撑）、肘向后/膝向前的矢状面夹持姿态、骨盆侧倾与躯干 S 形侧屈以及头部陀螺稳定机制。用于步态相位与解析 IK 求解。"
       }
     ]
@@ -619,10 +619,10 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 13,
-        "topic": "独立三维生物角色制作实验 · 变色龙（第一次审核记录）",
-        "section": "公开文献与技术规范来源（合法公开参考及使用范围）",
-        "context": "Luger et al. 2020 · *Proc. R. Soc. B*（变色龙缠绕尾椎功能形态）|确认腹侧盘卷缠绕尾符合平面等角（对数）螺线渐缩规律，作为树栖行走时的第五平衡支点。用于骶尾 $C^1$ 切线连续对数螺线参数方程。"
+        "line": 15,
+        "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
+        "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
+        "context": "Luger et al. 2020 · *Proc. R. Soc. B*（变色龙缠绕尾椎功能形态）|确认腹侧盘卷缠绕尾符合平面等角（对数）螺线渐缩规律，作为树栖行走时的第五平衡支点。用于骶尾 $C^1$ 三次埃尔米特舒展过渡弧衔接对数螺线参数方程。"
       }
     ]
   },
@@ -634,10 +634,10 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 14,
-        "topic": "独立三维生物角色制作实验 · 变色龙（第一次审核记录）",
-        "section": "公开文献与技术规范来源（合法公开参考及使用范围）",
-        "context": "Ott 2001 · *J. Exp. Biol.*（变色龙炮塔眼独立扫视与双目测距）|确认融合锥状眼睑具备水平约 `180°`、垂直约 `90°` 的异步扫视范围，锁定猎物时双目视线向正前汇聚测距。用于左右炮塔眼骨骼异步扫视曲线与弹道锁敌玩法设计。"
+        "line": 16,
+        "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
+        "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
+        "context": "Ott 2001 · *J. Exp. Biol.*（变色龙炮塔眼独立扫视与双目测距）|确认融合锥状眼睑具备水平约 `180°`、垂直约 `90°` 的异步扫视范围，锁定猎物时双目视线向正前汇聚测距。用于左右炮塔眼骨骼异步扫视曲线与《翠冠捕风》双目合焦弹道捕舌玩法。"
       }
     ]
   },
@@ -649,10 +649,40 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 15,
-        "topic": "独立三维生物角色制作实验 · 变色龙（第一次审核记录）",
-        "section": "公开文献与技术规范来源（合法公开参考及使用范围）",
-        "context": "Teyssier et al. 2015 · *Nature Communications*（光子晶体虹彩细胞主动调色）|确认变色龙通过调节表皮鸟嘌呤纳米晶格间距在静息翠绿、警戒柠檬黄绿与激昂绯橙之间切换，而非简单粘贴棋盘背景。用于顶点色通道与实时预览台多态情绪调色验证。"
+        "line": 17,
+        "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
+        "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
+        "context": "Teyssier et al. 2015 · *Nature Communications*（光子晶体虹彩细胞主动调色）|确认变色龙通过调节表皮鸟嘌呤纳米晶格间距在静息青绿、警戒嫩黄绿与受惊暖珊瑚色之间切换。用于实时材质情绪色移反馈。"
+      }
+    ]
+  },
+  {
+    "title": "Emerson 1985 · *Biological Reviews*（无尾两栖类跳跃生物力学）",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1469-185X.1985.tb00422.x",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/chameleon-creature-study.md",
+        "line": 18,
+        "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
+        "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
+        "context": "Emerson 1985 · *Biological Reviews*（无尾两栖类跳跃生物力学）、Nauwelaerts & Aerts 2006 · *J. Exp. Biol.*（蛙类起跳与前肢缓冲着陆）|确认树蛙具备扁宽无尾躯干（尾杆骨融合）、约 `1:2.2` 前后肢长度比、Z 字折叠后腿抛物线蹬伸起跳及前肢先行的缓冲着陆动力学，以及前 4 趾/后 5 趾圆形黏附吸盘结构。用于第二物种树蛙独立建模与跳跃曲线验证。"
+      }
+    ]
+  },
+  {
+    "title": "Nauwelaerts & Aerts 2006 · *J. Exp. Biol.*（蛙类起跳与前肢缓冲着陆）",
+    "url": "https://journals.biologists.com/jeb/article/209/1/66/16380/Take-off-and-landing-forces-in-frogs",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/chameleon-creature-study.md",
+        "line": 18,
+        "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
+        "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
+        "context": "Emerson 1985 · *Biological Reviews*（无尾两栖类跳跃生物力学）、Nauwelaerts & Aerts 2006 · *J. Exp. Biol.*（蛙类起跳与前肢缓冲着陆）|确认树蛙具备扁宽无尾躯干（尾杆骨融合）、约 `1:2.2` 前后肢长度比、Z 字折叠后腿抛物线蹬伸起跳及前肢先行的缓冲着陆动力学，以及前 4 趾/后 5 趾圆形黏附吸盘结构。用于第二物种树蛙独立建模与跳跃曲线验证。"
       }
     ]
   },
@@ -664,25 +694,10 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 16,
-        "topic": "独立三维生物角色制作实验 · 变色龙（第一次审核记录）",
-        "section": "公开文献与技术规范来源（合法公开参考及使用范围）",
-        "context": "Blender 5.1 Python API · Slotted Actions、Blender glTF 2.0 Exporter|适配 Blender 5.0+ 移除旧版 `Action.fcurves` 后的 `Action.slots` 绑定接口，启用 `export_vertex_color=\"ACTIVE\"` 与骨骼变形烘焙导出标准 `.glb`。"
-      }
-    ]
-  },
-  {
-    "title": "Blender glTF 2.0 Exporter",
-    "url": "https://docs.blender.org/manual/en/5.1/addons/import_export/scene_gltf2.html",
-    "kind": "文章与文档",
-    "revision": null,
-    "notes": [
-      {
-        "source": "docs/references/chameleon-creature-study.md",
-        "line": 16,
-        "topic": "独立三维生物角色制作实验 · 变色龙（第一次审核记录）",
-        "section": "公开文献与技术规范来源（合法公开参考及使用范围）",
-        "context": "Blender 5.1 Python API · Slotted Actions、Blender glTF 2.0 Exporter|适配 Blender 5.0+ 移除旧版 `Action.fcurves` 后的 `Action.slots` 绑定接口，启用 `export_vertex_color=\"ACTIVE\"` 与骨骼变形烘焙导出标准 `.glb`。"
+        "line": 19,
+        "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
+        "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
+        "context": "Blender 5.1 Python API · Slotted Actions、Khronos glTF 2.0 Skinning Specification|适配 Blender 5.0+ `Action.slots` 动画槽接口与最多 4 骨骼归一化蒙皮导出标准 `.glb`，配合离线 `ArrayBuffer -> DataURL` 贴图加载通过 `connect-src 'none'` 校验。"
       }
     ]
   },
@@ -694,25 +709,10 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 17,
-        "topic": "独立三维生物角色制作实验 · 变色龙（第一次审核记录）",
-        "section": "公开文献与技术规范来源（合法公开参考及使用范围）",
-        "context": "Khronos glTF 2.0 Skinning Specification、Three.js `AnimationMixer` & `GLTFLoader`|校验每顶点最多 4 骨骼归一化权重与纯离线 `ArrayBuffer -> FileReader DataURL` 内嵌贴图解码，满足 `connect-src 'none'` 严格离线策略。"
-      }
-    ]
-  },
-  {
-    "title": "Three.js `AnimationMixer` & `GLTFLoader`",
-    "url": "https://threejs.org/docs/#api/en/animation/AnimationMixer",
-    "kind": "文章与文档",
-    "revision": null,
-    "notes": [
-      {
-        "source": "docs/references/chameleon-creature-study.md",
-        "line": 17,
-        "topic": "独立三维生物角色制作实验 · 变色龙（第一次审核记录）",
-        "section": "公开文献与技术规范来源（合法公开参考及使用范围）",
-        "context": "Khronos glTF 2.0 Skinning Specification、Three.js `AnimationMixer` & `GLTFLoader`|校验每顶点最多 4 骨骼归一化权重与纯离线 `ArrayBuffer -> FileReader DataURL` 内嵌贴图解码，满足 `connect-src 'none'` 严格离线策略。"
+        "line": 19,
+        "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
+        "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
+        "context": "Blender 5.1 Python API · Slotted Actions、Khronos glTF 2.0 Skinning Specification|适配 Blender 5.0+ `Action.slots` 动画槽接口与最多 4 骨骼归一化蒙皮导出标准 `.glb`，配合离线 `ArrayBuffer -> DataURL` 贴图加载通过 `connect-src 'none'` 校验。"
       }
     ]
   },
@@ -6145,6 +6145,13 @@
         "topic": "License scope and third-party components",
         "section": "Third-party materials",
         "context": "[Jialing Rush](examples/jialing/) includes Three.js r172 under its [MIT license](examples/jialing/THREE-LICENSE.txt). Map data © OpenStreetMap contributors. The [derived extract](examples/jialing/geo.json) and derived geographical route data are available under ODbL 1.0. The game program and original artwork are separate from these data. The gameplay images depict this fictional interpretation of the map. The two linked posts in the [visual study](docs/visual-polish.md) are references only. No footage, audio or artwork from those posts is bundled."
+      },
+      {
+        "source": "NOTICE.md",
+        "line": 54,
+        "topic": "License scope and third-party components",
+        "section": "3D biological creatures and Canopy Lock",
+        "context": "The generalized rigging toolkit `skills/playx-anything/scripts/creature_rig.py`, Blender inspection helpers, Skill documentation, and builder/game scripts under `examples/chameleon/`, `examples/tree-frog/`, and `examples/canopy-lock/` are original repository code and documentation distributed under [Apache License 2.0](LICENSE). The standalone offline 3D viewers and [Canopy Lock](examples/canopy-lock/) bundle Three.js r172 under its MIT license (retained inline in the built HTML)."
       }
     ]
   },
@@ -6160,6 +6167,28 @@
         "topic": "License scope and third-party components",
         "section": "Third-party materials",
         "context": "[Jialing Rush](examples/jialing/) includes Three.js r172 under its [MIT license](examples/jialing/THREE-LICENSE.txt). Map data © OpenStreetMap contributors. The [derived extract](examples/jialing/geo.json) and derived geographical route data are available under ODbL 1.0. The game program and original artwork are separate from these data. The gameplay images depict this fictional interpretation of the map. The two linked posts in the [visual study](docs/visual-polish.md) are references only. No footage, audio or artwork from those posts is bundled."
+      }
+    ]
+  },
+  {
+    "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 56,
+        "topic": "License scope and third-party components",
+        "section": "3D biological creatures and Canopy Lock",
+        "context": "The independently generated 3D creature models (Chameleon `v6` and Jade Tree Frog), procedural skin/bark/foliage appearances, skeletal animations, and `Canopy Lock` showcase level art assets are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). Zero external 3D meshes, textures, audio samples, or private study materials are included. See `docs/references/chameleon-creature-study.md` for biological literature citations and reproducible build steps."
+      },
+      {
+        "source": "NOTICE.md",
+        "line": 58,
+        "topic": "License scope and third-party components",
+        "section": "3D biological creatures and Canopy Lock",
+        "context": "三维生物角色绑定工具（`creature_rig.py`）、Blender 审查脚本、Skill 文档以及 `examples/chameleon/`、`examples/tree-frog/`、`examples/canopy-lock/` 下的代码遵循 Apache-2.0 许可（内嵌 Three.js 运行时保留 MIT 许可）；独立程序化生成的三维角色模型（变色龙与翡翠树蛙）、材质贴图、骨骼动画与《翠冠捕风》示范关卡美术资产采用 CC BY 4.0 许可。"
       }
     ]
   }

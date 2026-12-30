@@ -36,4 +36,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -r skills/playx-anything/scripts/requirements-motion.txt
-      - run: python -B -m unittest tests/motion_bake_test.py tests/segment_test.py tests/pose_capture_test.py tests/between_test.py tests/sprite_craft_test.py
+      - run: python -B -m unittest tests/motion_bake_test.py tests/segment_test.py tests/pose_capture_test.py tests/between_test.py tests/sprite_craft_test.py tests/creature_rig_test.py

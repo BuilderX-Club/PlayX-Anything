@@ -2,7 +2,7 @@
 
 [打开本地搜索页](index.html)
 
-共 368 条去重来源。按项目名、问题或关键词在本页搜索。完整的本地笔记上下文、文件位置和已有的提交号见 [sources.json](sources.json)。
+共 369 条去重来源。按项目名、问题或关键词在本页搜索。完整的本地笔记上下文、文件位置和已有的提交号见 [sources.json](sources.json)。
 
 [Game-Anything 24 项玩法覆盖核对](game-anything-coverage.md) · [轮滑交错与交接](relay-motion.md) · [视频](relay-comparison.mp4)
 
@@ -231,7 +231,7 @@
 - [MacroEconGame](https://github.com/yuchen0426/MacroEconGame) · yuchen0426/MacroEconGame · [笔记](ledger.md) · 海港议息会 · 2026-12-29
 - [Morse Practice](https://github.com/ZP5DXS/morse-practice) · ZP5DXS/morse-practice · [笔记](beacon.md) · 延迟回信与手键
 
-## 文章与文档 · 147
+## 文章与文档 · 148
 
 - [康奈尔鸟类学实验室的鸮类转头介绍](https://academy.allaboutbirds.org/can-owls-turn-their-heads-360-degrees/) · academy.allaboutbirds.org · [笔记](echobells.md) · 星钟回廊 · 聆听和反馈
 - [Princeton Algorithms · Elementary Sorts](https://algs4.cs.princeton.edu/21elementary/) · algs4.cs.princeton.edu · [笔记](sequence.md) · 采用依据
@@ -240,6 +240,7 @@
 - [Aseprite 精灵表](https://aseprite.org/docs/sprite-sheet/) · aseprite.org · [笔记](../art-direction.md) · 参考项目和采用的做法
 - [PhET 直流搭建](https://clixplatform.tiss.ac.in/phet/en/simulation/circuit-construction-kit-dc.html) · clixplatform.tiss.ac.in · [笔记](gridlight.md) · 第二轮对标与试验
 - [Claude Code](https://code.claude.com/docs/en/skills) · code.claude.com · [笔记](../install.md) · Host matrix · 适配范围
+- [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) · creativecommons.org · [笔记](../../NOTICE.md) · 3D biological creatures and Canopy Lock
 - [1€ Filter (CHI 2012)](https://cristal.univ-lille.fr/~casiez/1euro/) · cristal.univ-lille.fr · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
 - [Cursor](https://cursor.com/docs/context/skills) · cursor.com · [笔记](../install.md) · Host matrix · 适配范围
 - [MDN · Anatomy of a video game](https://developer.mozilla.org/en-US/docs/Games/Anatomy) · developer.mozilla.org · [笔记](hearing.md) · 《钟楼听证会》发言、打断与举证 · 2026-12-29
@@ -249,9 +250,8 @@
 - [Codex](https://developers.openai.com/codex/skills) · developers.openai.com · [笔记](../install.md) · Host matrix · 适配范围
 - [DiDahDit](https://didahdit.com/docs/) · didahdit.com · [笔记](beacon.md) · 延迟回信与手键
 - [Smith & Blinn Blue Screen Matting (SIGGRAPH 1996)](https://dl.acm.org/doi/10.1145/237170.237263) · dl.acm.org · [笔记](forge-next-capabilities.md) · 一、开源调研与 Agent Sprite Forge 深度对读
-- [Blender 5.1 Python API · Slotted Actions](https://docs.blender.org/api/5.1/bpy.types.Action.html) · docs.blender.org · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
+- [Blender 5.1 Python API · Slotted Actions](https://docs.blender.org/api/5.1/bpy.types.Action.html) · docs.blender.org · [笔记](chameleon-creature-study.md) · 一、公开文献与技术规范来源（合法公开参考及使用范围）
 - [Blender 中间帧](https://docs.blender.org/manual/en/2.83/grease_pencil/animation/interpolation.html) · docs.blender.org · [笔记](video-motion.md) · 代码与取舍
-- [Blender glTF 2.0 Exporter](https://docs.blender.org/manual/en/5.1/addons/import_export/scene_gltf2.html) · docs.blender.org · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
 - [Blender 形态键说明](https://docs.blender.org/manual/en/5.3/animation/shape_keys/introduction.html) · docs.blender.org · [笔记](ledger.md) · 前版表演复核（已由整姿动画替代）
 - [Blender Asset Browser](https://docs.blender.org/manual/en/latest/editors/asset_browser.html) · docs.blender.org · [笔记](../art-direction.md) · 参考项目和采用的做法
 - [GIMP 图层模式](https://docs.gimp.org/2.2/en/gimp-concepts-layer-modes.html) · docs.gimp.org · [笔记](art-pass.md) · 研究和转化
@@ -298,13 +298,15 @@
 - [FFmpeg 滤镜](https://ffmpeg.org/ffmpeg-filters.html) · ffmpeg.org · [笔记](video-motion.md) · 代码与取舍
 - [Gemini CLI](https://geminicli.com/docs/cli/skills/) · geminicli.com · [笔记](../install.md) · Host matrix · 适配范围
 - [Jake Gordon · Curves](https://jakesgordon.com/writing/javascript-racer-v2-curves/) · jakesgordon.com · [笔记](slalom.md) · 铜色山口 · 2026-12-29
-- [Ott 2001 · *J. Exp. Biol.*（变色龙炮塔眼独立扫视与双目测距）](https://journals.biologists.com/jeb/article/204/11/1927/8741/Accommodation-and-distance-estimation-in) · journals.biologists.com · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
-- [Higham & Jayne 2004 · *J. Exp. Biol.](https://journals.biologists.com/jeb/article/207/2/233/14965/Locomotion-of-chameleons-Chamaeleo-calyptratus) · journals.biologists.com · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
+- [Ott 2001 · *J. Exp. Biol.*（变色龙炮塔眼独立扫视与双目测距）](https://journals.biologists.com/jeb/article/204/11/1927/8741/Accommodation-and-distance-estimation-in) · journals.biologists.com · [笔记](chameleon-creature-study.md) · 一、公开文献与技术规范来源（合法公开参考及使用范围）
+- [Higham & Jayne 2004 · *J. Exp. Biol.](https://journals.biologists.com/jeb/article/207/2/233/14965/Locomotion-of-chameleons-Chamaeleo-calyptratus) · journals.biologists.com · [笔记](chameleon-creature-study.md) · 一、公开文献与技术规范来源（合法公开参考及使用范围）
+- [Nauwelaerts & Aerts 2006 · *J. Exp. Biol.*（蛙类起跳与前肢缓冲着陆）](https://journals.biologists.com/jeb/article/209/1/66/16380/Take-off-and-landing-forces-in-frogs) · journals.biologists.com · [笔记](chameleon-creature-study.md) · 一、公开文献与技术规范来源（合法公开参考及使用范围）
 - [识记这几个带“青”的汉字](https://m.fx361.com/news/2022/0216/10031545.html) · m.fx361.com · [笔记](radicals.md) · 《纸鹤字坊》形旁、声旁与换位 · 2026-12-29
 - [Morse Code World 发送练习](https://morsecode.world/labs/sending-practice/) · morsecode.world · [笔记](beacon.md) · 延迟回信与手键
 - [普吉特湾大学的平行音程讲义](https://musictheory.pugetsound.edu/mt21c/ObjectionableParallels.html) · musictheory.pugetsound.edu · [笔记](new-studies.md) · 第二轮逐项对照与实作
 - [NetworkX Dijkstra](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.weighted.dijkstra_path.html) · networkx.org · [笔记](pour.md) · 第二轮对标与试验
 - [NetworkX · Shortest Paths](https://networkx.org/documentation/stable/reference/algorithms/shortest_paths.html) · networkx.org · [笔记](pour.md) · 云雾茶坊 · 2026-12-29
+- [Emerson 1985 · *Biological Reviews*（无尾两栖类跳跃生物力学）](https://onlinelibrary.wiley.com/doi/10.1111/j.1469-185X.1985.tb00422.x) · onlinelibrary.wiley.com · [笔记](chameleon-creature-study.md) · 一、公开文献与技术规范来源（合法公开参考及使用范围）
 - [OpenCode](https://opencode.ai/docs/skills/) · opencode.ai · [笔记](../install.md) · Host matrix · 适配范围
 - [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) · opendatacommons.org · [笔记](../../NOTICE.md) · Third-party materials
 - [Open Music Theory 的和声功能介绍](https://openmusictheory.github.io/harmonicFunctions.html) · openmusictheory.github.io · [笔记](new-studies.md) · 和弦渡船 · 让玩家知道错在哪
@@ -325,24 +327,23 @@
 - [p5.js 噪声示例](https://p5js.org/examples/Repetition-Noise/) · p5js.org · [笔记](new-studies.md) · 风的留白 · 用一笔完成交互
 - [OSTEP 第七章 · Scheduling](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · pages.cs.wisc.edu · [笔记](scheduler.md) · 单核星港 / Starport CPU
 - [Paper.js 的路径平滑与离散化](https://paperjs.org/tutorials/paths/smoothing-simplifying-flattening/) · paperjs.org · [笔记](new-studies.md) · 可变宽度线条与动作
-- [Diaz & Trainor 2015 · *Anatomical Record*（变色龙对生趾发育解剖）](https://pmc.ncbi.nlm.nih.gov/articles/PMC4580268/) · pmc.ncbi.nlm.nih.gov · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
+- [Diaz & Trainor 2015 · *Anatomical Record*（变色龙对生趾发育解剖）](https://pmc.ncbi.nlm.nih.gov/articles/PMC4580268/) · pmc.ncbi.nlm.nih.gov · [笔记](chameleon-creature-study.md) · 一、公开文献与技术规范来源（合法公开参考及使用范围）
 - [柔性蝶翼研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC7879755/) · pmc.ncbi.nlm.nih.gov · [笔记](art-pass.md) · 六个实例的具体处理
-- [Fischer et al. 2010 · *Zoology* / XROMM 变色龙树栖运动生物力学](https://pubmed.ncbi.nlm.nih.gov/20171861/) · pubmed.ncbi.nlm.nih.gov · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
+- [Fischer et al. 2010 · *Zoology* / XROMM 变色龙树栖运动生物力学](https://pubmed.ncbi.nlm.nih.gov/20171861/) · pubmed.ncbi.nlm.nih.gov · [笔记](chameleon-creature-study.md) · 一、公开文献与技术规范来源（合法公开参考及使用范围）
 - [Game-Anything 清单](https://raw.githubusercontent.com/HKUDS/Game-Anything/e6ae89180eda4937193448948601775b6346e087/games/circuits/ga.json) · raw.githubusercontent.com · [笔记](gridlight.md) · 第二轮对标与试验
 - [Game-Anything 清单](https://raw.githubusercontent.com/HKUDS/Game-Anything/e6ae89180eda4937193448948601775b6346e087/games/garden/ga.json) · raw.githubusercontent.com · [笔记](pour.md) · 第二轮对标与试验
 - [Game-Anything 清单](https://raw.githubusercontent.com/HKUDS/Game-Anything/e6ae89180eda4937193448948601775b6346e087/games/pharma/ga.json) · raw.githubusercontent.com · [笔记](reserve.md) · 第二轮对标与试验
 - [Game-Anything 清单](https://raw.githubusercontent.com/HKUDS/Game-Anything/e6ae89180eda4937193448948601775b6346e087/games/reaction/ga.json) · raw.githubusercontent.com · [笔记](stoich.md) · 第二轮对标与试验
 - [Game-Anything 清单](https://raw.githubusercontent.com/HKUDS/Game-Anything/e6ae89180eda4937193448948601775b6346e087/games/sunset-run/ga.json) · raw.githubusercontent.com · [笔记](slalom.md) · 第二轮对标与试验
 - [Game-Anything 清单](https://raw.githubusercontent.com/HKUDS/Game-Anything/e6ae89180eda4937193448948601775b6346e087/games/traffic/ga.json) · raw.githubusercontent.com · [笔记](offset.md) · 第二轮对标与试验
-- [Khronos glTF 2.0 Skinning Specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#skins) · registry.khronos.org · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
-- [Luger et al. 2020 · *Proc. R. Soc. B*（变色龙缠绕尾椎功能形态）](https://royalsocietypublishing.org/doi/10.1098/rspb.2020.1456) · royalsocietypublishing.org · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
+- [Khronos glTF 2.0 Skinning Specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#skins) · registry.khronos.org · [笔记](chameleon-creature-study.md) · 一、公开文献与技术规范来源（合法公开参考及使用范围）
+- [Luger et al. 2020 · *Proc. R. Soc. B*（变色龙缠绕尾椎功能形态）](https://royalsocietypublishing.org/doi/10.1098/rspb.2020.1456) · royalsocietypublishing.org · [笔记](chameleon-creature-study.md) · 一、公开文献与技术规范来源（合法公开参考及使用范围）
 - [NASA 的轨道基础](https://science.nasa.gov/learn/basics-of-space-flight/chapter14-1/) · science.nasa.gov · [笔记](new-studies.md) · 巡星灯塔 · 窗口与代价
 - [SimPy 机修间示例](https://simpy.readthedocs.io/en/latest/examples/machine_shop.html) · simpy.readthedocs.io · [笔记](queuecare.md) · 拆修一次
 - [SimPy · 受限资源](https://simpy.readthedocs.io/en/stable/api_reference/simpy.resources.html) · simpy.readthedocs.io · [笔记](queuecare.md) · 《星港修理铺》单工位排队 · 2026-12-29
 - [参考作品的 Steam 画廊](https://store.steampowered.com/app/3176500/Wizard_Cats/?l=schinese) · store.steampowered.com · [笔记](../art-direction.md) · 先看同一款游戏的两种场景
 - [折叠和姿态分离的动画说明](https://superhivemarket.com/products/foldwright-procedural-origami-collection/faq) · superhivemarket.com · [笔记](radicals.md) · 折纸与落印
 - [Synfig Switch Group](https://synfig.readthedocs.io/en/latest/layers/switch_group.html) · synfig.readthedocs.io · [笔记](hearing.md) · 方法与取舍
-- [Three.js `AnimationMixer` & `GLTFLoader`](https://threejs.org/docs/#api/en/animation/AnimationMixer) · threejs.org · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
 - [VisuAlgo · Sorting](https://visualgo.net/en/sorting) · visualgo.net · [笔记](sequence.md) · 采用依据
 - [英国气象局 · Waving front](https://weather.metoffice.gov.uk/learn-about/weather/how-weather-works/waving-front) · weather.metoffice.gov.uk · [笔记](fronts.md) · 晒盐湾值班簿 · 2026-12-29
 - [剑桥大学滑翔俱乐部关于极曲线与水载的说明](https://wiki.cugc.org.uk/wiki/Polar%2C_Performance%2C_and_Water_Ballast) · wiki.cugc.org.uk · [笔记](lift.md) · 对照与迁移
@@ -365,7 +366,7 @@
 - [Kenney 的飞船构型合集](https://www.kenney.nl/assets/space-shooter-redux) · www.kenney.nl · [笔记](scheduler.md) · 前版记录 · 轨道船厂与运行状态
 - [NASA 阻力系数](https://www.nasa.gov/aeronautics/aeronautics-stem/bga/drag-coefficient/) · www.nasa.gov · [笔记](gust.md) · 对照与迁移
 - [NASA 任务控制中心的职责介绍](https://www.nasa.gov/johnson/jsc-mission-control-center/) · www.nasa.gov · [笔记](periapsis.md) · 巡星灯塔 · 座舱肖像
-- [Teyssier et al. 2015 · *Nature Communications*（光子晶体虹彩细胞主动调色）](https://www.nature.com/articles/ncomms7368) · www.nature.com · [笔记](chameleon-creature-study.md) · 公开文献与技术规范来源（合法公开参考及使用范围）
+- [Teyssier et al. 2015 · *Nature Communications*（光子晶体虹彩细胞主动调色）](https://www.nature.com/articles/ncomms7368) · www.nature.com · [笔记](chameleon-creature-study.md) · 一、公开文献与技术规范来源（合法公开参考及使用范围）
 - [OpenStreetMap](https://www.openstreetmap.org/copyright) · www.openstreetmap.org · [笔记](../guide.md) · Jialing Rush · A wet street sprint through Chongqing
 - [折纸振翅鸟](https://www.origami-fun.com/origami-flapping-bird.html) · www.origami-fun.com · [笔记](radicals.md) · 纸鹤字坊 · 落印与离纸
 - [传统折纸动作索引](https://www.origami.kosmulski.org/instructions/flapping-bird-traditional) · www.origami.kosmulski.org · [笔记](radicals.md) · 纸鹤字坊 · 落印与离纸

@@ -1,22 +1,23 @@
 {
-  "intent": "Iteration 4 independent review response: convex Roman-nose snout + posteriorly-canted casque with parietal ridges, circumorbital socket collars + recessed eyeball inside beveled eyelid lip, 5-ring elbow/knee joint fans + dual-quaternion preserve-volume, 6.8cm stride + 3.4cm swing lift with 30-deg mitten curl + S-wave spine yaw, and organic limb dapple + dorsal-to-ventral countershading.",
+  "intent": "Iteration 6 Phase 2 polish: verify graceful C1 proximal tail extension arc before spiral coil, delicate 14-pleat low-contrast radial eyelid micro-folds, creature_rig.py generalized IK/lofting integration, and deformed loopSeamDelta / groundZ audit.",
   "evidence": {
     "given": ["chameleon species functional anatomy", "arboreal diagonal couplet gait"],
-    "inferred": ["96 px gameplay height", "side + three-quarter camera readability"],
-    "invented": ["posteriorly-canted casque proportion", "countershaded emerald-gold tubercle skin"]
+    "inferred": ["96 px gameplay height", "warm softbox gallery presentation"],
+    "invented": ["extended proximal caudal arc", "14-pleat celadon micro-granular eyelid dome"]
   },
-  "previous": "review-v3/report.json",
+  "previous": "review-v5/report.json",
   "engine": "cycles",
   "views": ["play", "side", "back", "top"],
-  "frames": [1, 13, 25, 37, 48],
+  "frames": [1, 19, 37, 55, 72],
   "width": 512,
   "targetPixels": 96,
-  "samples": 8,
-  "azimuth": 38,
-  "elevation": 20,
+  "samples": 12,
+  "azimuth": 36,
+  "elevation": 16,
   "groundZ": 0,
+  "loop": true,
   "limits": {
-    "triangles": 18000,
-    "inputBytes": 3000000
+    "triangles": 22000,
+    "inputBytes": 4500000
   }
 }

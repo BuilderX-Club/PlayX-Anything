@@ -48,38 +48,48 @@ def inspect_scene(scene):
         ):
             continue
         objects += 1
-        # Local boxes grow under rotation. Use evaluated world vertices for asset-sized
-        # scenes so an instanced mesh and its baked counterpart receive equal framing.
+        # Local boxes grow under rotation, and armature/shape modifiers deform vertices per frame.
+        # Evaluate inst.object.to_mesh() when modifiers are present so skeletal foot contact and bounds are exact.
         matrix = inst.matrix_world.copy()
-        if (
-            obj.type == "MESH"
-            and len(obj.data.vertices)
-            and visited + len(obj.data.vertices) <= 2000000
-        ):
-            visited += len(obj.data.vertices)
-            points = (matrix @ v.co for v in obj.data.vertices)
-        else:
-            points = (matrix @ Vector(pt) for pt in obj.bound_box)
-            if "conservativeBounds" not in report:
-                report["conservativeBounds"] = True
-                notes.append(
-                    "Bounds include conservative boxes for complex or non-mesh items"
-                )
-        for pt in points:
-            for axis, x in enumerate(pt):
-                if not math.isfinite(x):
-                    raise ValueError("Invalid bounds on " + obj.name)
-                if x < lo[axis]:
-                    lo[axis] = x
-                if x > hi[axis]:
-                    hi[axis] = x
-        if obj.type == "MESH":
-            data = obj.data
-            n = len(data.loops) - 2 * len(data.polygons)
-            triangles += n
-            meshes.setdefault(obj.original.data.as_pointer(), obj.original.data)
-            if not n and not obj.modifiers and len(data.vertices):
-                notes.append("Mesh without faces: " + obj.name)
+        eval_mesh = None
+        if obj.type == "MESH" and (obj.modifiers or getattr(obj.data, "shape_keys", None)):
+            try:
+                eval_mesh = obj.to_mesh()
+            except Exception:
+                eval_mesh = None
+        mesh_src = eval_mesh if eval_mesh is not None else (obj.data if obj.type == "MESH" else None)
+        try:
+            if (
+                mesh_src is not None
+                and len(mesh_src.vertices)
+                and visited + len(mesh_src.vertices) <= 2000000
+            ):
+                visited += len(mesh_src.vertices)
+                points = [matrix @ v.co for v in mesh_src.vertices]
+            else:
+                points = [matrix @ Vector(pt) for pt in obj.bound_box]
+                if "conservativeBounds" not in report:
+                    report["conservativeBounds"] = True
+                    notes.append(
+                        "Bounds include conservative boxes for complex or non-mesh items"
+                    )
+            for pt in points:
+                for axis, x in enumerate(pt):
+                    if not math.isfinite(x):
+                        raise ValueError("Invalid bounds on " + obj.name)
+                    if x < lo[axis]:
+                        lo[axis] = x
+                    if x > hi[axis]:
+                        hi[axis] = x
+            if mesh_src is not None:
+                n = len(mesh_src.loops) - 2 * len(mesh_src.polygons)
+                triangles += n
+                meshes.setdefault(obj.original.data.as_pointer(), obj.original.data)
+                if not n and not obj.modifiers and len(mesh_src.vertices):
+                    notes.append("Mesh without faces: " + obj.name)
+        finally:
+            if eval_mesh is not None:
+                obj.to_mesh_clear()
     if not objects:
         raise ValueError("No visible geometry to frame")
     low, high = Vector(lo), Vector(hi)
@@ -171,6 +181,39 @@ def audit(scene):
     report["sockets"] = [
         obj.name for obj in scene.objects if obj.name.startswith("socket:")
     ]
+    armatures = [obj for obj in scene.objects if obj.type == "ARMATURE"]
+    if armatures:
+        report["armatures"] = [
+            {
+                "name": a.name,
+                "bones": len(a.data.bones),
+                "action": a.animation_data.action.name
+                if a.animation_data and a.animation_data.action
+                else None,
+            }
+            for a in armatures
+        ]
+    if plan.get("loop") and len(plan["frames"]) >= 2:
+        f_first, f_last = min(plan["frames"]), max(plan["frames"])
+        def snapshot_deformed(f_idx):
+            scene.frame_set(f_idx)
+            g = bpy.context.evaluated_depsgraph_get()
+            pts_out = []
+            for ob in sorted((o for o in scene.objects if o.type == "MESH" and not o.hide_render), key=lambda x: x.name):
+                eo = ob.evaluated_get(g)
+                em = eo.to_mesh()
+                try:
+                    mw = eo.matrix_world
+                    pts_out.extend(mw @ v.co for v in em.vertices)
+                finally:
+                    eo.to_mesh_clear()
+            return pts_out
+        p0, p1 = snapshot_deformed(f_first), snapshot_deformed(f_last + 1)
+        if p0 and len(p0) == len(p1):
+            seam_delta = round(max((a - b).length for a, b in zip(p0, p1)), 6)
+            report["loopSeamDelta"] = seam_delta
+            if seam_delta > 0.005:
+                notes.append(f"Loop seam vertex delta between frame {f_first} and {f_last + 1} is {seam_delta:.5f} Blender units")
     # Equal vertex and face arrays are review candidates only. UVs, materials, skin and modifiers may differ.
     duplicates = defaultdict(list)
     for m in union.values():

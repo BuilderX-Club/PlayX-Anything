@@ -1,0 +1,22 @@
+{
+  "intent": "Second-species transfer validation (Tree Frog): verify tailless wide amphibian body, inflating vocal throat sac, round adhesive toe-pad digits, 1:2.2 sprawling Z-folded hindlegs, crouched ground lock & airborne saltatory leap extension using shared creature_rig.py.",
+  "evidence": {
+    "given": ["anuran saltatory biomechanics", "tree frog adhesive toe pads and vocal sac"],
+    "inferred": ["96 px gameplay readability", "warm softbox studio presentation"],
+    "invented": ["satin celadon-apricot leaf-frog palette"]
+  },
+  "engine": "cycles",
+  "views": ["play", "side", "back", "top"],
+  "frames": [1, 18, 32, 46, 60],
+  "width": 512,
+  "targetPixels": 96,
+  "samples": 12,
+  "azimuth": 38,
+  "elevation": 18,
+  "groundZ": 0,
+  "loop": true,
+  "limits": {
+    "triangles": 20000,
+    "inputBytes": 3500000
+  }
+}

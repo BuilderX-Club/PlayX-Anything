@@ -34,6 +34,7 @@ export function plan(raw = {}) {
     "threads",
     "timeoutSeconds",
     "groundZ",
+    "loop",
   ];
   for (const k of Object.keys(raw))
     if (!keys.includes(k)) fail("Unknown review key: " + k);
@@ -111,6 +112,8 @@ export function plan(raw = {}) {
       fail("Invalid budget: " + k);
   if (p.groundZ !== undefined && !Number.isFinite(p.groundZ))
     fail("groundZ must be a number");
+  if (p.loop !== undefined && typeof p.loop !== "boolean")
+    fail("loop must be a boolean");
   if (p.previous !== undefined && typeof p.previous !== "string")
     fail("Invalid previous report path");
   return p;

@@ -11,99 +11,102 @@ const pipCanvas = document.getElementById("pip-canvas");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
+renderer.toneMapping = THREE.NeutralToneMapping || THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.02;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const pipRenderer = new THREE.WebGLRenderer({ canvas: pipCanvas, antialias: true });
 pipRenderer.setPixelRatio(1);
 pipRenderer.outputColorSpace = THREE.SRGBColorSpace;
-pipRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+pipRenderer.toneMapping = THREE.NeutralToneMapping || THREE.ACESFilmicToneMapping;
+pipRenderer.toneMappingExposure = 1.02;
 pipRenderer.setSize(128, 96, false);
 
 const scene = new THREE.Scene();
 const bgPresets = {
-  studio: new THREE.Color(0x131b26),
-  forest: new THREE.Color(0x0d2119),
-  paper: new THREE.Color(0xe6e1d3),
+  warm: new THREE.Color(0xece9e0),    // Default: Clean Warm-Ivory Softbox Studio
+  forest: new THREE.Color(0x162920),  // Canopy branch check
+  slate: new THREE.Color(0x1b232c),   // Dark contrast check
 };
-let bgKey = "studio";
+let bgKey = "warm";
 scene.background = bgPresets[bgKey];
 
-const camera = new THREE.PerspectiveCamera(34, 16 / 9, 0.02, 20);
-camera.position.set(0.62, 0.34, 0.72);
+const camera = new THREE.PerspectiveCamera(32, 16 / 9, 0.02, 20);
+camera.position.set(0.56, 0.25, 0.64);
 
-const pipCamera = new THREE.OrthographicCamera(-0.42, 0.42, 0.315, -0.315, 0.05, 10);
-pipCamera.position.set(0.95, 0.55, 0.95);
-pipCamera.lookAt(0, 0.13, -0.02);
+const pipCamera = new THREE.OrthographicCamera(-0.36, 0.36, 0.27, -0.27, 0.05, 10);
+pipCamera.position.set(0.88, 0.42, 0.88);
+pipCamera.lookAt(0, 0.085, -0.02);
 
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
-controls.target.set(0, 0.13, -0.02);
-controls.minDistance = 0.25;
-controls.maxDistance = 3.2;
+controls.target.set(0, 0.085, -0.02);
+controls.minDistance = 0.22;
+controls.maxDistance = 2.8;
 
-// Three-point studio + canopy lighting
-const hemi = new THREE.HemisphereLight(0xdff6ea, 0x2a352c, 0.95);
+// Diffused Warm Softbox Gallery Lighting (soft wrap, gentle shadows, zero harsh plastic hotspot!)
+const hemi = new THREE.HemisphereLight(0xfffdf7, 0xd9d4c5, 1.42);
 scene.add(hemi);
 
-const keyLight = new THREE.DirectionalLight(0xfff1d6, 2.2);
-keyLight.position.set(1.4, 2.2, 1.5);
+const keyLight = new THREE.DirectionalLight(0xfff6ea, 1.32);
+keyLight.position.set(1.15, 1.85, 1.35);
 keyLight.castShadow = true;
 keyLight.shadow.mapSize.set(1024, 1024);
 keyLight.shadow.camera.near = 0.2;
-keyLight.shadow.camera.far = 6.0;
-const sc = 0.55;
+keyLight.shadow.camera.far = 5.0;
+const sc = 0.46;
 keyLight.shadow.camera.left = -sc;
 keyLight.shadow.camera.right = sc;
 keyLight.shadow.camera.top = sc;
 keyLight.shadow.camera.bottom = -sc;
-keyLight.shadow.bias = -0.0005;
+keyLight.shadow.bias = -0.0004;
+keyLight.shadow.radius = 4.0;
 scene.add(keyLight);
 
-const rimLight = new THREE.DirectionalLight(0x7ad7ff, 1.15);
-rimLight.position.set(-1.5, 1.1, -1.4);
-scene.add(rimLight);
-
-const fillLight = new THREE.DirectionalLight(0xb5e8c8, 0.55);
-fillLight.position.set(-0.9, 0.4, 1.3);
+const fillLight = new THREE.DirectionalLight(0xf5f8f0, 0.72);
+fillLight.position.set(-1.2, 0.55, 1.15);
 scene.add(fillLight);
 
-// Ground contact plane + toggleable canopy branch perch (Z=0 in Blender -> Y=0 in glTF)
-const groundGeo = new THREE.CircleGeometry(0.62, 48);
-groundGeo.rotateX(-Math.PI / 2);
-const groundMat = new THREE.MeshStandardMaterial({
-  color: 0x1c2735,
-  roughness: 0.88,
-  metalness: 0.04,
-});
-const ground = new THREE.Mesh(groundGeo, groundMat);
-ground.receiveShadow = true;
-scene.add(ground);
+const rimLight = new THREE.DirectionalLight(0xf2faef, 0.58);
+rimLight.position.set(-0.9, 1.15, -1.35);
+scene.add(rimLight);
 
-const grid = new THREE.PolarGridHelper(0.55, 12, 6, 48, 0x35506b, 0x233447);
-grid.position.y = 0.0006;
-scene.add(grid);
+// Soft Contact-Shadow Receiver Plane (ShadowMaterial blends cleanly onto the warm-ivory backdrop!)
+const shadowGeo = new THREE.PlaneGeometry(2.4, 2.4);
+shadowGeo.rotateX(-Math.PI / 2);
+const shadowMat = new THREE.ShadowMaterial({ opacity: 0.16, color: 0x3b382e });
+const shadowPlane = new THREE.Mesh(shadowGeo, shadowMat);
+shadowPlane.receiveShadow = true;
+scene.add(shadowPlane);
 
+// Subtle ground horizon ring (hidden on forest branch)
+const ringGeo = new THREE.RingGeometry(0.275, 0.278, 64);
+ringGeo.rotateX(-Math.PI / 2);
+const ringMat = new THREE.MeshBasicMaterial({ color: 0xd5d0c2, side: THREE.DoubleSide, transparent: true, opacity: 0.65 });
+const groundRing = new THREE.Mesh(ringGeo, ringMat);
+groundRing.position.y = 0.0004;
+scene.add(groundRing);
+
+// Toggleable Canopy Branch Perch
 const branchGroup = new THREE.Group();
-const barkMat = new THREE.MeshStandardMaterial({ color: 0x4b3523, roughness: 0.9, metalness: 0.02 });
-const branchGeo = new THREE.CylinderGeometry(0.036, 0.044, 1.35, 20);
+const barkMat = new THREE.MeshStandardMaterial({ color: 0x57412d, roughness: 0.92, metalness: 0.0 });
+const branchGeo = new THREE.CylinderGeometry(0.036, 0.044, 1.25, 24);
 branchGeo.rotateX(Math.PI / 2);
 const mainBranch = new THREE.Mesh(branchGeo, barkMat);
 mainBranch.position.set(0, -0.034, -0.02);
 mainBranch.receiveShadow = true;
 branchGroup.add(mainBranch);
-const leafMatA = new THREE.MeshStandardMaterial({ color: 0x245c36, roughness: 0.65, side: THREE.DoubleSide });
-const leafMatB = new THREE.MeshStandardMaterial({ color: 0x498f44, roughness: 0.62, side: THREE.DoubleSide });
-const leafGeo = new THREE.SphereGeometry(0.065, 12, 8);
+const leafMatA = new THREE.MeshStandardMaterial({ color: 0x336b45, roughness: 0.72, side: THREE.DoubleSide });
+const leafMatB = new THREE.MeshStandardMaterial({ color: 0x589657, roughness: 0.70, side: THREE.DoubleSide });
+const leafGeo = new THREE.SphereGeometry(0.06, 14, 10);
 leafGeo.scale(1.5, 0.12, 0.68);
 for (const [lx, ly, lz, rx, ry, rz, m] of [
-  [-0.22, 0.24, -0.28, 0.3, 0.6, -0.2, leafMatA],
-  [0.24, 0.28, -0.34, -0.2, -0.5, 0.3, leafMatB],
-  [-0.18, -0.04, 0.34, 0.2, 0.9, 0.4, leafMatB],
-  [0.20, 0.06, -0.45, -0.3, 0.4, -0.3, leafMatA],
+  [-0.20, 0.20, -0.26, 0.3, 0.6, -0.2, leafMatA],
+  [0.22, 0.23, -0.30, -0.2, -0.5, 0.3, leafMatB],
+  [-0.17, -0.03, 0.30, 0.2, 0.9, 0.4, leafMatB],
+  [0.19, 0.05, -0.40, -0.3, 0.4, -0.3, leafMatA],
 ]) {
   const lf = new THREE.Mesh(leafGeo, m);
   lf.position.set(lx, ly, lz);
@@ -115,7 +118,8 @@ scene.add(branchGroup);
 
 let mixer = null,
   action = null,
-  duration = 2.0,
+  duration = 3.0,
+  totalFrames = 72,
   playing = true,
   speed = 1.0,
   currentTime = 0,
@@ -124,16 +128,16 @@ let mixer = null,
 
 const originalMats = new Map();
 const clayMat = new THREE.MeshStandardMaterial({
-  color: 0xa8ada8,
-  roughness: 0.54,
-  metalness: 0.04,
+  color: 0xd8d4c9,
+  roughness: 0.74,
+  metalness: 0.0,
 });
 const shiftMats = [
-  null, // default emerald
-  new THREE.MeshStandardMaterial({ color: 0xb8cf38, roughness: 0.44, metalness: 0.05 }), // alert lime-gold
-  new THREE.MeshStandardMaterial({ color: 0xe65a28, roughness: 0.42, metalness: 0.06 }), // excited coral-crimson
+  null,
+  new THREE.MeshStandardMaterial({ color: 0x9ebc58, roughness: 0.72, metalness: 0.0 }), // Soft warm pistachio-celadon
+  new THREE.MeshStandardMaterial({ color: 0xd47b54, roughness: 0.72, metalness: 0.0 }), // Warm terracotta-coral
 ];
-let lookMode = "skin"; // "skin" | "clay" | "lime" | "coral"
+let lookMode = "skin";
 let wireOn = false;
 
 const loader = new GLTFLoader();
@@ -149,7 +153,14 @@ loader.parse(
       if (node.isMesh) {
         node.castShadow = true;
         node.receiveShadow = true;
-        originalMats.set(node, node.material);
+        const m = node.material;
+        if (m && m.name && m.name.includes("Skin")) {
+          // Enforce velvety matte-translucent skin response in real-time WebGL (no plastic sheen!)
+          m.roughness = 0.75;
+          m.metalness = 0.0;
+          if ("specularIntensity" in m) m.specularIntensity = 0.25;
+        }
+        originalMats.set(node, m);
         const geo = node.geometry;
         triCount += geo.index ? geo.index.count / 3 : geo.attributes.position.count / 3;
       }
@@ -163,12 +174,13 @@ loader.parse(
     if (gltf.animations && gltf.animations.length > 0) {
       mixer = new THREE.AnimationMixer(modelRoot);
       const clip = gltf.animations[0];
-      duration = clip.duration || 2.0;
+      duration = clip.duration || 3.0;
+      totalFrames = Math.max(24, Math.round(duration * 24));
       action = mixer.clipAction(clip);
       action.play();
     }
     document.getElementById("stats").textContent =
-      `${Math.round(triCount)} 三角面 · ${boneCount} 骨骼 · 循环 ${duration.toFixed(2)}s`;
+      `${Math.round(triCount)} 三角面 · ${boneCount} 骨骼 · 周期 ${duration.toFixed(2)}s (${totalFrames}帧)`;
   },
   (err) => {
     document.getElementById("stats").textContent = "GLB parse error: " + err;
@@ -190,13 +202,13 @@ function applyLook() {
 }
 
 function setCameraView(preset) {
-  const t = new THREE.Vector3(0, 0.13, -0.02);
+  const t = new THREE.Vector3(0, 0.085, -0.02);
   controls.target.copy(t);
-  if (preset === "play") camera.position.set(0.62, 0.34, 0.72);
-  else if (preset === "side") camera.position.set(0.96, 0.15, -0.02);
-  else if (preset === "back") camera.position.set(0.0, 0.22, -0.98);
-  else if (preset === "front") camera.position.set(0.0, 0.18, 0.96);
-  else if (preset === "top") camera.position.set(0.01, 1.08, -0.02);
+  if (preset === "play") camera.position.set(0.56, 0.25, 0.64);
+  else if (preset === "side") camera.position.set(0.86, 0.10, -0.02);
+  else if (preset === "back") camera.position.set(0.0, 0.16, -0.88);
+  else if (preset === "front") camera.position.set(0.0, 0.13, 0.86);
+  else if (preset === "top") camera.position.set(0.01, 0.96, -0.02);
   controls.update();
 }
 
@@ -207,10 +219,8 @@ const phaseLabel = document.getElementById("phase-label");
 scrubber.addEventListener("input", () => {
   playing = false;
   document.getElementById("btn-play").textContent = "▶ 播放";
-  currentTime = ( Number(scrubber.value) / 1000 ) * duration;
-  if (mixer && action) {
-    mixer.setTime(currentTime);
-  }
+  currentTime = (Number(scrubber.value) / 1000) * duration;
+  if (mixer && action) mixer.setTime(currentTime);
 });
 
 document.getElementById("btn-play").onclick = () => {
@@ -244,18 +254,19 @@ document.getElementById("btn-wire").onclick = (e) => {
 };
 
 document.getElementById("btn-speed").onclick = (e) => {
-  speed = speed === 1.0 ? 0.35 : speed === 0.35 ? 0.15 : 1.0;
+  speed = speed === 1.0 ? 0.4 : speed === 0.4 ? 0.15 : 1.0;
   e.currentTarget.textContent = `速度 ${speed}x`;
 };
 
 document.getElementById("btn-bg").onclick = () => {
-  bgKey = bgKey === "studio" ? "forest" : bgKey === "forest" ? "paper" : "studio";
+  bgKey = bgKey === "warm" ? "forest" : bgKey === "forest" ? "slate" : "warm";
   scene.background = bgPresets[bgKey];
   const onBranch = bgKey === "forest";
   branchGroup.visible = onBranch;
-  ground.visible = !onBranch;
-  grid.visible = !onBranch;
-  groundMat.color.setHex(bgKey === "paper" ? 0xcfc8b4 : bgKey === "forest" ? 0x163024 : 0x1c2735);
+  shadowPlane.visible = !onBranch;
+  groundRing.visible = bgKey === "warm";
+  shadowMat.opacity = bgKey === "warm" ? 0.16 : 0.30;
+  document.body.dataset.theme = bgKey === "warm" ? "light" : "dark";
 };
 
 window.addEventListener("keydown", (e) => {
@@ -265,7 +276,7 @@ window.addEventListener("keydown", (e) => {
   } else if (e.code === "ArrowRight" || e.code === "ArrowLeft") {
     playing = false;
     document.getElementById("btn-play").textContent = "▶ 播放";
-    const step = duration / 48;
+    const step = duration / totalFrames;
     currentTime = (currentTime + (e.code === "ArrowRight" ? step : -step) + duration) % duration;
     if (mixer) mixer.setTime(currentTime);
   }
@@ -293,10 +304,10 @@ function frame(now) {
   }
   const u = duration > 0 ? (currentTime % duration) / duration : 0;
   scrubber.value = String(Math.round(u * 1000));
-  const fIdx = Math.floor(u * 48) + 1;
-  timeLabel.textContent = `帧 ${String(fIdx).padStart(2, "0")}/48 · ${currentTime.toFixed(2)}s`;
+  const fIdx = Math.floor(u * totalFrames) + 1;
+  timeLabel.textContent = `帧 ${String(fIdx).padStart(2, "0")}/${totalFrames} · ${currentTime.toFixed(2)}s`;
   const diagA = u < 0.5;
-  phaseLabel.textContent = diagA ? "支撑对角：左后(LH) + 右前(RF)" : "支撑对角：右后(RH) + 左前(LF)";
+  phaseLabel.textContent = diagA ? "呼吸步态：左后(LH)+右前(RF) 稳握" : "呼吸步态：右后(RH)+左前(LF) 稳握";
 
   controls.update();
   renderer.render(scene, camera);
