@@ -124,6 +124,13 @@ async function verifyCommand(args, lang) {
   );
 }
 async function run({ lang, args: [command, ...args] }) {
+  if (command === "help" && args.length) [command, args] = [args[0], ["-h"]];
+  if (command && args.some((arg) => arg === "--help" || arg === "-h")) {
+    // Asking for help never runs the command or creates its output.
+    const built = fs.existsSync(new URL("./dist/help.js", import.meta.url));
+    const text = built && (await import("./dist/help.js")).help(command, lang);
+    return console.log(text || usage(lang));
+  }
   if (command === "verify") return verifyCommand(args, lang);
   if (command === "assets") {
     if (args.length !== 1) throw Error("playx assets <game.ts|folder>");
@@ -347,7 +354,11 @@ async function run({ lang, args: [command, ...args] }) {
 let options, finish;
 try {
   options = parseLocale(process.argv.slice(2));
-  if (fs.existsSync(new URL("./dist/activity.js", import.meta.url))) {
+  const asking = options.args.some((arg) => arg === "--help" || arg === "-h");
+  if (
+    !asking &&
+    fs.existsSync(new URL("./dist/activity.js", import.meta.url))
+  ) {
     const { startActivity } = await import("./dist/activity.js");
     finish = startActivity(options.args);
   }

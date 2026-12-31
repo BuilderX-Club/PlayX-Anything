@@ -17,7 +17,7 @@ Creators direct meaning, play and appearance. Speak their language. Own implemen
 
 ## Default production path
 
-Use TypeScript + ESM. General 2D including puzzles, maps and simulation uses **Phaser 4**. For the first slice read only [TypeScript starter](references/build.md#typescript-starter) through the next heading. No engine survey, facts file, extra planning step or framework question on this path. Use a single renderer, input owner, simulation state and scene clock including camera shake and hit flashes. Clean up listeners on shutdown. No CDN, network loads, remote fonts or debug setters.
+Use TypeScript + ESM. General 2D including puzzles, maps and simulation uses **Phaser 4**. For the first slice read only [start.md](references/start.md), then ask a command itself with `--help`. No engine survey, facts file, extra planning step or framework question on this path. Use a single renderer, input owner, simulation state and scene clock including camera shake and hit flashes. Clean up listeners on shutdown. No CDN, network loads, remote fonts or debug setters.
 
 Real depth, a spatial camera or 3D rigs use [Three.js](references/build.md#threejs-production). A one-gesture toy without scene, camera or physics needs may use Canvas Stage. Painted perspective stays 2D. Only open [engine exceptions](references/engines.md) for a required dependency, incompatible constraints, explicit alternative or measured limitation. Reuse decisions until a requirement changes.
 
@@ -32,7 +32,7 @@ Test a contrasting choice from the same start and a shortcut. For sandboxes test
 
 ## Finish
 
-Test real input, alternate outcome and reset on the actual [offline ZIP](references/build.md#offline-delivery). Changed versions need fresh evidence. For finished games run release and inspect the promo cards and clip. Deliver playable file first, editable source, controls, promo, verified results and limits. Keep evidence and author data outside exports. Preserve runtime licenses without imposing them on independent work. Explain unavailable features honestly. [Cloudflare](references/build.md#launch-kit-and-cloudflare) requires separate publication authorization.
+Test real input, alternate outcome and reset on the actual offline ZIP (`playx verify --help`). Changed versions need fresh evidence. For finished games run release and inspect the promo cards and clip. Deliver playable file first, editable source, controls, promo, verified results and limits. Keep evidence and author data outside exports. Preserve runtime licenses without imposing them on independent work. Explain unavailable features honestly. [Cloudflare](references/build.md#launch-kit-and-cloudflare) requires separate publication authorization.
 
 ## When extending PlayX
 

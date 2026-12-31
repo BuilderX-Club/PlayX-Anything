@@ -85,7 +85,13 @@ export function reviewPlan(plan, lang = "en", observing = false) {
   for (const s of steps) {
     const keys = Object.keys(s ?? {});
     if (keys.length !== 1 || !actions.includes(keys[0]))
-      throw Error(t("Unknown test step ", "未知测试操作 ") + keys);
+      throw Error(
+        t("Unknown test step ", "未知测试操作 ") +
+          keys +
+          (keys.includes("proves")
+            ? t('. Put "proves" inside expect', "。请把 proves 写进 expect")
+            : ""),
+      );
     const [op] = keys,
       v = s[op];
     if (

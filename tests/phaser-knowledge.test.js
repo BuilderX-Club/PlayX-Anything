@@ -211,7 +211,7 @@ test("Creation hints stay narrow and never reopen a repair or a review", () => {
     assert(!route(brief).engine, brief);
   const plain = route("做一个地铁游戏");
   assert.equal(plain.engine.start, "TypeScript starter");
-  assert.deepEqual(plain.references, ["references/build.md"]);
+  assert.deepEqual(plain.references, ["references/start.md"]);
   assert.equal(decide({ existing: "eva", scene: "2d" }).status, "preserve");
   assert.equal(
     decide({ existing: "three", canvasFallback: true }).status,
@@ -222,11 +222,10 @@ test("Creation hints stay narrow and never reopen a repair or a review", () => {
 test("Cold-start reading has a small dependency-free byte guard", () => {
   const root = "skills/playx-anything/";
   const entry = fs.readFileSync(root + "SKILL.md", "utf8");
-  const recipe = fs
-    .readFileSync(root + "references/build.md", "utf8")
-    .split("## TypeScript starter\n")[1]
-    .split("\n## ")[0];
+  // The whole file counts. A section of a longer guide gets read with the guide.
+  const recipe = fs.readFileSync(root + "references/start.md", "utf8");
+  assert.match(entry, /read only \[start\.md\]\(references\/start\.md\)/);
   assert.match(recipe, /playx create story/);
   assert(Buffer.byteLength(entry) <= 6100);
-  assert(Buffer.byteLength(entry + recipe) <= 7200);
+  assert(Buffer.byteLength(entry + recipe) <= 7400);
 });

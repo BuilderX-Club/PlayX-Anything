@@ -49,6 +49,7 @@ export function usage(lang = "en") {
   const t = translator(lang);
   return `PlayX-Anything ${version} · Node 22+
 ${t("Interface language", "界面语言")}  --lang en|zh   ·   PLAYX_LANG=en|zh
+${t("One command in detail", "单个命令的详细说明")}  playx <command> --help
 
 ${t("Agents and workspace", "Agent 与工作区")}
   playx init [${t("workspace", "工作区")}] [--agent codex,claude | --all] [--dry-run]

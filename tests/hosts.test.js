@@ -97,10 +97,10 @@ test("Installed skill runs standalone from a path containing spaces, also via a 
       assert.equal(hint.engine.start, "Three.js production");
     if (hint.engine.start) {
       const guide = fs.readFileSync(
-        path.join(location, "../references/build.md"),
+        path.join(location, "..", hint.references[0]),
         "utf8",
       );
-      assert(guide.includes("## " + hint.engine.start + "\n"));
+      assert.match(guide, new RegExp("^#+ " + hint.engine.start + "$", "m"));
     }
     assert.equal(
       hint.engine.status,
