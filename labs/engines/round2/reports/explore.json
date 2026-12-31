@@ -1,0 +1,400 @@
+{
+  "size": [
+    1200,
+    790
+  ],
+  "mobile": true,
+  "fixedClock": true,
+  "reducedMotion": false,
+  "quality": {
+    "id": "explore",
+    "variant": "trial"
+  },
+  "promo": {
+    "lang": "zh",
+    "title": "星井遗迹",
+    "hook": "三枚星石，一条无碰壁的归途。",
+    "controls": "方向键或轻扫移动，集齐三枚星石再去青色出口。",
+    "shots": [
+      "blocked",
+      "pick",
+      "route15",
+      "route26",
+      "route34",
+      "opened"
+    ],
+    "hero": "route26",
+    "trailer": false
+  },
+  "steps": [
+    {
+      "tick": 9
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "ready 1 1"
+      }
+    },
+    {
+      "tap": "#start"
+    },
+    {
+      "tick": 10
+    },
+    {
+      "key": "ArrowUp"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "play 1 1 0 0 1"
+      }
+    },
+    {
+      "capture": "blocked"
+    },
+    {
+      "tap": "#right"
+    },
+    {
+      "tick": 20
+    },
+    {
+      "tap": "#right"
+    },
+    {
+      "tick": 20
+    },
+    {
+      "tap": "#right"
+    },
+    {
+      "tick": 20
+    },
+    {
+      "tap": "#down"
+    },
+    {
+      "tick": 20
+    },
+    {
+      "tap": "#down"
+    },
+    {
+      "tick": 20
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "play 4 3 1 5 1"
+      }
+    },
+    {
+      "capture": "pick"
+    },
+    {
+      "key": "r"
+    },
+    {
+      "tick": 10
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "ready 1 1 0 0 0"
+      }
+    },
+    {
+      "tap": "#start"
+    },
+    {
+      "tick": 10
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowUp"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowUp"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "play 12 1 1 15 0"
+      }
+    },
+    {
+      "capture": "route15"
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "play 13 7 2 26 0"
+      }
+    },
+    {
+      "capture": "route26"
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "play 16 10 3 34 0"
+      }
+    },
+    {
+      "capture": "route34"
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "won 18 13 3 39 0"
+      }
+    },
+    {
+      "capture": "opened"
+    },
+    {
+      "tap": "#retry"
+    },
+    {
+      "tick": 12
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "ready 1 1 0 0 0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "size": [
+    1100,
+    700
+  ],
+  "mobile": true,
+  "fixedClock": true,
+  "quality": {
+    "id": "tidepress",
+    "variant": "main"
+  },
+  "promo": {
+    "lang": "zh",
+    "title": "潮印工坊",
+    "hook": "落下一枚印，海面五处变色。最后，只留一轮月亮。",
+    "controls": "点按一格，连同上下左右反色。让红印格变蓝，其余留白。",
+    "hero": "art1",
+    "shots": [
+      "art0",
+      "art1",
+      "art3",
+      "art4"
+    ],
+    "moments": [
+      "art0",
+      "art1",
+      "art4"
+    ],
+    "trailer": true
+  },
+  "steps": [
+    {
+      "tick": 18
+    },
+    {
+      "tap": "#b0"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "dry 1"
+      }
+    },
+    {
+      "tap": "#undo"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "play 1 0 1"
+      }
+    },
+    {
+      "tap": "#b4"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "win 1"
+      }
+    },
+    {
+      "capture": "art0"
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "tap": "#b1"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "tap": "#reset"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "play 2 0 2"
+      }
+    },
+    {
+      "tap": "#b0"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "tap": "#b8"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "win 2"
+      }
+    },
+    {
+      "capture": "art1"
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "tap": "#b1"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "tap": "#b5"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "tap": "#b6"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "win 3"
+      }
+    },
+    {
+      "capture": "art2"
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "tap": "#b0"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "tap": "#b2"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "tap": "#b4"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "tap": "#b7"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "win 4"
+      }
+    },
+    {
+      "capture": "art3"
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "tap": "#b1"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "tap": "#b2"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "tap": "#b3"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "tap": "#b6"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "tap": "#b8"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "win 5"
+      }
+    },
+    {
+      "capture": "art4"
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "play 1 0 1"
+      }
+    }
+  ]
+}

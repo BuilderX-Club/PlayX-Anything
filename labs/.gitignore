@@ -1,0 +1,13 @@
+**/builds/
+**/delivery/
+**/journey/
+**/release/
+**/reports/*
+!engines/round2/reports/cafe.json
+!engines/round2/reports/explore.json
+**/vendor/phaser.js
+**/vendor/Phaser-LICENSE.md
+**/index.html
+**/selection.md
+**/*.png
+**/verify-*/

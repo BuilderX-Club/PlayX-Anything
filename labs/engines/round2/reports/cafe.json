@@ -1,0 +1,256 @@
+{
+  "size": [
+    1200,
+    780
+  ],
+  "quality": {
+    "id": "rain-shift",
+    "variant": "duo"
+  },
+  "mobile": true,
+  "fixedClock": true,
+  "reducedMotion": false,
+  "promo": {
+    "lang": "zh",
+    "title": "雨巷面馆",
+    "hook": "两位等雨的客人，一口锅，谁能先吃上面？",
+    "controls": "点汤底、加蛋、送餐。全晚只有一次续茶机会。",
+    "hero": "serve",
+    "shots": [
+      "serve",
+      "miss",
+      "rush",
+      "tea",
+      "win"
+    ],
+    "moments": [
+      "serve",
+      "rush",
+      "tea"
+    ]
+  },
+  "steps": [
+    {
+      "tick": 10
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "ready 1"
+      }
+    },
+    {
+      "tap": "#start"
+    },
+    {
+      "tick": 23
+    },
+    {
+      "tap": "#clear"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "tap": "#cat"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "tap": "#chili"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "tap": "#egg"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "play 1 4 1 3 6 1"
+      }
+    },
+    {
+      "capture": "serve"
+    },
+    {
+      "tap": "#rabbit"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "next 1 5 3 -1 15 1"
+      }
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "tick": 23
+    },
+    {
+      "tap": "#chili"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "tap": "#egg"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "lost 2 2 0 3 15 1"
+      }
+    },
+    {
+      "capture": "miss"
+    },
+    {
+      "tap": "#undo"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "tap": "#undo"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "play 2 0 0 -1 15 1"
+      }
+    },
+    {
+      "tap": "#clear"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "tap": "#rabbit"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "tap": "#chili"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "tap": "#egg"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "capture": "rush"
+    },
+    {
+      "tap": "#cat"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "next 2 5 3 -1 28 1"
+      }
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "tick": 23
+    },
+    {
+      "tap": "#tea"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "tap": "#clear"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "tap": "#egg"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "tap": "#cat"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "tap": "#chili"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "tap": "#egg"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "play 3 6 1 3 37 0"
+      }
+    },
+    {
+      "capture": "tea"
+    },
+    {
+      "tap": "#rabbit"
+    },
+    {
+      "tick": 17
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "won 3 7 3 -1 46 0"
+      }
+    },
+    {
+      "capture": "win"
+    },
+    {
+      "key": "r"
+    },
+    {
+      "tick": 25
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "play 1 0 0 -1 0 1"
+      }
+    }
+  ]
+}

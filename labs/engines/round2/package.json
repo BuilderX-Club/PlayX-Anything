@@ -1,0 +1,1 @@
+{"private":true,"type":"module","dependencies":{"@eva/eva.js":"2.0.2","@eva/plugin-renderer":"2.0.2","esbuild":"0.25.12","melonjs":"20.25.1","phaser":"4.3.0","pixi.js":"8.24.0","typescript":"5.8.3"},"devDependencies":{"pixelmatch":"8.0.0","playwright-core":"1.66.1","pngjs":"7.0.0"}}

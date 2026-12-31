@@ -1,0 +1,410 @@
+{
+  "quality": {
+    "id": "second-heist",
+    "variant": "museum"
+  },
+  "size": [
+    1360,
+    820
+  ],
+  "fixedClock": true,
+  "mobile": true,
+  "reducedMotion": false,
+  "promo": {
+    "lang": "zh",
+    "title": "借秒大盗",
+    "hook": "今夜的同伙，正是上一秒的你。",
+    "controls": "轻扫或按方向键移动，倒带让回声开门。",
+    "hero": "duet",
+    "shots": [
+      "plate",
+      "shadow",
+      "duet",
+      "medal",
+      "red",
+      "double"
+    ],
+    "translations": {
+      "en": {
+        "title": "The Second Heist",
+        "hook": "Your best accomplice? Your past self.",
+        "controls": "Swipe or use arrows. Rewind to let your echo open the gates."
+      }
+    },
+    "theme": {
+      "accent": "#fbd48e",
+      "ink": "#081b27",
+      "artwork": true
+    },
+    "moments": [
+      "duet",
+      "medal",
+      "double"
+    ]
+  },
+  "steps": [
+    {
+      "tick": 15
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 record 15"
+      }
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "recordLock"
+      }
+    },
+    {
+      "key": "r"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 record 15"
+      }
+    },
+    {
+      "tap": "#up"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "tap": "#right"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 record 9 2"
+      }
+    },
+    {
+      "capture": "plate"
+    },
+    {
+      "tap": "#rewind"
+    },
+    {
+      "tick": 27
+    },
+    {
+      "tap": "#right"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 duet 16 1 8"
+      }
+    },
+    {
+      "capture": "shadow"
+    },
+    {
+      "tap": "#right"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 duet 17 2 9"
+      }
+    },
+    {
+      "capture": "duet"
+    },
+    {
+      "tap": "#right"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "tap": "#down"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "tap": "#right"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 duet 26 5 9 1"
+      }
+    },
+    {
+      "capture": "medal"
+    },
+    {
+      "key": "ArrowUp"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 won 19 6 9 1"
+      }
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowUp"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowUp"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 27
+    },
+    {
+      "key": "w"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "2 duet 24 4 9"
+      }
+    },
+    {
+      "capture": "red"
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "2 alarm 25"
+      }
+    },
+    {
+      "tap": "#recover"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "w"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "2 duet 25 6"
+      }
+    },
+    {
+      "key": "ArrowUp"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowUp"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "2 won 12"
+      }
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowUp"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowUp"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 27
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "3 duet 17 3 1"
+      }
+    },
+    {
+      "capture": "double"
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowUp"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "tick": 15
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "3 won 20 8 2 1"
+      }
+    }
+  ]
+}

@@ -56,3 +56,41 @@ The generalized rigging toolkit `skills/playx-anything/scripts/creature_rig.py`,
 The independently generated 3D creature models (Chameleon `v6` and Jade Tree Frog), procedural skin/bark/foliage appearances, skeletal animations, and `Canopy Lock` showcase level art assets are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Zero external 3D meshes, textures, audio samples, or private study materials are included. See `docs/references/chameleon-creature-study.md` for biological literature citations and reproducible build steps.
 
 三维生物角色绑定工具（`creature_rig.py`）、Blender 审查脚本、Skill 文档以及 `examples/chameleon/`、`examples/tree-frog/`、`examples/canopy-lock/` 下的代码遵循 Apache-2.0 许可（内嵌 Three.js 运行时保留 MIT 许可）；独立程序化生成的三维角色模型（变色龙与翡翠树蛙）、材质贴图、骨骼动画与《翠冠捕风》示范关卡美术资产采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。
+
+## Cloud Post and the TS starters
+
+Cloud Post (云层邮差) and the TS starter (潮灯归港) contain original programmatic game art and code supplied under this repository's Apache-2.0 terms. Cloud Post bundles selected exports of [Agent Sprite Forge 1.2.1](runtime/README.md) with [its MIT notice](runtime/LICENSE-Forge.txt). Its Phaser variant also includes the Phaser 4.3.0 MIT notice from the pinned package. The offline build also retains the eventemitter3 MIT terms. The input, sound and camera code is a modified 2D adaptation of [OpenGame](https://github.com/nexu-io/opengame/tree/8b497f8fa76efedcfa763bd20bb793b12366e5a9/templates/game-kits) and its [GameFactory-3A notices](runtime/NOTICE-GameFactory-3A.md) under Apache-2.0. The HTML player does not include Forge test fixtures or media services. Original author additions to any starter remain separate from the template license.
+
+Pond Lights (苔灯夜渡) uses original procedural illustrations, character poses and rules (Apache-2.0). It shares the Forge timing helpers and the SFX subset of the OpenGame adaptation. The same upstream license and provenance files travel with both game templates. No test images are shipped with these games.
+
+Chroma Garden (翠冠捕风 · 茶色岛) uses original procedural creature and island art under CC BY 4.0. Its TypeScript game code is Apache-2.0. The packaged offline scene includes Three.js (MIT) and adapts OpenGame's SafeAudioKit (Apache-2.0) for sound effects. A private user-supplied visual plate can optionally be used for local review. It is excluded from the repository, distributed tools and these licenses.
+
+Tail Loop (尾巴画个圈) uses the Ruby mesh, rig, texture and animation generated in Blender by examples/canopy-lock/loop/model.py from the PlayX creature tools with a creator-supplied reference for appearance. The reference footage is not distributed. See the 3D creature terms above for the PlayX contributions. The offline player embeds Three.js (MIT) and the adapted OpenGame sound effects code (Apache-2.0).
+
+### Apricot Vale / 杏霞漫游
+
+The offline scene reuses the Ruby character described under Tail Loop. Street geometry, buildings, props, terrain, map and lighting were built for this game. The following [Poly Haven CC0 assets](https://polyhaven.com/license) supply local surface maps and cutouts in examples/canopy-lock/valley/tex. They were packed to WebP, combining diffuse colour with the corresponding alpha mask for plants. The player makes no requests to the asset service.
+
+- bark.webp — [pine_bark](https://polyhaven.com/a/pine_bark) by Dimitrios Savva
+- cobble.webp — [brick_pavement_02](https://polyhaven.com/a/brick_pavement_02) by Charlotte Baglioni
+- concrete.webp — [concrete_floor_02](https://polyhaven.com/a/concrete_floor_02) by Rob Tuytel
+- fern.webp — [fern_02](https://polyhaven.com/a/fern_02) by Rob Tuytel, Rico Cilliers
+- fir.webp — [fir_tree_01](https://polyhaven.com/a/fir_tree_01) by Rob Tuytel, Rico Cilliers
+- grass.webp — [grass_medium_01](https://polyhaven.com/a/grass_medium_01) by Rob Tuytel, Rico Cilliers
+- leaf.webp — [jacaranda_tree](https://polyhaven.com/a/jacaranda_tree) by Rob Tuytel, Rico Cilliers
+- moss.webp — [leafy_grass](https://polyhaven.com/a/leafy_grass) by Charlotte Baglioni
+- plaster.webp — [white_stucco_02](https://polyhaven.com/a/white_stucco_02) by Dimitrios Savva
+- sand.webp — [forest_ground_04](https://polyhaven.com/a/forest_ground_04) by Rob Tuytel, Rico Cilliers
+- soil.webp — [brown_mud_leaves_01](https://polyhaven.com/a/brown_mud_leaves_01) by Rob Tuytel
+- stone.webp — [mossy_rock](https://polyhaven.com/a/mossy_rock) by Rob Tuytel
+- tile.webp — [clay_roof_tiles_02](https://polyhaven.com/a/clay_roof_tiles_02) by Amal Kumar
+- wood.webp — [weathered_brown_planks](https://polyhaven.com/a/weathered_brown_planks) by Dimitrios Savva, Rico Cilliers
+- worn.webp — [worn_plaster_wall](https://polyhaven.com/a/worn_plaster_wall) by Dimitrios Savva
+
+## Phaser author references
+
+The local author guides under skills/playx-anything/references/phaser include the 33 Phaser 4.3.0 Agent Skills and the custom rendering appendix from [Phaser](https://github.com/phaserjs/phaser/tree/v4.3.0/skills), copyright (c) 2026 Richard Davey, Phaser Studio Inc., under the [MIT license](skills/playx-anything/references/phaser/LICENSE.txt). PlayX removes host-discovery metadata, rewrites links and adds compatibility notes. These references are separate from game exports.
+
+## Isolated game studies
+
+The original game sources, procedural artwork and project-generated sprite sheets under labs/ are first-party studies. The paired implementations reuse the same art within each comparison. They are outside the default CLI and Skill package. The engine experiments use Phaser (MIT), Eva.js (MIT, see the included Alibaba attribution), PixiJS (MIT) and melonJS (MIT) in separate builds. Keep the upstream notices embedded by the build scripts. The experimental build plugins adapt local, pinned dependencies for embedded assets and controlled replay. No engine fork is installed into the main Skill.

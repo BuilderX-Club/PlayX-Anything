@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src 'self' file: data:;style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>PlayX · 三引擎试玩室</title><style>
+*{box-sizing:border-box}body{background:#0b1520;color:#f8f0d9;font:16px/1.7 system-ui;margin:0}main{max-width:1150px;width:92%;margin:4vh auto 9vh}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{font:600 13px monospace;color:#85d9cf;letter-spacing:.11em;border-bottom:1px solid #354553;padding-bottom:15px}h1,h2,h3{line-height:1.23;font-family:'Songti SC',Georgia,serif}h1{font-size:clamp(32px,5vw,55px);margin:32px 0 12px}h2{font-size:30px;margin:6px 0 14px}p{color:#bbccda;margin:6px 0 18px}small{color:#8da9bc}b{color:#ffda92}section{border-top:1px solid #364654;margin-top:36px;padding-top:28px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}article{border:1px solid #394958;background:#122332;border-radius:18px;overflow:hidden}article>div{padding:18px 22px 22px}article img{display:block;width:100%;aspect-ratio:1200/790;object-fit:contain}article:nth-child(2){background:#2c202e;border-color:#5e3f4d}article h2{margin:6px 0;font-size:31px}a{color:#8ce0d4;text-underline-offset:5px;text-decoration-thickness:1px}a.go,button,select{cursor:pointer;font:inherit;border:1px solid #4b6478;color:inherit;text-decoration:none;background:#132739;padding:8px 14px;border-radius:9px;display:inline-block}a.go,button[aria-pressed=true]{background:#f6c979;color:#25180a;border-color:#ffda90;font-weight:750}article nav{justify-content:flex-start;margin-top:18px}article .links{font-size:14px;color:#b1c5d5}article a:hover,button:hover{filter:brightness(1.18)}
+.scroll{overflow:auto}table{font:500 15px/1.6 system-ui;width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:11px;text-align:right;border-bottom:1px solid #304350}th{color:#80dacf}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:700}tr.gap td{border-top:2px solid #8facbb}
+.line{margin:12px 0;justify-content:flex-start}#frames{display:flex;gap:14px;flex-wrap:wrap;width:100%;align-items:center}#frames input{flex:1;min-width:100px;accent-color:#ffc26a}#compare{position:relative;aspect-ratio:1200/790;border:1px solid #304350;border-radius:14px;overflow:hidden;margin-top:14px}#compare img{position:absolute;width:100%;display:block;top:0;left:0}#handle{position:absolute;top:0;bottom:0;border-right:2px solid #ffe1a4}#hint{font-size:14px;display:block;margin:10px 0}li{margin-bottom:9px;color:#d1d8dd}footer{margin-top:35px;color:#8da9bc}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #fff}
+@media(max-width:800px){.grid{grid-template-columns:1fr}article>div{padding:14px}a.go,button,select{font-size:14px;padding:7px 10px}header{font-size:11px}#frames{gap:6px;font-size:13px}body{font-size:15px}}
+</style>
+<main><header><span>PLAYX　/　ENGINE TRIALS　 01</span><span>2 款作品　 ·　 3 个引擎　 ·　 6 个版本</span></header>
+<h1>从深海到飞檐</h1>
+<p>每组用相同规则、同一套图集和同一条输入路线。先玩主版本，再换引擎感受差别。</p>
+<div class="grid">
+<article><a href="delivery/tide/index.html"><img src="delivery/tide/stage1.png" alt="鲸影遗城"></a><div><small>01　 /　 THE SUNKEN LIGHT</small><h2>鲸落拾光</h2>
+<p>操纵潜艇换航道，穿过水母群。用 ↑ ↓ 或点画面上下半区收齐 21 颗珍珠。</p>
+<nav><a class="go" href="delivery/tide/index.html">▶　Eva.js 试玩</a><a href="delivery/tideP/index.html">Phaser 版</a><a href="delivery/tideM/index.html">melonJS 版</a></nav>
+<nav class="links"><a href="delivery/tide/promo/trailer.mp4">实机短片</a><a href="delivery/tide/promo/story.png">海报</a><a href="delivery/tide/game.zip">玩家 ZIP</a></nav></div></article>
+<article><a href="delivery/lantern/index.html"><img src="delivery/lantern/stage1.png" alt="暮色古街"></a><div><small>02　 /　 LANTERN EXPRESS</small><h2>月檐飞信</h2>
+<p>让小狐狸越过烟囱，收齐 18 盏灯。按空格或轻点起跳，遇到高灯笼就空中再跳一次。</p>
+<nav><a class="go" href="delivery/lantern/index.html">▶　melonJS 试玩</a><a href="delivery/lanternP/index.html">Phaser 版</a><a href="delivery/lanternE/index.html">Eva.js 版</a></nav>
+<nav class="links"><a href="delivery/lantern/promo/trailer.mp4">实机短片</a><a href="delivery/lantern/promo/story.png">海报</a><a href="delivery/lantern/game.zip">玩家 ZIP</a></nav></div></article>
+</div>
+<section><h2>同一时刻的画面</h2>
+<div class="line"><button id="sea">鲸落拾光</button><button id="roof">月檐飞信</button>
+<select aria-label="对照引擎" id="which"><option value="eva">Eva.js</option><option value="melon">melonJS</option></select>
+<select aria-label="片段" id="stage"><option value="stage1">第一段</option><option value="shine">拾取瞬间</option><option value="stage2">第二段</option><option value="stage3">第三段</option></select></div>
+<div id="compare"><img id="a" alt="Phaser 基准"><img id="b" alt="另一渲染器"><div id="handle"></div></div>
+<div id="frames"><b>Phaser</b><input type="range" value="50" id="mix" aria-label="基准图占比"><b id="versus">Eva.js</b></div>
+<small id="hint"></small></section>
+<section><h2>离线包和运行实测</h2>
+<p>两款游戏每个版本都完成了 111 步三段满收集回放和 7 步失败重试。关闭 WebGL 后，六版均能以 Canvas 2D 启动和开始游戏。</p>
+<div class="scroll"><table><thead><tr><th>构建</th><th>渲染</th><th>HTML / MB</th><th>ZIP / MB</th><th>就绪中位数 · ms</th><th>最小–最大 · ms</th><th>RAF P95 · ms</th></tr></thead><tbody id="data"></tbody></table></div>
+<p><small>Chrome 159 无头浏览器 · macOS arm64 · 每组预热一次，轮换六轮，每轮新建离线上下文。就绪取导航开始到页面 ready 且初始化标志完成后再过两次 RAF。每轮跳过 8 个间隔后取 65 个样本，每组 390 个。RAF 是浏览器回调节拍，不能换算为 GPU 绘制时间。十进制 MB。</small></p>
+<p>这两个轻量场景的帧间隔非常接近。Eva.js 的封包最小，melonJS 在这两组的就绪中位数最低。三种引擎各有不同的渲染后端和裁剪范围，结果不能外推为移动设备或大规模粒子场景的排名。</p>
+</section>
+<section><h2>PlayX 的选择边界</h2>
+<ul>
+<li><b>通用 2D 先用 Phaser 4.3.0。</b>现有离线工具、类型、动画、相机和手势验收可以延用。复杂场景和广泛玩法的默认路径维护成本最低。</li>
+<li><b>必须复用 Pixi 组件时，优先试 Eva.js 2.0.2。</b>沿用 ECS 和渲染器插件，绑定 PixiJS 8.24.0 纹理。需同时维护插件兼容、时钟适配和受限加载器。</li>
+<li><b>需要现代渲染后端和游戏系统时，保留 melonJS 20.25.1。</b>本次使用 WebGL2 与 Canvas，没有验证 WebGPU。注意初始化和坐标层级，预留版本迁移成本。</li>
+</ul>
+<p>实际选择时，先保留既有工程，然后核对关键玩法、目标设备、交付硬限制。共享规则和素材，单款游戏只留一个渲染器。只有会影响玩家体验的取舍才需要创作者拍板。</p>
+<nav><a href="../../../docs/references/engine-field-trials.md">开源选型笔记</a><a href="reports/summary.json">实测表</a><a href="reports/bench.json">原始数据</a><a href="reports/fallback.json">降级测试</a><a href="reports/final.log">离线回放</a></nav></section>
+<footer>本地实验，未上线。游戏有实时音效，宣传片无声。未做实体手机、真人盲测或功耗测试。</footer>
+</main>
+<script>
+const rows=/*DATA*/, $=id=>document.getElementById(id)
+for(const [i,r] of rows.entries()){
+ const tr=document.createElement('tr')
+ if(i===3)tr.className='gap'
+ for(const v of [(i<3?'海底 · ':'屋顶 · ')+r.engine,r.canvas,(r.html/1e6).toFixed(3),(r.zip/1e6).toFixed(3),r.ready.toFixed(1),r.min+'–'+r.max,r.p95.toFixed(1)]){
+ const td=document.createElement('td');td.textContent=v;tr.append(td)
+ }
+ $('data').append(tr)
+}
+let sea=true
+function draw(){
+ $('sea').setAttribute('aria-pressed',String(sea));$('roof').setAttribute('aria-pressed',String(!sea))
+ const key=$('stage').value
+ const left=sea?'tideP':'lanternP',right=$('which').value==='eva'?(sea?'tide':'lanternE'):(sea?'tideM':'lantern')
+ $('a').src='delivery/'+left+'/'+key+'.png';$('b').src='delivery/'+right+'/'+key+'.png'
+ const row=rows.find(r=>r.name===right)
+ $('versus').textContent=row.engine
+ $('hint').textContent='画面来自实际回放，差异像素约占 '+(100*row.diffs[$('stage').selectedIndex]/1200/790).toFixed(3)+'%（pixelmatch 阈值 0.1，计抗锯齿）。动画相位和采样也会影响结果。'
+}
+$('sea').onclick=()=>{sea=true;draw()};$('roof').onclick=()=>{sea=false;draw()}
+$('stage').onchange=$('which').onchange=draw
+$('mix').oninput=()=>{const x=$('mix').value+'%';$('b').style.clipPath='inset(0 0 0 '+x+')';$('handle').style.left=x}
+draw();$('mix').oninput()
+</script></html>

@@ -1,0 +1,227 @@
+{
+  "quality": {
+    "id": "rain-lane",
+    "variant": "night",
+    "expected": [
+      "order",
+      "mistake",
+      "rescue",
+      "clue",
+      "solution",
+      "finish",
+      "mobile"
+    ]
+  },
+  "mobile": true,
+  "size": [
+    1200,
+    720
+  ],
+  "fixedClock": true,
+  "reducedMotion": false,
+  "promo": {
+    "lang": "zh",
+    "title": "雨巷面馆",
+    "hook": "一口锅，两位客人。谁在赶末班车？",
+    "controls": "点汤底，按单加蛋，再把面送到客人手里。",
+    "theme": {
+      "ink": "#09222a",
+      "accent": "#ffdfa1",
+      "artwork": false
+    },
+    "hero": "pair",
+    "shots": [
+      "first",
+      "pair",
+      "rescue",
+      "finish"
+    ],
+    "moments": [
+      "pair",
+      "rescue",
+      "finish"
+    ]
+  },
+  "steps": [
+    {
+      "tick": 8
+    },
+    {
+      "tap": "#clear"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "tap": "#cat"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "capture": "first"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 play 2 1"
+      }
+    },
+    {
+      "tap": "#chili"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "tap": "#rabbit"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 served 4"
+      }
+    },
+    {
+      "capture": "pair"
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "tap": "#clear"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "tap": "#egg"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "2 late"
+      }
+    },
+    {
+      "capture": "late"
+    },
+    {
+      "tap": "#hint"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "tap": "#hint"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "2 play 0"
+      }
+    },
+    {
+      "tap": "#chili"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "tap": "#rabbit"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "tap": "#clear"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "tap": "#egg"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "tap": "#cat"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "2 served 5"
+      }
+    },
+    {
+      "capture": "rescue"
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "tap": "#chili"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "tap": "#egg"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "tap": "#cat"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "tap": "#clear"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "tap": "#egg"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "tap": "#rabbit"
+    },
+    {
+      "tick": 19
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "3 served 6"
+      }
+    },
+    {
+      "capture": "finish"
+    }
+  ]
+}

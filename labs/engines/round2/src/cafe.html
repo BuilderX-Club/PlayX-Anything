@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>雨巷面馆 · 双客夜班</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#263e47,#09171f 75%);color:#fff0d4;min-height:100svh;margin:0;display:grid;align-items:center;font:570 16px/1.55 system-ui;user-select:none}main{margin:auto;width:min(96vw,1250px,170svh);padding:15px 0}
+header,nav,.status,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,'Songti SC',serif;color:#ffdf9d}h1{font-size:clamp(25px,3.2vw,38px);letter-spacing:.05em}
+header{margin-bottom:18px}small{font:600 12px monospace;color:#f3ac67;letter-spacing:.15em}
+article{display:grid;grid-template-columns:minmax(0,1fr) 31%;align-items:center;gap:20px}
+button{border:1px solid #44616d;border-radius:10px;background:#193440;color:#ffedcb;font:inherit;padding:10px 14px;cursor:pointer;touch-action:manipulation;box-shadow:0 3px #07131e}button:disabled{opacity:.51;cursor:default}button:active{transform:translateY(1px)}button:enabled:hover,button:focus-visible{outline:2px solid #f8db95}
+#room{position:relative;box-shadow:0 20px 55px #0006;outline:1px solid #c68745;border-radius:16px;overflow:hidden}
+#view{aspect-ratio:1000/562}#view canvas{display:block;width:100%!important;height:100%!important;margin:0!important}
+.ticket{position:absolute;top:3%;left:37%;transform:translateX(-50%);background:#ffebc2;color:#422216;text-align:center;width:25%;padding:1% 0;font-size:clamp(11px,1.45vw,18px);line-height:1.25;box-shadow:0 4px 10px #210c0399;border-radius:7px;overflow:hidden}
+#ticket1{left:66%}.ticket i{font-size:.81em;font-style:normal;display:block;margin:2px;color:#6a3922}
+.ticket span{position:absolute;bottom:0;left:0;background:#267156;height:4px}.ticket.warn span{background:#e65330}.ticket.warn i{color:#a02d0f}.ticket.ok{background:#bbf5cd}
+aside{padding:20px;display:grid;gap:14px;align-content:center;border:1px solid #47606a;border-radius:18px;background:linear-gradient(#142f3a,#0e212b)}
+.status{font-size:14px;color:#91d5cc}.status b{color:#ffb96b}
+h2{font-size:25px}.sep{border-bottom:1px solid #47606a;padding-bottom:10px}
+#msg{font-size:15px;min-height:3.1em;color:#ffe8cf}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid button{padding:10px 3px;font-size:15px;background:linear-gradient(#ffd887,#f9ac65);color:#372010;font-weight:720}
+#egg{background:#ffe4a2}#tea{background:#a7dbc3}#cat,#rabbit{background:#1e685a;color:#fff6dd}
+#undo{flex:1}#start,#next,#again{background:#ffce78;color:#362410;flex:2}
+#panel{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);text-align:center;background:#0c222aee;border-radius:15px;padding:2.1% 4%;box-shadow:0 15px 32px #1e0b0185;min-width:51%;border:1px solid #d39d50}
+#finish{display:block;color:#ffdd91;font:bold clamp(18px,2.8vw,32px) Georgia,'Songti SC',serif}#subtitle{font-size:clamp(10px,1.3vw,15px)}
+#state{position:fixed;opacity:0;top:0;left:0;font-size:1px;pointer-events:none}
+footer{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;color:#9ebfc8;margin:18px 0 0}footer em{font-style:normal;color:#ffcb88}
+@media(max-width:830px),(max-aspect-ratio:1/1){article{grid-template-columns:1fr;gap:14px}main{width:min(95vw,580px)}header{margin-bottom:10px}small{font-size:9px}nav button{font-size:13px;padding:8px}aside{gap:10px;padding:13px}h2{font-size:19px}#msg{font-size:14px;min-height:2.9em}.ticket{font-size:12px;top:2%;padding:1% 0 1.5%}.ticket span{height:3px}.ticket i{margin:1px}.grid button{font-size:14px;padding:10px 2px}
+footer{font-size:11px;margin-top:10px;gap:5px 10px}#room{border-radius:9px}#panel{width:75%}}
+@media(max-height:665px){aside{gap:6px;padding:8px}main{padding:3px 0}.grid{gap:6px}.grid button,.row button{font-size:13px;padding:7px 2px}#msg{font-size:12px;min-height:2.7em}header{margin:0 0 7px}h1{font-size:22px}small{display:none}.status{font-size:12px}footer{margin-top:6px}.sep{padding-bottom:5px}.ticket{font-size:10px}}
+@media(orientation:landscape) and (max-height:530px){main{width:min(97vw,207svh)}article{grid-template-columns:minmax(0,1fr) 37%;gap:10px}aside{padding:6px}header{margin-bottom:4px}h2{font-size:16px}footer{font-size:10px;gap:10px}.grid button{font-size:12px}nav button{font-size:12px;padding:5px}#msg{font-size:11px}#panel{width:70%}}
+</style></head><body><main>
+<header><div><h1>雨巷面馆</h1><small>MIDNIGHT NOODLES　 /　 双客夜班</small></div><nav><button id="sound">音效开</button><button id="reset">重来</button></nav></header>
+<article><div id="room"><div id="view"></div><div id="ticket0" class="ticket"><strong id="order0"></strong><i id="due0"></i><span id="time0"></span></div><div id="ticket1" class="ticket"><strong id="order1"></strong><i id="due1"></i><span id="time1"></span></div><div id="panel" hidden><strong id="finish"></strong><span id="subtitle"></span></div></div>
+<aside><div class="status"><b id="night"></b><span id="turn"></span><span id="coins"></span></div><div class="sep"><h2 id="pot"></h2><p id="msg"></p></div>
+<div class="grid"><button id="clear">①　清汤</button><button id="chili">②　红油</button><button id="egg">③　加蛋</button><button id="tea"></button><button id="cat">④　给橘猫</button><button id="rabbit">⑤　给小兔</button></div>
+<div class="row"><button id="undo">撤回</button><button id="start">开门迎客　→</button><button id="next" hidden>下一批　→</button><button id="again" hidden>再开一晚</button></div></aside></article>
+<footer><em>每次操作用 1 拍</em><span>清汤 / 红油 5 枚，蛋面 8 枚</span><span>提前送达 +1 枚</span><span>全晚只能续茶一次</span></footer>
+<output id="state">loading</output>
+</main><script>/*GAME*/</script></body></html>

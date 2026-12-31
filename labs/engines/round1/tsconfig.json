@@ -1,0 +1,1 @@
+{"compilerOptions":{"module":"ESNext","moduleResolution":"Bundler","strict":true,"target":"ES2021","skipLibCheck":true,"noEmit":true,"types":[],"isolatedModules":true,"verbatimModuleSyntax":true},"include":["src/**/*.ts"]}

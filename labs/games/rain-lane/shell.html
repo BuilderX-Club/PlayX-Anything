@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>雨巷面馆</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 12%,#233643,#0d191f 65%);color:#fbe9c7;font:550 16px/1.45 system-ui;display:grid;align-items:center}
+main{width:min(95vw,1230px,158svh);margin:auto;padding:14px 0}
+header,nav,.bar,.actions{display:flex;gap:9px;align-items:center;justify-content:space-between}header{margin-bottom:18px}
+h1,h2{font-family:Georgia,'Songti SC',serif;color:#ffdf99;letter-spacing:.1em;margin:0}h1{font-size:32px}
+b,small{color:#eca965;letter-spacing:.15em}button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit;background:#213642;border:1px solid #57717a;padding:10px;border-radius:9px;box-shadow:0 3px #071419}
+button:disabled{opacity:.42;cursor:default}button:hover:enabled{border-color:#f5b348}button:active{transform:translateY(2px)}
+article{display:grid;grid-template-columns:minmax(0,1fr) 29%;gap:22px}#stage{position:relative;align-self:center;border-radius:18px;overflow:hidden;border:1px solid #946030;background:#112032}
+#view{aspect-ratio:16/9}canvas{display:block}aside{background:#11252ae8;border:1px solid #546563;padding:18px;border-radius:15px;display:grid;gap:12px;align-content:center}
+.ticket{position:absolute;top:4%;left:19%;width:23%;background:#ffedc9;color:#3d2317;padding:6px;font-weight:bold;text-align:center;border-radius:5px;box-shadow:0 2px 12px #30150070;font-size:clamp(12px,1.3vw,18px)}
+#b{left:57%}.ticket i{font-size:.82em;color:#ab3d24;font-style:normal}.ticket.done{background:#90ddbc}
+#hint{color:#ffde98}#guide{font-size:15px;min-height:3em;margin:0}#rank{color:#95dbc2;font-size:13px}
+.bar{font-size:13px;color:#ffc16e}.actions button{flex:1}
+.recipe{display:grid;grid-template-columns:1fr 1fr;gap:9px}.recipe button{color:#241911;background:linear-gradient(#ffda8c,#ed9a54);font-weight:750}
+#egg{grid-column:1/-1;background:linear-gradient(#fdebba,#edbd77)}#cat,#rabbit{background:#206050;color:#f5f5d4}
+#next{background:#ffc263;color:#142022;font-weight:bold}#state{position:fixed;left:0;top:0;opacity:0;font-size:1px;pointer-events:none}
+nav button,.actions button{padding:8px 11px;font-size:14px}
+@media(max-width:805px),(max-aspect-ratio:1/1){
+main{width:min(96vw,600px);padding:8px 0}article{grid-template-columns:1fr;gap:8px}header{margin-bottom:8px}h1{font-size:23px}small{font-size:10px}aside{padding:12px;gap:9px}h2{font-size:20px}.ticket{font-size:11px;width:28%;left:14%;padding:3px;top:2%}#b{left:58%}
+#guide{font-size:14px;min-height:2.8em}.recipe button{font-size:14px;padding:10px 3px}
+}
+@media(max-height:650px){header small{display:none}aside{gap:5px;padding:7px}h2{font-size:17px}.recipe{gap:5px}.recipe button{padding:7px 3px;font-size:13px}.actions button{padding:5px 3px}#guide{font-size:12px;min-height:2.6em}}
+@media(orientation:landscape) and (max-height:515px){main{width:97vw}article{grid-template-columns:minmax(0,1fr) 37%;gap:7px}header{margin-bottom:5px}h1{font-size:20px}nav button{padding:4px 9px}.bar{font-size:11px}}
+</style></head>
+<body><main><header><div><h1>雨巷面馆</h1><small>MIDNIGHT NOODLES</small></div><nav><button id="sound">声音开</button><button id="reset">重开</button></nav></header>
+<article><div id="stage"><div id="view"></div><div class="ticket" id="a"></div><div class="ticket" id="b"></div></div>
+<aside><div class="bar"><b id="night"></b><span id="turn"></span></div>
+<h2 id="title"></h2><div id="rank"></div><p id="guide" aria-live="polite"></p>
+<div class="recipe"><button id="clear">1　清汤</button><button id="chili">2　红油</button><button id="egg">3　加溏心蛋</button><button id="cat">4　给橘猫</button><button id="rabbit">5　给小兔</button></div>
+<button id="next" hidden>下一夜</button><div class="actions"><button id="undo">撤回</button><button id="hint">线索</button></div>
+</aside></article></main><output id="state">loading</output>
+<script>/*GAME*/</script></body></html>
