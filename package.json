@@ -44,6 +44,7 @@
     "verify:classic": "node examples/canopy-lock/build-classic.mjs && node tests/canopy-classic.js",
     "eval:skill": "node evals/skill.mjs",
     "eval:cost": "esbuild evals/cost.ts --platform=node --target=node22 --format=esm --outfile=out/cost.mjs --log-level=warning && node out/cost.mjs",
+    "eval:abc": "tsc -p evals/abc && esbuild evals/cost.ts --platform=node --target=node22 --format=esm --outfile=out/cost.mjs --log-level=warning && esbuild evals/abc/main.ts --bundle --packages=external --platform=node --target=node22 --format=esm --outfile=out/abc.mjs --log-level=warning && node out/abc.mjs",
     "eval:report": "node evals/overview.mjs",
     "eval:journeys": "node evals/journeys.mjs",
     "eval:probes": "node evals/probes.mjs",

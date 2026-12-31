@@ -108,3 +108,17 @@ npm run eval:cost -- report out/ledger.json
 4. 每组每个需求至少 3 次，运行顺序交错。失败样本照常计入。
 5. 用 `eval:cost` 记录各阶段。三组成品都交给 C 版 `playx verify --full` 和同一位评测者验收，避免各组自己判自己。
 6. 报告首玩时间、各阶段成本、技术干预、通过率和全部失败样本，给出每次结果，不只给平均值。自动通关与真人试玩分开写。
+
+### 运行与结果
+
+脚本在 `evals/abc/`，编译方式与 `eval:cost` 相同。首次结果见 [abc/results.md](abc/results.md)，逐次数据见 [abc/results.json](abc/results.json)。
+
+B、C 两组各需一个装好工具包的空目录：在对应提交上 `npm ci --ignore-scripts && npm run build && npm pack`，把该版本的 `skills/playx-anything` 复制到空目录的 `.claude/skills/`，再在空目录里运行 `node .claude/skills/playx-anything/scripts/tools.mjs setup <tgz> <sha256>`。
+
+```sh
+npm run eval:abc -- run tiles:1 lighthouse:1 --work <记录目录> --tool B=<目录> --tool C=<目录>
+npm run eval:abc -- judge --work <记录目录>
+npm run eval:abc -- report --work <记录目录> --cli <C 版 cli.js>
+```
+
+记录目录和运行目录（`--runs`，默认系统临时目录下的 `playx-abc`）放在仓库外。`run` 会启动付费会话。`report` 读取本机 `~/.claude/projects` 下的会话日志，只把数字写进 `results.json`。

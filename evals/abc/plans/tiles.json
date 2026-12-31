@@ -1,0 +1,31 @@
+{
+  "mobile": true,
+  "size": [390, 844],
+  "promo": {
+    "lang": "zh",
+    "title": "反色拼图",
+    "hook": "五关反色拼图，从全白翻出目标图案。",
+    "controls": "点格子，或按数字键 1–9。",
+    "shots": ["flip", "solved"],
+    "hero": "solved"
+  },
+  "steps": [
+    { "key": "1" },
+    { "wait": 500 },
+    { "expect": { "selector": "#state", "text": "board=11" } },
+    { "capture": "flip" },
+    { "key": "z" },
+    { "wait": 500 },
+    { "expect": { "selector": "#state", "text": "board=0" } },
+    { "key": "5" },
+    { "wait": 500 },
+    { "expect": { "selector": "#state", "text": "status=solved" } },
+    { "capture": "solved" },
+    { "key": "n" },
+    { "wait": 1200 },
+    { "expect": { "selector": "#state", "text": "level=2" } },
+    { "key": "r" },
+    { "wait": 300 },
+    { "expect": { "selector": "#state", "text": "board=0" } }
+  ]
+}
