@@ -70,3 +70,24 @@ The first command writes a Chinese report and a machine-readable snapshot to `ou
 Use [the P0 guide](../docs/quality.zh-CN.md) for independent installation, evidence formats and the four-game browser comparison. The local rule schema is playx/quality/3. Its targets distinguish active and historical variants. Older snapshots are retained but incompatible comparisons are rejected. The seeded fast-check search intentionally tries to disprove a hypothesis and saves the shrunk route. A missing counterexample is not a proof of balance.
 
 Run npm run eval:skill for deterministic scope fixtures, or pass observed workflow records as additional arguments. These checks are distinct from actual Skill discovery, the eight-brief model comparison and first-time human play.
+
+## Creation cost · 创作成本
+
+记录一次创作在首次可玩、制作、验收返工和交付各阶段的成本。只在评测时使用，普通创作无需运行。工具在本机读取宿主日志，只输出数字、模型名和宿主名，不含提示、回复、工具正文、路径或会话标识。
+
+```sh
+npm run eval:cost -- mark out/marks.json playable    # 开始计时，收到需求时运行
+npm run eval:cost -- mark out/marks.json production  # 首次真实操作成功时运行
+npm run eval:cost -- mark out/marks.json rework      # 验收发现问题时运行，可多次进出
+npm run eval:cost -- mark out/marks.json delivery
+npm run eval:cost -- mark out/marks.json stop
+npm run eval:cost -- collect out/marks.json session.jsonl > out/ledger.json
+npm run eval:cost -- report out/ledger.json
+```
+
+- collect 目前读取 Claude Code 的 JSONL。子任务有独立日志时一并传入。其他宿主用 `template` 生成空白账目后手填。
+- 总输入含缓存输入，非缓存输入等于两者之差，写入缓存的部分算非缓存。Claude 日志里的 input_tokens 不含缓存，collect 会先加回。
+- 工具回传的文字按字节、图片按张数记录，已包含在下一次输入里，不计入 token 合计。同一次回复在日志中重复出现时只计一次。
+- null 显示为未测，0 表示测得为零，没有进入的阶段记 0。部分阶段缺数时合计标为部分。environment、interventions、passed 和媒体成本由评测者按实际填写。
+- 仓库和 Issue 只提交汇总表。原始日志留在本机。
+- 单次结果只用于定位问题，不能代表平均水平，也不能换算为账单金额。

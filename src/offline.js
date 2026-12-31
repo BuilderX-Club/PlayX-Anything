@@ -190,17 +190,26 @@ export async function auditFile(
     serviceWorkers: "block",
     reducedMotion: plan.reducedMotion === false ? "no-preference" : "reduce",
   });
-  let step = 0;
+  let step = 0,
+    p;
+  const differs = (expected, actual, message) =>
+    Object.assign(Error(message), { expected, actual });
   try {
-    const p = await ctx.newPage();
+    p = await ctx.newPage();
     p.setDefaultTimeout(6500);
     ctx.on("page", (page) => {
       events.push(t("New page", "打开了新页面"));
       page.close().catch(() => {});
     });
-    p.on("pageerror", (e) =>
-      events.push(t("Page error: ", "页面错误：") + e.message.slice(0, 240)),
-    );
+    p.on("pageerror", (e) => {
+      // Name the first frame without the local directory.
+      const frame = e.stack?.match(/^\s*at .*$/m)?.[0].trim() ?? "";
+      events.push(
+        t("Page error: ", "页面错误：") +
+          e.message.slice(0, 240) +
+          (frame && " · " + frame.replace(/file:\/\/\S*\//, "").slice(0, 160)),
+      );
+    });
     p.on("dialog", (d) => {
       events.push(t("Dialog", "弹出对话框"));
       d.dismiss().catch(() => {});
@@ -311,7 +320,8 @@ export async function auditFile(
           ),
         );
     }
-    const captureFrame = () => p.screenshot({ timeout: startupTimeout || 6500 });
+    const captureFrame = () =>
+      p.screenshot({ timeout: startupTimeout || 6500 });
     const screenshots = {},
       still = Object.create(null);
     const picks =
@@ -435,10 +445,21 @@ export async function auditFile(
         else await frames(v);
       } else if (op === "expect") {
         const target = p.locator(v.selector).first();
-        await target.waitFor({ state: "visible" });
+        await target.waitFor({ state: "visible" }).catch(() => {
+          throw differs(
+            v.selector + " visible",
+            "missing or hidden",
+            t(
+              `${v.selector} is missing or hidden`,
+              `找不到可见的 ${v.selector}`,
+            ),
+          );
+        });
         const actual = await target.innerText();
         if (!actual.includes(v.text))
-          throw Error(
+          throw differs(
+            v.text,
+            actual.slice(0, 400),
             t(
               `Expected “${v.text}” at ${v.selector}, got “${actual.slice(0, 140)}”`,
               `期望在 ${v.selector} 看到“${v.text}”，实际为“${actual.slice(0, 140)}”`,
@@ -528,11 +549,30 @@ export async function auditFile(
       ...metadata,
     };
   } catch (e) {
-    throw Error(
-      t(
-        `Offline step ${step} failed: ${e.message}`,
-        `离线测试第 ${step} 步失败：${e.message}`,
+    const [first] = e.message.split("\n");
+    const failure = {
+      step,
+      // The plan replays up to here. This is the action to look at first.
+      lastInput: plan.steps
+        .slice(0, step)
+        .findLast((s) => inputOps.includes(Object.keys(s)[0])),
+      at: step ? { [`steps[${step - 1}]`]: plan.steps[step - 1] } : "load",
+      expected: e.expected,
+      actual: e.actual ?? first,
+      log: e.message === first ? undefined : e.message,
+      events,
+    };
+    throw Object.assign(
+      Error(
+        t(
+          `Offline step ${step} failed: ${first}`,
+          `离线测试第 ${step} 步失败：${first}`,
+        ),
       ),
+      {
+        failure,
+        screenshot: await p?.screenshot({ timeout: 3000 }).catch(() => null),
+      },
     );
   } finally {
     await ctx.close();

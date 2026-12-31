@@ -70,7 +70,7 @@ ${t("Studio, art direction and media", "工作台、美术方向与素材")}
 
 ${t("Offline play and delivery", "离线试玩与交付")}
   playx demo <${t("new-arcade.html", "新试玩馆.html")}>
-  playx check <${t("html|zip|directory", "html|zip|目录")}>
+  playx check <${t("html|zip|directory", "html|zip|目录")}> [--full]
   playx pack <${t("input", "输入")}> <${t("new-folder", "新目录")}>
   playx create <new-folder> [--canvas | --template id]
   playx build <game.ts> <new.html> [look|--proofs]
@@ -91,7 +91,7 @@ ${t("Creation and review", "创作与评审")}
   playx model <${t("recipe.json", "配方.json")}> <${t("new.glb", "新模型.glb")}> <${t("model", "模型")}> [${t("direction", "方向")}] [--instances]
   playx canvas <${t("authored.js", "自编源码.js")}> <${t("new.html", "新文件.html")}> [${t("direction | --proofs", "方向 | --proofs")}]
   playx art <${t("sprite.json", "精灵.json")}> <${t("new-folder", "新目录")}>
-  playx session status | handoff <entry> [--root folder] [--id game] [--plan file]
+  playx session status | handoff <entry> [--brief] [--goal text] [--root folder] [--id game] [--plan file]
   playx project env [entry.ts] | bind <entry.ts> <release> <variant> [parent]
   playx project art <release> <art.json> <proof-dir>
   playx phaser list | route <task> | read <topic> [section] | audit <game.ts>

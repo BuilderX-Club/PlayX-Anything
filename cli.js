@@ -51,6 +51,9 @@ function load(file, readInput, lang) {
   return entries;
 }
 async function run({ lang, args: [command, ...args] }) {
+  const full =
+    ["check", "pack", "release"].includes(command) && args.includes("--full");
+  if (full) args = args.filter((arg) => arg !== "--full");
   const [input, dest, requestedPlan] = args;
   const typed = command === "release" && input?.endsWith(".ts");
   const project =
@@ -167,6 +170,10 @@ async function run({ lang, args: [command, ...args] }) {
       ),
     );
   const { inspect, readInput } = await import("./src/core.js");
+  // An unbuilt checkout still checks and packs. It prints the complete report.
+  const brief = fs.existsSync(new URL("./dist/report.js", import.meta.url))
+    ? await import("./dist/report.js")
+    : null;
   const author = typed ? await import("./dist/author.js") : null;
   const compiled = typed ? await author.compileGame(input) : null;
   const plan =
@@ -188,7 +195,19 @@ async function run({ lang, args: [command, ...args] }) {
     if (r.archive) {
       const proof =
         command === "release"
-          ? await verify(r, plan, path.dirname(path.resolve(dest)), lang)
+          ? await verify(r, plan, path.dirname(path.resolve(dest)), lang).catch(
+              (e) => {
+                if (brief && e.failure)
+                  e.evidence = brief.failureLine(
+                    e.failure,
+                    brief.record(
+                      { status: "failed", input, plan: planFile, ...e.failure },
+                      e.screenshot,
+                    ),
+                  );
+                throw e;
+              },
+            )
           : { report: { offline: "not-tested" }, screenshots: {} };
       if (source) {
         proof.source = source;
@@ -199,9 +218,21 @@ async function run({ lang, args: [command, ...args] }) {
       const draft = prepare(r, path.parse(input).name);
       const { writeRelease } = await import("./src/release.js");
       writeRelease(dest, draft, r.report, proof);
+      if (command === "release")
+        brief?.record({ status: "passed", input, plan: planFile, dest });
     }
   }
-  console.log(JSON.stringify(r.report, null, 2));
+  const saved =
+    r.archive && command !== "check"
+      ? path.join(dest, "report.json")
+      : undefined;
+  console.log(
+    JSON.stringify(
+      full || !brief ? r.report : brief.summary(r.report, saved),
+      null,
+      2,
+    ),
+  );
   if (!r.archive) process.exitCode = 1;
 }
 let options, finish;
@@ -225,6 +256,7 @@ try {
   if (options?.lang === "zh" && e.path && Object.hasOwn(errors, e.code))
     console.error(`${e.code} · ${errors[e.code]} · ${e.dest ?? e.path}`);
   else console.error(e.message);
+  if (e.evidence) console.error(e.evidence);
   process.exitCode = 2;
 } finally {
   finish?.(!process.exitCode);

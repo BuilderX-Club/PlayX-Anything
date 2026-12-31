@@ -187,7 +187,11 @@ export function inspect(entries, lang = "en") {
           )
             bad(
               "navigation",
-              t("Remove external navigation via ", "请移除外部跳转 ") + name,
+              // Names the call as written. A game's own open() also stops here.
+              t(
+                `Remove external navigation via ${src.slice(cal.start, cal.end).slice(0, 60)}. Rename it if it is the game's own method`,
+                `请移除外部跳转 ${src.slice(cal.start, cal.end).slice(0, 60)}。若是作品自己的方法，请改名`,
+              ),
             );
           if (name === "createElement" && n.arguments[0]?.value === "canvas")
             canvas = true;

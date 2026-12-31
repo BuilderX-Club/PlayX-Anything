@@ -221,10 +221,55 @@ test("Handoff follows a moved project, never writes a private journal", (t) => {
   assert(!fs.existsSync(path.join(work, ".playx")));
 });
 
-test("Default starter is offline Phaser and its editable snapshot reproduces the player", async (t) => {
+test("The default project is a blank scene that rebuilds after moving", async (t) => {
+  const root = temp(t),
+    first = path.join(root, "first"),
+    moved = path.join(root, "elsewhere", "moved");
+  createProject(first);
+  assert.deepEqual(fs.readdirSync(first).sort(), [
+    "assets.d.ts",
+    "game.ts",
+    "offline.json",
+    "shell.html",
+    "tsconfig.json",
+    "types",
+  ]);
+  const entry = path.join(first, "game.ts");
+  const game = await compileGame(entry);
+  assert.equal(game.scene, true);
+  // Nothing from an example game reaches a new author, in source or in the player.
+  const authored = ["game.ts", "shell.html", "offline.json"]
+    .map((f) => fs.readFileSync(path.join(first, f), "utf8"))
+    .join("\n");
+  assert.doesNotMatch(
+    authored,
+    /cloud|post|courier|pond|邮差|苔灯|信|Route|playx\//i,
+  );
+  assert.match(game.html, /Phaser Studio Inc/);
+  assert.doesNotMatch(game.html, /0x0funky|GameFactory-3A/);
+  assert(inspect([["index.html", bytes(game.html)]]).archive);
+  reviewPlan(JSON.parse(fs.readFileSync(path.join(first, "offline.json"))));
+  // The entry alone is enough to change the game.
+  fs.writeFileSync(
+    entry,
+    fs
+      .readFileSync(entry, "utf8")
+      .replace('"Untitled"', '"Nine Lamps"')
+      .replace("this.count += 1", "this.count += 3"),
+  );
+  const edited = await compileGame(entry);
+  assert.match(edited.html, /Nine Lamps/);
+  assert.notEqual(edited.html, game.html);
+  fs.mkdirSync(path.dirname(moved));
+  fs.renameSync(first, moved);
+  const rebuilt = await compileGame(path.join(moved, "game.ts"));
+  assert(rebuilt.html === edited.html);
+});
+
+test("The Cloud Post template is offline Phaser and its editable snapshot reproduces the player", async (t) => {
   const root = temp(t),
     project = path.join(root, "post");
-  createProject(project);
+  createProject(project, false, "cloud-post");
   const game = await compileGame(path.join(project, "game.ts"));
   assert.equal(game.scene, true);
   const result = inspect([["index.html", bytes(game.html)]]);

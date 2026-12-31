@@ -9,5 +9,5 @@
       "playx/effects": ["../runtime/effects.ts"]
     }
   },
-  "include": ["quality.ts","nap.d.ts"]
+  "include": ["quality.ts","cost.ts","nap.d.ts"]
 }

@@ -73,12 +73,15 @@ try {
       timeout: 90000,
     });
   call("setup", tgz, hash, "--offline");
-  call("create", "demo");
+  call("create", "blank");
+  call("build", "blank/game.ts", "blank.html");
+  call("create", "demo", "--template", "cloud-post");
   call("build", "demo/game.ts", "demo.html");
   const reference = (id) => path.resolve("out", id + ".html");
   call("create", "pond", "--template", "pond-lights");
   call("build", "pond/game.ts", "pond.html");
   for (const [id, file] of [
+    ["blank", "blank.html"],
     ["cloud-post", "demo.html"],
     ["pond-lights", "pond.html"],
   ]) {

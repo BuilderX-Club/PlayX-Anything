@@ -27,6 +27,13 @@ For each offer, save the file locally, run offer, present the resulting version,
 
 Build and preview are real file paths relative to this game. Prefer versioned self-contained files. The journal fingerprints those files when offered and rechecks on choice. It cannot verify who spoke, whether a linked dependency changed, whether play is fun or whether the creator approved publication. Use one writer at a time. After final acceptance, keep the journal for revisions. Never include .playx in game.zip.
 
+## Handing work to a fresh task
+
+    node "$S/scripts/session.mjs" handoff story/game.ts --brief
+    node "$S/scripts/session.mjs" handoff story/game.ts --brief --goal "Light all nine tiles. Undo is required."
+
+--brief prints only the goal, settled decisions, entry, needed API, current failure and how to verify. It works before the entry exists. If the host can isolate tasks, start one with that text for a new game or after a long discussion. Otherwise open a new conversation with it. Do not paste earlier research, rejected options or logs. Put any decision that is not in the journal into --goal.
+
 The read-only handoff also works before a journal exists. It summarizes current entry digest, plan, decisions and artifact drift. Keep it private. A handoff is not approval to publish.
 
 ## Locating the right replay

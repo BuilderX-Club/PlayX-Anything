@@ -19,7 +19,7 @@ node cli.js session handoff examples/field.js --id drift-sol
 独立 Skill 在没有 npm 包的环境中也能执行 scripts/session.mjs、scripts/quality.mjs。完整 CLI 的安装见[安装说明](install.md)。装好本地工具后，将下列 node cli.js 替换为 node "$S/scripts/tools.mjs"，其中 S 指向安装的 playx-anything 目录。probe、release、check --entry 要用完整 CLI。工具不自动下载模型、不采集用户操作。
 
 ```sh
-node cli.js create demo
+node cli.js create demo --template cloud-post
 node cli.js release demo/game.ts release-v1
 node cli.js quality check release-v1 --entry demo/game.ts
 ```

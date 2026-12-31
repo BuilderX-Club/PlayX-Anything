@@ -169,6 +169,95 @@ export function transition(previous, [op, a, b, c], proposal) {
   } else throw Error("Commands: init, status, offer, choose, rewind");
   return s;
 }
+const clip = (value, max) => {
+  const s = String(value ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return s.length > max ? s.slice(0, max - 1) + "…" : s;
+};
+// What was settled, without the alternatives, test notes or artifact paths.
+const settled = ({ proposal, id }) => {
+  // Older journals can hold a decision without its options. The id still travels.
+  const pick = proposal.options?.find((x) => x.id === id);
+  if (!pick) return;
+  return required[proposal.stage]
+    .split(" ")
+    .filter(
+      (k) => !"risk test preview build observation".split(" ").includes(k),
+    )
+    .map((k) => k + ": " + clip(pick[k], 120))
+    .join(". ");
+};
+// The latest browser run of this entry. Written by release, never inferred.
+function lastRun(entry, base) {
+  const files = [...new Set([".", base])].flatMap((dir) => {
+    const runs = path.join(dir, ".playx/runs");
+    return fs.existsSync(runs)
+      ? fs
+          .readdirSync(runs)
+          .filter((name) => name.endsWith(".json"))
+          .map((name) => [dir, path.join(runs, name)])
+      : [];
+  });
+  for (const [dir, file] of files) {
+    const run = JSON.parse(fs.readFileSync(file, "utf8"));
+    if (path.resolve(dir, run.input) !== path.resolve(entry)) continue;
+    const { status, step, lastInput, expected, actual } = run;
+    return {
+      status,
+      step,
+      lastInput,
+      expected: expected && clip(expected, 200),
+      actual: actual && clip(actual, 200),
+      details: status === "failed" ? file : undefined,
+    };
+  }
+  return { status: "not recorded" };
+}
+function sceneAPI(entry) {
+  // A game that does not exist yet starts from the default Phaser scene.
+  if (
+    fs.existsSync(entry) &&
+    !/from\s*["']phaser["']/.test(fs.readFileSync(entry, "utf8"))
+  )
+    return "See the matching route in references/build.md";
+  const guide = fs.readFileSync(
+    new URL("../references/build.md", import.meta.url),
+    "utf8",
+  );
+  return guide.match(/^\*\*Scene API\.\*\* (.+)$/m)[1];
+}
+// Paste into a fresh task. Nothing here comes from rejected options or chat history.
+export function brief(info) {
+  const { entry, goal, decisions = [], feedback, plan, run, stage } = info;
+  need(
+    line(goal),
+    'No journal for this game. Add --goal "what the player does"',
+  );
+  const failed = run.status === "failed";
+  return [
+    "Goal: " + clip(goal, 600),
+    ...(decisions.length
+      ? [
+          "Decided, do not reopen:",
+          ...decisions.map(
+            (d) =>
+              `- ${d.stage}: ${d.choice ?? d.id}. Creator said: ${clip(d.reply, 160)}`,
+          ),
+        ]
+      : []),
+    ...(stage && stage !== "done" ? ["Open stage: " + stage] : []),
+    ...(feedback ? ["Latest feedback: " + clip(feedback, 240)] : []),
+    info.entryHash
+      ? `Entry: ${entry}. Replay: ${plan ?? "none yet"}`
+      : `Entry: none yet. Run playx create ${path.dirname(entry)}`,
+    failed
+      ? `Current failure: ${JSON.stringify({ ...run, status: undefined })}`
+      : "Current failure: none known. Last offline run: " + run.status,
+    "API: " + info.api,
+    `Verify: playx release ${entry} <new-folder>${plan ? " " + plan : ""}. It must pass offline with a contrasting outcome and reset.`,
+  ].join("\n");
+}
 // Restrict implicit lookup to the game workspace. Keep plan discovery separate.
 function journalRoot(entry, root) {
   const dir = path.dirname(path.resolve(entry));
@@ -205,16 +294,18 @@ function journalRoot(entry, root) {
 function main(args) {
   const entry = args[1] || "game.ts";
   const options = {};
+  const short = args[0] === "handoff" && args.includes("--brief");
+  if (short) args = args.filter((a) => a !== "--brief");
   if (args[0] === "handoff")
     for (let i = 2; i < args.length; i += 2) {
       const key = args[i];
       if (
-        !["--plan", "--id", "--root"].includes(key) ||
+        !["--plan", "--id", "--root", "--goal"].includes(key) ||
         !args[i + 1] ||
         options[key.slice(2)]
       )
         throw Error(
-          "handoff <entry> [--id game] [--plan file] [--root folder]",
+          'handoff <entry> [--id game] [--plan file] [--root folder] [--goal "text"] [--brief]',
         );
       options[key.slice(2)] = args[i + 1];
     }
@@ -288,12 +379,16 @@ function main(args) {
       journal: prev
         ? { status: "found", root: path.relative(process.cwd(), base) || "." }
         : { status: "missing" },
+      goal: options.goal ?? prev?.brief,
       stage: prev?.stage,
+      feedback: prev?.feedback,
       decisions: prev?.decisions.map((d) => ({
         stage: d.proposal.stage,
         id: d.id,
+        choice: settled(d),
         reply: d.reply,
       })),
+      run: lastRun(entry, base),
       pending: prev?.pending?.proposal?.stage,
       pendingRevision: prev?.pending?.revision,
       delivery: indexed
@@ -318,7 +413,11 @@ function main(args) {
           : undefined,
       files,
     };
-    console.log(JSON.stringify(info, null, 2));
+    console.log(
+      short
+        ? brief({ ...info, api: sceneAPI(entry) })
+        : JSON.stringify(info, null, 2),
+    );
     return;
   }
   const s = transition(prev, args, payload);
