@@ -142,7 +142,10 @@ export function route(text) {
       : null;
   const read = decision
     ? profile
-      ? ["build", ...(guidance?.topics.length > 1 ? ["phaser"] : [])]
+      ? [
+          profile === "phaser" ? "start" : "build",
+          ...(guidance?.topics.length > 1 ? ["phaser"] : []),
+        ]
       : ["engines"]
     : [...rule.read, ...(guidance ? ["phaser"] : [])];
   return {

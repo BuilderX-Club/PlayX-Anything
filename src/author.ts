@@ -31,7 +31,8 @@ export function createProject(
     !fs.existsSync(path.join(source, "game.ts"))
   )
     throw Error("Unknown game starter: " + template);
-  if (!folder) throw Error("playx create <new-folder>");
+  if (!folder || folder.startsWith("-"))
+    throw Error("playx create <new-folder>");
   fs.mkdirSync(folder);
   fs.cpSync(source, folder, {
     recursive: true,

@@ -32,13 +32,16 @@ export type Setup = {
   tools: Partial<Record<Group, string>>;
 };
 
-export function schedule(work: string): Row[] {
+export function schedule(
+  work: string,
+  groups: readonly Group[] = ["A", "B", "C"],
+): Row[] {
   const file = path.join(work, "map.json");
   if (!fs.existsSync(file)) {
     const map: Row[] = [];
     for (const rep of [1, 2, 3])
       for (const need of ["tiles", "lighthouse"] as const)
-        for (const group of ["A", "B", "C"] as const)
+        for (const group of groups)
           map.push({
             id: "w" + randomBytes(4).toString("hex"),
             need,
@@ -152,9 +155,14 @@ function session(setup: Setup, row: Row): Promise<void> {
   );
 }
 
-// Each batch is need:rep, such as tiles:1. Its three groups run together.
-export async function run(setup: Setup, batches: string[]) {
-  const map = schedule(setup.work);
+// Each batch is need:rep, such as tiles:1. Its groups run together. The first call
+// for a work folder fixes which groups it holds.
+export async function run(
+  setup: Setup,
+  batches: string[],
+  groups?: readonly Group[],
+) {
+  const map = schedule(setup.work, groups);
   fs.mkdirSync(path.join(setup.work, "results"), { recursive: true });
   await Promise.all(
     batches.map(async (batch) => {

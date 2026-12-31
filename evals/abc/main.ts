@@ -6,13 +6,13 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { collect } from "./collect.js";
 import { judge } from "./judge.js";
-import type { Need } from "./prompts.js";
+import type { Group, Need } from "./prompts.js";
 import { type Run, type Setup, run, schedule } from "./run.js";
 
 const usage =
   "npm run eval:abc -- run <need:rep ...> --work <dir> --tool B=<workspace> --tool C=<workspace>\n" +
   "  | judge --work <dir> | report --work <dir> --cli <group C cli.js>\n" +
-  "Options: --runs <dir outside the repository> --model <id> --effort <level>";
+  "Options: --runs <dir outside the repository> --model <id> --effort <level> --groups A,B,C";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -22,6 +22,7 @@ const { values, positionals } = parseArgs({
     tool: { type: "string", multiple: true },
     model: { type: "string", default: "claude-sonnet-5-6" },
     effort: { type: "string", default: "xhigh" },
+    groups: { type: "string", default: "A,B,C" },
     cli: { type: "string" },
   },
 });
@@ -94,7 +95,8 @@ async function queue(s: Setup) {
   }
 }
 
-if (op === "run" && rest.length) await run(setup(), rest);
+if (op === "run" && rest.length)
+  await run(setup(), rest, values.groups.split(",") as Group[]);
 else if (op === "judge") await queue(setup());
 else if (op === "judge-one" && rest.length === 3)
   await judge(rest[0] as Need, rest[1]!, rest[2]!);

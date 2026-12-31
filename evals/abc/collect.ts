@@ -6,6 +6,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import type { Followed, Report } from "./judge.js";
+import { reading } from "./reading.js";
 import { type Run, type Setup, schedule } from "./run.js";
 
 type Block = {
@@ -235,6 +236,7 @@ export function collect(setup: Setup, cli: string, plans: string) {
         path.join(delivery, "index.html"),
         path.join(plans, row.need + ".json"),
       ),
+      reading: reading(files),
       files: ["index.html", "source", "promo.png", "promo.txt"].filter((f) =>
         fs.existsSync(path.join(delivery, f)),
       ),

@@ -111,7 +111,7 @@ npm run eval:cost -- report out/ledger.json
 
 ### 运行与结果
 
-脚本在 `evals/abc/`，编译方式与 `eval:cost` 相同。首次结果见 [abc/results.md](abc/results.md)，逐次数据见 [abc/results.json](abc/results.json)。
+脚本在 `evals/abc/`，编译方式与 `eval:cost` 相同。结果见 [abc/results.md](abc/results.md)，逐次数据见 [abc/results.json](abc/results.json)（第一轮）和 [abc/results-2.json](abc/results-2.json)（只重跑 C 组）。
 
 B、C 两组各需一个装好工具包的空目录：在对应提交上 `npm ci --ignore-scripts && npm run build && npm pack`，把该版本的 `skills/playx-anything` 复制到空目录的 `.claude/skills/`，再在空目录里运行 `node .claude/skills/playx-anything/scripts/tools.mjs setup <tgz> <sha256>`。
 
@@ -121,4 +121,4 @@ npm run eval:abc -- judge --work <记录目录>
 npm run eval:abc -- report --work <记录目录> --cli <C 版 cli.js>
 ```
 
-记录目录和运行目录（`--runs`，默认系统临时目录下的 `playx-abc`）放在仓库外。`run` 会启动付费会话。`report` 读取本机 `~/.claude/projects` 下的会话日志，只把数字写进 `results.json`。
+记录目录和运行目录（`--runs`，默认系统临时目录下的 `playx-abc`）放在仓库外。`run` 会启动付费会话，加 `--groups C` 只跑一组，此时用新的记录目录。`report` 读取本机 `~/.claude/projects` 下的会话日志，只把数字写进 `results.json`。

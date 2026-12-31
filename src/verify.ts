@@ -223,6 +223,10 @@ export async function verifyGame(
 ) {
   plan = selectPromoLanguage(plan, process.env.PLAYX_PLAYER_LANG);
   const missing = full ? gaps(plan) : [];
+  if (release && !fs.existsSync(path.join(release, "game.zip")))
+    throw Error(
+      `No release at ${release}. --release compares an existing one. Make it first: playx release ${input} ${release}`,
+    );
   return withBuild(input, lang, async ({ game, sha256, work, visit }) => {
     if (release) {
       const other = digest(fs.readFileSync(path.join(release, "game.zip")));

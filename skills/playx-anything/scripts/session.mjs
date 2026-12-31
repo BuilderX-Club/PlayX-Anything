@@ -222,7 +222,7 @@ function sceneAPI(entry) {
   )
     return "See the matching route in references/build.md";
   const guide = fs.readFileSync(
-    new URL("../references/build.md", import.meta.url),
+    new URL("../references/start.md", import.meta.url),
     "utf8",
   );
   return guide.match(/^\*\*Scene API\.\*\* (.+)$/m)[1];
