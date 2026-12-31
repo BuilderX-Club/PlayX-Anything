@@ -87,6 +87,12 @@ export const suites = {
     cases: [
       reference(
         [
+          {
+            expect: {
+              selector: "body[data-loaded=yes] #state",
+              text: "0 0 roam land idle",
+            },
+          },
           { down: "KeyW" },
           { tick: 46 },
           { up: "KeyW" },

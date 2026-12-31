@@ -379,9 +379,12 @@ async function init() {
   sync();
   el("start").hidden = true;
   document.body.dataset.loaded = "yes";
+  // Model and texture decoding must finish before the replay sends keydown.
+  document.documentElement.dataset.playxArt = "decoded";
   requestAnimationFrame(frame);
 }
 init().catch((e) => {
+  document.documentElement.dataset.playxArt = "failed";
   console.error(e);
   el("start").textContent = ui.t("fail");
 });
