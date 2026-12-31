@@ -1,0 +1,7 @@
+{"mobile":true,"fixedClock":true,"size":[360,600],
+ "promo":{"lang":"zh","title":"潮灯归港","hook":"夜潮涨起，你能把小船停在灯塔下吗？","controls":"按住出航，松开抛锚。","shots":["short","wind","home"],"hero":"wind"},
+ "steps":[
+ {"touchDown":"canvas"},{"tick":21},{"touchCancel":true},{"expect":{"selector":"#state","text":"ready 40"}},
+ {"touchDown":[120,530]},{"tick":44},{"touchUp":true},{"expect":{"selector":"#state","text":"short"}},{"capture":"short"},
+ {"touchDown":"canvas"},{"tick":67},{"capture":"wind"},{"tick":25},{"touchUp":true},{"expect":{"selector":"#state","text":"home"}},{"capture":"home"},
+ {"key":"r"},{"expect":{"selector":"#state","text":"ready 40"}}]}

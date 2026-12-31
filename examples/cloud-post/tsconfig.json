@@ -1,0 +1,22 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": [],
+    "paths": {
+      "playx/forge": [
+        "../../runtime/forge-runtime.d.mts"
+      ],
+      "playx/effects": [
+        "../../runtime/effects.ts"
+      ],
+      "playx/language": [
+        "../../runtime/language.ts"
+      ]
+    }
+  },
+  "include": [
+    "*.ts"
+  ]
+}

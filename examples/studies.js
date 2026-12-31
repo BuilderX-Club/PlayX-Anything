@@ -38,7 +38,7 @@ try {
     for (const { id, source, plan, entry, study } of games) {
       const folder = path.join(dir, id);
       fs.mkdirSync(folder + "/promo", { recursive: true });
-      const html = Buffer.from(canvasGame(fs.readFileSync(source, "utf8")));
+      const html = Buffer.from(canvasGame(fs.readFileSync(source, "utf8"),"default",false,false,source));
       const result = seal(inspect(readInput(entry, html)));
       assert(result.archive, JSON.stringify(result.report.issues));
       const packed = readInput("game.zip", result.archive);

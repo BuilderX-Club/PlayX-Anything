@@ -1,17 +1,9 @@
 import { spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
-import fs from "node:fs";
 import path from "node:path";
-export function client(profile) {
-  const root = fileURLToPath(new URL("./node_modules/cf/", import.meta.url));
-  if (
-    !fs.existsSync(root) ||
-    JSON.parse(fs.readFileSync(path.join(root, "package.json"))).version !==
-      "1.0.0"
-  )
-    throw Error(
-      "Install cf / 安装发布工具: npm ci --prefix platforms/cloudflare --ignore-scripts",
-    );
+import { cfRoot } from "./tools.js";
+export function client(profile, project) {
+  const root = cfRoot(project);
+  if (!root) throw Error("Install cf / 安装发布工具: playx cloudflare --setup");
   const env = { ...process.env, CI: "true" };
   for (const key of Object.keys(env))
     if (/^(CF_|CLOUDFLARE_)/.test(key)) delete env[key];

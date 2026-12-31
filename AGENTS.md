@@ -1,0 +1,13 @@
+# PlayX-Anything
+
+Creators own the intent, rules and look. Keep one discoverable Skill. Load only the references needed for the current step. Preserve existing projects and decisions; for new games prove the key choice in play before polishing. Validate a shared capability in two unrelated subjects. Do not prescribe scores, combat or a genre.
+
+- New code uses strict TypeScript and ESM. Keep the independent JS Skill runnable without npm. The full CLI owns the pinned compiler, validation, packaging, promo and platform tools. Do not add a second clock, input owner or physics world. Phaser 4 is the standard 2D path, with one scene clock and a version-pinned offline build. Canvas is the light path, Three.js handles spatial scenes. Treat the Forge and OpenGame helpers as optional per-game capabilities. Keep the same scanner and sealed-ZIP checks for every engine.
+- Keep project assets beside source, examples under examples/, platform code out of the runtime. Use explicit imports in TS. Keep legacy JS and Studio entry points working. Record dependency version, license, measured cost, regression case and fallback before adoption.
+- Use npm ci --ignore-scripts, npm run build, npm test, npm run budget:check. Node tests must not require a browser or skip a missing build. Run the separate browser suites from .github/workflows/verify.yml through the host's browser wrapper. Use fixedClock for repeatable actions. Browser touch emulation, real devices, independent players and model evaluations are different evidence.
+- Preserve LICENSE and NOTICE and their Skill copies. Record assets and third-party terms in NOTICE.md. Never impose a runtime license on unrelated author code. Do not ship private decisions, absolute paths, author tools or debug setters.
+- Test the actual sealed ZIP. Local release and Cloudflare --dry-run do not authorize account access, traffic changes, uploads or social posts. Confirm the exact account, target, public contents, costs and version before publishing. Never discard a receipt to force an update.
+
+### Shipping a Phaser example
+
+Register the TS source, entry and plan in examples/catalog.json. Only use starter: true for a reviewed editable game.ts template. This includes its code and plan in the CLI. Keep private experiments out of the catalog. scripts/starters.mjs derives editable files from the normal source archive. Shared runtime modules live under runtime/ with licenses, while rules, levels, character poses and art stay in examples. Test both a moved source archive and a fresh installed copy. Run npm run verify:pond for layout and undo regressions.

@@ -223,7 +223,6 @@ playerAnchor.add(modelHolder);
 
 let mixer = null;
 let walkClipDuration = 3.0;
-let modelLoaded = false;
 let skinMaterial = null;
 const baseSkinColor = new THREE.Color(1, 1, 1);
 const rigBones = { eyeL: null, eyeR: null, head: null, neck: null, jaw: null };
@@ -294,7 +293,7 @@ new GLTFLoader().parse(
       mixer.clipAction(clip).play();
       mixer.setTime(0);
     }
-    modelLoaded = true;
+    canvas.dataset.model = "ready";
   },
   (err) => console.error("GLB parse error:", err),
 );
@@ -523,6 +522,7 @@ function selectSmartTarget(cycleNext = false, manualLock = false) {
 }
 
 function resetExpedition(playNow = true) {
+  clearHeld();
   state.mode = playNow ? "play" : "ready";
   state.time = 0;
   state.s = 0.65;
@@ -583,7 +583,7 @@ function beginTongueCharge() {
   state.charging = true;
 }
 
-function releaseTongueStrike(forceCharged = null) {
+function releaseTongueStrike() {
   keys.strikeHeld = false;
   if (state.mode !== "play" || state.tongue.active) return;
   const tgt = selectSmartTarget(false);
@@ -592,7 +592,7 @@ function releaseTongueStrike(forceCharged = null) {
   state.manualTarget = false;
   preTonguePad.visible = false;
 
-  const isCharged = forceCharged !== null ? forceCharged : (wasCharging && state.charge >= 0.35) || state.stereoLock >= 78;
+  const isCharged = (wasCharging && state.charge >= 0.35) || state.stereoLock >= 78;
   const maxRange = isCharged ? CHARGED_TONGUE_RANGE : QUICK_TONGUE_RANGE;
   state.charge = 0;
   const mouth = getPlayerMouthWorld();
@@ -852,7 +852,7 @@ function syncHudDOM() {
   const lockInt = Math.round(Math.max(state.stereoLock, state.charge * 100));
   const balInt = Math.round(state.balance);
   const sMeters = state.s.toFixed(1);
-  elState.textContent = `${state.mode} ${state.caught}/${REQUIRED_PREY_TOTAL} ${sMeters}m L${lockInt} B${balInt}${b1 ? " " + b1 : ""}${b2 ? " " + b2 : ""}`;
+  elState.textContent = `${state.mode} ${state.caught}/${REQUIRED_PREY_TOTAL} ${sMeters}m L${lockInt} B${balInt}${b1 ? " " + b1 : ""}${b2 ? " " + b2 : ""} ${state.charging?"charging":"idle"} shots=${state.shots}`;
 
   elPrey.textContent = (lang === "zh" ? "捕猎 " : "Prey ") + `${state.caught}/${REQUIRED_PREY_TOTAL}`;
   const pctTrail = Math.min(100, Math.round((state.s / 22.8) * 100));
@@ -896,7 +896,7 @@ elBtnLang.addEventListener("click", () => {
   refreshLanguageUI();
 });
 elBtnPause.addEventListener("click", () => {
-  if (state.mode === "play") state.mode = "pause";
+  if (state.mode === "play") {clearHeld();state.mode = "pause";}
   else if (state.mode === "pause") state.mode = "play";
   syncOverlayDOM();
   syncHudDOM();
@@ -922,38 +922,61 @@ function bindHoldMove(btn, keyName) {
       state.mode = "play";
       syncOverlayDOM();
     }
+    if (btn.dataset.pointer !== undefined) return;
+    btn.setPointerCapture(e.pointerId);
+    btn.dataset.pointer = String(e.pointerId);
     keys[keyName] = true;
     btn.dataset.held = "true";
   };
   const up = (e) => {
     e.preventDefault();
+    if (btn.dataset.pointer !== String(e.pointerId)) return;
+    delete btn.dataset.pointer;
     keys[keyName] = false;
     btn.dataset.held = "false";
   };
   btn.addEventListener("pointerdown", down);
   btn.addEventListener("pointerup", up);
   btn.addEventListener("pointercancel", up);
-  btn.addEventListener("pointerleave", up);
+  btn.addEventListener("lostpointercapture", up);
 }
 bindHoldMove(elBtnFwd, "fwd");
 bindHoldMove(elBtnBack, "back");
 
-// Press-and-hold charge OR quick tap on the STRIKE button!
+let strikePointer = null;
+function pressStrike(e) {
+  if (strikePointer !== null || state.mode !== "play") return;
+  e.currentTarget.setPointerCapture(e.pointerId);
+  strikePointer = e.pointerId;
+  beginTongueCharge();
+}
+function cancelStrike() {
+  strikePointer = null;
+  keys.strikeHeld = state.charging = false;
+  state.charge = 0;
+  preTonguePad.visible = false;
+}
+function clearHeld() {
+  cancelStrike();
+  orbitDrag = null;
+  for (const key of Object.keys(keys)) keys[key] = false;
+  for (const btn of [elBtnFwd, elBtnBack]) {
+    delete btn.dataset.pointer;
+    btn.dataset.held = "false";
+  }
+}
 elBtnStrike.addEventListener("pointerdown", (e) => {
   e.preventDefault();
-  if (state.mode === "ready") {
-    state.mode = "play";
-    syncOverlayDOM();
-    return;
-  }
-  beginTongueCharge();
+  pressStrike(e);
 });
-const finishBtnStrike = (e) => {
-  e.preventDefault();
-  if (state.charging) releaseTongueStrike();
-};
-elBtnStrike.addEventListener("pointerup", finishBtnStrike);
-elBtnStrike.addEventListener("pointercancel", finishBtnStrike);
+function cancelPointer(e) {
+  if (e.pointerId === strikePointer) cancelStrike();
+  if (e.pointerId === orbitDrag?.id) orbitDrag = null;
+}
+window.addEventListener("pointercancel", cancelPointer);
+window.addEventListener("lostpointercapture", cancelPointer);
+window.addEventListener("blur", clearHeld);
+document.addEventListener("visibilitychange",()=>{if(document.hidden) clearHeld()});
 
 window.addEventListener("keydown", (e) => {
   if (e.repeat) return;
@@ -992,7 +1015,7 @@ window.addEventListener("keyup", (e) => {
   else if (e.code === "KeyQ") keys.orbitL = false;
   else if (e.code === "KeyE") keys.orbitR = false;
   else if (e.code === "Space" || e.code === "KeyJ" || e.code === "Enter") {
-    if (state.charging) releaseTongueStrike();
+    if (strikePointer === null && keys.strikeHeld) releaseTongueStrike();
   }
 });
 
@@ -1058,9 +1081,9 @@ canvas.addEventListener("pointerdown", (e) => {
     if (picked.id !== state.selectedId) {
       state.selectedId = picked.id;
       state.stereoLock = Math.min(state.stereoLock, 32);
-      if (e.pointerType !== "mouse") return;
+      state.manualTarget = true;
     }
-    beginTongueCharge();
+    pressStrike(e);
   } else {
     // Dragging open rainforest sky orbits the 3D camera smoothly!
     orbitDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0, rightBtn: false };
@@ -1077,39 +1100,11 @@ window.addEventListener("pointerup", (e) => {
     }
     return;
   }
-  if (state.charging) {
-    releaseTongueStrike();
+  if (strikePointer === e.pointerId) {
+    strikePointer = null;
+    if (keys.strikeHeld) releaseTongueStrike();
   }
 });
-
-// Deterministic inspection & control bridge for automated Playwright dual-device verification
-window.__canopyLockDebug = {
-  getState: () => ({
-    mode: state.mode,
-    s: Number(state.s.toFixed(2)),
-    caught: state.caught,
-    score: state.score,
-    balance: Number(state.balance.toFixed(1)),
-    stereoLock: Number(state.stereoLock.toFixed(1)),
-    charge: Number(state.charge.toFixed(2)),
-    braced: state.braced,
-    camo: state.camo,
-    camPreset: state.camPreset,
-    bridge1: eco.rattanBridges[0].lowered,
-    bridge2: eco.rattanBridges[1].lowered,
-    selectedId: state.selectedId,
-    tongueActive: state.tongue.active,
-    zipping: state.zipProgress >= 0,
-    modelLoaded,
-  }),
-  selectTarget: (id) => {
-    state.selectedId = id;
-    state.manualTarget = true;
-  },
-  fireCharged: () => {
-    releaseTongueStrike(true);
-  },
-};
 
 // ---------------------------------------------------------------------------
 // 7. Real-Time 3D Canopy Simulation, Tongue Whip Physics & 3D Chase Camera
@@ -1489,7 +1484,7 @@ function updateChameleonAnd3DCamera() {
 
   // True 3D Spatial Perspective Camera with 3 Naturalist Presets + Orbit Offset + Portrait Adaptation!
   const isPortrait = camera.aspect < 1.0;
-  const pScale = isPortrait ? 1.36 : 1.0;
+  const pScale = isPortrait ? 1.48 : 1.0;
   let backDist = 1.28 * pScale,
     upDist = 0.52 * pScale,
     sideDist = 1.02 * pScale,
@@ -1511,6 +1506,11 @@ function updateChameleonAnd3DCamera() {
     baseFov = 45;
   }
 
+  // Fit both hunter and prey into narrow viewports during the strike.
+  if (isPortrait) {
+    baseFov += Math.min(24, (1 / camera.aspect - 1) * 26);
+    lookAhead *= 0.62;
+  }
   // Charge optical focus micro-zoom!
   const targetFov = baseFov - state.charge * 3.2;
   if (Math.abs(camera.fov - targetFov) > 0.05) {

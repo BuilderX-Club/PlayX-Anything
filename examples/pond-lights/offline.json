@@ -1,0 +1,395 @@
+{
+  "mobile": true,
+  "size": [
+    412,
+    780
+  ],
+  "fixedClock": true,
+  "reducedMotion": false,
+  "promo": {
+    "lang": "zh",
+    "translations": {"en": {"title": "Pond Lights", "hook": "Each jump sinks a pad. Will you leave a way home?", "controls": "Tap a glowing pad. Find every firefly, then reach the lotus."}},
+    "title": "苔灯夜渡",
+    "hook": "跳过的荷叶会沉。先去追萤火，还是给自己留条归路？",
+    "controls": "点有光圈的相邻荷叶，集齐萤火后跳上莲花。",
+    "hero": "leap",
+    "shots": [
+      "leap",
+      "light",
+      "current",
+      "bridge",
+      "win"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 play 0"
+      }
+    },
+    {
+      "tap": "#hint"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "hint=4"
+      }
+    },
+    {
+      "tap": "#pad1"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad2"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad6"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad7"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad11"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad10"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad9"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad8"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad4"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 stuck 4"
+      }
+    },
+    {
+      "tap": "#undo"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 play 8"
+      }
+    },
+    {
+      "tap": "#again"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 play 0"
+      }
+    },
+    {
+      "tap": "#pad4"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad8"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad9"
+    },
+    {
+      "tick": 11
+    },
+    {
+      "capture": "leap"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 play 9 1"
+      }
+    },
+    {
+      "capture": "light"
+    },
+    {
+      "tap": "#pad10"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad6"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad7"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad11"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad15"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 won 15 2"
+      }
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "2 play 12"
+      }
+    },
+    {
+      "tap": "#pad13"
+    },
+    {
+      "tick": 55
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "2 play 14 0 1"
+      }
+    },
+    {
+      "tap": "#undo"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "2 play 12 0 0"
+      }
+    },
+    {
+      "tap": "#pad8"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad4"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad5"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad9"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "capture": "current"
+    },
+    {
+      "tap": "#pad13"
+    },
+    {
+      "tick": 55
+    },
+    {
+      "tap": "#pad15"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad11"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad7"
+    },
+    {
+      "tick": 55
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "2 won 3 3"
+      }
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "3 play 0"
+      }
+    },
+    {
+      "tap": "#pad4"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad8"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad12"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "3 play 12 1 3 lit"
+      }
+    },
+    {
+      "tap": "#undo"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "3 play 8 1 2 dark"
+      }
+    },
+    {
+      "tap": "#pad12"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "capture": "bridge"
+    },
+    {
+      "tap": "#pad13"
+    },
+    {
+      "tick": 55
+    },
+    {
+      "tap": "#pad10"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad9"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad5"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad1"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad2"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad3"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "tap": "#pad7"
+    },
+    {
+      "tick": 55
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "3 won 11 3"
+      }
+    },
+    {
+      "capture": "win"
+    },
+    {
+      "tap": "#next"
+    },
+    {
+      "tick": 6
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 play 0 0 0 dark"
+      }
+    }
+  ]
+}

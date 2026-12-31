@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { readRelease } from "./evidence.mjs";
+import { locate } from "./project.mjs";
 import { realpathSync } from "node:fs";
 // Local journal for a creator and an agent. Never executes input projects.
 import fs from "node:fs";
@@ -167,14 +169,158 @@ export function transition(previous, [op, a, b, c], proposal) {
   } else throw Error("Commands: init, status, offer, choose, rewind");
   return s;
 }
+// Restrict implicit lookup to the game workspace. Keep plan discovery separate.
+function journalRoot(entry, root) {
+  const dir = path.dirname(path.resolve(entry));
+  const contains = (a, b) => {
+    const rel = path.relative(a, b);
+    return (
+      !path.isAbsolute(rel) && rel !== ".." && !rel.startsWith(".." + path.sep)
+    );
+  };
+  if (root) {
+    const base = realpathSync(root);
+    need(contains(base, realpathSync(dir)), "Entry outside --root");
+    return base;
+  }
+  const cwd = process.cwd();
+  const boundary = contains(cwd, dir) ? cwd : dir;
+  const candidates = [];
+  for (let p = dir; ; p = path.dirname(p)) {
+    if (fs.existsSync(path.join(p, ".playx/versions.json"))) return p;
+    if (
+      [".playx", ".duo"].some((folder) =>
+        fs.existsSync(path.join(p, folder, "session.json")),
+      )
+    )
+      candidates.push(p);
+    if (p === boundary) break;
+  }
+  need(
+    candidates.length <= 1,
+    "Multiple creative journals. Choose --root <game-folder>",
+  );
+  return candidates[0] ?? dir;
+}
 function main(args) {
-  const journal = ".playx/session.json";
-  const source = fs.existsSync(journal) ? journal : ".duo/session.json";
-  const prev = fs.existsSync(source)
-    ? JSON.parse(fs.readFileSync(source, "utf8"))
+  const entry = args[1] || "game.ts";
+  const options = {};
+  if (args[0] === "handoff")
+    for (let i = 2; i < args.length; i += 2) {
+      const key = args[i];
+      if (
+        !["--plan", "--id", "--root"].includes(key) ||
+        !args[i + 1] ||
+        options[key.slice(2)]
+      )
+        throw Error(
+          "handoff <entry> [--id game] [--plan file] [--root folder]",
+        );
+      options[key.slice(2)] = args[i + 1];
+    }
+  const project = args[0] === "handoff" ? locate(entry, options) : null;
+  const base = project ? journalRoot(entry, options.root) : ".";
+  const journal = path.join(base, ".playx/session.json");
+  const source = fs.existsSync(journal)
+    ? journal
+    : path.join(base, ".duo/session.json");
+  const registry = path.join(base, ".playx/versions.json");
+  const indexed = project && fs.existsSync(registry);
+  const rel = path
+    .relative(base, path.resolve(entry))
+    .split(path.sep)
+    .join("/");
+  const edition = indexed
+    ? JSON.parse(fs.readFileSync(registry, "utf8"))
+        .editions.filter((x) => x.entry === rel)
+        .at(-1)
     : null;
+  let drift = [];
+  if (edition) {
+    for (const [f, h] of Object.entries(edition.files)) {
+      if (
+        path.isAbsolute(f) ||
+        f.split("/").includes("..") ||
+        !fs.existsSync(path.join(base, f)) ||
+        digest(path.join(base, f)) !== h
+      )
+        drift.push(f);
+    }
+    try {
+      if (readRelease(path.join(base, edition.release)).key !== edition.key)
+        drift.push("release");
+    } catch {
+      drift.push("release");
+    }
+  }
+  const prev =
+    (!indexed || edition?.journal) && fs.existsSync(source)
+      ? JSON.parse(fs.readFileSync(source, "utf8"))
+      : null;
   const payload =
     args[0] === "offer" ? JSON.parse(fs.readFileSync(args[1], "utf8")) : null;
+  if (args[0] === "handoff") {
+    const files =
+      [
+        ...(prev?.decisions ?? []),
+        ...(prev?.pending ? [prev.pending] : []),
+      ].flatMap((d) =>
+        Object.entries(d.files ?? {}).map(([file, hash]) => ({
+          file,
+          expected: hash,
+          pending: d === prev?.pending,
+          current:
+            !path.isAbsolute(file) &&
+            !file.split(/[\\/]/).includes("..") &&
+            fs.existsSync(path.join(base, file)) &&
+            digest(path.join(base, file)) === hash,
+        })),
+      ) ?? [];
+    const info = {
+      entry,
+      identity: indexed
+        ? edition
+          ? { ...edition, files: undefined, current: !drift.length, drift }
+          : { status: "unbound" }
+        : undefined,
+      entryHash: fs.existsSync(entry) ? digest(entry) : null,
+      ...project,
+      journal: prev
+        ? { status: "found", root: path.relative(process.cwd(), base) || "." }
+        : { status: "missing" },
+      stage: prev?.stage,
+      decisions: prev?.decisions.map((d) => ({
+        stage: d.proposal.stage,
+        id: d.id,
+        reply: d.reply,
+      })),
+      pending: prev?.pending?.proposal?.stage,
+      pendingRevision: prev?.pending?.revision,
+      delivery: indexed
+        ? edition && !drift.length
+          ? [
+              {
+                id: edition.variantId,
+                build: edition.release + "/index.html",
+                sha256: edition.archive,
+              },
+            ]
+          : undefined
+        : prev?.pending?.proposal?.stage === "final"
+          ? prev.pending.proposal.options.map(
+              ({ id, build, observation, limits }) => ({
+                id,
+                build,
+                observation,
+                limits,
+              }),
+            )
+          : undefined,
+      files,
+    };
+    console.log(JSON.stringify(info, null, 2));
+    return;
+  }
   const s = transition(prev, args, payload);
   if (args[0] !== "status") {
     fs.mkdirSync(".playx", { recursive: true });

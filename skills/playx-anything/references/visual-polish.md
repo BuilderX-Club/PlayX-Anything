@@ -75,3 +75,5 @@ const html = motionReview([{name, note, detail, before, after}], {fps, title, la
 ```
 
 The offline page supports paired playback, half speed, seeking and frame steps. Playback follows the shorter recording. Verify frame zero and one late contact manually. Browser playback can drift during decode. Pause and step both clips to compare a specific point. Captures cannot prove latency on another device. For important actions verify normal movement separately from motion reduction.
+
+See [quality checks](quality.md) for version-bound evidence, contrast routes, reference frames and relative contact measurements.

@@ -16,6 +16,7 @@ export function canvasGame(
   id = "default",
   proofs = false,
   studio = false,
+  sourceFile,
 ) {
   if (
     code.includes("</script") ||
@@ -36,14 +37,7 @@ export function canvasGame(
         Object.fromEntries(
           plates.map((name) => [
             name,
-            "data:image/webp;base64," +
-              fs.readFileSync(
-                new URL(
-                  "../assets/landscapes/" + name + ".webp",
-                  import.meta.url,
-                ),
-                "base64",
-              ),
+            "data:image/webp;base64," + landscape(name, sourceFile),
           ]),
         ),
       ) +
@@ -83,7 +77,35 @@ export function canvasGame(
   ]
     .map(asset)
     .join("\n");
-  const setup = studio
+  return stageShell(
+    asset("stage.js").replace("export function stage", "function stage") +
+      "\n" +
+      motion +
+      scenery +
+      art +
+      extras +
+      "\n" +
+      code +
+      "\n" +
+      stageSetup(id, proofs, studio),
+  );
+}
+function landscape(name, file) {
+  const local =
+    file &&
+    path.resolve(path.dirname(file), "assets", "landscapes", name + ".webp");
+  const selected =
+    local && fs.existsSync(local)
+      ? local
+      : new URL("../assets/landscapes/" + name + ".webp", import.meta.url);
+  return fs.readFileSync(selected, "base64");
+}
+export function stageShell(js) {
+  if (/<\/script/i.test(js)) throw Error("Unexpected inline script boundary");
+  return withLicense(asset("stage.html")).replace("/*MODULES*/", () => js);
+}
+export function stageSetup(id, proofs, studio) {
+  return studio
     ? "const edition=/*PLAYX_DRAFT_V1*/{};stage(document.querySelector('canvas'),createGame,edition.look,false,edition)"
     : proofs
       ? `
@@ -102,20 +124,6 @@ export function canvasGame(
   const view=stage(canvas,createGame,look.id,true);view.game.ready?.then(view.draw)
  }`
       : `stage(document.querySelector('canvas'),createGame,${JSON.stringify(id).replaceAll("<", "\\u003c")})`;
-  return withLicense(asset("stage.html")).replace(
-    "/*MODULES*/",
-    () =>
-      asset("stage.js").replace("export function stage", "function stage") +
-      "\n" +
-      motion +
-      scenery +
-      art +
-      extras +
-      "\n" +
-      code +
-      "\n" +
-      setup,
-  );
 }
 if (
   process.argv[1] &&
@@ -126,7 +134,11 @@ if (
   if (!file || !out)
     throw Error("stage.mjs <authored.js> <new.html> [variant|--proofs]");
   const code = fs.readFileSync(file, "utf8");
-  fs.writeFileSync(out, canvasGame(code, variant, variant === "--proofs"), {
-    flag: "wx",
-  });
+  fs.writeFileSync(
+    out,
+    canvasGame(code, variant, variant === "--proofs", false, file),
+    {
+      flag: "wx",
+    },
+  );
 }

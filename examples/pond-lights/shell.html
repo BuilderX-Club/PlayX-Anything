@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#061e25" />
+    <title>苔灯夜渡 · PlayX</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        margin: 0;
+        color: #fff6d8;
+        background:
+          radial-gradient(ellipse at 38% 14%, #163f44, transparent 62%), #051d27;
+        font:
+          500 16px/1.5 system-ui,
+          sans-serif;
+        user-select: none;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+      }
+      main {
+        width: min(96vw, 560px, calc(100svh - 218px));
+        display: grid;
+        grid-template-areas: "title" "board" "tools";
+        align-items: center;
+        gap: 14px;
+        padding: 12px 0;
+      }
+      header {
+        grid-area: title;
+        padding: 0 8px;
+      }
+      h1 {
+        margin: 4px 0;
+        font:
+          700 clamp(28px, 8vw, 42px)/1.22 "Songti SC",
+          "STSong",
+          serif;
+        letter-spacing: 0.12em;
+      }
+      #info,
+      .row,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      #info {
+        font-size: 13px;
+        color: #a2dacf;
+        letter-spacing: 0.1em;
+      }
+      #stage {
+        color: #ffdb87;
+        letter-spacing: 0.08em;
+      }
+      #lamps {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #ffdb87;
+        font-size: 16px;
+      }
+      i {
+        display: inline-block;
+        width: 12px;
+        height: 16px;
+        border-radius: 9px 9px 8px 8px;
+        border: 2px solid #cda869;
+        transform: rotate(28deg);
+      }
+      i.on {
+        background: #ffe782;
+        border-color: #fff0b0;
+        box-shadow: 0 0 14px #ffcc45;
+      }
+      #board {
+        grid-area: board;
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1;
+        overflow: hidden;
+        border-radius: 8%;
+        box-shadow: 0 12px 42px #0004;
+        touch-action: none;
+      }
+      #view,
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #squares {
+        position: absolute;
+        inset: 5.333333%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+      }
+      button {
+        font: inherit;
+        font-size: 14px;
+        color: inherit;
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        border-radius: 24px;
+        touch-action: manipulation;
+      }
+      #squares button {
+        border-radius: 50%;
+        padding: 0;
+      }
+      #squares button:focus-visible,
+      button:focus-visible {
+        outline: 2px dashed #ffda80;
+        outline-offset: -4px;
+      }
+      aside {
+        grid-area: tools;
+        padding: 0 6px;
+      }
+      nav button,
+      #sound {
+        padding: 10px 17px;
+        background: #184449;
+        color: #ddf1d8;
+      }
+      #sound {
+        padding: 6px 14px;
+        font-size: 12px;
+      }
+      nav button:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+      #next {
+        color: #113937;
+        background: #ffdd88;
+        font-weight: 700;
+      }
+      #msg {
+        font-size: 15px;
+        color: #e8eed6;
+        min-height: 46px;
+        margin: 2px 0 12px;
+        text-wrap: pretty;
+      }
+      #msg[data-win="true"] {
+        color: #ffe498;
+      }
+      #state {
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        position: absolute;
+      }
+      @media (min-aspect-ratio: 1/1) {
+        main {
+          width: auto;
+          grid-template-columns: min(32vw, 320px) min(59vw, 90svh, 680px);
+          grid-template-areas: "title board" "tools board";
+          gap: 16px 5vw;
+        }
+        header {
+          align-self: end;
+        }
+        aside {
+          align-self: start;
+        }
+        h1 {
+          font-size: clamp(24px, 4vw, 48px);
+        }
+        nav {
+          flex-wrap: wrap;
+          justify-content: flex-start;
+        }
+        nav button {
+          padding: 9px 14px;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+      }
+      @media (max-height: 670px) and (orientation: portrait) {
+        main {
+          gap: 6px;
+          padding: 3px 0;
+          width: min(94vw, calc(100svh - 180px));
+        }
+        h1 {
+          font-size: 25px;
+        }
+        #msg {
+          font-size: 13px;
+          min-height: 36px;
+          margin-bottom: 5px;
+        }
+        nav button {
+          padding: 9px 12px;
+        }
+      }
+      @media (max-height: 460px) and (orientation: landscape) {
+        main {
+          gap: 6px 4vw;
+          grid-template-columns: 40vw min(50vw, 90svh);
+          padding: 0;
+        }
+        #msg {
+          font-size: 13px;
+          margin-bottom: 5px;
+        }
+        nav button {
+          padding: 7px 10px;
+          font-size: 13px;
+        }
+        .row {
+          gap: 1px;
+        }
+        #info {
+          font-size: 11px;
+        }
+      }
+      #lang {
+        font: inherit;
+        letter-spacing: 0;
+        background: #184449;
+        color: #ddf1d8;
+        padding: 6px 11px;
+      }
+      #sound {
+        margin-left: auto;
+      }
+      #info {
+        flex-wrap: wrap;
+      }
+      :lang(en) #info,
+      :lang(en) #stage,
+      :lang(en) h1 {
+        letter-spacing: 0;
+      }
+      :lang(en) nav button {
+        padding-inline: 12px;
+      }
+      :lang(en) #msg {
+        line-height: 1.32;
+      }
+      @media (max-width: 380px), (max-height: 460px) {
+        :lang(en) nav button {
+          padding-inline: 9px;
+          font-size: 13px;
+        }
+        #sound,
+        #lang {
+          font-size: 12px;
+          padding: 6px 9px;
+        }
+        :lang(en) h1 {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div id="info">
+          <span id="stage"></span
+          ><button id="sound" aria-pressed="false">音效开</button
+          ><button id="lang">EN</button>
+        </div>
+        <div class="row">
+          <h1 id="name">苔灯夜渡</h1>
+          <div id="lamps"></div>
+        </div>
+      </header>
+      <div id="board">
+        <div id="view"></div>
+        <div id="squares" aria-label="荷塘"></div>
+      </div>
+      <aside>
+        <p id="msg" aria-live="polite"></p>
+        <nav>
+          <button id="undo">退一步</button><button id="again">重来</button
+          ><button id="hint">提个醒</button
+          ><button id="fork" hidden>回到岔路</button
+          ><button id="next" hidden>下一渡</button>
+        </nav>
+        <output id="state"></output>
+      </aside>
+    </main>
+    <script>
+      /*GAME*/
+    </script>
+  </body>
+</html>

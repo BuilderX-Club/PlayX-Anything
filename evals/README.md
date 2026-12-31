@@ -40,3 +40,33 @@ Generate a blank ledger with `node evals/compare.mjs template`. Repeat each of t
 | replayChoice | In observations.replay record the result of a second, different decision. For a sandbox try another construction or reversal. Restart alone does not pass. |
 
 Record a failed build and its cause, mark plays, inputFeedback and replayChoice false and document the blocked observations. Leave unobserved trials incomplete. The report pairs changed outcomes with evidence from both runs. A mechanical replay check cannot establish a player's desire to replay. Keep that judgment in the blind play study.
+
+## Local rule comparison · 玩法回归与独立观察
+
+Run this separate track from a checkout with dependencies installed. It calls the actual TypeScript rules and the shipped Forge helpers through esbuild. It never opens a browser, contacts a model, or writes a Protocol 2 result.
+
+```sh
+node evals/quality.mjs
+node --test tests/quality.test.js
+node_modules/.bin/tsc -p evals/quality.tsconfig.json
+```
+
+The first command writes a Chinese report and a machine-readable snapshot to `out/p1-quality/`. A nonzero exit requires investigation. The report identifies the evaluator and rule bundle by SHA-256, including local uncommitted rule changes. This hash does not identify a sealed player. The CLI retains a `metrics-<hash-prefix>.json` for each version. To compare after a change, pass the old snapshot path to `node evals/quality.mjs`. Keep the probe fixed when measuring a rule change. An intentional level redesign can invalidate an old solution without reducing quality. Inspect the change and replay it in the shipped build.
+
+| Sample | What a regression means | What still needs observation |
+|---|---|---|
+| Cloud Post | A gold-band release fails, a successful hold carries through both levels, cancellation changes the outcome, or the landing counts twice. | Can someone tell from the scene why the second jump failed? |
+| Pond Lights | A hint leads to a dead end or the recovery function picks the wrong history index. Current-driven hops count as a single decision. | When did the player notice the loss? Does the fork button help them find a new plan? |
+| Apricot Vale (canopy-lock / valley) | Walking, closed paths, repeated samples and shortcuts produce distinct recorded observations. Teleport-only collection is reported as a design counterexample, not a hard failure. | Is taking a walk worth it? Does the landscape give a reason to return? |
+| Five more minutes (nap) | Sleep duration changes the station or the outcome. Reset must clear the previous run. | Can players read the next stop and decide whether to sleep? |
+| Tail Loop (historical loop) | A hinted path no longer encloses the intended flowers. | Are the turn and closure cues clear? |
+| Chroma Garden (historical garden) | A tap counts before arrival, repeated colors inflate the count, a superseded choice interrupts the trip, or exploration stops after four colors. | Which colors did people try? Did they notice changes across the character and the whole landscape? Which place would they revisit? |
+
+每轮把空白 `review-*.json` 另存为独立记录。创作记录保留原始需求、首次可玩时长、技术干预、局部修改与应保留的决定。试玩记录以匿名参与者和实际交付 ZIP 的摘要为单位。测试前不展示解法，有取舍的玩法在第一步后询问玩家对代价的预期，自由探索作品询问玩家观察到的变化，记录何时察觉问题、再次尝试的策略和主动重玩的原因。没有观察到的内容保持 null。个人资料、聊天全文和未授权素材留在私有工作区。模型与真人对照仍遵循上面的 Protocol 2 及路线图。
+
+
+## Release-bound checks
+
+Use [the P0 guide](../docs/quality.zh-CN.md) for independent installation, evidence formats and the four-game browser comparison. The local rule schema is playx/quality/3. Its targets distinguish active and historical variants. Older snapshots are retained but incompatible comparisons are rejected. The seeded fast-check search intentionally tries to disprove a hypothesis and saves the shrunk route. A missing counterexample is not a proof of balance.
+
+Run npm run eval:skill for deterministic scope fixtures, or pass observed workflow records as additional arguments. These checks are distinct from actual Skill discovery, the eight-brief model comparison and first-time human play.

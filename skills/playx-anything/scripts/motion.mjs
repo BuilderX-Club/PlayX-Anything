@@ -251,12 +251,18 @@ export function binding(dir) {
     data: { hz, loop, pivot, frames, webp: bytes.toString("base64") },
   };
 }
-export function buildMotion(dir, code) {
+export function buildMotion(dir, code, sourceFile) {
   const b = binding(dir);
   if (!new RegExp("\\b" + b.helper + "\\s*\\(").test(code))
     fail("Game must call " + b.helper + "()");
   const data = JSON.stringify(b.data).replaceAll("<", "\\u003c");
-  return canvasGame("const " + b.name + "=" + data + ";\n" + code);
+  return canvasGame(
+    "const " + b.name + "=" + data + ";\n" + code,
+    "default",
+    false,
+    false,
+    sourceFile,
+  );
 }
 function preview(dir) {
   const { helper, data } = binding(dir);
@@ -387,9 +393,7 @@ function resolvePython() {
   const local = fileURLToPath(
     new URL(
       "../../../.cache/motion-tools/" +
-        (process.platform === "win32"
-          ? "Scripts/python.exe"
-          : "bin/python"),
+        (process.platform === "win32" ? "Scripts/python.exe" : "bin/python"),
       import.meta.url,
     ),
   );
@@ -398,7 +402,9 @@ function resolvePython() {
 
 function main([op, src, dest, output, ...rest]) {
   if (op === "craft") {
-    const craftArgs = [src, dest, output, ...rest].filter((v) => v !== undefined);
+    const craftArgs = [src, dest, output, ...rest].filter(
+      (v) => v !== undefined,
+    );
     if (!craftArgs.length)
       fail(
         "motion craft <pixelize|lock-palette|select-loop|retime|audit-turnaround|breakable|export|slice-props> ...",
@@ -444,7 +450,7 @@ function main([op, src, dest, output, ...rest]) {
       "motion plan|bake <json> <new-directory> / motion fit <timing.json> <sheet.webp> <new.json> / motion build <directory> <game.js> <new.html> / motion craft <op> ...",
     );
   if (op === "build") {
-    fs.writeFileSync(output, buildMotion(src, load(dest).toString()), {
+    fs.writeFileSync(output, buildMotion(src, load(dest).toString(), dest), {
       flag: "wx",
     });
     console.log(output);

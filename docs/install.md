@@ -144,3 +144,37 @@ node cli.js check my-game.html
 The Skill installer installs the Skill only. The Studio interface is a separate offline file. [工作台操作说明、模板贡献和版本兼容](../studio/README.md)。
 
 [动作和音效配置 / Motion and sound](../studio/README.md#media) covers the bundled Rigby2D core, optional local Earshot installation and a complete offline example.
+
+## Local candidate / 本地候选版
+
+The GitHub Skill and the full CLI are distinct. A source checkout needs `npm ci --ignore-scripts` and `npm run build`. Run `npm pack` and calculate SHA-256 of the resulting archive for a local candidate. These commands do not publish it. Use the exact Skill from the same revision. This page does not promise the public main branch has been upgraded.
+
+独立 Skill 中原有 JS 工具仍可使用。新 TS 工程与验收需要配套 CLI。维护者在仓内执行上述构建和打包，在创作者自己的工作区从受信来源取得同版 tgz 和独立核对的摘要。下例在项目根目录执行，S 指向实际安装的 Skill。
+
+```sh
+node "$S/scripts/tools.mjs" setup "$ARCHIVE" "$SHA256"
+node "$S/scripts/tools.mjs" doctor --require-browser
+node "$S/scripts/tools.mjs" create story
+node "$S/scripts/tools.mjs" build story/game.ts preview.html
+node "$S/scripts/tools.mjs" release story/game.ts release-v1
+```
+
+首次安装通过 npm 获取依赖。可用同版已缓存工具离线构建。`setup` 支持本地归档与 `--offline`，冷缓存缺少依赖时会失败。外部安装由原安装器更新，doctor 分别报告匹配的外部安装、自有安装与本地修改。素材放在项目里。重开工程可以运行 `session handoff`。工具不会自动读取云账户或发布作品。
+
+### Cold offline install / 首次断网安装
+
+On a connected build machine with the same OS and CPU as the target, run `npm run build` then `npm run pack:portable`. This produces a platform-specific archive and SHA-256 under out/portable, and checks a cold installation with npm offline. Keep the CLI and Skill revision together. It does not bundle Node, Chrome, FFmpeg, Blender or cf.
+
+在同系统、同架构的联网机器生成便携包，把完整 Skill 和对应归档带到目标工作区，使用核验过的 SHA-256 值执行以下命令。发布工具 cf 由独立命令安装，不随便携包分发。
+
+```sh
+node "$S/scripts/tools.mjs" setup "$ARCHIVE" "$SHA256" --offline
+```
+
+## Phaser 4 离线创作
+
+`playx create story` 默认生成包含 Phaser 4、Forge 动画与触控音效辅助模块的两关 TS 项目。轻量作品仍可用 `playx create story --canvas`。Phaser 项目可从入口或任意场景子模块导入 phaser，保留 shell.html 中的游戏插槽。构建使用 CLI 自带的离线引擎，修改玩法、画面与 offline.json 后重新运行 `playx release story/game.ts releases/v1`，先创建 releases 父目录。已有项目不用迁移。离线包不支持远程加载、Matter 或 World3D。声明文件来自 Phaser 官方完整版，实际可用范围以离线配置为准。
+
+### Phaser 项目如何续作
+
+默认命令保留《云层邮差》。使用 `playx create pond --template pond-lights` 获得独立的三关路线谜题。用 `playx build pond/game.ts pond.html` 预览，`playx release pond/game.ts pond-v1` 生成玩家包与可编辑源码。两套示例共用 playx/forge 和 playx/effects，源码包仅携带该项目使用的模块、声明和署名。复开时优先解析项目里的 vendor/playx。请保留其中的许可。使用与 BUILD.txt 对应版本的 CLI 复验。

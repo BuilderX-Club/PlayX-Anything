@@ -18,6 +18,7 @@ if (
   throw Error("Review the Three.js license before rebuilding.");
 const result = await build({
   absWorkingDir: here,
+  tsconfigRaw: {},
   entryPoints: ["drive.js"],
   bundle: true,
   format: "iife",

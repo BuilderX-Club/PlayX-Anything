@@ -2,6 +2,7 @@
  "fixedClock":true,"mobile":true,"size":[960,540],
  "promo":{"title":"潮池修复师","lang":"zh","hook":"给海底四块礁石种上珊瑚。","shots":["reach","bloom"]},
  "steps":[
+ {"key":"1"},{"tick":10},{"key":"r"},{"tick":69},{"expect":{"selector":"#state","text":"reef 0"}},
  {"expect":{"selector":"#state","text":"reef 0"}},
  {"touch":[174,323]},{"tick":14},{"capture":"reach"},{"expect":{"selector":"#state","text":"reef 0"}},
  {"tick":56},{"expect":{"selector":"#state","text":"reef 1"}},

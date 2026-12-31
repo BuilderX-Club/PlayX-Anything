@@ -1,3 +1,11 @@
+import {
+  inputOps,
+  gestureOps,
+  gesture,
+  validateGestures,
+  validatePromo,
+  selectPromoLanguage,
+} from "./plan.js";
 import { recorder } from "./trailer.js";
 import { moments, promoKit } from "./promo.js";
 import { createHash } from "node:crypto";
@@ -31,70 +39,47 @@ export function seal(result, lang = "en") {
   });
   return inspect(entries, lang);
 }
-export function reviewPlan(plan, lang = "en") {
+export function reviewPlan(plan, lang = "en", observing = false) {
   const t = translator(lang);
   const steps = plan?.steps;
-  if (!Array.isArray(steps) || steps.length < 2 || steps.length > 160)
+  if (
+    !Array.isArray(steps) ||
+    steps.length < (observing ? 1 : 2) ||
+    steps.length > (observing ? 640 : 160)
+  )
     throw Error(
-      t("Provide 2–160 offline test steps", "请提供 2 至 160 步离线测试操作"),
-    );
-  if (plan.promo !== undefined) {
-    const m = plan.promo;
-    if (
-      !m ||
-      typeof m !== "object" ||
-      Array.isArray(m) ||
-      Object.keys(m).some(
-        (k) =>
-          !["lang", "title", "hook", "controls", "shots", "trailer"].includes(
-            k,
+      observing
+        ? "Provide 1–640 observation steps"
+        : t(
+            "Provide 2–160 offline test steps",
+            "请提供 2 至 160 步离线测试操作",
           ),
-      ) ||
-      ["title", "hook", "controls"].some(
-        (k) =>
-          k in m &&
-          (typeof m[k] !== "string" || !m[k].trim() || m[k].length > 200),
-      ) ||
-      ("trailer" in m && typeof m.trailer !== "boolean") ||
-      ("lang" in m && !["zh", "en"].includes(m.lang)) ||
-      ("shots" in m &&
-        (!Array.isArray(m.shots) ||
-          !m.shots.length ||
-          m.shots.length > 6 ||
-          new Set(m.shots).size !== m.shots.length ||
-          m.shots.some(
-            (k) =>
-              typeof k !== "string" ||
-              !/^[a-z0-9_-]{1,36}$/i.test(k) ||
-              !steps.some((s) => s.capture === k),
-          )))
-    )
-      throw Error(
-        t(
-          "Invalid promo metadata or missing capture",
-          "宣发信息无效或缺少指定截图",
-        ),
-      );
-  }
+    );
+  if (plan.promo !== undefined && !validatePromo(plan))
+    throw Error(
+      t(
+        "Invalid promo metadata or missing capture",
+        "宣发信息无效或缺少指定截图",
+      ),
+    );
+  if (
+    plan.reducedMotion !== undefined &&
+    typeof plan.reducedMotion !== "boolean"
+  )
+    throw Error("reducedMotion must be boolean");
+  validateGestures(steps, plan.mobile);
   const actions = [
-    "click",
-    "tap",
-    "key",
-    "down",
-    "up",
-    "drag",
-    "touch",
-    "swipe",
-    "trail",
+    ...inputOps,
     "tick",
     "wait",
     "expect",
     "capture",
+    ...(observing ? ["resize", "layout"] : []),
   ];
   let interaction = false,
     asserted = false;
   for (const s of steps) {
-    const keys = Object.keys(s);
+    const keys = Object.keys(s ?? {});
     if (keys.length !== 1 || !actions.includes(keys[0]))
       throw Error(t("Unknown test step ", "未知测试操作 ") + keys);
     const [op] = keys,
@@ -108,6 +93,21 @@ export function reviewPlan(plan, lang = "en") {
       throw Error(
         t("tick requires fixedClock", "使用 tick 时请启用 fixedClock"),
       );
+    if (
+      op === "resize" &&
+      (!Array.isArray(v) ||
+        v.length !== 2 ||
+        !v.every((n) => Number.isInteger(n) && n >= 240 && n <= 2560))
+    )
+      throw Error("Invalid resize");
+    if (
+      op === "layout" &&
+      (!Array.isArray(v) ||
+        !v.length ||
+        v.length > 32 ||
+        v.some((x) => typeof x !== "string" || !x.trim()))
+    )
+      throw Error("Specify visible controls for layout");
     if (op === "expect") {
       if (
         typeof v?.selector !== "string" ||
@@ -146,9 +146,9 @@ export function reviewPlan(plan, lang = "en") {
       throw Error(
         t("Set mobile:true for touch actions", "触屏操作需要设置 mobile:true"),
       );
-    if (actions.slice(0, 9).includes(op)) interaction = true;
+    if (inputOps.includes(op)) interaction = true;
   }
-  if (!asserted)
+  if (!asserted && !observing)
     throw Error(
       t(
         "Exercise gameplay and assert an observable result after input",
@@ -170,20 +170,25 @@ export async function auditFile(
   plan,
   lang = "en",
   collect = false,
+  observation = /** @type {{selector:string,locale?:string,hash?:string}|null} */ (
+    null
+  ),
 ) {
   const t = translator(lang);
-  reviewPlan(plan, lang);
+  reviewPlan(plan, lang, !!observation && !collect);
   const events = [];
   const admit = new Set(files.map((file) => path.resolve(file)));
   const [width, height] = plan.size || [896, 540];
   const ctx = await browser.newContext({
     viewport: { width, height },
-    locale: plan.promo?.lang === "zh" ? "zh-CN" : plan.promo?.lang,
+    locale:
+      observation?.locale ??
+      (plan.promo?.lang === "zh" ? "zh-CN" : plan.promo?.lang),
     hasTouch: !!plan.mobile,
     offline: true,
     acceptDownloads: false,
     serviceWorkers: "block",
-    reducedMotion: "reduce",
+    reducedMotion: plan.reducedMotion === false ? "no-preference" : "reduce",
   });
   let step = 0;
   try {
@@ -277,10 +282,32 @@ export async function auditFile(
         });
       }
     }, !!plan.fixedClock);
-    await p.goto(pathToFileURL(path.resolve(entry)).href, {
+    const start = pathToFileURL(path.resolve(entry));
+    if (observation?.hash) start.hash = observation.hash;
+    if (plan.promo?.translations) start.hash = plan.promo.lang;
+    await p.goto(start.href, {
       waitUntil: "load",
       timeout: 16000,
     });
+    // Asset decoding is asynchronous even for data URLs. Keep the replay clock
+    // at zero until the scene has had a chance to bind the first input.
+    await p.waitForFunction(
+      () => document.documentElement.dataset.playxArt !== "loading",
+      undefined,
+      { polling: 15, timeout: 8000 },
+    );
+    if (plan.promo?.translations) {
+      const pageLanguage = await p.evaluate(
+        () => document.documentElement.lang,
+      );
+      if (pageLanguage.split(/[-_]/)[0].toLowerCase() !== plan.promo.lang)
+        throw Error(
+          t(
+            "Player language differs from approved promo copy",
+            "游戏界面与宣发文案语言不一致",
+          ),
+        );
+    }
     const screenshots = {},
       still = Object.create(null);
     const picks =
@@ -307,11 +334,98 @@ export async function auditFile(
     const reel = collect ? recorder(plan) : null;
     const frames = (n) => p.evaluate((k) => window.__playxTick(k), n);
     if (plan.fixedClock) await frames(2);
+    if (
+      await p.evaluate(
+        () =>
+          document.documentElement.dataset.playxArt === "decoded" &&
+          document.querySelector("#state")?.textContent?.trim() === "loading",
+      )
+    ) {
+      await p.waitForFunction(
+        () =>
+          document.querySelector("#state")?.textContent?.trim() !== "loading",
+        undefined,
+        { polling: 15, timeout: 6500 },
+      );
+      if (plan.fixedClock) await frames(2);
+    }
+    const layouts = [];
+    let finger;
     for (const spec of plan.steps) {
       step++;
       const [op] = Object.keys(spec),
         v = spec[op];
-      if (op === "wait") await p.waitForTimeout(v);
+      if (op === "resize") {
+        // Viewport emulation can return before Chrome dispatches resize. Do not
+        // allow an old orientation's cancellation to consume the next gesture.
+        const prior = p.viewportSize();
+        if (prior.width !== v[0] || prior.height !== v[1]) {
+          const settled = await p.evaluateHandle(() => {
+            const seen = { resize: false };
+            window.addEventListener(
+              "resize",
+              () => {
+                seen.resize = true;
+              },
+              { once: true },
+            );
+            return seen;
+          });
+          try {
+            await p.setViewportSize({ width: v[0], height: v[1] });
+            await p.waitForFunction((seen) => seen.resize, settled, {
+              polling: 15,
+              timeout: 4000,
+            });
+          } finally {
+            await settled.dispose();
+          }
+        }
+      } else if (op === "layout") {
+        const faults = await p.evaluate((selectors) => {
+          const bad = [];
+          for (const selector of selectors) {
+            const nodes = document.querySelectorAll(selector);
+            if (!nodes.length) bad.push(selector + " missing");
+            for (const el of nodes) {
+              const b = el.getBoundingClientRect();
+              const id = el.id ? "#" + el.id : selector;
+              if (
+                !b.width ||
+                !b.height ||
+                b.left < -0.5 ||
+                b.top < -0.5 ||
+                b.right > innerWidth + 0.5 ||
+                b.bottom > innerHeight + 0.5
+              )
+                bad.push(id + " outside viewport");
+              else if (
+                !el.checkVisibility({
+                  opacityProperty: true,
+                  visibilityProperty: true,
+                })
+              )
+                bad.push(id + " hidden");
+              else if (
+                !el.contains(
+                  document.elementFromPoint(
+                    b.x + b.width / 2,
+                    b.y + b.height / 2,
+                  ),
+                )
+              )
+                bad.push(id + " covered at centre");
+            }
+          }
+          return bad;
+        }, v);
+        layouts.push({ step, size: p.viewportSize(), selectors: v, faults });
+        if (faults.length)
+          screenshots["layout-" + step + ".png"] = await p.screenshot();
+      } else if (gestureOps.includes(op)) {
+        finger ??= await ctx.newCDPSession(p);
+        await gesture(p, finger, op, v);
+      } else if (op === "wait") await p.waitForTimeout(v);
       else if (op === "tick") {
         if (reel) await reel.advance(v, frames, p);
         else await frames(v);
@@ -366,6 +480,7 @@ export async function auditFile(
       if (picks.has(step)) still["step-" + step] = await p.screenshot();
       await assertion();
     }
+    if (finger) await finger.detach();
     await p.waitForTimeout(160);
     await assertion();
     if (!(await p.locator("canvas:visible").count()))
@@ -374,7 +489,40 @@ export async function auditFile(
       );
     if (collect && plan.promo?.shots?.length)
       for (const k of plan.promo.shots) still[k] = screenshots[k + ".png"];
-    return { screenshots, steps: step, frames: still, reel, ...metadata };
+    if (collect && plan.promo?.hero)
+      still[plan.promo.hero] = screenshots[plan.promo.hero + ".png"];
+    if (observation) {
+      const node = p.locator(observation.selector);
+      await node.waitFor({ state: "visible" });
+      const observed = (await node.innerText()).trim();
+      if (!observed || observed.length > 1024)
+        throw Error("Choose a concise state observation");
+      const image = await p.screenshot();
+      await assertion();
+      return {
+        screenshots,
+        steps: step,
+        frames: still,
+        reel,
+        ...metadata,
+        observed,
+        layouts,
+        image,
+      };
+    }
+    const artwork = plan.promo?.theme?.artwork
+      ? await p.evaluate(() =>
+          document.querySelector("img[data-playx-cover]")?.getAttribute("src"),
+        )
+      : null;
+    return {
+      screenshots,
+      steps: step,
+      frames: still,
+      reel,
+      artwork,
+      ...metadata,
+    };
   } catch (e) {
     throw Error(
       t(
@@ -391,6 +539,7 @@ export async function verify(result, plan, parent, lang = "en") {
   if (!result.archive)
     throw Error(t("Static preflight failed", "静态检查未通过"));
   reviewPlan(plan, lang);
+  plan = selectPromoLanguage(plan, process.env.PLAYX_PLAYER_LANG);
   // Extract the actual new archive, not the author's development tree.
   const work = fs.mkdtempSync(path.join(parent, ".playx-check-"));
   let browser;
@@ -417,13 +566,30 @@ export async function verify(result, plan, parent, lang = "en") {
       lang,
       true,
     );
+
     const sha256 = createHash("sha256").update(result.archive).digest("hex");
-    const promo = await promoKit(browser, outcome, plan, sha256);
+    let promo, promoStatus;
+    try {
+      promo = await promoKit(browser, outcome, plan, sha256);
+      const m = JSON.parse(promo["manifest.json"]);
+      promoStatus = {
+        cards: "ready",
+        ...(plan.promo?.translations ? { lang: m.lang } : {}),
+        hero: m.hero,
+        preview: m.preview,
+      };
+    } catch (error) {
+      console.warn("Promo incomplete:", error.message);
+      promoStatus = { cards: "failed", preview: "skipped" };
+    }
     return {
       promo,
       report: {
+        promo: promoStatus,
         offline: "passed-for-tested-path",
         steps: outcome.steps,
+        playerLanguage: plan.promo?.translations ? outcome.language : undefined,
+        reducedMotion: plan.reducedMotion !== false,
         networkAttempts: 0,
         browser: browser.version(),
         mode: plan.fixedClock ? "controlled-raf" : "real-time",

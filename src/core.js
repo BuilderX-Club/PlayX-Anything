@@ -1,3 +1,4 @@
+import { privateReference } from "./privacy.js";
 import { zipSync, unzipSync, strToU8 as bytes } from "fflate";
 import { parse as html } from "parse5";
 import { parse } from "acorn";
@@ -120,6 +121,17 @@ export function inspect(entries, lang = "en") {
         t(
           "Remove hidden files, keys and project dependencies. Include only runtime assets",
           "请移除隐藏文件、密钥或工程依赖，仅包含运行资源",
+        ),
+      );
+    if (
+      /\.(?:html?|m?js|css|json|svg)$/i.test(file) &&
+      privateReference(text(b))
+    )
+      bad(
+        "private",
+        t(
+          "Remove private machine or project references",
+          "请移除本机路径和私有项目引用",
         ),
       );
     function ref(value) {

@@ -80,6 +80,35 @@ test("Installed skill runs standalone from a path containing spaces, also via a 
   const link = path.join(dir, "alias");
   if (process.platform !== "win32") fs.symlinkSync(location, link, "dir");
   const scripts = process.platform === "win32" ? location : link;
+  for (const [brief, choice] of [
+    ["做一款双客经营游戏", "phaser"],
+    ["做一款3D城市漫游游戏", "three"],
+    ["用 melonJS 做一款地图游戏", "melonjs"],
+  ]) {
+    const result = spawnSync(
+      process.execPath,
+      [path.join(scripts, "quality.mjs"), "route", brief],
+      { cwd: sub, encoding: "utf8", timeout: 5000 },
+    );
+    assert.equal(result.status, 0, result.stderr);
+    const hint = JSON.parse(result.stdout);
+    assert.equal(hint.engine.choice, choice);
+    if (choice === "three")
+      assert.equal(hint.engine.start, "Three.js production");
+    if (hint.engine.start) {
+      const guide = fs.readFileSync(
+        path.join(location, "../references/build.md"),
+        "utf8",
+      );
+      assert(guide.includes("## " + hint.engine.start + "\n"));
+    }
+    assert.equal(
+      hint.engine.status,
+      choice === "melonjs" ? "experiment" : "production",
+    );
+    for (const ref of hint.references)
+      assert(fs.existsSync(path.join(location, "..", ref)), ref);
+  }
   const file = path.join(sub, "input.json");
   fs.writeFileSync(
     file,

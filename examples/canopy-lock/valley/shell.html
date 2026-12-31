@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>杏霞漫游</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;background:#f5c199;color:#351709;font:640 14px/1.38 system-ui,sans-serif;touch-action:none}
+canvas{width:100%;height:100dvh;display:block;cursor:grab}
+canvas:active{cursor:grabbing}
+header,footer,nav,section,#loc,#actions{display:flex;align-items:center;gap:9px}
+header,footer{position:fixed;left:3%;right:3%;justify-content:space-between;pointer-events:none}
+header{top:max(18px,env(safe-area-inset-top));border:1px solid #fff9;padding:7px 9px 7px 20px;border-radius:40px;background:#ffdcc4dc;backdrop-filter:blur(9px)}
+footer{bottom:max(20px,env(safe-area-inset-bottom))}
+h1{margin:0;font-size:19px;letter-spacing:-.035em;font-weight:950}
+svg{width:37px;height:31px}
+button,#tip,#location{color:inherit;border-radius:42px;padding:10px 17px;font:inherit;border:1px solid #6e311456;background:#ffebdaeb;pointer-events:auto;cursor:pointer;min-height:39px}
+button:hover,button[aria-pressed=true],#dye{color:#ffefe1;background:#3f1f16}
+#dye{border-color:#fff4;display:flex;align-items:center;gap:10px}
+#dot{display:block;width:17px;height:17px;border-radius:50%;box-shadow:0 0 0 2px #fff8}
+#where{font-weight:800}
+#location,#tip{border-color:#fff5;pointer-events:none}
+#tip{font-size:13px;font-weight:550;position:fixed;bottom:82px;left:50%;transform:translateX(-50%);color:#fff5e3;background:#271910ad;white-space:nowrap;transition:opacity .5s}
+#location{display:flex;align-items:center;gap:13px}
+#count{font:650 12px monospace}
+#state{opacity:0;position:fixed;top:0;pointer-events:none}
+#travel{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#ffdec4fa;border-radius:22px;padding:18px;width:min(420px,95vw);border:1px solid #fff9;box-shadow:0 24px 90px #27160d61;max-height:94dvh;overflow:auto}
+#travel section{justify-content:space-between}
+#places{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#places button{text-align:left;padding:10px 14px;font-size:13px}
+#atlas{height:auto;cursor:default;margin:12px 0;border-radius:10px}
+#start{position:fixed;inset:0;background:#f6bf99;text-align:center;padding-top:44vh;font-size:5vw;letter-spacing:-.05em;font-weight:1000}
+#stick{position:fixed;width:106px;height:106px;border-radius:50%;border:1px solid #fff8;background:#fff2;display:none;pointer-events:none}
+#knob{position:absolute;left:32px;top:32px;background:#fff9;width:40px;height:40px;border-radius:50%}
+@media(pointer:coarse){#stick{display:block;left:8vw;bottom:18vh}}
+@media(max-width:760px),(max-height:480px){
+header{padding:5px 6px 5px 12px}nav,section,#actions{gap:4px}svg{width:25px}h1{font-size:15px}
+button,#location{padding:8px 10px;font-size:12px;min-height:34px}
+#tip{font-size:11px;white-space:normal;text-align:center;bottom:66px;width:max-content;max-width:92vw}
+#location{gap:7px}#count{font-size:11px}#atlas{max-height:38vh;object-fit:contain}}
+@media(max-width:480px){#brand svg{display:none}#sound{font-size:10px}#tip{bottom:66px}button,#location{padding:8px}#count{font-size:10px}}
+@media(max-width:375px){#sound{min-width:32px;padding:4px}#brand h1{font-size:11px}h1{font-size:13px}#location{padding:6px}#actions{gap:2px}button{font-size:11px}}
+@media(max-width:380px){header{left:1.5%;right:1.5%;padding:4px 5px 4px 8px}nav{gap:2px}nav button{padding:6px 7px;font-size:11px}#brand h1{font-size:12px}#sound{padding:4px;font-size:10px}}
+</style></head>
+<body><canvas id="scene"></canvas>
+<header><section id="brand"><svg viewBox="0 0 52 40" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 32h46M7 38h38M10 18l-6-4M19 12l-3-7M29 11l3-7M39 17l7-5"/><path d="M13 30a13 13 0 0 1 26 0" fill="currentColor"/></svg><h1 id="name"></h1></section>
+<nav><button id="sky"></button><button id="lang"></button><button id="sound" aria-pressed="false"></button><button id="map"></button></nav></header>
+<div id="stick"><div id="knob"></div></div>
+<footer><div id="location"><span id="where"></span><span id="count"></span></div>
+<div id="actions"><button id="fast"></button><button id="view"></button><button id="dye"><i id="dot"></i><span id="paint"></span></button></div></footer>
+<div id="tip"></div><div id="travel" hidden><section><strong id="heading"></strong><button id="exit">✕</button></section><canvas id="atlas" width="500" height="330"></canvas><div id="places"></div></div>
+<output id="state">loading</output><div id="start">Apricot Vale</div><script>/*GAME*/</script></body></html>

@@ -1,5 +1,7 @@
 # Animation and contact
 
+Use [action frames](field.md#browser-checks-on-the-player-zip) from actual input. Only use contact samples when the measured subject touches the intended support.
+
 Use the player's decision to identify what must move, what must stay legible and what signals the result. A static file is fine for architecture behind a fixed camera. If an actor or tool must move, separate it from the plate first. An illustration with the subject still painted in leaves a ghost when the new actor moves.
 
 ## Design from constraints
@@ -227,3 +229,5 @@ When a baked clip or painted sheet needs pixel-grid finishing, cross-clip color 
 - **Seamless gait loop selection and action retiming**. `motion craft select-loop <clip-dir> <new-dir> --kind gait` scores drift-eliminated harmonic periodicity, half-stride mirror step distinctiveness (preventing single-leg half-cycles) and pose+velocity seam closure while folding duplicate holds into integer ticks. `motion craft retime <clip-dir> <new-dir> --contact-frame auto --contact-tick 13 --hit-stop 3` redistributes anticipation, contact, hit-stop and recovery exposures while preserving total integer ticks or pinning the impact tick, emitting `retime.json` events (`in`, `hit`, `active_end`, `end`).
 - **Turnaround QC and interlocking breakable props**. `motion craft audit-turnaround <sheet.png> --directions 8` checks cell overflow, head/foot horizon drift, cross-direction mass balance and mirror-pair (`W↔E`, `SW↔SE`, `NW↔NE`) silhouette IoU. `motion craft breakable <prop.png> <new-dir> --pieces 5` deterministically fractures an RGBA prop into pixel-exact single-component interlocking shards (`0` overlap, `0` lost pixels) with local center-of-mass pivots and radial/angular impulses.
 - **Zero-copy multi-engine and prop-sheet export**. `motion craft export <clip-dir> <new-dir> --targets phaser,godot,aseprite,tiled,ldtk` emits Phaser 3 JSON Atlas, verified Godot 4 `SpriteFrames` (`frames.tres`), Aseprite JSON, Tiled 1.10 and LDtk 1.5.3 descriptors referencing the existing `atlas.webp` without duplicating a single pixel byte. `motion craft slice-props <sheet.webp> <new-dir> [--autotile wang16|blob47]` extracts grounded prop anchors, occlusion classes, collision footprints and Wang/Blob autotile mappings directly against the source sheet.
+
+See [quality checks](quality.md) for version-bound evidence, contrast routes, reference frames and relative contact measurements.

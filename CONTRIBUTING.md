@@ -30,6 +30,12 @@ npm run build
 npm test
 npm run smoke
 npm run verify
+npm run budget:check
+npm run verify:canopy
+npm run eval:skill
+npm run eval:quality
+npm run verify:installed
+npm run trial:verify
 ```
 
 - **Games.** Keep game-specific content under examples. Include editable source, controls, an offline plan and an evidence-backed replay. No remote assets in the player. For a new style, show a real action at mobile and desktop sizes, a success and a failure. Run `npm run showcase -- grind` as an example of capturing live gameplay with Chrome and FFmpeg. Avoid changing other games' recordings.
@@ -57,3 +63,7 @@ Before publishing a version, confirm the [license status](NOTICE.md) and rights 
 ## Example inventory
 
 Add a unique id, kind, source, entry and game plan to [the catalog](examples/catalog.json). Set canvas to true for a standard Canvas build. For a custom builder, generate its entry before the arcade step. A card opts an entry into the shelf and requires a cover stem and both language tuples in title, genre, hook order. Leave the card out for development samples. Every game runs in the offline suite. Smoke checks compare the exact gallery payload against each built file. Try `npm run release:example -- cable out/my-release` with a new destination.
+
+The installed test uses the local Skill candidate, npm tarball and official package registry. It does not contact Cloudflare accounts. Set PLAYX_TEST_PARENT to an existing isolated directory outside the repo to exclude ancestor dependencies. Use npm run verify:blender for the opt-in real Blender test. See [Cloud Post](examples/cloud-post/README.md) for the engine trial. Cloud Post is a catalog game. Use npm run trial:verify to compare the two renderers, and run npm run verify against the packaged Phaser player.
+
+See [release-bound checks](docs/quality.zh-CN.md) for paired inputs, independent observations, and how to add checks without assuming a genre.

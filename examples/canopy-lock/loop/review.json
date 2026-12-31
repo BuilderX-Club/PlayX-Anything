@@ -1,0 +1,5 @@
+{
+ "intent":"Inspect continuous shoulder skin and independent toe flexion at footfall and recovery across the exported walk cycle. Check contact, silhouette and colour hierarchy at 96 pixels.",
+ "evidence":{"given":["red chameleon side silhouette","raised forefoot and folding skin at shoulder"],"inferred":["unseen medial toes","rear aspect and depth of shoulder"],"invented":["scapular pivot and toe flexion curves","ventral pigmentation"]},
+ "engine":"cycles","views":["side","play","back","top"],"frames":[0,18,36,54,72],"width":448,"targetPixels":96,"samples":4,"azimuth":36,"elevation":16,"groundZ":0,"loop":true
+}

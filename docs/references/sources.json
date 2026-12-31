@@ -574,7 +574,7 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 13,
+        "line": 15,
         "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
         "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
         "context": "Diaz & Trainor 2015 · *Anatomical Record*（变色龙对生趾发育解剖）|确认变色龙前后足对生钳状趾束呈**前后反转对称**：前足为**内 3 趾、外 2 趾**，后足为**内 2 趾、外 3 趾**。仅用于独立参数化足部钳瓣与爪尖拓扑生成。"
@@ -589,7 +589,7 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 14,
+        "line": 16,
         "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
         "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
         "context": "Fischer et al. 2010 · *Zoology* / XROMM 变色龙树栖运动生物力学、Higham & Jayne 2004 · *J. Exp. Biol.*|确认变色龙采用高占空比（`0.62–0.70`）对角偶步态（`LH+RF` 与 `RH+LF` 交替支撑）、肘向后/膝向前的矢状面夹持姿态、骨盆侧倾与躯干 S 形侧屈以及头部陀螺稳定机制。用于步态相位与解析 IK 求解。"
@@ -604,7 +604,7 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 14,
+        "line": 16,
         "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
         "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
         "context": "Fischer et al. 2010 · *Zoology* / XROMM 变色龙树栖运动生物力学、Higham & Jayne 2004 · *J. Exp. Biol.*|确认变色龙采用高占空比（`0.62–0.70`）对角偶步态（`LH+RF` 与 `RH+LF` 交替支撑）、肘向后/膝向前的矢状面夹持姿态、骨盆侧倾与躯干 S 形侧屈以及头部陀螺稳定机制。用于步态相位与解析 IK 求解。"
@@ -619,7 +619,7 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 15,
+        "line": 17,
         "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
         "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
         "context": "Luger et al. 2020 · *Proc. R. Soc. B*（变色龙缠绕尾椎功能形态）|确认腹侧盘卷缠绕尾符合平面等角（对数）螺线渐缩规律，作为树栖行走时的第五平衡支点。用于骶尾 $C^1$ 三次埃尔米特舒展过渡弧衔接对数螺线参数方程。"
@@ -634,7 +634,7 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 16,
+        "line": 18,
         "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
         "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
         "context": "Ott 2001 · *J. Exp. Biol.*（变色龙炮塔眼独立扫视与双目测距）|确认融合锥状眼睑具备水平约 `180°`、垂直约 `90°` 的异步扫视范围，锁定猎物时双目视线向正前汇聚测距。用于左右炮塔眼骨骼异步扫视曲线与《翠冠捕风》双目合焦弹道捕舌玩法。"
@@ -649,7 +649,7 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 17,
+        "line": 19,
         "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
         "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
         "context": "Teyssier et al. 2015 · *Nature Communications*（光子晶体虹彩细胞主动调色）|确认变色龙通过调节表皮鸟嘌呤纳米晶格间距在静息青绿、警戒嫩黄绿与受惊暖珊瑚色之间切换。用于实时材质情绪色移反馈。"
@@ -664,7 +664,7 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 18,
+        "line": 20,
         "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
         "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
         "context": "Emerson 1985 · *Biological Reviews*（无尾两栖类跳跃生物力学）、Nauwelaerts & Aerts 2006 · *J. Exp. Biol.*（蛙类起跳与前肢缓冲着陆）|确认树蛙具备扁宽无尾躯干（尾杆骨融合）、约 `1:2.2` 前后肢长度比、Z 字折叠后腿抛物线蹬伸起跳及前肢先行的缓冲着陆动力学，以及前 4 趾/后 5 趾圆形黏附吸盘结构。用于第二物种树蛙独立建模与跳跃曲线验证。"
@@ -679,7 +679,7 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 18,
+        "line": 20,
         "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
         "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
         "context": "Emerson 1985 · *Biological Reviews*（无尾两栖类跳跃生物力学）、Nauwelaerts & Aerts 2006 · *J. Exp. Biol.*（蛙类起跳与前肢缓冲着陆）|确认树蛙具备扁宽无尾躯干（尾杆骨融合）、约 `1:2.2` 前后肢长度比、Z 字折叠后腿抛物线蹬伸起跳及前肢先行的缓冲着陆动力学，以及前 4 趾/后 5 趾圆形黏附吸盘结构。用于第二物种树蛙独立建模与跳跃曲线验证。"
@@ -694,7 +694,7 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 19,
+        "line": 21,
         "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
         "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
         "context": "Blender 5.1 Python API · Slotted Actions、Khronos glTF 2.0 Skinning Specification|适配 Blender 5.0+ `Action.slots` 动画槽接口与最多 4 骨骼归一化蒙皮导出标准 `.glb`，配合离线 `ArrayBuffer -> DataURL` 贴图加载通过 `connect-src 'none'` 校验。"
@@ -709,7 +709,7 @@
     "notes": [
       {
         "source": "docs/references/chameleon-creature-study.md",
-        "line": 19,
+        "line": 21,
         "topic": "独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙",
         "section": "一、公开文献与技术规范来源（合法公开参考及使用范围）",
         "context": "Blender 5.1 Python API · Slotted Actions、Khronos glTF 2.0 Skinning Specification|适配 Blender 5.0+ `Action.slots` 动画槽接口与最多 4 骨骼归一化蒙皮导出标准 `.glb`，配合离线 `ArrayBuffer -> DataURL` 贴图加载通过 `connect-src 'none'` 校验。"
@@ -890,10 +890,695 @@
     ]
   },
   {
+    "title": "Phaser Scene Systems",
+    "url": "https://github.com/phaserjs/phaser/blob/v4.3.0/src/scene/Systems.js",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/engine-field-trials.md",
+        "line": 13,
+        "topic": "选型实验 · 鲸落拾光与月檐飞信",
+        "section": "从开源项目的长期选择推导实验",
+        "context": "Phaser Scene Systems 由引擎组织生命周期。4.3 升级说明 与版本配套的 Skills 降低迁移歧义|两份基线沿用 PlayX 已有 4.3.0 Arcade 离线产物，以 Scene.update 驱动。精灵走原生显示列表|需要原生碰撞、相机和地图时优先沿用。升级时同时检查类型声明、知识和离线补丁"
+      }
+    ]
+  },
+  {
+    "title": "4.3 升级说明",
+    "url": "https://phaser.io/download/release/v4.3.0/changelog",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/engine-field-trials.md",
+        "line": 13,
+        "topic": "选型实验 · 鲸落拾光与月檐飞信",
+        "section": "从开源项目的长期选择推导实验",
+        "context": "Phaser Scene Systems 由引擎组织生命周期。4.3 升级说明 与版本配套的 Skills 降低迁移歧义|两份基线沿用 PlayX 已有 4.3.0 Arcade 离线产物，以 Scene.update 驱动。精灵走原生显示列表|需要原生碰撞、相机和地图时优先沿用。升级时同时检查类型声明、知识和离线补丁"
+      },
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 33,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "33 项知识如何进入 PlayX",
+        "context": "官方 4.3.0 发布说明 · 官方 Skills · 随包来源 · [MIT 许可](../../skills/playx-anything/references/phaser/LICENSE.txt)"
+      }
+    ]
+  },
+  {
+    "title": "Eva.js 仓库结构",
+    "url": "https://github.com/eva-engine/eva.js/blob/v2/CLAUDE.md",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/engine-field-trials.md",
+        "line": 14,
+        "topic": "选型实验 · 鲸落拾光与月檐飞信",
+        "section": "从开源项目的长期选择推导实验",
+        "context": "Eva.js 仓库结构 将系统、组件与渲染插件分开。插件契约 允许 Pixi 8.24.0|用 Game、GameObject、Transform、System 和 RendererSystem 接入 Pixi Sprite。共享图集绕开通用 URL 资源管理，保留一个 RAF 时间来源|要维护核心、渲染适配器、插件和 Pixi 的版本组合。升级先验证生命周期、Ticker、坐标变换及离线资源"
+      },
+      {
+        "source": "docs/references/engine-round2.md",
+        "line": 14,
+        "topic": "第二轮引擎验证 · 双客经营与瓦片探索",
+        "section": "开源设计如何落地",
+        "context": "Eva 组件及系统 和 Pixi Open Games 提供了两种职责划分。面馆共用菜谱和计分逻辑。Eva 的 GuestSystem、Service、Plating 分别管理顾客、变换、显示，RendererSystem 承载 Pixi 精灵。Phaser 走场景和显示列表。两版各有两位同时在场的客人，三批六碗，71 个显示对象。额外 500 个只做动画，不执行顾客决策。"
+      }
+    ]
+  },
+  {
+    "title": "插件契约",
+    "url": "https://registry.npmjs.org/@eva/plugin-renderer/2.0.2",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/engine-field-trials.md",
+        "line": 14,
+        "topic": "选型实验 · 鲸落拾光与月檐飞信",
+        "section": "从开源项目的长期选择推导实验",
+        "context": "Eva.js 仓库结构 将系统、组件与渲染插件分开。插件契约 允许 Pixi 8.24.0|用 Game、GameObject、Transform、System 和 RendererSystem 接入 Pixi Sprite。共享图集绕开通用 URL 资源管理，保留一个 RAF 时间来源|要维护核心、渲染适配器、插件和 Pixi 的版本组合。升级先验证生命周期、Ticker、坐标变换及离线资源"
+      },
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 69,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "Eva.js · MIT|ECS、场景、交互和插件。2.0.2 适配器 接受 Pixi ^8.17.0|已在隔离目录解析到同一份 Pixi 8.24.0。相机等插件要逐项核稳定版本，不把 beta 功能算进稳定包"
+      }
+    ]
+  },
+  {
+    "title": "melonJS 渲染 API",
+    "url": "https://github.com/melonjs/melonJS/wiki/Rendering-API",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/engine-field-trials.md",
+        "line": 15,
+        "topic": "选型实验 · 鲸落拾光与月檐飞信",
+        "section": "从开源项目的长期选择推导实验",
+        "context": "melonJS 渲染 API 和迁移说明 指出不同后端的能力界限与异步启动要求|20.25.1 先等 Application.init，使用 World、Sprite 和引擎更新事件。有 WebGL 2 时使用它，缺失时用 Canvas。更新坐标保留 z 并排好绘制次序|未来若要验证 WebGPU、地图和内置物理，须另外测试它们。本轮只测二维显示层和调度"
+      },
+      {
+        "source": "docs/references/engine-round2.md",
+        "line": 16,
+        "topic": "第二轮引擎验证 · 双客经营与瓦片探索",
+        "section": "开源设计如何落地",
+        "context": "melonJS 渲染接口 与 Phaser 瓦片地图 用于同一张 21 × 15 地图。前者创建 TileLayer，将墙合并为静态矩形，queryAABB 检测目标，viewport.moveTo 控制边界内跟随。后者使用原生瓦片层、Arcade 探针过滤可碰撞格，startFollow 跟随。均按 120 ms 插值行走。没有测试外部地图文件加载。"
+      }
+    ]
+  },
+  {
+    "title": "迁移说明",
+    "url": "https://github.com/melonjs/melonJS/wiki/Upgrade-Guide",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/engine-field-trials.md",
+        "line": 15,
+        "topic": "选型实验 · 鲸落拾光与月檐飞信",
+        "section": "从开源项目的长期选择推导实验",
+        "context": "melonJS 渲染 API 和迁移说明 指出不同后端的能力界限与异步启动要求|20.25.1 先等 Application.init，使用 World、Sprite 和引擎更新事件。有 WebGL 2 时使用它，缺失时用 Canvas。更新坐标保留 z 并排好绘制次序|未来若要验证 WebGPU、地图和内置物理，须另外测试它们。本轮只测二维显示层和调度"
+      }
+    ]
+  },
+  {
+    "title": "Pixi Open Games",
+    "url": "https://github.com/pixijs/open-games/blob/main/puzzling-potions/src/main.ts",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/engine-field-trials.md",
+        "line": 16,
+        "topic": "选型实验 · 鲸落拾光与月檐飞信",
+        "section": "从开源项目的长期选择推导实验",
+        "context": "Pixi Open Games 将导航、资源预热、声音和场景组合在应用层|用同一套输入和资源、音效、回放复用游戏逻辑。每个交付文件只启动一个引擎|既有 Pixi 作品或插件需求明确时，先算接入成本，避免为通用 2D 额外运行第二个引擎"
+      },
+      {
+        "source": "docs/references/engine-round2.md",
+        "line": 14,
+        "topic": "第二轮引擎验证 · 双客经营与瓦片探索",
+        "section": "开源设计如何落地",
+        "context": "Eva 组件及系统 和 Pixi Open Games 提供了两种职责划分。面馆共用菜谱和计分逻辑。Eva 的 GuestSystem、Service、Plating 分别管理顾客、变换、显示，RendererSystem 承载 Pixi 精灵。Phaser 走场景和显示列表。两版各有两位同时在场的客人，三批六碗，71 个显示对象。额外 500 个只做动画，不执行顾客决策。"
+      }
+    ]
+  },
+  {
+    "title": "Agent Game Forge 约定",
+    "url": "https://github.com/0x0funky/agent-game-forge/blob/96c8e15e450fc6fa4c96c60d1ddef41b0df43276/apps/daemon/src/templates/conventions/runtime-patterns.md",
+    "kind": "GitHub",
+    "revision": "96c8e15e450fc6fa4c96c60d1ddef41b0df43276",
+    "notes": [
+      {
+        "source": "docs/references/engine-field-trials.md",
+        "line": 17,
+        "topic": "选型实验 · 鲸落拾光与月檐飞信",
+        "section": "从开源项目的长期选择推导实验",
+        "context": "Agent Game Forge 约定 约束生成环境。Agent Sprite Forge 导出 单独处理锚点及引擎映射|保持一个权威状态。只切换显示对象和引擎驱动，同一题材均使用同一组角色图集、输入计划和收集判定|效果处理优先改局部素材和表现。不要把路线图当成已验证功能"
+      },
+      {
+        "source": "docs/references/engine-round2.md",
+        "line": 18,
+        "topic": "第二轮引擎验证 · 双客经营与瓦片探索",
+        "section": "开源设计如何落地",
+        "context": "沿用 Agent Game Forge 的运行约定和 Agent Sprite Forge 的资源映射思路。共享素材、锚点和输入，保留各引擎的原生实现。未引入这两个项目的运行依赖。引擎许可随 HTML 内嵌。离线构建适配依赖固定版本，限制网络加载，升级需复查。npm ci 显示 Eva 通过 sprite-timeline 和 babel-runtime 间接安装已弃用的 core-js 2.6.12。本次 esbuild 输入清单未包含它。"
+      }
+    ]
+  },
+  {
+    "title": "Agent Sprite Forge 导出",
+    "url": "https://github.com/0x0funky/agent-sprite-forge/blob/b04eff2879d7197150dc0cc62ced638d3f0ddeb8/skills/generate2dsprite/references/engine-export.md",
+    "kind": "GitHub",
+    "revision": "b04eff2879d7197150dc0cc62ced638d3f0ddeb8",
+    "notes": [
+      {
+        "source": "docs/references/engine-field-trials.md",
+        "line": 17,
+        "topic": "选型实验 · 鲸落拾光与月檐飞信",
+        "section": "从开源项目的长期选择推导实验",
+        "context": "Agent Game Forge 约定 约束生成环境。Agent Sprite Forge 导出 单独处理锚点及引擎映射|保持一个权威状态。只切换显示对象和引擎驱动，同一题材均使用同一组角色图集、输入计划和收集判定|效果处理优先改局部素材和表现。不要把路线图当成已验证功能"
+      },
+      {
+        "source": "docs/references/engine-round2.md",
+        "line": 18,
+        "topic": "第二轮引擎验证 · 双客经营与瓦片探索",
+        "section": "开源设计如何落地",
+        "context": "沿用 Agent Game Forge 的运行约定和 Agent Sprite Forge 的资源映射思路。共享素材、锚点和输入，保留各引擎的原生实现。未引入这两个项目的运行依赖。引擎许可随 HTML 内嵌。离线构建适配依赖固定版本，限制网络加载，升级需复查。npm ci 显示 Eva 通过 sprite-timeline 和 babel-runtime 间接安装已弃用的 core-js 2.6.12。本次 esbuild 输入清单未包含它。"
+      }
+    ]
+  },
+  {
+    "title": "WhiskerWeb 裁剪逻辑",
+    "url": "https://github.com/Slynchy/whiskerweb/blob/1a7b05c98a8b64f1bc5c225d2644431a395f5107/build/trim.js",
+    "kind": "GitHub",
+    "revision": "1a7b05c98a8b64f1bc5c225d2644431a395f5107",
+    "notes": [
+      {
+        "source": "docs/references/engine-field-trials.md",
+        "line": 18,
+        "topic": "选型实验 · 鲸落拾光与月檐飞信",
+        "section": "从开源项目的长期选择推导实验",
+        "context": "WhiskerWeb 裁剪逻辑 将功能裁剪放进构建流程|适配集中在 tools/offline.mjs、tools/pixi.mjs 和 Phaser 预构建物。锁定版本，源文本未命中时停止构建|不能复现构建、需要降低 CSP 限制或无法完成封包验收时撤回实验路径"
+      },
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 73,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "WhiskerWeb · MIT|按构建裁剪项提示 API 误用|借鉴检查思路，不增加引擎或 beta 3D 依赖"
+      }
+    ]
+  },
+  {
+    "title": "Phaser 瓦片地图",
+    "url": "https://phaser.io/oss/docs/phaser/concepts/tilemaps",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/engine-round2.md",
+        "line": 16,
+        "topic": "第二轮引擎验证 · 双客经营与瓦片探索",
+        "section": "开源设计如何落地",
+        "context": "melonJS 渲染接口 与 Phaser 瓦片地图 用于同一张 21 × 15 地图。前者创建 TileLayer，将墙合并为静态矩形，queryAABB 检测目标，viewport.moveTo 控制边界内跟随。后者使用原生瓦片层、Arcade 探针过滤可碰撞格，startFollow 跟随。均按 120 ms 插值行走。没有测试外部地图文件加载。"
+      }
+    ]
+  },
+  {
+    "title": "Arcade",
+    "url": "https://phaser.io/oss/docs/phaser/concepts/physics/arcade",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/engine-round2.md",
+        "line": 16,
+        "topic": "第二轮引擎验证 · 双客经营与瓦片探索",
+        "section": "开源设计如何落地",
+        "context": "melonJS 渲染接口 与 Phaser 瓦片地图 用于同一张 21 × 15 地图。前者创建 TileLayer，将墙合并为静态矩形，queryAABB 检测目标，viewport.moveTo 控制边界内跟随。后者使用原生瓦片层、Arcade 探针过滤可碰撞格，startFollow 跟随。均按 120 ms 插值行走。没有测试外部地图文件加载。"
+      }
+    ]
+  },
+  {
+    "title": "多语言契约",
+    "url": "https://github.com/A7s-AI/a7s-builder/blob/88de6702858e4d7497622851ee4fbb059d715b75/scripts/check-i18n-contracts.mjs",
+    "kind": "GitHub",
+    "revision": "88de6702858e4d7497622851ee4fbb059d715b75",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 11,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "这轮具体学了什么",
+        "context": "A7s Builder 多语言契约 · 发布前检查|文案正确、文件名相同也可能错用另一版成品|沿用语言键与变量对称检查，在 check --entry 额外逐字节比对实际独立 HTML 与 ZIP 入口。见 tests/installed.js|不引入后端模板和付费服务，不用本地预检代替云端验证"
+      },
+      {
+        "source": "docs/i18n.zh-CN.md",
+        "line": 55,
+        "topic": "PlayX 中英文支持及 A7s 对照",
+        "section": "借鉴 A7s 的哪些设计",
+        "context": "语言类型与词条 和 Studio 词典 列出英文、简体中文、日语、韩语、德语、法语、西班牙语和葡萄牙语。它的 营销文案 独立管理。覆盖检查脚本 对 Studio、Marketing 和 Commerce 校验八种语言，Admin 校验两种。不同领域分别说明覆盖范围很有价值。"
+      }
+    ]
+  },
+  {
+    "title": "发布前检查",
+    "url": "https://github.com/A7s-AI/a7s-builder/blob/88de6702858e4d7497622851ee4fbb059d715b75/template/scripts/deploy.mjs",
+    "kind": "GitHub",
+    "revision": "88de6702858e4d7497622851ee4fbb059d715b75",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 11,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "这轮具体学了什么",
+        "context": "A7s Builder 多语言契约 · 发布前检查|文案正确、文件名相同也可能错用另一版成品|沿用语言键与变量对称检查，在 check --entry 额外逐字节比对实际独立 HTML 与 ZIP 入口。见 tests/installed.js|不引入后端模板和付费服务，不用本地预检代替云端验证"
+      }
+    ]
+  },
+  {
+    "title": "导出器",
+    "url": "https://github.com/nexu-io/opengame/blob/5c7fb6ef8a6aa390de4b54ed5c7a8c72c53ac2a3/studio/src/super-agent/gamePublish/gamePackage.ts",
+    "kind": "GitHub",
+    "revision": "5c7fb6ef8a6aa390de4b54ed5c7a8c72c53ac2a3",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 12,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "这轮具体学了什么",
+        "context": "OpenGame 导出器 · 分级验收|导出前预览与玩家拿到的文件不同，复杂任务需要更多观测点|journey 解包实际 game.zip。选择与风险相符的输入和设备，验证错误分支，沿用 [现有适配记录](../../runtime/README.md)|不用远程导出、调试写接口或资源数量硬阈值"
+      },
+      {
+        "source": "docs/research.md",
+        "line": 13,
+        "topic": "Design notes · reference implementations",
+        "section": "From practice to a test",
+        "context": "OpenGame · exporter|Keep platform packaging outside creation.|Local ZIP and draft. No platform API."
+      }
+    ]
+  },
+  {
+    "title": "分级验收",
+    "url": "https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/skills/openmotion-game/references/game-gates.md",
+    "kind": "GitHub",
+    "revision": "8b497f8fa76efedcfa763bd20bb793b12366e5a9",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 12,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "这轮具体学了什么",
+        "context": "OpenGame 导出器 · 分级验收|导出前预览与玩家拿到的文件不同，复杂任务需要更多观测点|journey 解包实际 game.zip。选择与风险相符的输入和设备，验证错误分支，沿用 [现有适配记录](../../runtime/README.md)|不用远程导出、调试写接口或资源数量硬阈值"
+      }
+    ]
+  },
+  {
+    "title": "动作规划",
+    "url": "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/references/animation-planning.md",
+    "kind": "GitHub",
+    "revision": "76e432ef1901038731ef4404508fe63ab9468342",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 13,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "这轮具体学了什么",
+        "context": "Agent Sprite Forge 动作规划 · 验证记录|单张静止脚标不反映动作|声明动作主体、触发、提示，保存动作前、响应、恢复三帧。用青蛙起跳和邮差落地验证。保留静态坐标的测量范围|不规定所有项目固定帧数，不把像素变化当表演质量"
+      },
+      {
+        "source": "docs/references/nocturne-production.md",
+        "line": 6,
+        "topic": "2026-12-31 · 借秒大盗的制作工具",
+        "section": "2026-12-31 · 借秒大盗的制作工具",
+        "context": "Agent Sprite Forge 的动作规划 提醒先定义接触与动作信息。复用 [已有 MIT 播放器](../../runtime/README.md) 的时间轴与跨帧事件。镜头缩放走 Phaser 同一时钟。相机控制权留给单个系统。"
+      },
+      {
+        "source": "docs/references/painted-poses.md",
+        "line": 15,
+        "topic": "整姿动画实作 · 四款角色与《雾都灯行》",
+        "section": "从源代码到 PlayX",
+        "context": "母版的身份与画风分离与动作规划|角色和固定手持物作为一个完整轮廓绘制，角色明暗、材质、服装随画风变化。头、手和乐器无需各自被拉到同一套骨架。|新道具、强透视或完全换装需要相应新画稿。"
+      }
+    ]
+  },
+  {
+    "title": "验证记录",
+    "url": "https://github.com/0x0funky/agent-sprite-forge/blob/b04eff2879d7197150dc0cc62ced638d3f0ddeb8/docs/validation-2026-12-27.md",
+    "kind": "GitHub",
+    "revision": "b04eff2879d7197150dc0cc62ced638d3f0ddeb8",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 13,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "这轮具体学了什么",
+        "context": "Agent Sprite Forge 动作规划 · 验证记录|单张静止脚标不反映动作|声明动作主体、触发、提示，保存动作前、响应、恢复三帧。用青蛙起跳和邮差落地验证。保留静态坐标的测量范围|不规定所有项目固定帧数，不把像素变化当表演质量"
+      },
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 72,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "3 · 开源取舍",
+        "context": "Agent Sprite Forge · 实测记录 | 14,534 · 2026-12-29 | MIT | 借鉴 · 用身体比例、左右肢标识、关键帧以及已知失败描述动画。把失败案例纳入方法库。 | 针对绘制和精灵的方法不能直接证明 3D 蒙皮或世界空间接触。输出素材授权另核。"
+      }
+    ]
+  },
+  {
+    "title": "Game-Anything",
+    "url": "https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/integrations/skills/ga-domain/workflow.md",
+    "kind": "GitHub",
+    "revision": "5480b6f9c67433d12b86ebfa988332752b3763cc",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 14,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "这轮具体学了什么",
+        "context": "Game-Anything Game-Anything · 机制样例 · 商店营销|玩家决策和实际后果可能被题材文字代替|同一起点比较不同路线，把关键输入和可见结果关联。既有 promo 使用真实回放帧。见 evals/probes.mjs 和 evals/journeys.mjs|不复制题材和角色，不自动上传商店"
+      },
+      {
+        "source": "docs/research.md",
+        "line": 11,
+        "topic": "Design notes · reference implementations",
+        "section": "From practice to a test",
+        "context": "Game-Anything · domain and calculations|Trace a consequential rule back to the source. Use one simulation in the game and tests.|planner.js drives both. 30 vs 31 minutes tested. A human still judges how well the adaptation communicates the idea."
+      }
+    ]
+  },
+  {
+    "title": "机制样例",
+    "url": "https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/harness/cli/lib/creation/mechanics.mjs",
+    "kind": "GitHub",
+    "revision": "5480b6f9c67433d12b86ebfa988332752b3763cc",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 14,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "这轮具体学了什么",
+        "context": "Game-Anything Game-Anything · 机制样例 · 商店营销|玩家决策和实际后果可能被题材文字代替|同一起点比较不同路线，把关键输入和可见结果关联。既有 promo 使用真实回放帧。见 evals/probes.mjs 和 evals/journeys.mjs|不复制题材和角色，不自动上传商店"
+      },
+      {
+        "source": "docs/research.md",
+        "line": 11,
+        "topic": "Design notes · reference implementations",
+        "section": "From practice to a test",
+        "context": "Game-Anything · domain and calculations|Trace a consequential rule back to the source. Use one simulation in the game and tests.|planner.js drives both. 30 vs 31 minutes tested. A human still judges how well the adaptation communicates the idea."
+      }
+    ]
+  },
+  {
+    "title": "商店营销",
+    "url": "https://github.com/HKUDS/Game-Anything/blob/main/integrations/roles/roles/store-marketing.md",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 14,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "这轮具体学了什么",
+        "context": "Game-Anything Game-Anything · 机制样例 · 商店营销|玩家决策和实际后果可能被题材文字代替|同一起点比较不同路线，把关键输入和可见结果关联。既有 promo 使用真实回放帧。见 evals/probes.mjs 和 evals/journeys.mjs|不复制题材和角色，不自动上传商店"
+      },
+      {
+        "source": "docs/references/nocturne-production.md",
+        "line": 9,
+        "topic": "2026-12-31 · 借秒大盗的制作工具",
+        "section": "2026-12-31 · 借秒大盗的制作工具",
+        "context": "延续 Game-Anything 商店物料 对真实画面的要求。主视觉来自作品，海报同时展示实际截图。按作品指定的回放瞬间剪辑。片头片尾不计入实机时间。测试帆船采用无插画降级路径，正常作品采用插画路径。两者均用封包后实际回放。"
+      },
+      {
+        "source": "docs/research.md",
+        "line": 57,
+        "topic": "Design notes · reference implementations",
+        "section": "Release engineering and launch media",
+        "context": "Game-Anything store marketing ties copy and screenshots to a reviewed build. OpenGame trailer generation separates trailer storage from playable files. Our local manifest uses the game archive digest and names the selected moments. Controlled replays can also produce a silent gameplay edit. The timeline records the exact checkpoints and held frames. Fallback slideshows are labeled separately."
+      }
+    ]
+  },
+  {
+    "title": "ohmygame",
+    "url": "https://github.com/WhiteTowerAI/ohmygame/blob/bca5b5eb990106d64c559097904ae5123c73276c/sdk/game-sdk/src/playtest.ts",
+    "kind": "GitHub",
+    "revision": "bca5b5eb990106d64c559097904ae5123c73276c",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 15,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "这轮具体学了什么",
+        "context": "ohmygame · 试玩桥接|给调试器的状态不等于玩家反馈|保留简短只读状态，同时单独核验视口控件和截图|不向成品注入外部控制桥"
+      },
+      {
+        "source": "docs/research.md",
+        "line": 12,
+        "topic": "Design notes · reference implementations",
+        "section": "From practice to a test",
+        "context": "OhMyGame · playtest|Separate gameplay state observation from shipping tools.|Browser assertions read the visible clock, score and canvas. No remote bridge in the game."
+      }
+    ]
+  },
+  {
+    "title": "Claude-Code-Game-Studios",
+    "url": "https://github.com/Donchitos/Claude-Code-Game-Studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/skills/prototype/SKILL.md",
+    "kind": "GitHub",
+    "revision": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 16,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "这轮具体学了什么",
+        "context": "Claude-Code-Game-Studios · 原型工作流|完整场景做好才讨论风格，成本过高|一次原型回答一个设计问题，quality directions 可以在打包前比较两个关键瞬间|不让已委托的创作卡在多次确认"
+      },
+      {
+        "source": "docs/research.md",
+        "line": 14,
+        "topic": "Design notes · reference implementations",
+        "section": "From practice to a test",
+        "context": "Claude Code Game Studios · prototype|Resolve one question before committing to production.|A prototype includes an observation and an uncertainty. User can rewind or stop."
+      }
+    ]
+  },
+  {
+    "title": "agentic-gamedev-skills",
+    "url": "https://github.com/abagames/agentic-gamedev-skills/blob/85d072d6237d8b4531fcdb31ca6fe3d413d11200/.agents/skills/exploring-game-design-space/references/search-guards.md",
+    "kind": "GitHub",
+    "revision": "85d072d6237d8b4531fcdb31ca6fe3d413d11200",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 17,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "这轮具体学了什么",
+        "context": "agentic-gamedev-skills · 搜索约束|唯一解、捷径、无解容易混为一谈|design 分离最短路径数量、绕过必要动作、盲操作和撤回成本。见 tests/field.test.js|依赖提供的规则图。沙盒用表达差异，不强加通关指标"
+      },
+      {
+        "source": "docs/references/nocturne-production.md",
+        "line": 8,
+        "topic": "2026-12-31 · 借秒大盗的制作工具",
+        "section": "2026-12-31 · 借秒大盗的制作工具",
+        "context": "结合 游戏设计搜索约束 保留游戏特有求解器。公共层只提供最近可恢复状态、可选目标、独立最佳成绩。第五关故意以错误等待结尾，可撤回到第七拍，修改最后一步。"
+      },
+      {
+        "source": "docs/research.md",
+        "line": 15,
+        "topic": "Design notes · reference implementations",
+        "section": "From practice to a test",
+        "context": "abagames · search guards|Discard dominant blind play. Keep uncertain ideas for trials.|All 16 itineraries tested. Distinct verbs alone cannot prove design diversity."
+      }
+    ]
+  },
+  {
+    "title": "awesome-gamedev-agent-skills",
+    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1/skills/web-engines/web-game-playtest/scripts/playtest.mjs",
+    "kind": "GitHub",
+    "revision": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 18,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "这轮具体学了什么",
+        "context": "awesome-gamedev-agent-skills · 浏览器脚本|手写浏览器路径无法移植|复用现有 Chrome 和 Playwright Core，在隔离上下文执行 JSON 路线，留存布局失败截图|受控时钟只描述输入顺序，不能推断真机帧率"
+      },
+      {
+        "source": "docs/research.md",
+        "line": 16,
+        "topic": "Design notes · reference implementations",
+        "section": "From practice to a test",
+        "context": "GameDev Agent Skills · browser test|Verify touch, state and image together.|tests/smoke.js covers play and retry in two viewports."
+      }
+    ]
+  },
+  {
+    "title": "Claude Game Playtest Skills",
+    "url": "https://github.com/jrejaud/claude-game-playtest-skills",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 19,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "这轮具体学了什么",
+        "context": "Claude Game Playtest Skills · 项目说明|单次点击遗漏按住、中断和设备切换|用 touchCancel 后紧接键盘发射，横竖屏选择不同的目标控件|不在 Skill 目录下载浏览器，不采集真人录屏"
+      }
+    ]
+  },
+  {
+    "title": "douyin-station-game",
+    "url": "https://github.com/Starry-cz/douyin-station-game/blob/93800d6bd8dfec44e9c17d8e8bd8160466c18a71/skills/douyin-station-game/references/workflow.md",
+    "kind": "GitHub",
+    "revision": "93800d6bd8dfec44e9c17d8e8bd8160466c18a71",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 20,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "这轮具体学了什么",
+        "context": "douyin-station-game · 关卡与制作流程|只描述最后的成功，缺少失误后的恢复|记录初期与后期选择、撤回或重开数量。玩家看不懂时追溯最后一步可行选择|不绑定特定平台、推荐流或时长"
+      },
+      {
+        "source": "docs/research.md",
+        "line": 17,
+        "topic": "Design notes · reference implementations",
+        "section": "From practice to a test",
+        "context": "Douyin station · workflow|Version reviews and preserve decisions when resuming.|Five creator decisions, stale version rejection, conditional rollback. No identity verification."
+      }
+    ]
+  },
+  {
+    "title": "yandex-games-skill",
+    "url": "https://github.com/Ayubjon/yandex-games-skill/blob/e3fcd6c57b37d0bde53636a43f202119fca2d4db/scripts/check_release.py",
+    "kind": "GitHub",
+    "revision": "e3fcd6c57b37d0bde53636a43f202119fca2d4db",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 21,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "这轮具体学了什么",
+        "context": "yandex-games-skill · 发包预检|调试构件可能混入下载物|保留离线扫描和许可检查，工具记录只在本地 .playx 中，验证最终入口|不增加第三方 SDK 或渠道假设"
+      },
+      {
+        "source": "docs/research.md",
+        "line": 18,
+        "topic": "Design notes · reference implementations",
+        "section": "From practice to a test",
+        "context": "Yandex · preflight|Distinguish structural failures and live play.|Offline checks report specific files. Not an exhaustive parser or a security boundary."
+      }
+    ]
+  },
+  {
+    "title": "GameFactory-3A · GameBench 技术报告",
+    "url": "https://github.com/OpenDCAI/GameFactory-3A/blob/b185ac5bc627fb5ebd0d4588a3d39b9c056bd8c5/docs/papers/GameFactory3A-GameBench.md",
+    "kind": "GitHub",
+    "revision": "b185ac5bc627fb5ebd0d4588a3d39b9c056bd8c5",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 22,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "这轮具体学了什么",
+        "context": "GameFactory-3A · GameBench 技术报告|白盒能过、资产漂亮、合成后体验好是不同问题|分看机制、视觉草稿、交付后操作。允许多次同类证据并保留反例|没有跑外部基准、模型评分或真人打分"
+      },
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 79,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "3 · 开源取舍",
+        "context": "GameFactory-3A · GameBench | 2,038 · 2026-12-29 | Apache-2.0 | 借鉴 · 白盒玩法、单项资产、整合后的游戏三项分别验收。 | 仅查项目报告与制作指引。跨引擎评测、模型服务和素材流水线成本过高。"
+      }
+    ]
+  },
+  {
+    "title": "项目入口",
+    "url": "https://github.com/nexu-io/opengame/blob/eeb8410d720399c8096c479cefb84cf4923357a7/README.md",
+    "kind": "GitHub",
+    "revision": "eeb8410d720399c8096c479cefb84cf4923357a7",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 26,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "旧材料与复查入口",
+        "context": "OpenGame 早期讨论曾引用 项目入口、主 Skill、制作模块、发布包 和 渠道说明。补录这些旧版本便于追溯，当前代码沿革以具体文件和提交为准。"
+      }
+    ]
+  },
+  {
+    "title": "主 Skill",
+    "url": "https://github.com/nexu-io/opengame/blob/eeb8410d720399c8096c479cefb84cf4923357a7/skills/opengame/SKILL.md",
+    "kind": "GitHub",
+    "revision": "eeb8410d720399c8096c479cefb84cf4923357a7",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 26,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "旧材料与复查入口",
+        "context": "OpenGame 早期讨论曾引用 项目入口、主 Skill、制作模块、发布包 和 渠道说明。补录这些旧版本便于追溯，当前代码沿革以具体文件和提交为准。"
+      }
+    ]
+  },
+  {
+    "title": "制作模块",
+    "url": "https://github.com/nexu-io/opengame/tree/eeb8410d720399c8096c479cefb84cf4923357a7/skills/openmotion-game",
+    "kind": "GitHub",
+    "revision": "eeb8410d720399c8096c479cefb84cf4923357a7",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 26,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "旧材料与复查入口",
+        "context": "OpenGame 早期讨论曾引用 项目入口、主 Skill、制作模块、发布包 和 渠道说明。补录这些旧版本便于追溯，当前代码沿革以具体文件和提交为准。"
+      }
+    ]
+  },
+  {
+    "title": "发布包",
+    "url": "https://github.com/nexu-io/opengame/blob/eeb8410d720399c8096c479cefb84cf4923357a7/studio/src/super-agent/gamePublish/gamePackage.ts",
+    "kind": "GitHub",
+    "revision": "eeb8410d720399c8096c479cefb84cf4923357a7",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 26,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "旧材料与复查入口",
+        "context": "OpenGame 早期讨论曾引用 项目入口、主 Skill、制作模块、发布包 和 渠道说明。补录这些旧版本便于追溯，当前代码沿革以具体文件和提交为准。"
+      }
+    ]
+  },
+  {
+    "title": "渠道说明",
+    "url": "https://github.com/nexu-io/opengame/blob/eeb8410d720399c8096c479cefb84cf4923357a7/skills/openmotion-game/references/taptap-h5-publish.md",
+    "kind": "GitHub",
+    "revision": "eeb8410d720399c8096c479cefb84cf4923357a7",
+    "notes": [
+      {
+        "source": "docs/references/field-production.md",
+        "line": 26,
+        "topic": "从实际作品回看游戏创作工具",
+        "section": "旧材料与复查入口",
+        "context": "OpenGame 早期讨论曾引用 项目入口、主 Skill、制作模块、发布包 和 渠道说明。补录这些旧版本便于追溯，当前代码沿革以具体文件和提交为准。"
+      }
+    ]
+  },
+  {
     "title": "Agent Sprite Forge 76e432e",
     "url": "https://github.com/0x0funky/agent-sprite-forge/tree/76e432ef1901038731ef4404508fe63ab9468342",
     "kind": "GitHub",
-    "revision": null,
+    "revision": "76e432ef1901038731ef4404508fe63ab9468342",
     "notes": [
       {
         "source": "docs/references/forge-next-capabilities.md",
@@ -1875,6 +2560,381 @@
         "topic": "Game-Anything 与 PlayX · 玩法覆盖核对",
         "section": "源码目录另含的 2 项",
         "context": "Sunset Run|[铜色山口](../../examples/slalom.js) · [验证](../../examples/slalom-offline.json)|过弯时控制车速和方向，避免撞栏罚时。|透视投影街机竞速|[G · 发车前开启穿门赛](slalom.md)"
+      }
+    ]
+  },
+  {
+    "title": "路遥的组件与竞速提示",
+    "url": "https://x.com/JamesDa55049936/status/2138417351460864376",
+    "kind": "社区",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 3,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "游戏组件与动效制作取舍",
+        "context": "2026-12-31 · 路遥的组件与竞速提示、Carrera 的单文件案例 所链的 GitHub 地址去重后完全相同。原参考库专题正文中按仓库 URL 命中 Three.js，另有 Babylon.js、PlayCanvas 的官方文档，未形成完整清单。第三条 wood 的动效指南 讨论制作方法。作者的星数、模型宣传和效果比较不作为选型证据。"
+      }
+    ]
+  },
+  {
+    "title": "Carrera 的单文件案例",
+    "url": "https://x.com/0xCarrera/status/2138022361802702867",
+    "kind": "社区",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 3,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "游戏组件与动效制作取舍",
+        "context": "2026-12-31 · 路遥的组件与竞速提示、Carrera 的单文件案例 所链的 GitHub 地址去重后完全相同。原参考库专题正文中按仓库 URL 命中 Three.js，另有 Babylon.js、PlayCanvas 的官方文档，未形成完整清单。第三条 wood 的动效指南 讨论制作方法。作者的星数、模型宣传和效果比较不作为选型证据。"
+      }
+    ]
+  },
+  {
+    "title": "wood 的动效指南",
+    "url": "https://x.com/woodxbt/status/2135151437453631831",
+    "kind": "社区",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 3,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "游戏组件与动效制作取舍",
+        "context": "2026-12-31 · 路遥的组件与竞速提示、Carrera 的单文件案例 所链的 GitHub 地址去重后完全相同。原参考库专题正文中按仓库 URL 命中 Three.js，另有 Babylon.js、PlayCanvas 的官方文档，未形成完整清单。第三条 wood 的动效指南 讨论制作方法。作者的星数、模型宣传和效果比较不作为选型证据。"
+      }
+    ]
+  },
+  {
+    "title": "pmndrs/postprocessing",
+    "url": "https://github.com/pmndrs/postprocessing",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 11,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "pmndrs/postprocessing|Zlib|试验|Three.js 隔离试单个辉光通道，和预烘焙素材同机对比。检查低端关闭效果后仍能辨认目标。"
+      }
+    ]
+  },
+  {
+    "title": "patriciogonzalezvivo/lygia",
+    "url": "https://github.com/patriciogonzalezvivo/lygia",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 12,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "patriciogonzalezvivo/lygia|Prosperity / Patron|跟踪|着色器按功能分块的思路值得学习。存在双许可，未确认具体分发授权前不带入代码。"
+      }
+    ]
+  },
+  {
+    "title": "00vchannel/00GameDevs-VFX-Library",
+    "url": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 13,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "00vchannel/00GameDevs-VFX-Library|MIT|试验|只试一个命中或水花效果，接游戏时钟。检查材质释放、缩减动效与着色器兼容，避免全库加载。"
+      }
+    ]
+  },
+  {
+    "title": "PavelDoGreat/WebGL-Fluid-Simulation",
+    "url": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 14,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "PavelDoGreat/WebGL-Fluid-Simulation|MIT|自研|学习速度场与拖尾的关系。先用低分辨率扰动和粒子实现局部反馈，对比触控延迟和降级开销。"
+      }
+    ]
+  },
+  {
+    "title": "mxgmn/WaveFunctionCollapse",
+    "url": "https://github.com/mxgmn/WaveFunctionCollapse",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 15,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "mxgmn/WaveFunctionCollapse|MIT 仅代码|自研|从自有瓦片提取邻接约束，固定随机种子，生成后求解可达性。失败有重试上限与保底地图。样图和瓦片不随代码授权。"
+      }
+    ]
+  },
+  {
+    "title": "dgreenheck/ez-tree",
+    "url": "https://github.com/dgreenheck/ez-tree",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 16,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "dgreenheck/ez-tree|MIT|试验|制作期按种子生成树木再烘焙。单独核查树叶纹理来源、三角面和透明覆盖，避免把生成器装进玩家包。"
+      }
+    ]
+  },
+  {
+    "title": "ZyFou/ProceduralTerrains",
+    "url": "https://github.com/ZyFou/ProceduralTerrains",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 17,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "ZyFou/ProceduralTerrains|MIT|自研|学习分块与远近细节切换，先试一段漫游路线，检查边界裂缝和镜头转向时的卡顿。"
+      }
+    ]
+  },
+  {
+    "title": "sparkjsdev/spark",
+    "url": "https://github.com/sparkjsdev/spark",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 18,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "sparkjsdev/spark|MIT|跟踪|高斯泼溅只在有授权的实景重建需求时评估。设备、数据量和离线资源是前置条件。"
+      }
+    ]
+  },
+  {
+    "title": "mrdoob/three.js",
+    "url": "https://github.com/mrdoob/three.js",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 19,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "mrdoob/three.js|MIT|沿用|维持真实三维生产路径，一个场景时钟、一套模型导入与许可。独立 Skill 不承诺自带完整建模工具链。"
+      }
+    ]
+  },
+  {
+    "title": "BabylonJS/Babylon.js",
+    "url": "https://github.com/BabylonJS/Babylon.js",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 20,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "BabylonJS/Babylon.js|Apache-2.0|跟踪|对照材质、调试与编辑器体验。已有 Three.js 路线，不引入另一套引擎。"
+      }
+    ]
+  },
+  {
+    "title": "playcanvas/engine",
+    "url": "https://github.com/playcanvas/engine",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 21,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "playcanvas/engine|MIT|跟踪|学习可视化编辑和资源组织。先验证有无无法通过现有 Studio 解决的需求。"
+      }
+    ]
+  },
+  {
+    "title": "KilledByAPixel/LittleJS",
+    "url": "https://github.com/KilledByAPixel/LittleJS",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 22,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "KilledByAPixel/LittleJS|MIT|自研|研究小型示例的启动路径、按需模块与调试隔离，减少新游戏空模板成本，不替换 Phaser。"
+      }
+    ]
+  },
+  {
+    "title": "phoboslab/q1k3",
+    "url": "https://github.com/phoboslab/q1k3",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 23,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "phoboslab/q1k3|MIT|自研|研究极小包的程序化表现与空间音效取舍，使用原创素材和关卡验证体积。不得复用作品关卡或受保护资产。"
+      }
+    ]
+  },
+  {
+    "title": "dimforge/rapier",
+    "url": "https://github.com/dimforge/rapier",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 24,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "dimforge/rapier|Apache-2.0|跟踪|已有 Arcade 无法表达旋转刚体或关节时再试。另核对 JS 绑定、WASM 打包、首帧和确定性，禁止双物理世界。"
+      }
+    ]
+  },
+  {
+    "title": "yomotsu/camera-controls",
+    "url": "https://github.com/yomotsu/camera-controls",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 25,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "yomotsu/camera-controls|MIT|试验|对照现有 Three.js 镜头，实测环绕、阻尼、边界与触控取消。只允许一个输入所有者。"
+      }
+    ]
+  },
+  {
+    "title": "KilledByAPixel/ZzFX",
+    "url": "https://github.com/KilledByAPixel/ZzFX",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 26,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "KilledByAPixel/ZzFX|MIT|试验|先用现有 Soundscape 复现。缺口明确时隔离比较单个合成音效，核对音量、首触解锁、静音和导出。"
+      }
+    ]
+  },
+  {
+    "title": "juliangarnier/anime",
+    "url": "https://github.com/juliangarnier/anime",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 27,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "juliangarnier/anime|MIT|自研|学习交错与缓动编排，转换成既有时间轴上的动作事件。禁止另启独立动画时钟。"
+      }
+    ]
+  },
+  {
+    "title": "yoannmoinet/nipplejs",
+    "url": "https://github.com/yoannmoinet/nipplejs",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 28,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "yoannmoinet/nipplejs|MIT|自研|复用现有输入层，实现死区、触点归属和取消回中。检查双指、旋转、失焦与重新开始。"
+      }
+    ]
+  },
+  {
+    "title": "dmotz/trystero",
+    "url": "https://github.com/dmotz/trystero",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 29,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "dmotz/trystero|MIT|跟踪|联机涉及信令和网络，单独在线产品再评估。不可改变默认离线包的网络策略。"
+      }
+    ]
+  },
+  {
+    "title": "richardtallent/vite-plugin-singlefile",
+    "url": "https://github.com/richardtallent/vite-plugin-singlefile",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 30,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "richardtallent/vite-plugin-singlefile|MIT|自研|借鉴资源内联和构建产物检查，扩展现有 esbuild 封包回归。覆盖字体、音频、动态路径，不新增构建器。"
+      }
+    ]
+  },
+  {
+    "title": "LYGIA 授权说明",
+    "url": "https://lygia.xyz/license",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 32,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "LYGIA 授权说明需单独核查。WFC 的许可末尾排除示例图与瓦片。Trystero 涉及网络信令。不能据帖子中的免费或无服务器宣传批准离线分发。"
+      }
+    ]
+  },
+  {
+    "title": "WFC 的许可",
+    "url": "https://github.com/mxgmn/WaveFunctionCollapse/blob/master/LICENSE",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 32,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "20 个上游项目",
+        "context": "LYGIA 授权说明需单独核查。WFC 的许可末尾排除示例图与瓦片。Trystero 涉及网络信令。不能据帖子中的免费或无服务器宣传批准离线分发。"
       }
     ]
   },
@@ -2878,6 +3938,36 @@
     ]
   },
   {
+    "title": "Phaser 4 纹理接口",
+    "url": "https://docs.phaser.io/api-documentation/class/textures-texture",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/nocturne-production.md",
+        "line": 5,
+        "topic": "2026-12-31 · 借秒大盗的制作工具",
+        "section": "2026-12-31 · 借秒大盗的制作工具",
+        "context": "Phaser 4 纹理接口 的帧矩形对应原图坐标。以离线 WebP 加帧表实现图集，PNG 原稿由创作者保留。每个角色使用独立 Sprite 和脚底锚点。避免为移动一个角色持续刷新整幅背景。只有制作期转换需要 FFmpeg。没有新增玩家依赖。"
+      }
+    ]
+  },
+  {
+    "title": "Web Audio 实践",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/nocturne-production.md",
+        "line": 7,
+        "topic": "2026-12-31 · 借秒大盗的制作工具",
+        "section": "2026-12-31 · 借秒大盗的制作工具",
+        "context": "Web Audio 实践 对应首次交互解锁、独立静音和失焦处理。使用噪声、滤波和短暂瞬态模拟环境、机械锁扣和动作反馈。没有引入外部配乐。"
+      }
+    ]
+  },
+  {
     "title": "FHWA · Traffic Signal Timing Manual 第六章",
     "url": "https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter6.htm",
     "kind": "文章与文档",
@@ -3000,21 +4090,6 @@
         "topic": "PlayX 人物美术与表演改造方案",
         "section": "二、Agent Sprite Forge 的源代码路径",
         "context": "身份与画风 · 定稿记录|身份参考保留体型、服装与道具，风格参考描述同一世界的线条与材质。定稿保留朝向、裁切、转换与来源。|从单颗头升级为全身母版。单独保存角色不变量、镜头、场景用光和道具关系，换装时保留原身份。"
-      }
-    ]
-  },
-  {
-    "title": "动作规划",
-    "url": "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/references/animation-planning.md",
-    "kind": "GitHub",
-    "revision": "76e432ef1901038731ef4404508fe63ab9468342",
-    "notes": [
-      {
-        "source": "docs/references/painted-poses.md",
-        "line": 15,
-        "topic": "整姿动画实作 · 四款角色与《雾都灯行》",
-        "section": "从源代码到 PlayX",
-        "context": "母版的身份与画风分离与动作规划|角色和固定手持物作为一个完整轮廓绘制，角色明暗、材质、服装随画风变化。头、手和乐器无需各自被拉到同一套骨架。|新道具、强透视或完全换装需要相应新画稿。"
       }
     ]
   },
@@ -3179,6 +4254,366 @@
         "topic": "风的留白 · 画笔与飞燕",
         "section": "风的留白 · 画笔与飞燕",
         "context": "参考 康奈尔鸟类学实验室的家燕资料，用深叉尾、低飞和滑翔停顿突出方向。蓝黑厚涂与橘色喉羽融合油画田野。没有使用鸟类照片或其它游戏的精灵。"
+      }
+    ]
+  },
+  {
+    "title": "5.x 迁移说明",
+    "url": "https://fast-check.dev/docs/migration-guide/from-4.x-to-5.x/",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 34,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "已验证的数据与适用范围",
+        "context": "**潜在异步遗漏。** 本机 fast-check 5.0.1 的 assert 返回 Promise。[测试文件](../../tests/refactor.test.js#L52-L89) 调用后没有 await 或 return。依照 5.x 迁移说明 应等待断言，并用故意失败的临时样例确认失败被归到这一条测试。未据此推断已出现误报。当前根包声明 Node ≥22，开发依赖 fast-check 5.0.1 本地声明 ≥22.12.0，需区分开发环境和最终用户环境。"
+      }
+    ]
+  },
+  {
+    "title": "Daniel Holden 的脚部锁定与速度分析",
+    "url": "https://theorangeduck.com/page/inverse-kinematics-foot-locking",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 58,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "贴地仍滑步的实证",
+        "context": "步态每步至多增加 0.009 米，角色实际前进可以更远。上述占比仅表示相对滑移量。第四行用于定位原因，直接用实际路程可能导致不自然的高步频。建议连同步长、动作速度、接触段和视觉节奏一起验证。汽车漂移、冰面滑行、漂浮生物不适用于同一阈值。参考 Daniel Holden 的脚部锁定与速度分析。"
+      }
+    ]
+  },
+  {
+    "title": "Game-Anything · Harness",
+    "url": "https://github.com/HKUDS/Game-Anything/blob/18c407ccc455b11a489c92c695d5a5035e1d0e53/harness/README.md#L488-L519",
+    "kind": "GitHub",
+    "revision": "18c407ccc455b11a489c92c695d5a5035e1d0e53",
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 70,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "3 · 开源取舍",
+        "context": "Game-Anything · Harness | 10,077 · 2026-12-30 | MIT | 优先借鉴 · 把首次理解、画面、单一行为捷径、玩法覆盖、构建变化与独立体验分开。开放玩法按完整互动循环验收。 | 保留 PlayX 的轻量入口。知识教学、训练和公开上架要求只在相应任务启用。"
+      }
+    ]
+  },
+  {
+    "title": "OpenGame · 质量检查",
+    "url": "https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/skills/openmotion-game/references/game-gates.md#L27-L39",
+    "kind": "GitHub",
+    "revision": "8b497f8fa76efedcfa763bd20bb793b12366e5a9",
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 71,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "3 · 开源取舍",
+        "context": "OpenGame · 质量检查 | 8,155 · 2026-12-29 | Apache-2.0 | 优先借鉴 · 熟练、弱策略和空等三组对照。把规则失败和打磨不足分级。 | 无时限谜题和沙盒的空等应验证稳定，不要求死亡。检查逻辑放在外部测试中，玩家包不开放控制接口。"
+      }
+    ]
+  },
+  {
+    "title": "OpenAI Game Studio · Game Playtest",
+    "url": "https://github.com/openai/plugins/blob/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3/plugins/game-studio/skills/game-playtest/SKILL.md",
+    "kind": "GitHub",
+    "revision": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 73,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "3 · 开源取舍",
+        "context": "OpenAI Game Studio · Game Playtest | 13,642 · 2026-12-23 | MIT · 插件清单 | 借鉴 · Canvas 与 WebGL 需要画面证据，检查镜头、界面遮挡、横竖屏和材质，不把 DOM 作为唯一依据。 | 按任务选择检查。沿用宿主浏览器规则，复用现有 Playwright。"
+      }
+    ]
+  },
+  {
+    "title": "Anthropic · skill-creator",
+    "url": "https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/SKILL.md",
+    "kind": "GitHub",
+    "revision": "719bc4d770751e89b8937629f83a2f87bcdef070",
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 74,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "3 · 开源取舍",
+        "context": "Anthropic · skill-creator | 213,714 · 2026-12-22 | Apache-2.0 · 子目录 | 借鉴 · 分开测触发和执行，做有无 Skill 对照，保留供人阅读的产物与失败样本。 | 宿主不同，不能照搬调用命令、调度与评分。仅借鉴评测设计。"
+      }
+    ]
+  },
+  {
+    "title": "fast-check",
+    "url": "https://github.com/dubzzz/fast-check/blob/9ea4ff8f5b45b7db23839a09c0cd14f2f5c4405c/README.md",
+    "kind": "GitHub",
+    "revision": "9ea4ff8f5b45b7db23839a09c0cd14f2f5c4405c",
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 75,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "3 · 开源取舍",
+        "context": "fast-check | 5,510 · 2026-12-29 | MIT | 直接复用 · 从动作序列寻找并缩短反例，记录 seed、path 和动作本身。 | 项目已安装。本轮跑了实际规则。属性是否合理必须由设计目标决定。"
+      }
+    ]
+  },
+  {
+    "title": "Playwright",
+    "url": "https://github.com/microsoft/playwright/blob/39fbf06a2696f194d06ffa611b2d990293d43445/README.md",
+    "kind": "GitHub",
+    "revision": "39fbf06a2696f194d06ffa611b2d990293d43445",
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 76,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "3 · 开源取舍",
+        "context": "Playwright | 103,895 · 2026-12-30 | Apache-2.0 | 直接复用 · 实际打开封包，通过键盘与触屏观察行为和画面。 | 仓库使用 playwright-core。官方截图断言属于 Playwright Test，当前可继续用现有拍摄器与比较工具。"
+      }
+    ]
+  },
+  {
+    "title": "pixelmatch",
+    "url": "https://github.com/mapbox/pixelmatch/blob/40558aa7a835ce822771b564c88b644b455627df/README.md",
+    "kind": "GitHub",
+    "revision": "40558aa7a835ce822771b564c88b644b455627df",
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 77,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "3 · 开源取舍",
+        "context": "pixelmatch | 7,060 · 2026-11-24 | ISC | 直接复用 · 对同一环境中的同一动作做局部像素差异检查。 | 仓库已用。差异只能提示需要查看哪些区域，不能判断更美、更像参考或更好玩。"
+      }
+    ]
+  },
+  {
+    "title": "Khronos glTF Validator",
+    "url": "https://github.com/KhronosGroup/glTF-Validator/blob/40a561dad1bfaee4f1adbcb3d0fb0718fdf6b200/README.md",
+    "kind": "GitHub",
+    "revision": "40a561dad1bfaee4f1adbcb3d0fb0718fdf6b200",
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 78,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "3 · 开源取舍",
+        "context": "Khronos glTF Validator | 524 · 2026-11-24 | Apache-2.0 | 小范围试用 · 分离文件格式错误和模型运动问题。本轮仅取 npm 发行包在本地试验。 | 未加入依赖。先按问题类型分级，保留测试模型。不把全部警告无差别设为失败。"
+      }
+    ]
+  },
+  {
+    "title": "GameCraft-Bench",
+    "url": "https://github.com/FreedomIntelligence/gamecraft-bench/blob/d64cc5d817bd331a840a378e6e42c873b1139055/README.md",
+    "kind": "GitHub",
+    "revision": "d64cc5d817bd331a840a378e6e42c873b1139055",
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 80,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "3 · 开源取舍",
+        "context": "GameCraft-Bench | 221 · 2026-10-22 | Apache-2.0 | 研究 · 完整作品配可重放动作，评审方重新执行，并保留作者未见的检查。 | Godot 任务，不直接迁入。PlayX 可以保留独立的反例和首玩检查。"
+      }
+    ]
+  },
+  {
+    "title": "GameDevBench",
+    "url": "https://github.com/waynchi/gamedevbench/blob/54589a477d6c1a15255707a861db6b01126797aa/README.md",
+    "kind": "GitHub",
+    "revision": "54589a477d6c1a15255707a861db6b01126797aa",
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 81,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "3 · 开源取舍",
+        "context": "GameDevBench | 174 · 2026-10-19 | Apache-2.0 | 研究 · 参考游戏改造任务中的多模态理解和验证拆分。 | 主要验证工程任务。不能用解题率推断自由创作质量。"
+      }
+    ]
+  },
+  {
+    "title": "Game playtest skills",
+    "url": "https://github.com/jrejaud/claude-game-playtest-skills/blob/90f6cfbccf21ac8efcfcf857cbaf90bac6274d6c/README.md",
+    "kind": "GitHub",
+    "revision": "90f6cfbccf21ac8efcfcf857cbaf90bac6274d6c",
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 82,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "3 · 开源取舍",
+        "context": "Game playtest skills | 1 · 2026-10-17 | MIT | 观察 · 把试玩抱怨定位到录屏时间点，再转成可回放的操作。 | 只读公开说明。生态较小且与现有回放重叠，暂不引入。"
+      }
+    ]
+  },
+  {
+    "title": "Game Studio 插件清单",
+    "url": "https://github.com/openai/plugins/blob/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3/plugins/game-studio/.codex-plugin/plugin.json",
+    "kind": "GitHub",
+    "revision": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 84,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "3 · 开源取舍",
+        "context": "核对过 Game Studio 插件清单、skill-creator 组件授权。上表 OpenGame 指 nexu-io/opengame，同名论文和服务未合并计算。"
+      }
+    ]
+  },
+  {
+    "title": "skill-creator 组件授权",
+    "url": "https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/LICENSE.txt",
+    "kind": "GitHub",
+    "revision": "719bc4d770751e89b8937629f83a2f87bcdef070",
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 84,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "3 · 开源取舍",
+        "context": "核对过 Game Studio 插件清单、skill-creator 组件授权。上表 OpenGame 指 nexu-io/opengame，同名论文和服务未合并计算。"
+      }
+    ]
+  },
+  {
+    "title": "OpenAI 的 Skill 行为评测",
+    "url": "https://developers.openai.com/blog/eval-skills",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 88,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "还值得吸收的研究方法",
+        "context": "OpenAI 的 Skill 行为评测 将真实提示、执行记录、产物和检查对应起来。先用少量能解释原因的检查。配合 Agent Skills 规范，主入口只负责识别何时使用与下一步，较长的案例、评分卡和脚本按需加载。"
+      }
+    ]
+  },
+  {
+    "title": "Agent Skills 规范",
+    "url": "https://agentskills.io/specification",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 88,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "还值得吸收的研究方法",
+        "context": "OpenAI 的 Skill 行为评测 将真实提示、执行记录、产物和检查对应起来。先用少量能解释原因的检查。配合 Agent Skills 规范，主入口只负责识别何时使用与下一步，较长的案例、评分卡和脚本按需加载。"
+      }
+    ]
+  },
+  {
+    "title": "受限玩法研究",
+    "url": "https://grail.cs.washington.edu/wp-content/uploads/2015/08/jaffe2012ecg.pdf",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 89,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "还值得吸收的研究方法",
+        "context": "受限玩法研究 通过限制特定能力比较结果。原研究面向竞争平衡。这里迁移为设计实验，分别去掉观察、移动或某个信息来源，看核心体验还能否成立。另参见 不同玩家路径的研究摘要，保留经过不同地点、使用不同策略的样本。"
+      }
+    ]
+  },
+  {
+    "title": "不同玩家路径的研究摘要",
+    "url": "https://arxiv.org/abs/2107.11965",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 89,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "还值得吸收的研究方法",
+        "context": "受限玩法研究 通过限制特定能力比较结果。原研究面向竞争平衡。这里迁移为设计实验，分别去掉观察、移动或某个信息来源，看核心体验还能否成立。另参见 不同玩家路径的研究摘要，保留经过不同地点、使用不同策略的样本。"
+      }
+    ]
+  },
+  {
+    "title": "fast-check 的模型测试",
+    "url": "https://fast-check.dev/docs/guides/model-based-testing/",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 90,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "还值得吸收的研究方法",
+        "context": "fast-check 的模型测试 可以把操作的前置条件和结果一起表达。本轮只用了属性生成和收缩。先从两三个动作写起，避免复制第二份完整游戏逻辑。"
+      }
+    ]
+  },
+  {
+    "title": "Playwright 的视觉比较",
+    "url": "https://playwright.dev/docs/test-snapshots",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 91,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "还值得吸收的研究方法",
+        "context": "Playwright 的视觉比较 说明宿主环境对像素结果的影响。对 WebGL 先实现相同构建、相机、语言、时刻、窗口和设备档次的截图，再比较主要区域。跨机器比较允许人工复核，不把全画面哈希作为审美结论。"
+      }
+    ]
+  },
+  {
+    "title": "GameDevBench 论文",
+    "url": "https://proceedings.mlr.press/v306/chi26a.html",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 92,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "还值得吸收的研究方法",
+        "context": "GameDevBench 论文 及 GameCraft-Bench 的方法说明 提醒我们分别测“修好局部”和“整局可体验”。配合用户上轮反馈，持续维护重做角色但保护原玩法的题目。"
+      }
+    ]
+  },
+  {
+    "title": "GameCraft-Bench 的方法说明",
+    "url": "https://github.com/FreedomIntelligence/gamecraft-bench/blob/d64cc5d817bd331a840a378e6e42c873b1139055/README.md#benchmark-overview",
+    "kind": "GitHub",
+    "revision": "d64cc5d817bd331a840a378e6e42c873b1139055",
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 92,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "还值得吸收的研究方法",
+        "context": "GameDevBench 论文 及 GameCraft-Bench 的方法说明 提醒我们分别测“修好局部”和“整局可体验”。配合用户上轮反馈，持续维护重做角色但保护原玩法的题目。"
+      }
+    ]
+  },
+  {
+    "title": "Khronos npm 包",
+    "url": "https://www.npmjs.com/package/gltf-validator/v/2.0.0-dev.3.10",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/playx-skill-quality-review.md",
+        "line": 190,
+        "topic": "PlayX 主 Skill 系统评审与开源选型",
+        "section": "6 · 复现与研究边界",
+        "context": "本轮另对隔离目录中的 Khronos npm 包 运行校验。只在需要重现 GLB 检查时使用以下命令。先确认 out/skill-study/package 为本次实验的解包位置或尚不存在。历史模型不存在时仅检查可用文件。"
       }
     ]
   },
@@ -3696,6 +5131,433 @@
         "topic": "轮滑接力 · 交错和中途转交 · 2026-12-29",
         "section": "采用依据",
         "context": "Game Developer · Common Mistakes in Game Animation|投出、接收和下一次出手之间的动作衔接，决定持物是否可信。|连续成功时取上一封信的当前坐标作为下一次起点。失误不增加成功标记，仍然保留信的归属。"
+      }
+    ]
+  },
+  {
+    "title": "官方 Skills",
+    "url": "https://github.com/phaserjs/skills",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 33,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "33 项知识如何进入 PlayX",
+        "context": "官方 4.3.0 发布说明 · 官方 Skills · 随包来源 · [MIT 许可](../../skills/playx-anything/references/phaser/LICENSE.txt)"
+      }
+    ]
+  },
+  {
+    "title": "随包来源",
+    "url": "https://github.com/phaserjs/phaser/tree/v4.3.0/skills",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 33,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "33 项知识如何进入 PlayX",
+        "context": "官方 4.3.0 发布说明 · 官方 Skills · 随包来源 · [MIT 许可](../../skills/playx-anything/references/phaser/LICENSE.txt)"
+      },
+      {
+        "source": "NOTICE.md",
+        "line": 92,
+        "topic": "License scope and third-party components",
+        "section": "Phaser author references",
+        "context": "The local author guides under skills/playx-anything/references/phaser include the 33 Phaser 4.3.0 Agent Skills and the custom rendering appendix from Phaser, copyright (c) 2026 Richard Davey, Phaser Studio Inc., under the [MIT license](skills/playx-anything/references/phaser/LICENSE.txt). PlayX removes host-discovery metadata, rewrites links and adds compatibility notes. These references are separate from game exports."
+      }
+    ]
+  },
+  {
+    "title": "Agent Game Forge 生成约定",
+    "url": "https://github.com/0x0funky/agent-game-forge/blob/96c8e15e450fc6fa4c96c60d1ddef41b0df43276/apps/daemon/src/templates/conventions/runtime-patterns.md#L5-L30",
+    "kind": "GitHub",
+    "revision": "96c8e15e450fc6fa4c96c60d1ddef41b0df43276",
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 62,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "Forge 的实际做法",
+        "context": "Agent Game Forge 生成约定 要求 Web 模板用原生 JS 与 Canvas 2D。场景模型 供编辑器和 Agent 共用。路线图 谈到 Phaser 3 的验证计划，架构文档 提及后续引擎适配。没有证据表明这份模板同时运行 Phaser 和 Pixi。项目 Apache-2.0。本轮借鉴按任务选取约定。"
+      }
+    ]
+  },
+  {
+    "title": "场景模型",
+    "url": "https://github.com/0x0funky/agent-game-forge/blob/96c8e15e450fc6fa4c96c60d1ddef41b0df43276/packages/contracts/src/scene.ts#L204-L249",
+    "kind": "GitHub",
+    "revision": "96c8e15e450fc6fa4c96c60d1ddef41b0df43276",
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 62,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "Forge 的实际做法",
+        "context": "Agent Game Forge 生成约定 要求 Web 模板用原生 JS 与 Canvas 2D。场景模型 供编辑器和 Agent 共用。路线图 谈到 Phaser 3 的验证计划，架构文档 提及后续引擎适配。没有证据表明这份模板同时运行 Phaser 和 Pixi。项目 Apache-2.0。本轮借鉴按任务选取约定。"
+      }
+    ]
+  },
+  {
+    "title": "路线图",
+    "url": "https://github.com/0x0funky/agent-game-forge/blob/96c8e15e450fc6fa4c96c60d1ddef41b0df43276/docs/roadmap.md#L29-L51",
+    "kind": "GitHub",
+    "revision": "96c8e15e450fc6fa4c96c60d1ddef41b0df43276",
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 62,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "Forge 的实际做法",
+        "context": "Agent Game Forge 生成约定 要求 Web 模板用原生 JS 与 Canvas 2D。场景模型 供编辑器和 Agent 共用。路线图 谈到 Phaser 3 的验证计划，架构文档 提及后续引擎适配。没有证据表明这份模板同时运行 Phaser 和 Pixi。项目 Apache-2.0。本轮借鉴按任务选取约定。"
+      }
+    ]
+  },
+  {
+    "title": "架构文档",
+    "url": "https://github.com/0x0funky/agent-game-forge/blob/96c8e15e450fc6fa4c96c60d1ddef41b0df43276/docs/architecture.md#L118-L133",
+    "kind": "GitHub",
+    "revision": "96c8e15e450fc6fa4c96c60d1ddef41b0df43276",
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 62,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "Forge 的实际做法",
+        "context": "Agent Game Forge 生成约定 要求 Web 模板用原生 JS 与 Canvas 2D。场景模型 供编辑器和 Agent 共用。路线图 谈到 Phaser 3 的验证计划，架构文档 提及后续引擎适配。没有证据表明这份模板同时运行 Phaser 和 Pixi。项目 Apache-2.0。本轮借鉴按任务选取约定。"
+      }
+    ]
+  },
+  {
+    "title": "按任务选取约定",
+    "url": "https://github.com/0x0funky/agent-game-forge/blob/96c8e15e450fc6fa4c96c60d1ddef41b0df43276/apps/daemon/src/templates/conventions.ts#L19-L62",
+    "kind": "GitHub",
+    "revision": "96c8e15e450fc6fa4c96c60d1ddef41b0df43276",
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 62,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "Forge 的实际做法",
+        "context": "Agent Game Forge 生成约定 要求 Web 模板用原生 JS 与 Canvas 2D。场景模型 供编辑器和 Agent 共用。路线图 谈到 Phaser 3 的验证计划，架构文档 提及后续引擎适配。没有证据表明这份模板同时运行 Phaser 和 Pixi。项目 Apache-2.0。本轮借鉴按任务选取约定。"
+      }
+    ]
+  },
+  {
+    "title": "横版渲染",
+    "url": "https://github.com/0x0funky/agent-sprite-forge/blob/b04eff2879d7197150dc0cc62ced638d3f0ddeb8/skills/generate2dmap/assets/side-page/draw.js",
+    "kind": "GitHub",
+    "revision": "b04eff2879d7197150dc0cc62ced638d3f0ddeb8",
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 63,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "Forge 的实际做法",
+        "context": "Agent Sprite Forge 1.2.1 的横版渲染与俯视模板 直接使用 WebGL2 和专门的着色器。它的素材导出约定把锚点映射到 Phaser 的 setOrigin 和 Pixi 的 anchor.set，文首说明尚未实测引擎导入。继续沿用[现有 MIT 时间轴](../../runtime/README.md)，重用动作数据无需双引擎。"
+      }
+    ]
+  },
+  {
+    "title": "俯视模板",
+    "url": "https://github.com/0x0funky/agent-sprite-forge/blob/b04eff2879d7197150dc0cc62ced638d3f0ddeb8/skills/generate2dmap/assets/top-page/draw.js#L45-L90",
+    "kind": "GitHub",
+    "revision": "b04eff2879d7197150dc0cc62ced638d3f0ddeb8",
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 63,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "Forge 的实际做法",
+        "context": "Agent Sprite Forge 1.2.1 的横版渲染与俯视模板 直接使用 WebGL2 和专门的着色器。它的素材导出约定把锚点映射到 Phaser 的 setOrigin 和 Pixi 的 anchor.set，文首说明尚未实测引擎导入。继续沿用[现有 MIT 时间轴](../../runtime/README.md)，重用动作数据无需双引擎。"
+      }
+    ]
+  },
+  {
+    "title": "素材导出约定",
+    "url": "https://github.com/0x0funky/agent-sprite-forge/blob/b04eff2879d7197150dc0cc62ced638d3f0ddeb8/skills/generate2dsprite/references/engine-export.md#L75-L105",
+    "kind": "GitHub",
+    "revision": "b04eff2879d7197150dc0cc62ced638d3f0ddeb8",
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 63,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "Forge 的实际做法",
+        "context": "Agent Sprite Forge 1.2.1 的横版渲染与俯视模板 直接使用 WebGL2 和专门的着色器。它的素材导出约定把锚点映射到 Phaser 的 setOrigin 和 Pixi 的 anchor.set，文首说明尚未实测引擎导入。继续沿用[现有 MIT 时间轴](../../runtime/README.md)，重用动作数据无需双引擎。"
+      }
+    ]
+  },
+  {
+    "title": "Eva.js",
+    "url": "https://github.com/eva-engine/eva.js",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 69,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "Eva.js · MIT|ECS、场景、交互和插件。2.0.2 适配器 接受 Pixi ^8.17.0|已在隔离目录解析到同一份 Pixi 8.24.0。相机等插件要逐项核稳定版本，不把 beta 功能算进稳定包"
+      }
+    ]
+  },
+  {
+    "title": "Dill Pixel",
+    "url": "https://docs.dillpixel.io/guides/introduction/",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 70,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "Dill Pixel · MIT|多种物理方案、场景和输入，功能组合接近 Phaser|6.2.3 精确固定 Pixi 8.10.2，构建及升级耦合较强"
+      }
+    ]
+  },
+  {
+    "title": "多种物理方案",
+    "url": "https://docs.dillpixel.io/fundamentals/physics/overview/",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 70,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "Dill Pixel · MIT|多种物理方案、场景和输入，功能组合接近 Phaser|6.2.3 精确固定 Pixi 8.10.2，构建及升级耦合较强"
+      }
+    ]
+  },
+  {
+    "title": "6.2.3",
+    "url": "https://registry.npmjs.org/dill-pixel/6.2.3",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 70,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "Dill Pixel · MIT|多种物理方案、场景和输入，功能组合接近 Phaser|6.2.3 精确固定 Pixi 8.10.2，构建及升级耦合较强"
+      }
+    ]
+  },
+  {
+    "title": "CanvasEngine",
+    "url": "https://github.com/RSamaium/CanvasEngine",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 71,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "CanvasEngine · MIT|响应式交互和经营类界面|2.7.1 支持 Pixi ^8.19.0，要评估 .ce 与 Vite 的成本"
+      }
+    ]
+  },
+  {
+    "title": "2.7.1",
+    "url": "https://registry.npmjs.org/canvasengine/2.7.1",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 71,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "CanvasEngine · MIT|响应式交互和经营类界面|2.7.1 支持 Pixi ^8.19.0，要评估 .ce 与 Vite 的成本"
+      }
+    ]
+  },
+  {
+    "title": "Pixi 创建模板",
+    "url": "https://github.com/pixijs/create-pixi",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 72,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "Pixi 创建模板 与 Open Games|学习游戏入口、视图导航与资源组织|案例和脚手架无法直接替代全部游戏子系统"
+      }
+    ]
+  },
+  {
+    "title": "Open Games",
+    "url": "https://github.com/pixijs/open-games",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 72,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "Pixi 创建模板 与 Open Games|学习游戏入口、视图导航与资源组织|案例和脚手架无法直接替代全部游戏子系统"
+      }
+    ]
+  },
+  {
+    "title": "mwg",
+    "url": "https://github.com/datamoc/mwg/blob/6d2fe85cb5b2d14812b324906bfb741d05902131/tools/emit-page.mjs",
+    "kind": "GitHub",
+    "revision": "6d2fe85cb5b2d14812b324906bfb741d05902131",
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 74,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "mwg · MPL-2.0|离线整页交付与格子规则|保留 PlayX 现有 CSP，不照搬外部默认值"
+      }
+    ]
+  },
+  {
+    "title": "Gamelabs.js",
+    "url": "https://github.com/gamebyte-ai/gamelabs.js/tree/baf124ffa176650c223d087dc1097eb4bf15cec5",
+    "kind": "GitHub",
+    "revision": "baf124ffa176650c223d087dc1097eb4bf15cec5",
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 75,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "Gamelabs.js · MIT|控制器与显示分离，Three 世界与 Pixi HUD|评估已有 Three.js 版本与 peer 依赖差异"
+      }
+    ]
+  },
+  {
+    "title": "melonJS",
+    "url": "https://github.com/melonjs/melonJS",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 76,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "melonJS · MIT|20.25.1 包含 28 个 Agent Skills，支持 WebGPU、WebGL2、Canvas、物理、地图、GPU 实例化|独立渲染器，未证明兼容 Pixi 插件。渲染上限需同素材同设备对照"
+      }
+    ]
+  },
+  {
+    "title": "20.25.1",
+    "url": "https://registry.npmjs.org/melonjs/20.25.1",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 76,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "melonJS · MIT|20.25.1 包含 28 个 Agent Skills，支持 WebGPU、WebGL2、Canvas、物理、地图、GPU 实例化|独立渲染器，未证明兼容 Pixi 插件。渲染上限需同素材同设备对照"
+      }
+    ]
+  },
+  {
+    "title": "PlayCanvas",
+    "url": "https://developer.playcanvas.com/user-manual/graphics/",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 77,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "PlayCanvas、Babylon.js、Cocos、Godot Web|大型三维、材质和编辑器能力|与现有 Three.js 重叠或需多文件、独立工具链。没有同负载实测，不能说整体优于 Pixi"
+      }
+    ]
+  },
+  {
+    "title": "Babylon.js",
+    "url": "https://www.babylonjs.com/specifications/",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 77,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "PlayCanvas、Babylon.js、Cocos、Godot Web|大型三维、材质和编辑器能力|与现有 Three.js 重叠或需多文件、独立工具链。没有同负载实测，不能说整体优于 Pixi"
+      }
+    ]
+  },
+  {
+    "title": "Cocos",
+    "url": "https://github.com/cocos/cocos-engine",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 77,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "PlayCanvas、Babylon.js、Cocos、Godot Web|大型三维、材质和编辑器能力|与现有 Three.js 重叠或需多文件、独立工具链。没有同负载实测，不能说整体优于 Pixi"
+      }
+    ]
+  },
+  {
+    "title": "Godot Web",
+    "url": "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 77,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "备选与适用条件",
+        "context": "PlayCanvas、Babylon.js、Cocos、Godot Web|大型三维、材质和编辑器能力|与现有 Three.js 重叠或需多文件、独立工具链。没有同负载实测，不能说整体优于 Pixi"
+      }
+    ]
+  },
+  {
+    "title": "Phaser Extern",
+    "url": "https://phaser.io/oss/docs/phaser/concepts/gameobjects/extern",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 81,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "两种实验的证据边界",
+        "context": "1. 之前《雨巷面馆》采用相同规则和素材的实验，Phaser、适配后的 Pixi 和双 Canvas 版各通过 54 步离线回放。混合版使用两个上下文，需同步缩放和输入。官方提供 Phaser Extern 及 Pixi 与其他库共享上下文的说明，两个引擎共享 WebGL 在这里没有实测。"
+      }
+    ]
+  },
+  {
+    "title": "Pixi 与其他库共享上下文的说明",
+    "url": "https://pixijs.com/8.x/guides/third-party/mixing-three-and-pixi",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/renderer-decisions.md",
+        "line": 81,
+        "topic": "PlayX 按场景选引擎与 Phaser 4.3 专题",
+        "section": "两种实验的证据边界",
+        "context": "1. 之前《雨巷面馆》采用相同规则和素材的实验，Phaser、适配后的 Pixi 和双 Canvas 版各通过 54 步离线回放。混合版使用两个上下文，需同步缩放和输入。官方提供 Phaser Extern 及 Pixi 与其他库共享上下文的说明，两个引擎共享 WebGL 在这里没有实测。"
       }
     ]
   },
@@ -5107,6 +6969,96 @@
     ]
   },
   {
+    "title": "88de670",
+    "url": "https://github.com/A7s-AI/a7s-builder/tree/88de6702858e4d7497622851ee4fbb059d715b75",
+    "kind": "GitHub",
+    "revision": "88de6702858e4d7497622851ee4fbb059d715b75",
+    "notes": [
+      {
+        "source": "docs/i18n.zh-CN.md",
+        "line": 53,
+        "topic": "PlayX 中英文支持及 A7s 对照",
+        "section": "借鉴 A7s 的哪些设计",
+        "context": "对照 A7s Builder 的 88de670 源码，未运行该项目，也未引入其前端框架。"
+      }
+    ]
+  },
+  {
+    "title": "语言类型与词条",
+    "url": "https://github.com/A7s-AI/a7s-builder/blob/88de6702858e4d7497622851ee4fbb059d715b75/template/src/i18n/types.ts",
+    "kind": "GitHub",
+    "revision": "88de6702858e4d7497622851ee4fbb059d715b75",
+    "notes": [
+      {
+        "source": "docs/i18n.zh-CN.md",
+        "line": 55,
+        "topic": "PlayX 中英文支持及 A7s 对照",
+        "section": "借鉴 A7s 的哪些设计",
+        "context": "语言类型与词条 和 Studio 词典 列出英文、简体中文、日语、韩语、德语、法语、西班牙语和葡萄牙语。它的 营销文案 独立管理。覆盖检查脚本 对 Studio、Marketing 和 Commerce 校验八种语言，Admin 校验两种。不同领域分别说明覆盖范围很有价值。"
+      }
+    ]
+  },
+  {
+    "title": "Studio 词典",
+    "url": "https://github.com/A7s-AI/a7s-builder/blob/88de6702858e4d7497622851ee4fbb059d715b75/template/src/i18n.ts",
+    "kind": "GitHub",
+    "revision": "88de6702858e4d7497622851ee4fbb059d715b75",
+    "notes": [
+      {
+        "source": "docs/i18n.zh-CN.md",
+        "line": 55,
+        "topic": "PlayX 中英文支持及 A7s 对照",
+        "section": "借鉴 A7s 的哪些设计",
+        "context": "语言类型与词条 和 Studio 词典 列出英文、简体中文、日语、韩语、德语、法语、西班牙语和葡萄牙语。它的 营销文案 独立管理。覆盖检查脚本 对 Studio、Marketing 和 Commerce 校验八种语言，Admin 校验两种。不同领域分别说明覆盖范围很有价值。"
+      }
+    ]
+  },
+  {
+    "title": "营销文案",
+    "url": "https://github.com/A7s-AI/a7s-builder/blob/88de6702858e4d7497622851ee4fbb059d715b75/modules/marketing/src/marketing/i18n.ts",
+    "kind": "GitHub",
+    "revision": "88de6702858e4d7497622851ee4fbb059d715b75",
+    "notes": [
+      {
+        "source": "docs/i18n.zh-CN.md",
+        "line": 55,
+        "topic": "PlayX 中英文支持及 A7s 对照",
+        "section": "借鉴 A7s 的哪些设计",
+        "context": "语言类型与词条 和 Studio 词典 列出英文、简体中文、日语、韩语、德语、法语、西班牙语和葡萄牙语。它的 营销文案 独立管理。覆盖检查脚本 对 Studio、Marketing 和 Commerce 校验八种语言，Admin 校验两种。不同领域分别说明覆盖范围很有价值。"
+      }
+    ]
+  },
+  {
+    "title": "首屏语言选择",
+    "url": "https://github.com/A7s-AI/a7s-builder/blob/88de6702858e4d7497622851ee4fbb059d715b75/template/src/studio/document-locale.ts",
+    "kind": "GitHub",
+    "revision": "88de6702858e4d7497622851ee4fbb059d715b75",
+    "notes": [
+      {
+        "source": "docs/i18n.zh-CN.md",
+        "line": 56,
+        "topic": "PlayX 中英文支持及 A7s 对照",
+        "section": "借鉴 A7s 的哪些设计",
+        "context": "首屏语言选择 区分显式设置、浏览器偏好和回退。多语言路径 只为已有翻译的页面启用。PlayX 的单文件页面用片段和项目偏好完成对应操作，无需服务器、Cookie 或路由器。"
+      }
+    ]
+  },
+  {
+    "title": "多语言路径",
+    "url": "https://github.com/A7s-AI/a7s-builder/blob/88de6702858e4d7497622851ee4fbb059d715b75/template/src/locale-paths.ts",
+    "kind": "GitHub",
+    "revision": "88de6702858e4d7497622851ee4fbb059d715b75",
+    "notes": [
+      {
+        "source": "docs/i18n.zh-CN.md",
+        "line": 56,
+        "topic": "PlayX 中英文支持及 A7s 对照",
+        "section": "借鉴 A7s 的哪些设计",
+        "context": "首屏语言选择 区分显式设置、浏览器偏好和回退。多语言路径 只为已有翻译的页面启用。PlayX 的单文件页面用片段和项目偏好完成对应操作，无需服务器、Cookie 或路由器。"
+      }
+    ]
+  },
+  {
     "title": "Vercel skills CLI",
     "url": "https://github.com/vercel-labs/skills",
     "kind": "GitHub",
@@ -5260,141 +7212,6 @@
         "topic": "Design notes · reference implementations",
         "section": "What we learned from Game-Anything",
         "context": "The README puts real decisions in the first gallery. We captured our own games with [browser input and FFmpeg](../tests/media.js). Host mappings informed the three project locations in [our installer](../src/hosts.js). Each contains the same single entry. No external hosts or models are invoked by the installer."
-      }
-    ]
-  },
-  {
-    "title": "Game-Anything · domain",
-    "url": "https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/integrations/skills/ga-domain/workflow.md",
-    "kind": "GitHub",
-    "revision": "5480b6f9c67433d12b86ebfa988332752b3763cc",
-    "notes": [
-      {
-        "source": "docs/research.md",
-        "line": 11,
-        "topic": "Design notes · reference implementations",
-        "section": "From practice to a test",
-        "context": "Game-Anything · domain and calculations|Trace a consequential rule back to the source. Use one simulation in the game and tests.|planner.js drives both. 30 vs 31 minutes tested. A human still judges how well the adaptation communicates the idea."
-      }
-    ]
-  },
-  {
-    "title": "calculations",
-    "url": "https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/harness/cli/lib/creation/mechanics.mjs",
-    "kind": "GitHub",
-    "revision": "5480b6f9c67433d12b86ebfa988332752b3763cc",
-    "notes": [
-      {
-        "source": "docs/research.md",
-        "line": 11,
-        "topic": "Design notes · reference implementations",
-        "section": "From practice to a test",
-        "context": "Game-Anything · domain and calculations|Trace a consequential rule back to the source. Use one simulation in the game and tests.|planner.js drives both. 30 vs 31 minutes tested. A human still judges how well the adaptation communicates the idea."
-      }
-    ]
-  },
-  {
-    "title": "OhMyGame · playtest",
-    "url": "https://github.com/WhiteTowerAI/ohmygame/blob/bca5b5eb990106d64c559097904ae5123c73276c/sdk/game-sdk/src/playtest.ts",
-    "kind": "GitHub",
-    "revision": "bca5b5eb990106d64c559097904ae5123c73276c",
-    "notes": [
-      {
-        "source": "docs/research.md",
-        "line": 12,
-        "topic": "Design notes · reference implementations",
-        "section": "From practice to a test",
-        "context": "OhMyGame · playtest|Separate gameplay state observation from shipping tools.|Browser assertions read the visible clock, score and canvas. No remote bridge in the game."
-      }
-    ]
-  },
-  {
-    "title": "OpenGame · exporter",
-    "url": "https://github.com/nexu-io/opengame/blob/5c7fb6ef8a6aa390de4b54ed5c7a8c72c53ac2a3/studio/src/super-agent/gamePublish/gamePackage.ts",
-    "kind": "GitHub",
-    "revision": "5c7fb6ef8a6aa390de4b54ed5c7a8c72c53ac2a3",
-    "notes": [
-      {
-        "source": "docs/research.md",
-        "line": 13,
-        "topic": "Design notes · reference implementations",
-        "section": "From practice to a test",
-        "context": "OpenGame · exporter|Keep platform packaging outside creation.|Local ZIP and draft. No platform API."
-      }
-    ]
-  },
-  {
-    "title": "Claude Code Game Studios · prototype",
-    "url": "https://github.com/Donchitos/Claude-Code-Game-Studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/skills/prototype/SKILL.md",
-    "kind": "GitHub",
-    "revision": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
-    "notes": [
-      {
-        "source": "docs/research.md",
-        "line": 14,
-        "topic": "Design notes · reference implementations",
-        "section": "From practice to a test",
-        "context": "Claude Code Game Studios · prototype|Resolve one question before committing to production.|A prototype includes an observation and an uncertainty. User can rewind or stop."
-      }
-    ]
-  },
-  {
-    "title": "abagames · search guards",
-    "url": "https://github.com/abagames/agentic-gamedev-skills/blob/85d072d6237d8b4531fcdb31ca6fe3d413d11200/.agents/skills/exploring-game-design-space/references/search-guards.md",
-    "kind": "GitHub",
-    "revision": "85d072d6237d8b4531fcdb31ca6fe3d413d11200",
-    "notes": [
-      {
-        "source": "docs/research.md",
-        "line": 15,
-        "topic": "Design notes · reference implementations",
-        "section": "From practice to a test",
-        "context": "abagames · search guards|Discard dominant blind play. Keep uncertain ideas for trials.|All 16 itineraries tested. Distinct verbs alone cannot prove design diversity."
-      }
-    ]
-  },
-  {
-    "title": "GameDev Agent Skills · browser test",
-    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1/skills/web-engines/web-game-playtest/scripts/playtest.mjs",
-    "kind": "GitHub",
-    "revision": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
-    "notes": [
-      {
-        "source": "docs/research.md",
-        "line": 16,
-        "topic": "Design notes · reference implementations",
-        "section": "From practice to a test",
-        "context": "GameDev Agent Skills · browser test|Verify touch, state and image together.|tests/smoke.js covers play and retry in two viewports."
-      }
-    ]
-  },
-  {
-    "title": "Douyin station · workflow",
-    "url": "https://github.com/Starry-cz/douyin-station-game/blob/93800d6bd8dfec44e9c17d8e8bd8160466c18a71/skills/douyin-station-game/references/workflow.md",
-    "kind": "GitHub",
-    "revision": "93800d6bd8dfec44e9c17d8e8bd8160466c18a71",
-    "notes": [
-      {
-        "source": "docs/research.md",
-        "line": 17,
-        "topic": "Design notes · reference implementations",
-        "section": "From practice to a test",
-        "context": "Douyin station · workflow|Version reviews and preserve decisions when resuming.|Five creator decisions, stale version rejection, conditional rollback. No identity verification."
-      }
-    ]
-  },
-  {
-    "title": "Yandex · preflight",
-    "url": "https://github.com/Ayubjon/yandex-games-skill/blob/e3fcd6c57b37d0bde53636a43f202119fca2d4db/scripts/check_release.py",
-    "kind": "GitHub",
-    "revision": "e3fcd6c57b37d0bde53636a43f202119fca2d4db",
-    "notes": [
-      {
-        "source": "docs/research.md",
-        "line": 18,
-        "topic": "Design notes · reference implementations",
-        "section": "From practice to a test",
-        "context": "Yandex · preflight|Distinguish structural failures and live play.|Offline checks report specific files. Not an exhaustive parser or a security boundary."
       }
     ]
   },
@@ -5695,21 +7512,6 @@
         "topic": "Design notes · reference implementations",
         "section": "Release engineering and launch media",
         "context": "a7s-builder deployment and its cf client separate dry runs, identity checks, pending receipts and verified activation. PlayX uses the same official cf 1.0.0 for dedicated static Workers. A game has no server version API, so we verify the active tag and compare the served homepage with the tested ZIP. No commerce, secrets, migrations or container infrastructure is provisioned."
-      }
-    ]
-  },
-  {
-    "title": "Game-Anything store marketing",
-    "url": "https://github.com/HKUDS/Game-Anything/blob/main/integrations/roles/roles/store-marketing.md",
-    "kind": "GitHub",
-    "revision": null,
-    "notes": [
-      {
-        "source": "docs/research.md",
-        "line": 57,
-        "topic": "Design notes · reference implementations",
-        "section": "Release engineering and launch media",
-        "context": "Game-Anything store marketing ties copy and screenshots to a reviewed build. OpenGame trailer generation separates trailer storage from playable files. Our local manifest uses the game archive digest and names the selected moments. Controlled replays can also produce a silent gameplay edit. The timeline records the exact checkpoints and held frames. Fallback slideshows are labeled separately."
       }
     ]
   },
@@ -6107,7 +7909,7 @@
     "title": "Rigby2D",
     "url": "https://github.com/jaisurya-dev-art/rigby2d/tree/60bbd6a070858fc81e3883ea8d541e40a32a5591",
     "kind": "GitHub",
-    "revision": null,
+    "revision": "60bbd6a070858fc81e3883ea8d541e40a32a5591",
     "notes": [
       {
         "source": "NOTICE.md",
@@ -6122,7 +7924,7 @@
     "title": "Earshot",
     "url": "https://github.com/Leonxlnx/earshot/tree/613c86743cc912c1dbbbf7a8c54ac472184b5b05",
     "kind": "GitHub",
-    "revision": null,
+    "revision": "613c86743cc912c1dbbbf7a8c54ac472184b5b05",
     "notes": [
       {
         "source": "NOTICE.md",
@@ -6189,6 +7991,261 @@
         "topic": "License scope and third-party components",
         "section": "3D biological creatures and Canopy Lock",
         "context": "三维生物角色绑定工具（`creature_rig.py`）、Blender 审查脚本、Skill 文档以及 `examples/chameleon/`、`examples/tree-frog/`、`examples/canopy-lock/` 下的代码遵循 Apache-2.0 许可（内嵌 Three.js 运行时保留 MIT 许可）；独立程序化生成的三维角色模型（变色龙与翡翠树蛙）、材质贴图、骨骼动画与《翠冠捕风》示范关卡美术资产采用 CC BY 4.0 许可。"
+      }
+    ]
+  },
+  {
+    "title": "OpenGame",
+    "url": "https://github.com/nexu-io/opengame/tree/8b497f8fa76efedcfa763bd20bb793b12366e5a9/templates/game-kits",
+    "kind": "GitHub",
+    "revision": "8b497f8fa76efedcfa763bd20bb793b12366e5a9",
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 62,
+        "topic": "License scope and third-party components",
+        "section": "Cloud Post and the TS starters",
+        "context": "Cloud Post (云层邮差) and the TS starter (潮灯归港) contain original programmatic game art and code supplied under this repository's Apache-2.0 terms. Cloud Post bundles selected exports of [Agent Sprite Forge 1.2.1](runtime/README.md) with [its MIT notice](runtime/LICENSE-Forge.txt). Its Phaser variant also includes the Phaser 4.3.0 MIT notice from the pinned package. The offline build also retains the eventemitter3 MIT terms. The input, sound and camera code is a modified 2D adaptation of OpenGame and its [GameFactory-3A notices](runtime/NOTICE-GameFactory-3A.md) under Apache-2.0. The HTML player does not include Forge test fixtures or media services. Original author additions to any starter remain separate from the template license."
+      }
+    ]
+  },
+  {
+    "title": "Poly Haven CC0 assets",
+    "url": "https://polyhaven.com/license",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 72,
+        "topic": "License scope and third-party components",
+        "section": "Apricot Vale / 杏霞漫游",
+        "context": "The offline scene reuses the Ruby character described under Tail Loop. Street geometry, buildings, props, terrain, map and lighting were built for this game. The following Poly Haven CC0 assets supply local surface maps and cutouts in examples/canopy-lock/valley/tex. They were packed to WebP, combining diffuse colour with the corresponding alpha mask for plants. The player makes no requests to the asset service."
+      }
+    ]
+  },
+  {
+    "title": "pine_bark",
+    "url": "https://polyhaven.com/a/pine_bark",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 74,
+        "topic": "License scope and third-party components",
+        "section": "Apricot Vale / 杏霞漫游",
+        "context": "bark.webp — pine_bark by Dimitrios Savva"
+      }
+    ]
+  },
+  {
+    "title": "brick_pavement_02",
+    "url": "https://polyhaven.com/a/brick_pavement_02",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 75,
+        "topic": "License scope and third-party components",
+        "section": "Apricot Vale / 杏霞漫游",
+        "context": "cobble.webp — brick_pavement_02 by Charlotte Baglioni"
+      }
+    ]
+  },
+  {
+    "title": "concrete_floor_02",
+    "url": "https://polyhaven.com/a/concrete_floor_02",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 76,
+        "topic": "License scope and third-party components",
+        "section": "Apricot Vale / 杏霞漫游",
+        "context": "concrete.webp — concrete_floor_02 by Rob Tuytel"
+      }
+    ]
+  },
+  {
+    "title": "fern_02",
+    "url": "https://polyhaven.com/a/fern_02",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 77,
+        "topic": "License scope and third-party components",
+        "section": "Apricot Vale / 杏霞漫游",
+        "context": "fern.webp — fern_02 by Rob Tuytel, Rico Cilliers"
+      }
+    ]
+  },
+  {
+    "title": "fir_tree_01",
+    "url": "https://polyhaven.com/a/fir_tree_01",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 78,
+        "topic": "License scope and third-party components",
+        "section": "Apricot Vale / 杏霞漫游",
+        "context": "fir.webp — fir_tree_01 by Rob Tuytel, Rico Cilliers"
+      }
+    ]
+  },
+  {
+    "title": "grass_medium_01",
+    "url": "https://polyhaven.com/a/grass_medium_01",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 79,
+        "topic": "License scope and third-party components",
+        "section": "Apricot Vale / 杏霞漫游",
+        "context": "grass.webp — grass_medium_01 by Rob Tuytel, Rico Cilliers"
+      }
+    ]
+  },
+  {
+    "title": "jacaranda_tree",
+    "url": "https://polyhaven.com/a/jacaranda_tree",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 80,
+        "topic": "License scope and third-party components",
+        "section": "Apricot Vale / 杏霞漫游",
+        "context": "leaf.webp — jacaranda_tree by Rob Tuytel, Rico Cilliers"
+      }
+    ]
+  },
+  {
+    "title": "leafy_grass",
+    "url": "https://polyhaven.com/a/leafy_grass",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 81,
+        "topic": "License scope and third-party components",
+        "section": "Apricot Vale / 杏霞漫游",
+        "context": "moss.webp — leafy_grass by Charlotte Baglioni"
+      }
+    ]
+  },
+  {
+    "title": "white_stucco_02",
+    "url": "https://polyhaven.com/a/white_stucco_02",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 82,
+        "topic": "License scope and third-party components",
+        "section": "Apricot Vale / 杏霞漫游",
+        "context": "plaster.webp — white_stucco_02 by Dimitrios Savva"
+      }
+    ]
+  },
+  {
+    "title": "forest_ground_04",
+    "url": "https://polyhaven.com/a/forest_ground_04",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 83,
+        "topic": "License scope and third-party components",
+        "section": "Apricot Vale / 杏霞漫游",
+        "context": "sand.webp — forest_ground_04 by Rob Tuytel, Rico Cilliers"
+      }
+    ]
+  },
+  {
+    "title": "brown_mud_leaves_01",
+    "url": "https://polyhaven.com/a/brown_mud_leaves_01",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 84,
+        "topic": "License scope and third-party components",
+        "section": "Apricot Vale / 杏霞漫游",
+        "context": "soil.webp — brown_mud_leaves_01 by Rob Tuytel"
+      }
+    ]
+  },
+  {
+    "title": "mossy_rock",
+    "url": "https://polyhaven.com/a/mossy_rock",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 85,
+        "topic": "License scope and third-party components",
+        "section": "Apricot Vale / 杏霞漫游",
+        "context": "stone.webp — mossy_rock by Rob Tuytel"
+      }
+    ]
+  },
+  {
+    "title": "clay_roof_tiles_02",
+    "url": "https://polyhaven.com/a/clay_roof_tiles_02",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 86,
+        "topic": "License scope and third-party components",
+        "section": "Apricot Vale / 杏霞漫游",
+        "context": "tile.webp — clay_roof_tiles_02 by Amal Kumar"
+      }
+    ]
+  },
+  {
+    "title": "weathered_brown_planks",
+    "url": "https://polyhaven.com/a/weathered_brown_planks",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 87,
+        "topic": "License scope and third-party components",
+        "section": "Apricot Vale / 杏霞漫游",
+        "context": "wood.webp — weathered_brown_planks by Dimitrios Savva, Rico Cilliers"
+      }
+    ]
+  },
+  {
+    "title": "worn_plaster_wall",
+    "url": "https://polyhaven.com/a/worn_plaster_wall",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 88,
+        "topic": "License scope and third-party components",
+        "section": "Apricot Vale / 杏霞漫游",
+        "context": "worn.webp — worn_plaster_wall by Dimitrios Savva"
       }
     ]
   }

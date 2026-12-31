@@ -2,17 +2,56 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { parseArgs } from "node:util";
+import { setupCF } from "../platforms/cloudflare/tools.js";
 import { client } from "../platforms/cloudflare/client.js";
 import { activate } from "../platforms/cloudflare/activate.js";
 import { inspect, readInput } from "./core.js";
 import { profile } from "./profile.js";
 import { translator } from "./locale.js";
 
+// Release directories are immutable. Updates share the stable author root.
+export function releaseProject(folder, explicit) {
+  if (explicit) return fs.realpathSync(explicit);
+  const parent = path.dirname(fs.realpathSync(folder));
+  if (["releases", "out"].includes(path.basename(parent)))
+    return path.dirname(parent);
+  return parent;
+}
+
+export function writePost(dir, name, url, sha256) {
+  const promo = path.join(dir, "promo");
+  const draft = path.join(promo, "post.txt");
+  if (!fs.existsSync(draft)) return;
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(promo, "manifest.json"), "utf8"),
+  );
+  if (manifest.sha256 !== sha256) throw Error("Promo version mismatch");
+  const content = fs.readFileSync(draft, "utf8");
+  // A locale can only add an already-tested hash. Keep the verified origin unchanged.
+  const share =
+    manifest.playerHash === "#" + manifest.lang &&
+    ["en", "zh"].includes(manifest.lang)
+      ? url + manifest.playerHash
+      : url;
+  const post = content.includes("{{URL}}")
+    ? content.replaceAll("{{URL}}", share)
+    : content.trimEnd() +
+      "\n" +
+      (manifest.lang === "zh" ? "试玩链接：" : "Play: ") +
+      share +
+      "\n";
+  const file = path.join(promo, "post-" + name + ".txt");
+  if (!fs.existsSync(file)) fs.writeFileSync(file, post, { flag: "wx" });
+  return file;
+}
 export async function cloudflare(args, lang = "en", makeClient = client) {
   const { positionals, values } = parseArgs({
     args,
     allowPositionals: true,
     options: {
+      project: { type: "string" },
+      setup: { type: "boolean" },
+      offline: { type: "boolean" },
       profile: { type: "string", default: "default" },
       url: { type: "string" },
       "dry-run": { type: "boolean" },
@@ -23,6 +62,16 @@ export async function cloudflare(args, lang = "en", makeClient = client) {
   const [folder, name] = positionals,
     t = translator(lang);
   const modes = ["dry-run", "remote-check", "publish"].filter((k) => values[k]);
+  if (values.setup) {
+    if (positionals.length || modes.length || values.url)
+      throw Error("playx cloudflare --setup [--project root] [--offline]");
+    const tool = setupCF(
+      fs.realpathSync(values.project || "."),
+      values.offline,
+    );
+    return { tool: path.join(tool, "bin/cf") };
+  }
+  if (values.offline) throw Error("Use --offline with --setup");
   const mode = "--" + modes[0],
     profileName = values.profile,
     url = values.url;
@@ -84,7 +133,8 @@ export async function cloudflare(args, lang = "en", makeClient = client) {
       fs.mkdirSync(path.dirname(f), { recursive: true });
       fs.writeFileSync(f, b, { flag: "wx" });
     }
-    const run = makeClient(profileName);
+    const project = releaseProject(dir, values.project);
+    const run = makeClient(profileName, project);
     const tag = "playx-" + sha256.slice(0, 24);
     fs.writeFileSync(
       path.join(cwd, "cloudflare.config.ts"),
@@ -124,7 +174,7 @@ export async function cloudflare(args, lang = "en", makeClient = client) {
       mode,
     };
     if (mode === "--dry-run") return target;
-    const state = path.resolve(".playx/cloudflare");
+    const state = path.join(project, ".playx/cloudflare");
     const lock = path.join(state, name + ".lock");
     if (mode === "--publish") {
       fs.mkdirSync(state, { recursive: true });
@@ -139,14 +189,10 @@ export async function cloudflare(args, lang = "en", makeClient = client) {
         deploy: () => run(["deploy", "--prebuilt", ...common], cwd),
       });
       if (mode === "--publish") {
-        const draft = path.join(dir, "promo", "post.txt");
-        if (fs.existsSync(draft)) {
-          const final = path.join(dir, "promo", "post-" + name + ".txt");
-          const content = fs
-            .readFileSync(draft, "utf8")
-            .replaceAll("{{URL}}", url);
-          if (!fs.existsSync(final))
-            fs.writeFileSync(final, content, { flag: "wx" });
+        try {
+          receipt.post = writePost(dir, name, url, sha256);
+        } catch (error) {
+          receipt.promoWarning = error.message;
         }
       }
       return receipt;

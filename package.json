@@ -1,13 +1,13 @@
 {
   "name": "playx-anything",
-  "version": "0.7.0",
+  "version": "0.8.0-rc.8",
   "private": true,
   "type": "module",
   "bin": {
     "playx": "./cli.js"
   },
   "scripts": {
-    "build": "node examples/harbor/build.js && node examples/build.js && node examples/mistweaver/build.js && node examples/jialing/build.mjs && node examples/arcade.js && npm run studio",
+    "build": "npm run build:tools && node examples/harbor/build.js && node examples/build.js && node examples/mistweaver/build.js && node examples/jialing/build.mjs && npm run build:canopy && node scripts/build-scenes.mjs && npm run build:cloud-post && node examples/arcade.js && npm run studio",
     "test": "node --test tests/*.test.js",
     "smoke": "node tests/smoke.js && node tests/flight.js",
     "art": "node skills/playx-anything/scripts/art.mjs",
@@ -22,19 +22,53 @@
     "studio": "node studio/build.js",
     "acting": "node tests/acting.js",
     "dispatch:test": "node tests/dispatch.js",
-    "studio:test": "node tests/studio.js"
+    "studio:test": "node tests/studio.js",
+    "phaser:sync": "node scripts/phaser-guides.mjs --write",
+    "phaser:check": "node scripts/phaser-guides.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "build:tools": "npm run phaser:check && npm run typecheck && esbuild src/author.ts src/quality.ts src/activity.ts src/atlas.ts src/workspace.ts --platform=node --target=node22 --format=esm --outdir=dist && node scripts/phaser-offline.mjs && node scripts/starters.mjs",
+    "prepack": "npm run build:tools",
+    "verify:canopy": "node tests/canopy-lock.js",
+    "verify:blender": "node --test tests/blender.js",
+    "verify:installed": "node tests/installed.js",
+    "budget:check": "node scripts/budget.mjs",
+    "build:cloud-post": "tsc -p examples/cloud-post && node examples/cloud-post/build.mjs",
+    "trial:build": "node scripts/phaser-offline.mjs && npm run build:cloud-post",
+    "trial:verify": "npm run trial:build && node tests/cloud-post.js",
+    "pretest": "npm run build:tools",
+    "pack:portable": "npm run build:tools && node scripts/build-scenes.mjs && node scripts/portable.mjs",
+    "verify:production": "node tests/production.js",
+    "verify:pond": "node tests/pond.js",
+    "build:canopy": "tsc -p examples/canopy-lock/valley && node examples/canopy-lock/build.mjs",
+    "verify:classic": "node examples/canopy-lock/build-classic.mjs && node tests/canopy-classic.js",
+    "eval:skill": "node evals/skill.mjs",
+    "eval:report": "node evals/overview.mjs",
+    "eval:journeys": "node evals/journeys.mjs",
+    "eval:probes": "node evals/probes.mjs",
+    "eval:contacts": "node evals/contacts.mjs",
+    "eval:quality": "tsc -p evals/quality.tsconfig.json && node evals/quality.mjs",
+    "verify:languages": "node tests/languages.js"
   },
   "dependencies": {
     "acorn": "^8.19.2",
     "acorn-walk": "^8.3.5",
+    "esbuild": "0.25.12",
     "fflate": "^0.8.4",
     "parse5": "^8.1.1",
     "playwright-core": "^1.66.1",
-    "ply2d": "^0.1.1"
+    "ply2d": "^0.1.1",
+    "typescript": "5.8.3",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "esbuild": "0.25.12",
+    "@types/node": "22.20.8",
+    "@types/three": "0.172.0",
+    "fast-check": "5.0.1",
+    "phaser": "4.3.0",
+    "pixelmatch": "8.0.0",
+    "pngjs": "7.0.0",
     "prettier": "^3.10.3",
+    "skills": "1.13.1",
     "three": "0.172.0"
   },
   "engines": {
@@ -46,6 +80,8 @@
     "cli.js",
     "src",
     "skills",
+    "!skills/**/__pycache__/**",
+    "!skills/**/*.pyc",
     "platforms/domiyou",
     "platforms/cloudflare/*.js",
     "platforms/cloudflare/package*.json",
@@ -54,7 +90,6 @@
     "examples/arcade.html",
     "examples/mistweaver",
     "examples/jialing",
-    "examples/stylebook.html",
     "LICENSE",
     "NOTICE",
     "studio",
@@ -78,7 +113,9 @@
     "examples/kite-offline.json",
     "examples/grind.js",
     "examples/diner.js",
-    "examples/rush.js"
+    "examples/rush.js",
+    "dist",
+    "runtime"
   ],
   "license": "Apache-2.0"
 }

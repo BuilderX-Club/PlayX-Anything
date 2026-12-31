@@ -104,6 +104,7 @@ export function author(op, args, lang = "en") {
       "default",
       false,
       true,
+      dest,
     );
     if (html.split("/*PLAYX_DRAFT_V1*/{}").length !== 2)
       throw Error(t("Duplicate media slot", "存在重复的素材插入位置"));

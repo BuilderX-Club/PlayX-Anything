@@ -1,0 +1,332 @@
+{
+  "fixedClock": true,
+  "mobile": true,
+  "size": [
+    1280,
+    720
+  ],
+  "promo": {
+    "lang": "zh",
+    "title": "翠冠捕风",
+    "hook": "攀行 24 米立体云雾巨木树冠，蓄力合焦弹射分叶长舌，捕猎昆虫、牵引古藤、困缚胡蜂。",
+    "hero": "strike",
+    "controls": "按住前进，松手稳住。长按捕舌键或空格蓄力，松开出击。",
+    "shots": [
+      "cover",
+      "strike",
+      "ravine",
+      "win"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "ready 0/6"
+      }
+    },
+    {
+      "capture": "cover"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "down": "KeyD"
+    },
+    {
+      "tick": 50
+    },
+    {
+      "up": "KeyD"
+    },
+    {
+      "down": "Space"
+    },
+    {
+      "tick": 24
+    },
+    {
+      "up": "Space"
+    },
+    {
+      "tick": 6
+    },
+    {
+      "capture": "strike"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "play 1/6"
+      }
+    },
+    {
+      "down": "KeyD"
+    },
+    {
+      "tick": 62
+    },
+    {
+      "up": "KeyD"
+    },
+    {
+      "down": "Space"
+    },
+    {
+      "tick": 24
+    },
+    {
+      "up": "Space"
+    },
+    {
+      "tick": 20
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "play 2/6"
+      }
+    },
+    {
+      "down": "KeyD"
+    },
+    {
+      "tick": 46
+    },
+    {
+      "up": "KeyD"
+    },
+    {
+      "down": "Space"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "up": "Space"
+    },
+    {
+      "tick": 32
+    },
+    {
+      "key": "KeyC"
+    },
+    {
+      "down": "Space"
+    },
+    {
+      "tick": 24
+    },
+    {
+      "up": "Space"
+    },
+    {
+      "tick": 20
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "play 3/6"
+      }
+    },
+    {
+      "key": "KeyC"
+    },
+    {
+      "down": "KeyD"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "up": "KeyD"
+    },
+    {
+      "down": "Space"
+    },
+    {
+      "tick": 25
+    },
+    {
+      "up": "Space"
+    },
+    {
+      "tick": 28
+    },
+    {
+      "down": "KeyD"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "up": "KeyD"
+    },
+    {
+      "down": "Space"
+    },
+    {
+      "tick": 25
+    },
+    {
+      "up": "Space"
+    },
+    {
+      "tick": 28
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "bridge1"
+      }
+    },
+    {
+      "down": "KeyD"
+    },
+    {
+      "tick": 132
+    },
+    {
+      "up": "KeyD"
+    },
+    {
+      "capture": "ravine"
+    },
+    {
+      "key": "KeyC"
+    },
+    {
+      "down": "Space"
+    },
+    {
+      "tick": 24
+    },
+    {
+      "up": "Space"
+    },
+    {
+      "tick": 20
+    },
+    {
+      "down": "Space"
+    },
+    {
+      "tick": 24
+    },
+    {
+      "up": "Space"
+    },
+    {
+      "tick": 20
+    },
+    {
+      "key": "KeyC"
+    },
+    {
+      "down": "KeyD"
+    },
+    {
+      "tick": 44
+    },
+    {
+      "up": "KeyD"
+    },
+    {
+      "down": "Space"
+    },
+    {
+      "tick": 24
+    },
+    {
+      "up": "Space"
+    },
+    {
+      "tick": 22
+    },
+    {
+      "down": "KeyD"
+    },
+    {
+      "tick": 48
+    },
+    {
+      "up": "KeyD"
+    },
+    {
+      "down": "Space"
+    },
+    {
+      "tick": 18
+    },
+    {
+      "up": "Space"
+    },
+    {
+      "tick": 34
+    },
+    {
+      "down": "Space"
+    },
+    {
+      "tick": 25
+    },
+    {
+      "up": "Space"
+    },
+    {
+      "tick": 20
+    },
+    {
+      "down": "KeyD"
+    },
+    {
+      "tick": 24
+    },
+    {
+      "up": "KeyD"
+    },
+    {
+      "down": "Space"
+    },
+    {
+      "tick": 25
+    },
+    {
+      "up": "Space"
+    },
+    {
+      "tick": 26
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "bridge2"
+      }
+    },
+    {
+      "key": "KeyC"
+    },
+    {
+      "down": "KeyD"
+    },
+    {
+      "tick": 375
+    },
+    {
+      "up": "KeyD"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "win"
+      }
+    },
+    {
+      "capture": "win"
+    }
+  ]
+}

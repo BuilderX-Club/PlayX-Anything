@@ -1,3 +1,4 @@
+import { inputOps } from "./plan.js";
 import { spawnSync } from "node:child_process";
 
 // The controlled animation advances three 60 Hz ticks per gameplay frame.
@@ -37,19 +38,7 @@ function preview(shots, gameplay = false) {
 }
 // Pick moments after input. Creators can override these with named captures.
 export function moments(steps) {
-  const start = steps.findIndex((s) =>
-    [
-      "click",
-      "tap",
-      "key",
-      "down",
-      "up",
-      "touch",
-      "swipe",
-      "trail",
-      "drag",
-    ].some((k) => k in s),
-  );
+  const start = steps.findIndex((s) => inputOps.some((k) => k in s));
   const choices = steps.flatMap((s, i) =>
     i > start && ("expect" in s || "tick" in s || "wait" in s) ? [i + 1] : [],
   );
@@ -58,9 +47,25 @@ export function moments(steps) {
   );
 }
 
+export function heroFor(keys, plan) {
+  if (plan.promo?.hero) return plan.promo.hero;
+  const start = plan.steps.findIndex((s) => inputOps.some((k) => k in s));
+  const gameplay = keys.filter(
+    (name) => plan.steps.findIndex((s) => s.capture === name) > start,
+  );
+  return (
+    gameplay.find(
+      (name) =>
+        !/^(cover|start|intro|menu|title|ready|win|lose|end|fail)$/i.test(name),
+    ) ??
+    gameplay[0] ??
+    keys[0]
+  );
+}
+
 export async function promoKit(
   browser,
-  { frames, title, description, language, reel },
+  { frames, title, description, language, reel, artwork },
   plan,
   sha256,
 ) {
@@ -81,13 +86,35 @@ export async function promoKit(
         return frames[k];
       })
     : Object.values(frames);
+  const names = meta.shots ?? Object.keys(frames);
+  const hero = heroFor(names, plan);
+  if (!hero || !frames[hero]) throw Error("No gameplay frame");
+  const featured = [frames[hero], ...shots.slice(names.indexOf(hero) + 1)];
   const files = {};
   shots.forEach((data, i) => (files["screen-" + (i + 1) + ".png"] = data));
+  const theme = meta.theme;
+  if (
+    theme?.artwork &&
+    !/^data:image\/(?:webp|png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(artwork)
+  )
+    throw Error("Missing embedded img[data-playx-cover]");
+  let intro;
   const ctx = await browser.newContext({ offline: true });
   try {
     const page = await ctx.newPage();
     const result = await page.evaluate(
-      async ({ label, hook, shots, zh }) => {
+      async ({
+        label,
+        hook,
+        shots,
+        zh,
+        controls,
+        words,
+        theme,
+        artwork,
+        width,
+        height,
+      }) => {
         const images = await Promise.all(
           shots.map(async (src) => {
             const img = new Image();
@@ -98,6 +125,138 @@ export async function promoKit(
         );
         const c = document.createElement("canvas"),
           g = c.getContext("2d");
+        if (theme) {
+          let art = images[0];
+          if (theme.artwork) {
+            art = new Image();
+            art.src = artwork;
+            await art.decode();
+          }
+          const gold = theme.accent,
+            ink = theme.ink;
+          function paint(pic, x, y, w, h) {
+            const ratio = Math.max(w / pic.width, h / pic.height);
+            const sw = w / ratio,
+              sh = h / ratio;
+            g.drawImage(
+              pic,
+              (pic.width - sw) * 0.6,
+              (pic.height - sh) * 0.34,
+              sw,
+              sh,
+              x,
+              y,
+              w,
+              h,
+            );
+          }
+          function type(s, x, y, size, max, color = gold, serif = false) {
+            g.font =
+              "bold " +
+              size +
+              "px " +
+              (serif ? 'Georgia,"Songti SC",serif' : "system-ui");
+            g.fillStyle = color;
+            g.fillText(s, x, y, max);
+          }
+          function canvas(w, h) {
+            c.width = w;
+            c.height = h;
+            g.fillStyle = ink;
+            g.fillRect(0, 0, w, h);
+          }
+          function wide(w, h, video = false) {
+            canvas(w, h);
+            const k = w / 1200;
+            g.save();
+            g.scale(k, h / 630);
+            paint(art, 0, 0, 1200, 630);
+            const shade = g.createLinearGradient(0, 0, 640, 0);
+            shade.addColorStop(0, ink + "ef");
+            shade.addColorStop(0.62, ink + "ce");
+            shade.addColorStop(1, ink + "00");
+            g.fillStyle = shade;
+            g.fillRect(0, 0, 640, 630);
+            g.strokeStyle = gold;
+            g.lineWidth = 2;
+            g.strokeRect(20, 20, 1160, 590);
+            type(
+              "✦    " + (zh ? "独立游戏" : "PLAYX ORIGINAL"),
+              68,
+              video ? 192 : 130,
+              20,
+              335,
+            );
+            type(
+              label,
+              62,
+              video ? 318 : 240,
+              zh ? 90 : 62,
+              zh ? 370 : 429,
+              gold,
+              true,
+            );
+            type(hook, 68, video ? 384 : 298, 27, 396, "#fff7e1");
+            if (!video) {
+              const tile = images[0],
+                scale = Math.min(315 / tile.width, 205 / tile.height),
+                a = tile.width * scale,
+                b = tile.height * scale;
+              g.drawImage(tile, 68, 338, a, b);
+              g.strokeRect(68, 338, a, b);
+              type(zh ? "实机画面" : "GAMEPLAY", 68, 572, 17, 365);
+            }
+            g.restore();
+            return c
+              .toDataURL(video ? "image/jpeg" : "image/png", 0.94)
+              .split(",")[1];
+          }
+          const share = wide(1200, 630);
+          const cover = wide(1600, 900, true);
+          const intro = wide(width, height, true);
+          canvas(1080, 1920);
+          paint(art, 0, 0, 1080, 985);
+          const wash = g.createLinearGradient(0, 660, 0, 986);
+          wash.addColorStop(0, ink + "00");
+          wash.addColorStop(1, ink);
+          g.fillStyle = wash;
+          g.fillRect(0, 660, 1080, 327);
+          g.textAlign = "center";
+          type(label, 540, 934, 128, 940, gold, true);
+          type(hook, 540, 1024, 49, 940, "#fff7df");
+          const a = images[0],
+            s = Math.min(954 / a.width, 577 / a.height);
+          g.drawImage(
+            a,
+            540 - (a.width * s) / 2,
+            1392 - (a.height * s) / 2,
+            a.width * s,
+            a.height * s,
+          );
+          g.strokeStyle = gold;
+          g.lineWidth = 3;
+          g.strokeRect(
+            540 - (a.width * s) / 2,
+            1392 - (a.height * s) / 2,
+            a.width * s,
+            a.height * s,
+          );
+          g.strokeRect(21, 21, 1038, 1878);
+          type(
+            "✦   " + (zh ? "实机画面" : "GAMEPLAY") + "   ✦",
+            540,
+            1754,
+            31,
+            960,
+          );
+          type(controls || hook, 540, 1830, 38, 953, "#fff7df");
+          return {
+            "share.png": share,
+            "story.png": c.toDataURL().split(",")[1],
+            "cover.jpg": cover,
+            intro,
+          };
+        }
         function card(w, h, img) {
           c.width = w;
           c.height = h;
@@ -115,18 +274,21 @@ export async function promoKit(
           function lines(text, y, size, max, count) {
             let row = "",
               i = 0;
-            for (const ch of text) {
+            for (const ch of words ? (text.match(/\s+|\S+/g) ?? []) : text) {
               g.font = "600 " + size + "px system-ui, sans-serif";
-              if (g.measureText(row + ch).width > max) {
+              if (
+                g.measureText(row + ch).width > max &&
+                (words ? !!row : !/[，。！？、,.!?]/.test(ch))
+              ) {
                 if (++i === count) {
-                  row = row.slice(0, -1) + "…";
+                  row = (words ? row.trimEnd() : row.slice(0, -1)) + "…";
                   break;
                 }
                 line(row, y, size, ink, max, 600);
                 row = "";
                 y += size * 1.38;
               }
-              row += ch;
+              if (!words || row || ch.trim()) row += ch;
             }
             line(row, y, size, ink, max, 600);
           }
@@ -141,7 +303,23 @@ export async function promoKit(
             lime,
             max,
           );
-          const box = tall ? [60, 430, 960, 1360] : [535, 42, 623, 546];
+          if (controls)
+            lines(controls, tall ? 1710 : 455, tall ? 32 : 21, max, 2);
+          const box = tall ? [60, 445, 960, 1170] : [535, 42, 623, 546];
+          if (tall && img.width > img.height && images.length > 1) {
+            for (let i = 0; i < 2; i++) {
+              const p = images[i],
+                s = Math.min(960 / p.width, 565 / p.height);
+              g.drawImage(
+                p,
+                (w - p.width * s) / 2,
+                box[1] + i * 590 + (565 - p.height * s) / 2,
+                p.width * s,
+                p.height * s,
+              );
+            }
+            return c.toDataURL().split(",")[1];
+          }
           const list =
             img.width / img.height < 0.65 && !tall && images.length > 1
               ? [img, images[(images.indexOf(img) + 1) % images.length]]
@@ -174,41 +352,61 @@ export async function promoKit(
         label,
         hook,
         zh,
-        shots: shots.map(
+        theme,
+        artwork,
+        width: plan.size?.[0] ?? 896,
+        height: plan.size?.[1] ?? 540,
+        words: !!meta.translations && !zh,
+        controls: meta.controls,
+        shots: featured.map(
           (b) => "data:image/png;base64," + b.toString("base64"),
         ),
       },
     );
     for (const [k, v] of Object.entries(result))
-      files[k] = Buffer.from(v, "base64");
+      if (k === "intro") intro = Buffer.from(v, "base64");
+      else files[k] = Buffer.from(v, "base64");
   } finally {
     await ctx.close();
   }
   const trailer =
     reel?.frames.length && reel.frames.some((f) => !f.equals(reel.frames[0]))
-      ? preview(reel.frames, true)
+      ? preview(
+          intro
+            ? [
+                ...Array(23).fill(intro),
+                ...reel.frames,
+                ...Array(30).fill(intro),
+              ]
+            : reel.frames,
+          true,
+        )
       : null;
   if (trailer) files["trailer.mp4"] = trailer;
   const clip = trailer ? null : preview(shots);
   if (clip) files["slideshow.mp4"] = clip;
-  files["post.txt"] = [
-    label,
-    hook,
-    meta.controls,
-    zh ? "试玩链接：{{URL}}" : "Play: {{URL}}",
-  ]
-    .filter(Boolean)
-    .join("\n");
+  files["post.txt"] = [label, hook, meta.controls].filter(Boolean).join("\n");
   files["manifest.json"] = JSON.stringify(
     {
       sha256,
       preview: trailer ? "gameplay" : clip ? "slideshow" : "skipped",
       timeline: trailer
-        ? { fps: 20, clockHz: 60, holdFrames: 8, cuts: reel.cuts }
+        ? {
+            fps: 20,
+            clockHz: 60,
+            holdFrames: 8,
+            cuts: reel.cuts,
+            ...(intro ? { introFrames: 23, endFrames: 30 } : {}),
+          }
         : undefined,
       title: label,
       hook,
-      shots: meta.shots ?? Object.keys(frames),
+      lang: zh ? "zh" : "en",
+      playerHash: meta.translations ? "#" + meta.lang : undefined,
+      hero,
+      theme,
+      controls: meta.controls,
+      shots: names,
       files: Object.keys(files),
     },
     null,

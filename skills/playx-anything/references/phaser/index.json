@@ -1,0 +1,204 @@
+{
+  "version": "4.3.0",
+  "source": "phaser@4.3.0/skills",
+  "topics": [
+    {
+      "id": "phaser4-core",
+      "profile": "core",
+      "sourceHash": "2738597ffe52aafa89c4a6beab05cce33e95cea135b31c639519ba0fc9c73584",
+      "guideHash": "00e311d7512c22ff91f59d86a97e478fc2a41d8727c32f118bd21710267bd07c"
+    },
+    {
+      "id": "game-setup-and-config",
+      "profile": "core",
+      "sourceHash": "d2034cb9e67ac74a025f7f584bf90b4276184af5b58edc6e88add52fae849166",
+      "guideHash": "5ef8c5428ee5b09e30f8009e9dc9e663de43415c0e59bdf104477a9c5dd2f14d"
+    },
+    {
+      "id": "scenes",
+      "profile": "core",
+      "sourceHash": "1dff9bf2da7f9e41007ae1bfdc36612ddc3c9a5d36ab09e99f2db01525afd36e",
+      "guideHash": "87182e19dcbc854013083cb243f9364a02c331af05132e93273ec35c8134005f"
+    },
+    {
+      "id": "events-system",
+      "profile": "core",
+      "sourceHash": "e1192cf0067909b5f2b6de0fe49cfa465c34016d1f3fb00930436499e9e0fb1c",
+      "guideHash": "dfe386fa1d6a50cf75b56afdc065df3a6f0a0eea8bf3be21adcc6cb8c005f868"
+    },
+    {
+      "id": "data-manager",
+      "profile": "core",
+      "sourceHash": "facf135f498918a6a8919a661ffd2245f9b7a0dd2038273a8f61ad695e6cdd9c",
+      "guideHash": "87da3f880297d5a599fbbd4dae064ae49a811c6fdb79edc8d9bddda314ad9df7"
+    },
+    {
+      "id": "loading-assets",
+      "profile": "adapt",
+      "sourceHash": "3dc106689b58d34cfa565c97e115c628edfd225062bad69f84da8ef4de11d6e2",
+      "guideHash": "77d61a728ce2ffaf91381aa2d35ebf61888d681c8dd741e6919b613282d6a9a0"
+    },
+    {
+      "id": "scale-and-responsive",
+      "profile": "core",
+      "sourceHash": "03222c0d39b165e4c67e7978fee883fafc73faeea9d5fd1620f87752c546a11c",
+      "guideHash": "9fc238956b74b8777910ded9c1ceba612159401b639b03cb65fc9be95f118d5c"
+    },
+    {
+      "id": "input-keyboard-mouse-touch",
+      "profile": "adapt",
+      "sourceHash": "3d185c603815d92423afadba0746dd1c21974d5bbfedad525d8905e29895e0f7",
+      "guideHash": "f18d64517dbd6c72df2b7a6d5502cc9d04ccbf1cbdef361cfcc427eaae268c51"
+    },
+    {
+      "id": "cameras",
+      "profile": "core",
+      "sourceHash": "a5a1504da68955a9621853ac5fcc5cefec1548f335428fe35ed8228e1154a322",
+      "guideHash": "1ff69f2f3e31f814a61526766c3de770774568be9c7be7b57ad1395f82122312"
+    },
+    {
+      "id": "time-and-timers",
+      "profile": "adapt",
+      "sourceHash": "940a908e3e747174ef8a7c49da573a524e316a628a5d55626fd7349b4a57a5d7",
+      "guideHash": "6aa8d26a3f31c2f9542c7eef33570ccb822dd5b7eebdc58da9f59e9f953813a6"
+    },
+    {
+      "id": "tweens",
+      "profile": "adapt",
+      "sourceHash": "8130381a9d8a2e31720fd3b7a79b5f8954445922d92df9851e3d4e8a5ecb7a5f",
+      "guideHash": "a5c23b358ec03267b31e8ae3ea56d8844fd0759769205e43f66e3a65df2b7e15"
+    },
+    {
+      "id": "animations",
+      "profile": "adapt",
+      "sourceHash": "b54dbd317ce999298768226174d6664b76dc8d2afacc330e543fef9ac62ef75c",
+      "guideHash": "c03a0384dfab7eea50ae8aafbc6f8315afbdf8aa3c7e1609601f4702622ce6a0"
+    },
+    {
+      "id": "sprites-and-images",
+      "profile": "core",
+      "sourceHash": "ff2f5aa022349b172421d4202d865a7190fd3f845abb3f5585b827fd9cd50b9d",
+      "guideHash": "458d65491cf9a8bb0b5ccf1f3db19421ab36d7ee3a2ed20f68a2444fd63882bc"
+    },
+    {
+      "id": "game-object-components",
+      "profile": "core",
+      "sourceHash": "ecc3cb735f4b376fb73c48441cf7c9902364f492156b88dc10f72b10c4e3ed7f",
+      "guideHash": "21b70e08e10d55f47df4e1ca53ac50e82d2687423603fcf9aa5aca247f50f1e6"
+    },
+    {
+      "id": "groups-and-containers",
+      "profile": "core",
+      "sourceHash": "eb0dff41d292fe579e276acea412113506ea56caa2864859d2e56389b3970258",
+      "guideHash": "f2444f9e5b9a3592a166c3562228b9e7cdbe5ad2245761aec47c5312d9c3dbd1"
+    },
+    {
+      "id": "actions-and-utilities",
+      "profile": "core",
+      "sourceHash": "c359504890bd2233277b1ab80263611c197a1953a1dabd23c98bf9fa7b0f69e3",
+      "guideHash": "fd2d838898e315110e628d0ab0971fef6f2d2433966aefd4655254b3a5973cd9"
+    },
+    {
+      "id": "geometry-and-math",
+      "profile": "core",
+      "sourceHash": "b8f784788e7aa1482fe0ec5c40198c661501f16ab3bfb86ffe0949b397259a26",
+      "guideHash": "cc352b6b27d5132f93f74d95e00aad5ebe60d0c42aa08f8a20a0716dfa943aaa"
+    },
+    {
+      "id": "curves-and-paths",
+      "profile": "core",
+      "sourceHash": "acb4011554313fbc8e9014732da8f71993316d7ca33603de1beda12cf4299169",
+      "guideHash": "89767d536882f3fe668d42b13d472106033366d35bafc99cf4f98cbde443c850"
+    },
+    {
+      "id": "physics-arcade",
+      "profile": "core",
+      "sourceHash": "ae1722590ab4d52361645bbab9e38118ddd044e9eeeb5816bdf59ba71c0beeaa",
+      "guideHash": "5cb1085fed3ddd17d2da39c0edbfc0147445bd801d5beba084e9e29cac4d1157"
+    },
+    {
+      "id": "physics-matter",
+      "profile": "excluded",
+      "sourceHash": "08dfa2bd4dc654d4bb64ad9543829d5af3a29cb5ad751195b3229472d5df64cd",
+      "guideHash": "f56fba334df6bd8c0cf9cbbfd9fab48744a8f95e80f06e347d8a21387b5811a8"
+    },
+    {
+      "id": "tilemaps",
+      "profile": "core",
+      "sourceHash": "c4e0aa0268b315f3ec0c27db16e5ecfcc25800063823e05a7230a718780e3940",
+      "guideHash": "f9dd8acaa320e3e65e8f5c807d9d5fed8093195711a9beb4cc9d61ce23db0d00"
+    },
+    {
+      "id": "graphics-and-shapes",
+      "profile": "core",
+      "sourceHash": "90a0fba86e28170eebfeacc87c95a6418d0b551ab8c151b1f187aa6626b8db8b",
+      "guideHash": "6eb2d568d68fca255aeed5de4ef3f2aae2fb23377ef3a7df285d11489927a842"
+    },
+    {
+      "id": "text-and-bitmaptext",
+      "profile": "adapt",
+      "sourceHash": "23a3f2f413b3502c55351158cfc86830d11eb12f4e54fb1d08815c783b327c1b",
+      "guideHash": "a61e247ec014bbe9879d353bf5c8004596772979546cf38f573a8e5c67ed8396"
+    },
+    {
+      "id": "audio-and-sound",
+      "profile": "adapt",
+      "sourceHash": "4f07698b400e35747d2e4c61bf87814fe1faffc074eaefd0d38dab4de92bc605",
+      "guideHash": "91f1b884088b47490e074eafefa6574c6b72f6149d4d8b8c4c5e0e8648a3f68c"
+    },
+    {
+      "id": "particles",
+      "profile": "core",
+      "sourceHash": "3dd68119a1977d53f6915e6aa4390bb685050374abebc87765c48a8d0f55575d",
+      "guideHash": "b0f9875e62b6856be2181024e9289863c3cb334b52b9f8d26a94d3dd00a65b84"
+    },
+    {
+      "id": "render-textures",
+      "profile": "core",
+      "sourceHash": "eb5744f488fcf2695508d6f404cbd314b87f961399927ea31a2e74eb1eeb9e0a",
+      "guideHash": "bc061827d649e03cc62a79d36ce61b3fd31c07bbad543e67eb9da8f98e4b6ddf"
+    },
+    {
+      "id": "filters-and-postfx",
+      "profile": "webgl",
+      "sourceHash": "68047b242c547557da6fdda6b424057141f8b6a82916f61945d7264bacc40f75",
+      "guideHash": "368c29f31419741d0c04aa4c3ad82435f4d367468a5c42cd1ebeaaec57a9388a"
+    },
+    {
+      "id": "masks-and-stencils",
+      "profile": "webgl",
+      "sourceHash": "ce217ba9950809b000c55f72592291364e07ba5e62957e67d73f70164e48c5dd",
+      "guideHash": "d96b9c1e55d941a216e054a6dc8302b629656ac8992356cb831b930e17ef7cdf"
+    },
+    {
+      "id": "lighting",
+      "profile": "webgl",
+      "sourceHash": "4c127692239ad082e63c6c727311774d372457614928b4d3732b403a85a34982",
+      "guideHash": "96eec0ba71bae7b4cca935172c17de582b6d045d73f942156aa8eee9e1205ab6"
+    },
+    {
+      "id": "custom-rendering",
+      "profile": "webgl",
+      "sourceHash": "433c4b49b772b6d2ab2d34e03a52a3d8799fedb4e3b4415d848b649717a38c98",
+      "guideHash": "1951a7c1d3b23b0fa37fda7e1de7b1127e83da5a0df7b0d0aeaccb366d11065d"
+    },
+    {
+      "id": "v3-to-v4-migration",
+      "profile": "reference",
+      "sourceHash": "b2b558026019c0fe37c17c15acfaff64c574d0f7d9adc25231cdada9ff2a520e",
+      "guideHash": "b6b30f855a76c81c8d7ad19d74e2ddebfb327d7944690586939747079e0bcc69"
+    },
+    {
+      "id": "v4-new-features",
+      "profile": "reference",
+      "sourceHash": "df601a61c27e55a548008c5f3aed48f9f8aafbdd4266b8f3a1dede95bf3fe81d",
+      "guideHash": "0e06409dab495e197e42422eb365ef304c195cb3bf30768ca9cc210fa93b3673"
+    },
+    {
+      "id": "world3d",
+      "profile": "excluded",
+      "sourceHash": "cc5db6450ee4ae3dddeba87f7abab40b2238d8459838703f59f87ca88fb0b622",
+      "guideHash": "11d2f5d5e006ee1f7ee494cbba5ab047e6e66a181cc28ea4623b762f78544cf1"
+    }
+  ]
+}

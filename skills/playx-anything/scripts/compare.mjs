@@ -50,6 +50,17 @@ export function stats(samples, budgetMs) {
 export function comparison(left, right, note = {}) {
   const a = png(left),
     b = png(right);
+  const reference = note.reference ? png(note.reference) : null;
+  if (
+    reference &&
+    (reference.width !== b.width || reference.height !== b.height)
+  )
+    throw Error("Reference dimensions differ. Use a matched crop.");
+  const third = reference
+    ? '<button id="ref" aria-pressed="false">' +
+      tr("Reference / B", "参考 / B") +
+      "</button>"
+    : "";
   if (a.width !== b.width || a.height !== b.height)
     throw Error(
       tr(
@@ -100,13 +111,21 @@ export function comparison(left, right, note = {}) {
  <header><strong>PlayX / ${tr("Visual review", "画面审查")}</strong><span>${a.width} × ${a.height} px</span></header>
  <h1>${escape(note.title || tr("Compare the same moment", "对照同一游戏时刻"))}</h1>
  <div id="frame"><img draggable="false" alt="A" src="data:image/png;base64,${a.data}"><img id="right" draggable="false" alt="B" src="data:image/png;base64,${b.data}"><div id="pin"></div></div>
- <nav><button id="a">A · ${escape(note.a || tr("Before", "调整前"))}</button><input id="range" type="range" min="0" max="100" value="50" aria-label="${tr("Reveal first frame", "显示左图比例")}"><button id="b">B · ${escape(note.b || tr("After", "调整后"))}</button>
+ <nav>${third}<button id="a">A · ${escape(note.a || tr("Before", "调整前"))}</button><input id="range" type="range" min="0" max="100" value="50" aria-label="${tr("Reveal first frame", "显示左图比例")}"><button id="b">B · ${escape(note.b || tr("After", "调整后"))}</button>
  <button id="gray" aria-pressed="false">${tr("Grayscale", "灰度")}</button><button id="small" aria-pressed="false">320 px</button></nav>
  <dl>${description}</dl>${timing}
  <p>${tr("Drag to compare. Confirm pose, camera and input match. A scaled image cannot verify a real phone or motion.", "拖动分界线比较。另行确认姿态、镜头和输入一致。缩略图只能检查小尺寸可读性，手机与动态效果需要实测。")}</p>
  <script>
  const $=id=>document.getElementById(id),f=$("frame"),r=$("range");
  function set(v){r.value=v;f.style.setProperty("--split",r.value+"%");$("pin").hidden=r.value==="0"||r.value==="100"}
+ ${
+   reference
+     ? `const ref=$("ref"),left=f.querySelector("img"),original=left.src;
+ function chooseRef(active){ref.setAttribute("aria-pressed",String(active));left.src=active?"data:image/png;base64,${reference.data}":original;left.alt=active?"Reference":"A";}
+ ref.onclick=()=>{chooseRef(ref.getAttribute("aria-pressed")!=="true");set(50)};
+ $("a").addEventListener("click",()=>chooseRef(false));`
+     : ""
+ }
  r.oninput=()=>set(r.value);$("a").onclick=()=>set(100);$("b").onclick=()=>set(0);
  for(const id of ["gray","small"])$(id).onclick=()=>$(id).setAttribute("aria-pressed",String(f.classList.toggle(id)));
  function move(e){let box=f.getBoundingClientRect();set(100*(e.clientX-box.left)/box.width)}

@@ -1,3 +1,4 @@
+import { unzipSync } from "fflate";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -6,6 +7,16 @@ export function writeRelease(dest, draft, report, proof) {
   const parent = path.dirname(path.resolve(dest));
   const stage = fs.mkdtempSync(path.join(parent, ".playx-check-"));
   try {
+    if (proof.source) {
+      fs.writeFileSync(path.join(stage, "source.zip"), proof.source, {
+        flag: "wx",
+      });
+      fs.writeFileSync(
+        path.join(stage, "index.html"),
+        unzipSync(draft.archive)["index.html"],
+        { flag: "wx" },
+      );
+    }
     if (proof.promo) {
       fs.mkdirSync(path.join(stage, "promo"));
       for (const [name, data] of Object.entries(proof.promo))

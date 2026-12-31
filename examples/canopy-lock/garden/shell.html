@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>翠冠捕风 · Chroma Garden</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f7bd92;--ink:#32130f;--cream:#fff4df}
+body{margin:0;background:radial-gradient(ellipse at 60% 46%,#fffaef27,transparent 65%),var(--bg);color:var(--ink);font:500 16px/1.4 system-ui,sans-serif;display:grid;place-items:center;min-height:100svh;overflow-x:hidden;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0;transition:background .18s,transform .18s}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button:active{transform:scale(.97)}
+main{width:min(97vw,159svh,1790px);height:60cqw;container-type:inline-size;position:relative}
+#box{width:min(97vw,159svh,1790px);container-type:inline-size}
+header,.brand,.modes,.journey,#flavors,#view{display:flex;align-items:center}
+header{position:absolute;z-index:4;left:1cqw;right:1cqw;top:.7cqw;padding:0 1.4cqw 0 2cqw;border:1px solid #fff9;border-radius:99px;background:#fff5df26;height:5.2cqw;justify-content:space-between}
+.brand{font-size:1.35cqw;gap:1.4cqw;font-weight:850;letter-spacing:-.035em}
+.brand svg{width:4.3cqw;height:3cqw}
+.journey{gap:.74cqw;font-size:1.1cqw;font-weight:730;margin-left:6cqw}
+#marks{display:flex;gap:.35cqw}
+#marks i{width:.93cqw;height:.93cqw;display:block;border:1px solid #38120c5e;border-radius:50%;background:transparent}
+#marks i.active{background:var(--pigment);border-color:transparent}
+.modes{gap:.48cqw}
+.modes button{min-width:3cqw;padding:.75cqw 1.2cqw;border-radius:99px;font-size:1.1cqw;font-weight:690}
+.modes button:hover{background:#fff4}
+#lang{border:1px solid #36130952}
+#sound{background:var(--ink);color:#fff4e0}
+#world,#photo,#model,#land{position:absolute;width:100%;left:0}
+#world{height:47cqw;top:0;touch-action:pan-y}
+#photo,#model{height:100%;inset:0;pointer-events:none;mask-image:linear-gradient(to top,transparent,#000 2.2%)}
+#land{top:5.9cqw;left:9cqw;width:72cqw;height:42.3cqw;opacity:0;cursor:grab;pointer-events:none;touch-action:none}
+#land:active{cursor:grabbing}
+h1,#garden{font-family:"Arial Black","Helvetica Neue",Arial,system-ui,sans-serif;font-weight:1000;color:var(--ink);font-size:9.5cqw;line-height:.99;letter-spacing:-.044em;-webkit-text-stroke:.145cqw;position:absolute;z-index:1;pointer-events:none;margin:0}
+h1{left:2cqw;top:9.3cqw;transform-origin:left top}
+#garden{bottom:1.4cqw;right:2cqw;font-size:9.44cqw;transform-origin:right bottom}
+aside{position:absolute;width:21.8cqw;top:9cqw;right:1.9cqw;z-index:3;font-size:1.44cqw;line-height:1.38;letter-spacing:-.02em}
+#copy{margin:0;min-height:5.4em}
+#view{margin-top:1.4cqw;justify-content:space-between;width:16.5cqw;font-size:1.34cqw;padding:1.05cqw 1.55cqw;border:1.65px solid currentColor;border-radius:10cqw;font-weight:720}
+#view:hover{background:#fff4}
+#view svg{width:2cqw;height:1.6cqw}
+#tea{position:absolute;white-space:pre-line;text-align:center;font:700 2.19cqw/1.02 Arial,sans-serif;color:#fff2d9;letter-spacing:-.04em;transform:translate(-50%,-50%);pointer-events:none;text-shadow:0 1px 7px #0003}
+#tea small{display:block;font-size:1.08cqw;letter-spacing:.01em;position:absolute;top:8.4cqw;width:100%}
+#flavors{position:absolute;z-index:3;bottom:1.2cqw;left:2cqw;height:11cqw;gap:.72cqw}
+#flavors button{height:100%;width:12.6cqw;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.36cqw;border:1px solid #fff9;border-radius:2.3cqw;background:#fff3de29;font-weight:720;font-size:1.3cqw}
+#flavors button:hover{background:#fff5;transform:translateY(-3px)}
+#flavors button[aria-pressed=true]{background:#fff5df8f;box-shadow:inset 0 0 0 1.5px #fff7}
+#flavors canvas{height:6.64cqw;width:auto;pointer-events:none}
+#flavors b{position:absolute;left:1cqw;top:.82cqw;font-size:.94cqw;font-variant-numeric:tabular-nums;opacity:.7}
+#flavors i{height:1.45cqw;width:1.45cqw;border-radius:50%;background:var(--pigment);color:white;position:absolute;right:.75cqw;top:.75cqw;font:800 1cqw/1.45cqw system-ui;display:none}
+#flavors .visited i{display:block}
+#note{font-weight:700;font-size:1.07cqw;position:absolute;right:2.1cqw;top:38cqw;max-width:19cqw}
+#state{height:1px;width:1px;overflow:hidden;position:absolute;clip-path:inset(50%)}
+@media (max-aspect-ratio:11/10){
+ #box,main{width:min(97vw,78svh)}
+ main{height:min(166cqw,97svh)}
+ header{height:11.5cqw;top:0;left:0;right:0;padding:0 2cqw}
+ .brand{font-size:3.4cqw}.brand svg{width:7.4cqw;height:6cqw}
+ .journey{font-size:3.4cqw;margin:0}#visited{display:none}#marks{gap:.6cqw}#marks i{width:2cqw;height:2cqw}
+ .modes button{font-size:2.9cqw;min-width:7cqw;padding:1.55cqw 1.65cqw}
+ h1{top:11%;font-size:19cqw;-webkit-text-stroke:.38cqw;left:1cqw}
+ #garden{font-size:14.6cqw;bottom:29%;-webkit-text-stroke:.26cqw}
+ #world{top:25%;height:50cqw}
+ #land{top:-4cqw;left:0;width:100%;height:67cqw}
+ #tea{font-size:2.73cqw}#tea small{font-size:1.65cqw;top:11cqw}
+ aside{top:auto;bottom:17.6%;left:2.1cqw;right:2.1cqw;font-size:3.1cqw;width:auto;display:flex;align-items:center;gap:2cqw;justify-content:space-between}
+ #copy{min-height:0;max-width:61cqw}
+ #view{font-size:3.1cqw;width:31cqw;flex:none;padding:2.8cqw 2.4cqw;margin:0;border-width:1.2px}
+ #view svg{width:4cqw;height:4cqw}
+ #flavors{bottom:0;left:1cqw;right:1cqw;gap:1.25cqw;height:min(25cqw,16%)}
+ #flavors button{width:24%;font-size:3.2cqw;border-radius:4cqw;gap:1cqw}
+ #flavors canvas{height:min(15cqw,65%)}
+ #flavors b{font-size:2.3cqw;top:1.7cqw;left:1.7cqw}
+ #flavors i{width:3.6cqw;height:3.6cqw;top:1.7cqw;right:1.7cqw;font:700 2.6cqw/3.6cqw system-ui}
+ #note{top:57.5%;left:2.1cqw;font-size:2.9cqw;max-width:36cqw}
+}
+@media(max-aspect-ratio:11/10) and (min-aspect-ratio: .64) {
+ main{height:124cqw}h1{top:10%;font-size:15cqw}#world{top:21%;height:47cqw}#garden{font-size:10cqw;bottom:35%}aside{bottom:19%;font-size:2.75cqw}#note{top:58%}
+}
+@media(min-aspect-ratio:11/10) and (max-height:520px){
+ .modes button,.journey,.brand,#flavors button,#view,aside,#note{font-size:clamp(10px,1.55cqw,14px)}
+}
+</style></head>
+<body><div id="box"><main>
+<header><div class="brand"><svg viewBox="0 0 68 43" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M3 38h13m36 0h13M34 10V3M22 13l-4-6M13 22l-6-4m39-5 4-6m5 15 6-4"/><path d="M17 38a17 17 0 0 1 34 0Z" fill="currentColor"/></svg><span id="name"></span></div>
+<div class="journey"><span id="visited"></span><span id="marks"></span><b id="count"></b></div>
+<div class="modes"><button id="restart"></button><button id="lang"></button><button id="sound" aria-pressed="false"></button></div></header>
+<h1>Chroma</h1>
+<section id="world"><canvas id="model"></canvas><canvas id="photo"></canvas><div id="tea"></div><canvas id="land"></canvas></section>
+<aside><p id="copy"></p><button id="view"><span id="viewText"></span><svg viewBox="0 0 38 28" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M1 14h34M23 2l12 12-12 12"/></svg></button></aside>
+<div id="note" role="status"></div>
+<div id="flavors"></div><div id="garden">Garden</div>
+<output id="state">loading</output>
+</main></div><script>/*GAME*/</script></body></html>

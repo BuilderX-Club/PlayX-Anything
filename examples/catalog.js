@@ -6,7 +6,17 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 export function validateCatalog(rows) {
   const ids = new Set(),
     entries = new Set();
-  for (const { id, kind, entry, source, card, plan, canvas, study } of rows) {
+  for (const {
+    id,
+    kind,
+    entry,
+    source,
+    card,
+    plan,
+    canvas,
+    study,
+    starter,
+  } of rows) {
     if (
       typeof id !== "string" ||
       !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) ||
@@ -19,6 +29,10 @@ export function validateCatalog(rows) {
     if (
       !["game", "tool"].includes(kind) ||
       !/^(?:examples\/[\w-]+\/index|out\/[\w-]+)\.html$/.test(entry) ||
+      (starter !== undefined &&
+        (starter !== true ||
+          kind !== "game" ||
+          source !== "examples/" + id + "/game.ts")) ||
       (canvas &&
         (entry !== "out/" + id + ".html" ||
           source !== "examples/" + id + ".js")) ||
@@ -29,7 +43,7 @@ export function validateCatalog(rows) {
       throw Error("Invalid build or plan: " + id);
     for (const file of [source, ...(plan ? [plan] : [])]) {
       if (
-        !/^examples\/(?:[\w-]+\/)*[\w-]+\.(js|mjs|html|json)$/.test(file) ||
+        !/^examples\/(?:[\w-]+\/)*[\w-]+\.(js|mjs|ts|html|json)$/.test(file) ||
         !fs.existsSync(path.join(root, file))
       )
         throw Error("Missing source or plan: " + file);

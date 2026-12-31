@@ -1,5 +1,7 @@
 # From a choice to a tested game
 
+For finite levels, compare winning choices, dead ends and recovery with the [level graph check](field.md#rules-and-recovery).
+
 Write the loop in one sentence. At an observable cue, the player acts, sees an immediate result, then faces a changed choice. Add a new variable only if it changes what someone might do. Select a fitting test, including for genres without scores or failure.
 
 |Form|Decision to expose|Test|
@@ -64,3 +66,5 @@ Find the shortest input sequence that exposes the old rule. Keep it as a control
 - **Presentation**. Choose an actor or object whose behavior shows that condition. Capture anticipation, commitment and recovery. Use a different visual language in the second game. Promote the tested relationship and its counterexample to shared guidance only after it transfers.
 
 Choose the smallest applicable change. Avoid attaching an extra mode, currency or universal upgrade tree when the existing controls can carry the decision.
+
+See [quality checks](quality.md) for version-bound evidence, contrast routes, reference frames and relative contact measurements.

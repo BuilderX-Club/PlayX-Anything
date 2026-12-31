@@ -1,0 +1,58 @@
+{
+  "fixedClock": true,
+  "mobile": true,
+  "reducedMotion": false,
+  "size": [1120, 700],
+  "promo": {
+    "lang": "zh",
+    "title": "翠冠捕风 · 茶色岛",
+    "hook": "变色龙换一身颜色，整座小岛也跟着换季。",
+    "controls": "点选茶色，拖动旋转小岛。四种颜色，自由漫游。",
+    "shots": ["hibiscus", "stroll", "wave", "blue", "lime"],
+    "hero": "hibiscus",
+    "translations": {
+      "en": {
+        "title": "Chroma Garden",
+        "hook": "One chameleon. Four teas. A whole island changing colour.",
+        "controls": "Choose a tea and drag to orbit the island. Explore all four colours."
+      }
+    }
+  },
+  "steps": [
+    {
+      "expect": {
+        "selector": "body[data-loaded=yes] #state",
+        "text": "rest 0 0 1"
+      }
+    },
+    { "tick": 3 },
+    { "capture": "hibiscus" },
+    { "tap": "#tone1" },
+    { "tick": 60 },
+    { "capture": "stroll" },
+    { "expect": { "selector": "#state", "text": "walk 0 1 1" } },
+    { "tick": 165 },
+    { "capture": "wave" },
+    { "expect": { "selector": "#state", "text": "bloom 0 1 1" } },
+    { "tick": 83 },
+    { "expect": { "selector": "#state", "text": "rest 1 1 2 - explore map" } },
+    { "drag": [445, 320, 565, 350] },
+    { "tick": 5 },
+    { "tap": "#view" },
+    { "tick": 28 },
+    { "capture": "blue" },
+    { "tap": "#tone2" },
+    { "tick": 36 },
+    { "tap": "#tone3" },
+    { "tick": 268 },
+    { "expect": { "selector": "#state", "text": "walk 2 3 3" } },
+    { "tick": 304 },
+    { "expect": { "selector": "#state", "text": "rest 3 3 4 - complete map" } },
+    { "tap": "#view" },
+    { "tick": 30 },
+    { "capture": "lime" },
+    { "tap": "#restart" },
+    { "tick": 4 },
+    { "expect": { "selector": "#state", "text": "rest 0 0 1 - explore close" } }
+  ]
+}

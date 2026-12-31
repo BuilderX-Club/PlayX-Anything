@@ -1,0 +1,64 @@
+# Art, sound and replay in a portable Phaser project
+
+Use the matching PlayX CLI (rc.6 or newer). Use the installed tools.mjs from the creator's root if playx is not on PATH. Keep the source entry and assets together. Start with one readable decision, and match the desired medium before spending time on variants. A custom game does not need every module.
+
+## Layers and movement
+
+Separate a background plate, interactable props, character poses, legibility cues and promotional art. Keep full resolution masters outside the shipping bundle. Save editable recipes and licenses beside them. Check the scene and character together at phone size. Check the silhouette and feet, particularly when an action changes its bounding box.
+
+Prepare a transparent PNG sheet with equal cells, gutters and consistent lighting. Example for three columns, two rows, left to right. Requires FFmpeg with libwebp on the author machine only.
+
+    playx atlas poses.png game/assets/runner 3 2
+
+Use a fresh destination. Inspect packing.json, check for marks that cross cell edges and adjust frames.ts when needed. Crops use alpha ≥ 48. Widths and heights are in original pixels. The sheet is compressed once as WebP. Only the runtime image and typed frame table go in the portable source. For a complex rig retain the rig, bone animation and separate [motion review](motion.md).
+
+In game.ts import Phaser plus the following optional modules. In a new Phaser scene, call mount(this) inside create after awaiting gallery before starting the game. Keep one Phaser clock. Use Phaser sprites, cameras, tweens and layers. Avoid re-uploading a screen-sized canvas on each tick just to move a sprite.
+
+```ts
+import sheet from "./assets/runner/frames"
+import hall from "./assets/hall.webp"
+import { gallery, PerformanceClip, impulse } from "playx/stagecraft"
+const clip = new PerformanceClip([0,1,2], {
+  duration_ms:[60,80,90],loop:false,events_ms:[{name:"land",at_ms:145}]
+})
+// gallery({runner:sheet,hall}).then(mount => { ...start Phaser here... })
+// In create: mount(this), then this.add.sprite(x,y,"runner",0).setOrigin(.5,1).
+// On action start: clip.restart(). In update: sprite.setFrame(clip.advance(dt, onEvent)).
+// On landing: impulse(scene,.014,240,reducedMotion). Use a dedicated camera if
+// another controller owns zoom. Reduced motion suppresses the pulse.
+```
+
+Choose onset, response and recovery timings for the specific action. Show both the first and final pose. For rapid moves decide how to interrupt the last clip. Check events across slow frames, input cancellations and restarts.
+
+## Sound linked to actions
+
+Use playx/soundscape for procedural effects and filtered air. It generates no soundtrack. Start on a gesture. Route hits and footsteps from crossed animation events and gameplay outcomes, never repeatedly from an idle render. Each voice uses frequencies in Hz, a positive duration in ms and a small gain. Keep a visual equivalent.
+
+```ts
+import { Soundscape } from "playx/soundscape"
+const fx = new Soundscape({
+  land:[{wave:"noise",hz:1400,end:140,ms:120,gain:.2}],
+  latch:[{hz:750,end:410,ms:130,gain:.09,delay:32}]
+},.03)
+// fx.unlock() on the first gesture, fx.play("land",-.3) at contact.
+// fx.ambience(.02) on room change. Bind mute(boolean) and suspend(boolean)
+// to user preference and visibility. Dispose on final shutdown.
+```
+
+## Teach the fork before the solution
+
+Name the next cue and its consequence. Show a rule reminder before giving a move. For reversible games call rewindCost(history,current,canFinish) from playx/coach on request. The history must contain previous states oldest first. Zero means viable, null means no recoverable state. Offer a visible rescue before undoing anything. Keep each game's solver local. rank(steps,target,bonus,assisted) gives one star for a clear, another for a collectible and a third for an unassisted bonus within the target. Call only on success. recordRun(previous,steps,stars) keeps high stars and low steps independently. Use only where a challenge fits. Verify goals and shortcuts from real rules and sealed input.
+
+## Branded release
+
+Set an embedded PNG, JPEG or WebP data URL on an img with data-playx-cover during initialization. Use it meaningfully in the game, for example as the collection illustration. Otherwise set artwork to false and use gameplay. Keep the focal point in the right half and a dark quiet area on the left. Add these optional fields under promo in offline.json.
+
+```json
+{"theme":{"ink":"#102233","accent":"#ffe299","artwork":true},"moments":["takeoff","landing"]}
+```
+
+Use fixedClock and one to four chronological capture names separated by at least three ticks. Each cut ends at the requested moment with up to 180 ticks of lead-in, bounded by the previous cut. Review share.png, story.png, cover.jpg, the real game screens and the silent trailer. The branded trailer adds title and end frames. Check the logo crop, spelling and local copy against both aspect ratios. Check timeline and ZIP digest in manifest.json. Missing FFmpeg may leave only stills. Publish only on explicit authorization.
+
+For frame anchors, input scheduling and recorded art decisions, see [iteration](iteration.md).
+
+For a specific unresolved production problem see one matching [short prompt](production-prompts.md). Skip the collection for ordinary work.

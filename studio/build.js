@@ -29,6 +29,7 @@ export function template(id) {
     "default",
     false,
     true,
+    fileURLToPath(new URL("../examples/" + t.id + ".js", import.meta.url)),
   );
 }
 export function studioBuild() {

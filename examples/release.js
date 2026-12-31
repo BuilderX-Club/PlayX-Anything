@@ -16,7 +16,7 @@ if (!item || !dest || extra.length) {
   process.exitCode = 2;
 } else {
   const plan = JSON.parse(fs.readFileSync(item.plan));
-  if (item.card) {
+  if (item.card && (!plan.promo?.title || !plan.promo?.hook)) {
     const [title, , hook] = item.card[plan.promo?.lang ?? "en"];
     plan.promo = { title, hook, ...plan.promo };
   }
@@ -27,7 +27,14 @@ if (!item || !dest || extra.length) {
     fs.writeFileSync(file, JSON.stringify(plan));
     const result = spawnSync(
       process.execPath,
-      ["cli.js", "--", "release", item.entry, dest, file],
+      [
+        "cli.js",
+        "--",
+        "release",
+        item.source.endsWith(".ts") ? item.source : item.entry,
+        dest,
+        file,
+      ],
       { stdio: "inherit", timeout: 300000 },
     );
     if (result.error) throw result.error;

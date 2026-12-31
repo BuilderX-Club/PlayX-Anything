@@ -5,7 +5,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -14,6 +14,27 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run build
       - run: npm test
+      - run: npm run budget:check
+      - run: npm run verify:canopy
+      - run: npm run eval:quality
+      - run: npm run eval:skill
+      - run: npm run verify:languages
+      - run: npm run trial:verify
+      - run: npm run verify:pond
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm run verify:production
+      - run: |
+          mkdir -p out/quality
+          for game in cloud-post pond-lights nap canopy-lock; do
+            npm run release:example -- "$game" "out/quality/$game"
+          done
+          npm run eval:probes -- out/quality
+          npm run eval:journeys -- out/quality out/field-journeys
+          npm run eval:contacts -- out/quality/canopy-lock out/quality/contact
+          npm run eval:report -- out/quality
+      - run: npm run verify:installed
+        env:
+          PLAYX_TEST_PARENT: ${{ runner.temp }}
       - run: node cli.js pack examples/harbor/index.html out/check
       - run: npm run studio:test
       - run: npm run dispatch:test

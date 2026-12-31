@@ -1,6 +1,6 @@
 # Design notes · reference implementations
 
-[本地研发参考库](references/README.md) · [离线搜索](references/index.html) · [摆臂反折的定位、来源与验证](references/walk-cycle.md)
+[按仓库检索](references/projects.md) · [实战改进记录](references/field-production.md) · [本地研发参考库](references/README.md) · [离线搜索](references/index.html) · [摆臂反折的定位、来源与验证](references/walk-cycle.md)
 
 Read-only source review, December 2026. Links to the exact creative workflow snapshots are pinned below. Third-party instructions were studied as examples. The runtime uses the published ply2d package for rasterization. No template game, proprietary project or asset library is bundled.
 

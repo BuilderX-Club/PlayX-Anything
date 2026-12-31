@@ -187,6 +187,7 @@
   },
   {
     "id": "nap",
+    "ruleSource": "examples/nap.js",
     "kind": "game",
     "source": "examples/nap.js",
     "entry": "out/nap.html",
@@ -915,5 +916,38 @@
     "entry": "out/emberline.html",
     "plan": "examples/emberline-offline.json",
     "canvas": true
+  },
+  {
+    "id": "canopy-lock",
+    "kind": "game",
+    "source": "examples/canopy-lock/build.mjs",
+    "entry": "examples/canopy-lock/index.html",
+    "plan": "examples/canopy-lock/offline.json",
+    "variant": "valley",
+    "ruleSource":"examples/canopy-lock/valley/land.ts",
+    "aliases": ["examples/canopy-lock/valley/main.ts","examples/canopy-lock/valley/build.mjs","examples/canopy-lock/valley/land.ts","out/Wild-Vale.html","out/Canopy-Lock.html"],
+    "alternates": [
+      {"variant":"garden","ruleSource":"examples/canopy-lock/garden/rules.ts","source":"examples/canopy-lock/garden/build.mjs","entry":"out/tea-garden.html","plan":"examples/canopy-lock/garden/offline.json","aliases":["examples/canopy-lock/garden/main.ts","examples/canopy-lock/garden/rules.ts"]},
+      {"variant":"loop","ruleSource":"examples/canopy-lock/loop/rules.ts","source":"examples/canopy-lock/loop/build.mjs","entry":"out/Tail-Loop.html","plan":"examples/canopy-lock/loop/offline.json","aliases":["examples/canopy-lock/loop/main.ts","examples/canopy-lock/loop/rules.ts"]},
+      {"variant":"classic","source":"examples/canopy-lock/build-classic.mjs","entry":"out/canopy-classic.html","plan":"examples/canopy-lock/classic-offline.json","aliases":["examples/canopy-lock/game-src.js"]}
+    ]
+  },
+  {
+    "id": "cloud-post",
+    "ruleSource":"examples/cloud-post/route.ts",
+    "starter": true,
+    "kind": "game",
+    "source": "examples/cloud-post/game.ts",
+    "entry": "out/cloud-post.html",
+    "plan": "examples/cloud-post/offline.json"
+  },
+  {
+    "id": "pond-lights",
+    "ruleSource":"examples/pond-lights/rules.ts",
+    "starter": true,
+    "kind": "game",
+    "source": "examples/pond-lights/game.ts",
+    "entry": "out/pond-lights.html",
+    "plan": "examples/pond-lights/offline.json"
   }
 ]

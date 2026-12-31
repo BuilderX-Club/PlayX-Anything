@@ -1,0 +1,1851 @@
+[
+  {
+    "repo": "0x0funky/agent-game-forge",
+    "urls": [
+      "https://github.com/0x0funky/agent-game-forge/blob/96c8e15e450fc6fa4c96c60d1ddef41b0df43276/apps/daemon/src/templates/conventions.ts#L19-L62",
+      "https://github.com/0x0funky/agent-game-forge/blob/96c8e15e450fc6fa4c96c60d1ddef41b0df43276/apps/daemon/src/templates/conventions/runtime-patterns.md",
+      "https://github.com/0x0funky/agent-game-forge/blob/96c8e15e450fc6fa4c96c60d1ddef41b0df43276/apps/daemon/src/templates/conventions/runtime-patterns.md#L5-L30",
+      "https://github.com/0x0funky/agent-game-forge/blob/96c8e15e450fc6fa4c96c60d1ddef41b0df43276/docs/architecture.md#L118-L133",
+      "https://github.com/0x0funky/agent-game-forge/blob/96c8e15e450fc6fa4c96c60d1ddef41b0df43276/docs/roadmap.md#L29-L51",
+      "https://github.com/0x0funky/agent-game-forge/blob/96c8e15e450fc6fa4c96c60d1ddef41b0df43276/packages/contracts/src/scene.ts#L204-L249"
+    ],
+    "notes": [
+      "docs/references/engine-field-trials.md",
+      "docs/references/engine-round2.md",
+      "docs/references/renderer-decisions.md"
+    ],
+    "revisions": [
+      "96c8e15e450fc6fa4c96c60d1ddef41b0df43276"
+    ],
+    "review": "引擎调研"
+  },
+  {
+    "repo": "0x0funky/agent-sprite-forge",
+    "urls": [
+      "https://github.com/0x0funky/agent-sprite-forge",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/LICENSE",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/THIRD_PARTY_NOTICES.md",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/docs/known-limitations.md",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/docs/known-limitations.md#L5-L26",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/docs/playable-games.md",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/shared/VENDORED.json",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/codeart2d/references/style-envelope.md#L8-L24",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dmap/scripts/edit_locality_check.py#L101-L199",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dmap/scripts/extract_scene_lights.py#L126-L222",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dmap/scripts/hd2d_stage.py#L194-L240",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/references/animation-planning.md",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/references/animation-planning.md#L11-L66",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/references/animation-planning.md#L49-L66",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/references/animation-planning.md#L53-L66",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/references/animation-planning.md#L7-L11",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/references/runtime-integration.md",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/references/runtime-integration.md#L3-L18",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/assemble_frames.py#L254-L263",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/assemble_frames.py#L654-L687",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/assemble_frames.py#L745-L828",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/build_animation_clips.py#L1150-L1240",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/build_animation_clips.py#L275-L291",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/build_animation_clips.py#L288-L315",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/build_animation_clips.py#L288-L350",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/build_animation_clips.py#L29-L47",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/eight_ways.py#L266-L271",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/export_engine.py#L1014-L1057",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/key_poses.py#L224-L245",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/master_still.py#L1462-L1499",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/master_still.py#L512-L536",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/master_still.py#L513-L535",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/painted_motion.py#L2301-L2350",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/painted_motion.py#L668-L694",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/painted_motion.py#L802-L817",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/painted_motion.py#L802-L850",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/painted_motion.py#L802-L961",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/painted_motion.py#L917-L961",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/generate2dsprite/scripts/sheet_qc.py#L1-L120",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/animation_review.py#L150-L177",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/colour_lock.py#L243-L329",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/engine_export.py#L1804-L1819",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/forge_matte.py#L1-L160",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/gait_loop.py#L1-L140",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/register_clip.py#L1-L120",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/retime.py#L275-L340",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/retime.py#L498-L590",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/sprite_set.py#L483-L505",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/skills/video2dsprite/scripts/video2dsprite.py#L1624-L1658",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/src/hibit/hibit-master-to-pixels.png",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/src/v040/attack-before-after.png",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/b04eff2879d7197150dc0cc62ced638d3f0ddeb8/docs/validation-2026-12-27.md",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/b04eff2879d7197150dc0cc62ced638d3f0ddeb8/skills/generate2dmap/assets/side-page/draw.js",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/b04eff2879d7197150dc0cc62ced638d3f0ddeb8/skills/generate2dmap/assets/top-page/draw.js#L45-L90",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/b04eff2879d7197150dc0cc62ced638d3f0ddeb8/skills/generate2dsprite/references/engine-export.md",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/b04eff2879d7197150dc0cc62ced638d3f0ddeb8/skills/generate2dsprite/references/engine-export.md#L75-L105",
+      "https://github.com/0x0funky/agent-sprite-forge/blob/main/skills/codeart2d/SKILL.md",
+      "https://github.com/0x0funky/agent-sprite-forge/commit/76e432ef1901038731ef4404508fe63ab9468342",
+      "https://github.com/0x0funky/agent-sprite-forge/tree/76e432ef1901038731ef4404508fe63ab9468342"
+    ],
+    "notes": [
+      "docs/references/balance.md",
+      "docs/references/beacon.md",
+      "docs/references/echobells.md",
+      "docs/references/engine-field-trials.md",
+      "docs/references/engine-round2.md",
+      "docs/references/field-production.md",
+      "docs/references/forge-next-capabilities.md",
+      "docs/references/forge-parity.md",
+      "docs/references/fronts.md",
+      "docs/references/gridlight.md",
+      "docs/references/gust.md",
+      "docs/references/hearing.md",
+      "docs/references/lagoon.md",
+      "docs/references/ledger.md",
+      "docs/references/lift.md",
+      "docs/references/moonhouse.md",
+      "docs/references/nocturne-production.md",
+      "docs/references/offset.md",
+      "docs/references/painted-poses.md",
+      "docs/references/periapsis.md",
+      "docs/references/pigment.md",
+      "docs/references/playx-skill-quality-review.md",
+      "docs/references/pour.md",
+      "docs/references/queuecare.md",
+      "docs/references/radicals.md",
+      "docs/references/renderer-decisions.md",
+      "docs/references/reserve.md",
+      "docs/references/scheduler.md",
+      "docs/references/sequence.md",
+      "docs/references/slalom.md",
+      "docs/references/span.md",
+      "docs/references/sprite-forge-plan.md",
+      "docs/references/stoich.md",
+      "docs/references/video-motion.md",
+      "docs/visuals.md"
+    ],
+    "revisions": [
+      "76e432ef1901038731ef4404508fe63ab9468342",
+      "b04eff2879d7197150dc0cc62ced638d3f0ddeb8"
+    ],
+    "review": "引擎调研"
+  },
+  {
+    "repo": "A7s-AI/a7s-builder",
+    "urls": [
+      "https://github.com/A7s-AI/a7s-builder/blob/88de6702858e4d7497622851ee4fbb059d715b75/modules/marketing/src/marketing/i18n.ts",
+      "https://github.com/A7s-AI/a7s-builder/blob/88de6702858e4d7497622851ee4fbb059d715b75/scripts/check-i18n-contracts.mjs",
+      "https://github.com/A7s-AI/a7s-builder/blob/88de6702858e4d7497622851ee4fbb059d715b75/template/scripts/deploy.mjs",
+      "https://github.com/A7s-AI/a7s-builder/blob/88de6702858e4d7497622851ee4fbb059d715b75/template/src/i18n.ts",
+      "https://github.com/A7s-AI/a7s-builder/blob/88de6702858e4d7497622851ee4fbb059d715b75/template/src/i18n/types.ts",
+      "https://github.com/A7s-AI/a7s-builder/blob/88de6702858e4d7497622851ee4fbb059d715b75/template/src/locale-paths.ts",
+      "https://github.com/A7s-AI/a7s-builder/blob/88de6702858e4d7497622851ee4fbb059d715b75/template/src/studio/document-locale.ts",
+      "https://github.com/A7s-AI/a7s-builder/blob/main/template/scripts/cloudflare.mjs",
+      "https://github.com/A7s-AI/a7s-builder/blob/main/template/scripts/deploy.mjs",
+      "https://github.com/A7s-AI/a7s-builder/tree/88de6702858e4d7497622851ee4fbb059d715b75"
+    ],
+    "notes": [
+      "docs/cloudflare.zh-CN.md",
+      "docs/i18n.zh-CN.md",
+      "docs/references/field-production.md",
+      "docs/research.md"
+    ],
+    "revisions": [
+      "88de6702858e4d7497622851ee4fbb059d715b75"
+    ],
+    "review": "本轮源码"
+  },
+  {
+    "repo": "abagames/agentic-gamedev-skills",
+    "urls": [
+      "https://github.com/abagames/agentic-gamedev-skills/blob/85d072d6237d8b4531fcdb31ca6fe3d413d11200/.agents/skills/exploring-game-design-space/references/search-guards.md"
+    ],
+    "notes": [
+      "docs/references/field-production.md",
+      "docs/references/nocturne-production.md",
+      "docs/research.md"
+    ],
+    "revisions": [
+      "85d072d6237d8b4531fcdb31ca6fe3d413d11200"
+    ],
+    "review": "本轮技术资料"
+  },
+  {
+    "repo": "Ayubjon/yandex-games-skill",
+    "urls": [
+      "https://github.com/Ayubjon/yandex-games-skill/blob/e3fcd6c57b37d0bde53636a43f202119fca2d4db/scripts/check_release.py"
+    ],
+    "notes": [
+      "docs/references/field-production.md",
+      "docs/research.md"
+    ],
+    "revisions": [
+      "e3fcd6c57b37d0bde53636a43f202119fca2d4db"
+    ],
+    "review": "本轮源码"
+  },
+  {
+    "repo": "cocos/cocos-engine",
+    "urls": [
+      "https://github.com/cocos/cocos-engine"
+    ],
+    "notes": [
+      "docs/references/renderer-decisions.md"
+    ],
+    "revisions": [],
+    "review": "引擎调研"
+  },
+  {
+    "repo": "datamoc/mwg",
+    "urls": [
+      "https://github.com/datamoc/mwg/blob/6d2fe85cb5b2d14812b324906bfb741d05902131/tools/emit-page.mjs"
+    ],
+    "notes": [
+      "docs/references/renderer-decisions.md"
+    ],
+    "revisions": [
+      "6d2fe85cb5b2d14812b324906bfb741d05902131"
+    ],
+    "review": "引擎调研"
+  },
+  {
+    "repo": "Donchitos/Claude-Code-Game-Studios",
+    "urls": [
+      "https://github.com/Donchitos/Claude-Code-Game-Studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/skills/prototype/SKILL.md"
+    ],
+    "notes": [
+      "docs/references/field-production.md",
+      "docs/research.md"
+    ],
+    "revisions": [
+      "abc0de79d6ceb0b5d7aa693945849b3937afbe6a"
+    ],
+    "review": "本轮技术资料"
+  },
+  {
+    "repo": "eva-engine/eva.js",
+    "urls": [
+      "https://github.com/eva-engine/eva.js",
+      "https://github.com/eva-engine/eva.js/blob/v2/CLAUDE.md"
+    ],
+    "notes": [
+      "docs/references/engine-field-trials.md",
+      "docs/references/engine-round2.md",
+      "docs/references/renderer-decisions.md"
+    ],
+    "revisions": [],
+    "review": "引擎调研"
+  },
+  {
+    "repo": "gamebyte-ai/gamelabs.js",
+    "urls": [
+      "https://github.com/gamebyte-ai/gamelabs.js/tree/baf124ffa176650c223d087dc1097eb4bf15cec5"
+    ],
+    "notes": [
+      "docs/references/renderer-decisions.md"
+    ],
+    "revisions": [
+      "baf124ffa176650c223d087dc1097eb4bf15cec5"
+    ],
+    "review": "引擎调研"
+  },
+  {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "urls": [
+      "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1/skills/web-engines/web-game-playtest/scripts/playtest.mjs"
+    ],
+    "notes": [
+      "docs/references/field-production.md",
+      "docs/research.md"
+    ],
+    "revisions": [
+      "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1"
+    ],
+    "review": "本轮源码"
+  },
+  {
+    "repo": "HKUDS/Game-Anything",
+    "urls": [
+      "https://github.com/HKUDS/Game-Anything/blob/18c407ccc455b11a489c92c695d5a5035e1d0e53/harness/README.md#L488-L519",
+      "https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/README.md",
+      "https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/glider/design/art.md",
+      "https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/harmony/design/art.md",
+      "https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/harmony/game/main.js",
+      "https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/objection/game/court.js",
+      "https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/objection/game/main.js",
+      "https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/sorter/design/levels.json",
+      "https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/sorter/game/style-pack/pack.json",
+      "https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/sorter/game/style-pack/recipes.mjs",
+      "https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/games/traffic/design/levels.json",
+      "https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/harness/cli/lib/creation/mechanics.mjs",
+      "https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/integrations/HOSTS.md",
+      "https://github.com/HKUDS/Game-Anything/blob/5480b6f9c67433d12b86ebfa988332752b3763cc/integrations/skills/ga-domain/workflow.md",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/README.md#L644-L670",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/bridge/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/brushwalk/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/circuits/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/ecology/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/garden/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/genetics/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/glider/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/hanzi/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/harmony/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/harmony/game/main.js",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/monetary/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/objection/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/objection/game/court.js",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/orbit/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/os-clinic/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/pharma/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/pharma/game/ward.js",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/reaction/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/reef/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/relay/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/sky/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/sorter/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/sunset-run/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/traffic/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/traffic/game/life/cast.js",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/triage/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/weather/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/wreck-it/ga.json",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/harness/tools/art-kits/studio/gallery/library/cinema/sunset.js",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/harness/tools/art-kits/studio/gallery/library/films/cascade-v6/main.js",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/harness/tools/art-kits/studio/gallery/library/films/lujiazui-v3/main.js",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/harness/tools/art-kits/studio/gallery/library/films/raincourt/main.js",
+      "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/harness/tools/art-kits/studio/gallery/library/films/watertown-v6/main.js",
+      "https://github.com/HKUDS/Game-Anything/blob/main/integrations/roles/roles/store-marketing.md",
+      "https://github.com/HKUDS/Game-Anything/tree/5480b6f9c67433d12b86ebfa988332752b3763cc/modes/guided",
+      "https://github.com/HKUDS/Game-Anything/tree/e6ae89180eda4937193448948601775b6346e087/games"
+    ],
+    "notes": [
+      "docs/art-direction.md",
+      "docs/install.md",
+      "docs/references/art-pass.md",
+      "docs/references/balance.md",
+      "docs/references/beacon.md",
+      "docs/references/echobells.md",
+      "docs/references/field-production.md",
+      "docs/references/fronts.md",
+      "docs/references/game-anything-coverage.md",
+      "docs/references/gust.md",
+      "docs/references/hearing.md",
+      "docs/references/lagoon.md",
+      "docs/references/ledger.md",
+      "docs/references/lift.md",
+      "docs/references/moonhouse.md",
+      "docs/references/new-studies.md",
+      "docs/references/nocturne-production.md",
+      "docs/references/periapsis.md",
+      "docs/references/pigment.md",
+      "docs/references/playx-skill-quality-review.md",
+      "docs/references/queuecare.md",
+      "docs/references/radicals.md",
+      "docs/references/scheduler.md",
+      "docs/references/sequence.md",
+      "docs/references/span.md",
+      "docs/research.md",
+      "docs/visuals.md"
+    ],
+    "revisions": [
+      "18c407ccc455b11a489c92c695d5a5035e1d0e53",
+      "5480b6f9c67433d12b86ebfa988332752b3763cc",
+      "e6ae89180eda4937193448948601775b6346e087"
+    ],
+    "review": "本轮源码"
+  },
+  {
+    "repo": "jrejaud/claude-game-playtest-skills",
+    "urls": [
+      "https://github.com/jrejaud/claude-game-playtest-skills",
+      "https://github.com/jrejaud/claude-game-playtest-skills/blob/90f6cfbccf21ac8efcfcf857cbaf90bac6274d6c/README.md"
+    ],
+    "notes": [
+      "docs/references/field-production.md",
+      "docs/references/playx-skill-quality-review.md"
+    ],
+    "revisions": [
+      "90f6cfbccf21ac8efcfcf857cbaf90bac6274d6c"
+    ],
+    "review": "本轮技术资料"
+  },
+  {
+    "repo": "melonjs/melonJS",
+    "urls": [
+      "https://github.com/melonjs/melonJS",
+      "https://github.com/melonjs/melonJS/wiki/Rendering-API",
+      "https://github.com/melonjs/melonJS/wiki/Upgrade-Guide"
+    ],
+    "notes": [
+      "docs/references/engine-field-trials.md",
+      "docs/references/engine-round2.md",
+      "docs/references/renderer-decisions.md"
+    ],
+    "revisions": [],
+    "review": "引擎调研"
+  },
+  {
+    "repo": "nexu-io/opengame",
+    "urls": [
+      "https://github.com/nexu-io/opengame/blob/5c7fb6ef8a6aa390de4b54ed5c7a8c72c53ac2a3/studio/src/super-agent/gamePublish/gamePackage.ts",
+      "https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/skills/openmotion-game/references/game-gates.md",
+      "https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/skills/openmotion-game/references/game-gates.md#L27-L39",
+      "https://github.com/nexu-io/opengame/blob/eeb8410d720399c8096c479cefb84cf4923357a7/README.md",
+      "https://github.com/nexu-io/opengame/blob/eeb8410d720399c8096c479cefb84cf4923357a7/skills/opengame/SKILL.md",
+      "https://github.com/nexu-io/opengame/blob/eeb8410d720399c8096c479cefb84cf4923357a7/skills/openmotion-game/references/taptap-h5-publish.md",
+      "https://github.com/nexu-io/opengame/blob/eeb8410d720399c8096c479cefb84cf4923357a7/studio/src/super-agent/gamePublish/gamePackage.ts",
+      "https://github.com/nexu-io/opengame/blob/main/gateway/cloud/game-trailer.ts",
+      "https://github.com/nexu-io/opengame/tree/8b497f8fa76efedcfa763bd20bb793b12366e5a9/templates/game-kits",
+      "https://github.com/nexu-io/opengame/tree/eeb8410d720399c8096c479cefb84cf4923357a7/skills/openmotion-game"
+    ],
+    "notes": [
+      "NOTICE.md",
+      "docs/references/field-production.md",
+      "docs/references/playx-skill-quality-review.md",
+      "docs/research.md"
+    ],
+    "revisions": [
+      "5c7fb6ef8a6aa390de4b54ed5c7a8c72c53ac2a3",
+      "8b497f8fa76efedcfa763bd20bb793b12366e5a9",
+      "eeb8410d720399c8096c479cefb84cf4923357a7"
+    ],
+    "review": "本轮源码"
+  },
+  {
+    "repo": "OpenDCAI/GameFactory-3A",
+    "urls": [
+      "https://github.com/OpenDCAI/GameFactory-3A",
+      "https://github.com/OpenDCAI/GameFactory-3A/blob/b185ac5bc627fb5ebd0d4588a3d39b9c056bd8c5/docs/papers/GameFactory3A-GameBench.md"
+    ],
+    "notes": [
+      "docs/references/field-production.md",
+      "docs/references/playx-skill-quality-review.md",
+      "docs/research.md"
+    ],
+    "revisions": [
+      "b185ac5bc627fb5ebd0d4588a3d39b9c056bd8c5"
+    ],
+    "review": "本轮技术资料"
+  },
+  {
+    "repo": "phaserjs/phaser",
+    "urls": [
+      "https://github.com/phaserjs/phaser/blob/v4.3.0/src/scene/Systems.js",
+      "https://github.com/phaserjs/phaser/tree/v4.3.0/skills"
+    ],
+    "notes": [
+      "NOTICE.md",
+      "docs/references/engine-field-trials.md",
+      "docs/references/renderer-decisions.md"
+    ],
+    "revisions": [],
+    "review": "引擎调研"
+  },
+  {
+    "repo": "phaserjs/skills",
+    "urls": [
+      "https://github.com/phaserjs/skills"
+    ],
+    "notes": [
+      "docs/references/renderer-decisions.md"
+    ],
+    "revisions": [],
+    "review": "引擎调研"
+  },
+  {
+    "repo": "pixijs/create-pixi",
+    "urls": [
+      "https://github.com/pixijs/create-pixi"
+    ],
+    "notes": [
+      "docs/references/renderer-decisions.md"
+    ],
+    "revisions": [],
+    "review": "引擎调研"
+  },
+  {
+    "repo": "pixijs/open-games",
+    "urls": [
+      "https://github.com/pixijs/open-games",
+      "https://github.com/pixijs/open-games/blob/main/puzzling-potions/src/main.ts"
+    ],
+    "notes": [
+      "docs/references/engine-field-trials.md",
+      "docs/references/engine-round2.md",
+      "docs/references/renderer-decisions.md"
+    ],
+    "revisions": [],
+    "review": "引擎调研"
+  },
+  {
+    "repo": "RSamaium/CanvasEngine",
+    "urls": [
+      "https://github.com/RSamaium/CanvasEngine"
+    ],
+    "notes": [
+      "docs/references/renderer-decisions.md"
+    ],
+    "revisions": [],
+    "review": "引擎调研"
+  },
+  {
+    "repo": "Slynchy/whiskerweb",
+    "urls": [
+      "https://github.com/Slynchy/whiskerweb/blob/1a7b05c98a8b64f1bc5c225d2644431a395f5107/build/trim.js"
+    ],
+    "notes": [
+      "docs/references/engine-field-trials.md",
+      "docs/references/renderer-decisions.md"
+    ],
+    "revisions": [
+      "1a7b05c98a8b64f1bc5c225d2644431a395f5107"
+    ],
+    "review": "引擎调研"
+  },
+  {
+    "repo": "Starry-cz/douyin-station-game",
+    "urls": [
+      "https://github.com/Starry-cz/douyin-station-game/blob/93800d6bd8dfec44e9c17d8e8bd8160466c18a71/skills/douyin-station-game/references/workflow.md"
+    ],
+    "notes": [
+      "docs/references/field-production.md",
+      "docs/research.md"
+    ],
+    "revisions": [
+      "93800d6bd8dfec44e9c17d8e8bd8160466c18a71"
+    ],
+    "review": "本轮技术资料"
+  },
+  {
+    "repo": "WhiteTowerAI/ohmygame",
+    "urls": [
+      "https://github.com/WhiteTowerAI/ohmygame",
+      "https://github.com/WhiteTowerAI/ohmygame/blob/bca5b5eb990106d64c559097904ae5123c73276c/sdk/game-sdk/src/playtest.ts"
+    ],
+    "notes": [
+      "docs/art-direction.md",
+      "docs/references/field-production.md",
+      "docs/research.md"
+    ],
+    "revisions": [
+      "bca5b5eb990106d64c559097904ae5123c73276c"
+    ],
+    "review": "本轮源码"
+  },
+  {
+    "repo": "00vchannel/00GameDevs-VFX-Library",
+    "urls": [
+      "https://github.com/00vchannel/00GameDevs-VFX-Library"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "0xheycat/isometric-game-skills",
+    "urls": [
+      "https://github.com/0xheycat/isometric-game-skills"
+    ],
+    "notes": [
+      "docs/research.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "424431185/pixel-asset-master-skills",
+    "urls": [
+      "https://github.com/424431185/pixel-asset-master-skills"
+    ],
+    "notes": [
+      "docs/research.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "anastruct/anaStruct",
+    "urls": [
+      "https://github.com/anastruct/anaStruct"
+    ],
+    "notes": [
+      "docs/references/span.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "anthropics/skills",
+    "urls": [
+      "https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/LICENSE.txt",
+      "https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/SKILL.md"
+    ],
+    "notes": [
+      "docs/references/playx-skill-quality-review.md"
+    ],
+    "revisions": [
+      "719bc4d770751e89b8937629f83a2f87bcdef070"
+    ],
+    "review": "历史记录"
+  },
+  {
+    "repo": "APonder-Dev/Mendelian-Inheritance-Simulator",
+    "urls": [
+      "https://github.com/APonder-Dev/Mendelian-Inheritance-Simulator"
+    ],
+    "notes": [
+      "docs/references/new-studies.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "asahidari/rigid_origami_folding_b3d",
+    "urls": [
+      "https://github.com/asahidari/rigid_origami_folding_b3d"
+    ],
+    "notes": [
+      "docs/references/radicals.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "BabylonJS/Babylon.js",
+    "urls": [
+      "https://github.com/BabylonJS/Babylon.js"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "bs-community/skinview3d",
+    "urls": [
+      "https://github.com/bs-community/skinview3d/blob/master/src/animation.ts#L147-L164"
+    ],
+    "notes": [
+      "docs/references/walk-cycle.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "CatsJuice/random-city",
+    "urls": [
+      "https://github.com/CatsJuice/random-city"
+    ],
+    "notes": [
+      "docs/references/offset.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "danielgatis/rembg",
+    "urls": [
+      "https://github.com/danielgatis/rembg"
+    ],
+    "notes": [
+      "docs/references/forge-next-capabilities.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "DanielSWolf/rhubarb-lip-sync",
+    "urls": [
+      "https://github.com/DanielSWolf/rhubarb-lip-sync",
+      "https://github.com/DanielSWolf/rhubarb-lip-sync/blob/master/CHANGELOG.md"
+    ],
+    "notes": [
+      "docs/references/hearing.md",
+      "docs/references/sprite-forge-plan.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "danielwh2/ply2d",
+    "urls": [
+      "https://github.com/danielwh2/ply2d",
+      "https://github.com/danielwh2/ply2d/tree/ff25a42226608bbe260a7e44b9a68554c56145b4/skills/sprite-stacking"
+    ],
+    "notes": [
+      "NOTICE.md",
+      "docs/art-direction.md",
+      "docs/research.md"
+    ],
+    "revisions": [
+      "ff25a42226608bbe260a7e44b9a68554c56145b4"
+    ],
+    "review": "历史记录"
+  },
+  {
+    "repo": "dgreenheck/ez-tree",
+    "urls": [
+      "https://github.com/dgreenheck/ez-tree"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "dimforge/rapier",
+    "urls": [
+      "https://github.com/dimforge/rapier"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "dmotz/trystero",
+    "urls": [
+      "https://github.com/dmotz/trystero"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "dubzzz/fast-check",
+    "urls": [
+      "https://github.com/dubzzz/fast-check/blob/9ea4ff8f5b45b7db23839a09c0cd14f2f5c4405c/README.md"
+    ],
+    "notes": [
+      "docs/references/playx-skill-quality-review.md"
+    ],
+    "revisions": [
+      "9ea4ff8f5b45b7db23839a09c0cd14f2f5c4405c"
+    ],
+    "review": "历史记录"
+  },
+  {
+    "repo": "dylmart/water-jugs-BFS-solver",
+    "urls": [
+      "https://github.com/dylmart/water-jugs-BFS-solver"
+    ],
+    "notes": [
+      "docs/references/pour.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "earendil-works/pi",
+    "urls": [
+      "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md"
+    ],
+    "notes": [
+      "docs/install.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "eclipse-sumo/sumo",
+    "urls": [
+      "https://github.com/eclipse-sumo/sumo/blob/main/docs/web/docs/Simulation/Traffic_Lights.md"
+    ],
+    "notes": [
+      "docs/references/offset.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "educlopez/diorama",
+    "urls": [
+      "https://github.com/educlopez/diorama/blob/main/skills/diorama-worlds/SKILL.md"
+    ],
+    "notes": [
+      "docs/visuals.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "egorfedorov/spine-mcp",
+    "urls": [
+      "https://github.com/egorfedorov/spine-mcp"
+    ],
+    "notes": [
+      "docs/references/hearing.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "enea-codes/godot-platformer-toolkit",
+    "urls": [
+      "https://github.com/enea-codes/godot-platformer-toolkit"
+    ],
+    "notes": [
+      "docs/references/painted-poses.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "EsotericSoftware/spine-runtimes",
+    "urls": [
+      "https://github.com/EsotericSoftware/spine-runtimes/blob/4.3/spine-c/docs.md"
+    ],
+    "notes": [
+      "docs/references/prop-contact.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "fatimahaldawood/os-simulator-java",
+    "urls": [
+      "https://github.com/fatimahaldawood/os-simulator-java"
+    ],
+    "notes": [
+      "docs/references/scheduler.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "FreedomIntelligence/gamecraft-bench",
+    "urls": [
+      "https://github.com/FreedomIntelligence/gamecraft-bench/blob/d64cc5d817bd331a840a378e6e42c873b1139055/README.md",
+      "https://github.com/FreedomIntelligence/gamecraft-bench/blob/d64cc5d817bd331a840a378e6e42c873b1139055/README.md#benchmark-overview"
+    ],
+    "notes": [
+      "docs/references/playx-skill-quality-review.md"
+    ],
+    "revisions": [
+      "d64cc5d817bd331a840a378e6e42c873b1139055"
+    ],
+    "review": "历史记录"
+  },
+  {
+    "repo": "god2father/img2threejs",
+    "urls": [
+      "https://github.com/god2father/img2threejs"
+    ],
+    "notes": [
+      "docs/references/pour.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "google-ai-edge/mediapipe",
+    "urls": [
+      "https://github.com/google-ai-edge/mediapipe"
+    ],
+    "notes": [
+      "docs/references/forge-next-capabilities.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "google-research/frame-interpolation",
+    "urls": [
+      "https://github.com/google-research/frame-interpolation"
+    ],
+    "notes": [
+      "docs/references/forge-next-capabilities.md",
+      "docs/references/video-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "guiguiyan930-source/game-ui-design-workflow",
+    "urls": [
+      "https://github.com/guiguiyan930-source/game-ui-design-workflow"
+    ],
+    "notes": [
+      "docs/research.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "heal-research/SimSharp",
+    "urls": [
+      "https://github.com/heal-research/SimSharp/blob/master/docs/README.md"
+    ],
+    "notes": [
+      "docs/references/queuecare.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "HoangLong256/spritefx",
+    "urls": [
+      "https://github.com/HoangLong256/spritefx"
+    ],
+    "notes": [
+      "docs/research.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "holtsetio/aurelia",
+    "urls": [
+      "https://github.com/holtsetio/aurelia",
+      "https://github.com/holtsetio/aurelia/"
+    ],
+    "notes": [
+      "docs/references/reserve.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "hyhy111/game-assets-maker",
+    "urls": [
+      "https://github.com/hyhy111/game-assets-maker"
+    ],
+    "notes": [
+      "docs/research.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "hzwer/Practical-RIFE",
+    "urls": [
+      "https://github.com/hzwer/Practical-RIFE"
+    ],
+    "notes": [
+      "docs/references/forge-next-capabilities.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "iart-ai/webgl-animation-skills",
+    "urls": [
+      "https://github.com/iart-ai/webgl-animation-skills/tree/main/skills/shader-glsl"
+    ],
+    "notes": [
+      "docs/visuals.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "IDEA-Research/HumanArt",
+    "urls": [
+      "https://github.com/IDEA-Research/HumanArt"
+    ],
+    "notes": [
+      "docs/references/forge-next-capabilities.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "inkle/ink",
+    "urls": [
+      "https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md",
+      "https://github.com/inkle/ink/blob/master/compiler/ParsedHierarchy/Choice.cs"
+    ],
+    "notes": [
+      "docs/references/hearing.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "Inochi2D/inochi2d",
+    "urls": [
+      "https://github.com/Inochi2D/inochi2d"
+    ],
+    "notes": [
+      "docs/references/sprite-forge-plan.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "jaisurya-dev-art/rigby2d",
+    "urls": [
+      "https://github.com/jaisurya-dev-art/rigby2d/blob/main/docs/runtimes.md",
+      "https://github.com/jaisurya-dev-art/rigby2d/tree/60bbd6a070858fc81e3883ea8d541e40a32a5591"
+    ],
+    "notes": [
+      "NOTICE.md",
+      "docs/art-direction.md"
+    ],
+    "revisions": [
+      "60bbd6a070858fc81e3883ea8d541e40a32a5591"
+    ],
+    "review": "历史记录"
+  },
+  {
+    "repo": "jakesgordon/javascript-racer",
+    "urls": [
+      "https://github.com/jakesgordon/javascript-racer"
+    ],
+    "notes": [
+      "docs/references/slalom.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "Joestarjordy/Pixel-Rush",
+    "urls": [
+      "https://github.com/Joestarjordy/Pixel-Rush"
+    ],
+    "notes": [
+      "docs/references/slalom.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "juliangarnier/anime",
+    "urls": [
+      "https://github.com/juliangarnier/anime"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "k-yumin/punnett-square",
+    "urls": [
+      "https://github.com/k-yumin/punnett-square"
+    ],
+    "notes": [
+      "docs/references/new-studies.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "kanaworksai-hue/effekseer-vfx-skill",
+    "urls": [
+      "https://github.com/kanaworksai-hue/effekseer-vfx-skill"
+    ],
+    "notes": [
+      "docs/research.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "KhronosGroup/glTF-Validator",
+    "urls": [
+      "https://github.com/KhronosGroup/glTF-Validator/blob/40a561dad1bfaee4f1adbcb3d0fb0718fdf6b200/README.md"
+    ],
+    "notes": [
+      "docs/references/playx-skill-quality-review.md"
+    ],
+    "revisions": [
+      "40a561dad1bfaee4f1adbcb3d0fb0718fdf6b200"
+    ],
+    "review": "历史记录"
+  },
+  {
+    "repo": "KilledByAPixel/LittleJS",
+    "urls": [
+      "https://github.com/KilledByAPixel/LittleJS"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "KilledByAPixel/ZzFX",
+    "urls": [
+      "https://github.com/KilledByAPixel/ZzFX"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "L-Marcel/2D-Liquid-Simulator",
+    "urls": [
+      "https://github.com/L-Marcel/2D-Liquid-Simulator"
+    ],
+    "notes": [
+      "docs/references/pour.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "Leonxlnx/earshot",
+    "urls": [
+      "https://github.com/Leonxlnx/earshot",
+      "https://github.com/Leonxlnx/earshot/tree/613c86743cc912c1dbbbf7a8c54ac472184b5b05"
+    ],
+    "notes": [
+      "NOTICE.md",
+      "docs/art-direction.md"
+    ],
+    "revisions": [
+      "613c86743cc912c1dbbbf7a8c54ac472184b5b05"
+    ],
+    "review": "历史记录"
+  },
+  {
+    "repo": "liabru/matter-js",
+    "urls": [
+      "https://github.com/liabru/matter-js/issues/211"
+    ],
+    "notes": [
+      "docs/references/balance.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "libgdx/libgdx",
+    "urls": [
+      "https://github.com/libgdx/libgdx/blob/master/gdx/src/com/badlogic/gdx/math/Interpolation.java"
+    ],
+    "notes": [
+      "docs/references/relay-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "majidmanzarpour/blender-game-skills",
+    "urls": [
+      "https://github.com/majidmanzarpour/blender-game-skills"
+    ],
+    "notes": [
+      "docs/research.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "majidmanzarpour/threejs-game-skills",
+    "urls": [
+      "https://github.com/majidmanzarpour/threejs-game-skills"
+    ],
+    "notes": [
+      "docs/visuals.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "makeabilitylab/physcomp",
+    "urls": [
+      "https://github.com/makeabilitylab/physcomp/blob/main/advancedio/smoothing-input.md"
+    ],
+    "notes": [
+      "docs/references/reserve.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "mapbox/pixelmatch",
+    "urls": [
+      "https://github.com/mapbox/pixelmatch/blob/40558aa7a835ce822771b564c88b644b455627df/README.md"
+    ],
+    "notes": [
+      "docs/references/playx-skill-quality-review.md"
+    ],
+    "revisions": [
+      "40558aa7a835ce822771b564c88b644b455627df"
+    ],
+    "review": "历史记录"
+  },
+  {
+    "repo": "markldn/sail-simulator",
+    "urls": [
+      "https://github.com/markldn/sail-simulator"
+    ],
+    "notes": [
+      "docs/references/gridlight.md",
+      "docs/references/sequence.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "Megvii-BaseDetection/YOLOX",
+    "urls": [
+      "https://github.com/Megvii-BaseDetection/YOLOX"
+    ],
+    "notes": [
+      "docs/references/forge-next-capabilities.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "microsoft/playwright",
+    "urls": [
+      "https://github.com/microsoft/playwright/blob/39fbf06a2696f194d06ffa611b2d990293d43445/README.md"
+    ],
+    "notes": [
+      "docs/references/playx-skill-quality-review.md"
+    ],
+    "revisions": [
+      "39fbf06a2696f194d06ffa611b2d990293d43445"
+    ],
+    "review": "历史记录"
+  },
+  {
+    "repo": "mohargorai/cpu-scheduling-visualizer",
+    "urls": [
+      "https://github.com/mohargorai/cpu-scheduling-visualizer"
+    ],
+    "notes": [
+      "docs/references/scheduler.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "motion-canvas/motion-canvas",
+    "urls": [
+      "https://github.com/motion-canvas/motion-canvas/blob/main/packages/docs/docs/getting-started/tweening.mdx"
+    ],
+    "notes": [
+      "docs/references/new-studies.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "mrdoob/three.js",
+    "urls": [
+      "https://github.com/mrdoob/three.js",
+      "https://github.com/mrdoob/three.js/blob/dev/src/math/MathUtils.js",
+      "https://github.com/mrdoob/three.js/tree/r172"
+    ],
+    "notes": [
+      "NOTICE.md",
+      "docs/references/game-components-motion.md",
+      "docs/references/reserve.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "mxgmn/WaveFunctionCollapse",
+    "urls": [
+      "https://github.com/mxgmn/WaveFunctionCollapse",
+      "https://github.com/mxgmn/WaveFunctionCollapse/blob/master/LICENSE"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "nativejie/pixel-stack-skill",
+    "urls": [
+      "https://github.com/nativejie/pixel-stack-skill"
+    ],
+    "notes": [
+      "docs/research.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "NetLogo/Sheep-with-brains",
+    "urls": [
+      "https://github.com/NetLogo/Sheep-with-brains/blob/master/Sheep%20with%20brains.nlogo"
+    ],
+    "notes": [
+      "docs/references/new-studies.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "notaroomba/projectile",
+    "urls": [
+      "https://github.com/notaroomba/projectile"
+    ],
+    "notes": [
+      "docs/references/gust.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "Ocean3D-Org/ocean3d-lite",
+    "urls": [
+      "https://github.com/Ocean3D-Org/ocean3d-lite"
+    ],
+    "notes": [
+      "docs/references/beacon.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "open-mmlab/mmpose",
+    "urls": [
+      "https://github.com/open-mmlab/mmpose"
+    ],
+    "notes": [
+      "docs/references/forge-next-capabilities.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "openai/plugins",
+    "urls": [
+      "https://github.com/openai/plugins/blob/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3/plugins/game-studio/.codex-plugin/plugin.json",
+      "https://github.com/openai/plugins/blob/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3/plugins/game-studio/skills/game-playtest/SKILL.md"
+    ],
+    "notes": [
+      "docs/references/playx-skill-quality-review.md"
+    ],
+    "revisions": [
+      "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3"
+    ],
+    "review": "历史记录"
+  },
+  {
+    "repo": "ozanzeng/blender-LPM-skill",
+    "urls": [
+      "https://github.com/ozanzeng/blender-LPM-skill"
+    ],
+    "notes": [
+      "docs/visuals.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "patriciogonzalezvivo/lygia",
+    "urls": [
+      "https://github.com/patriciogonzalezvivo/lygia"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "PavelDoGreat/WebGL-Fluid-Simulation",
+    "urls": [
+      "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "phetsims/circuit-construction-kit-common",
+    "urls": [
+      "https://github.com/phetsims/circuit-construction-kit-common"
+    ],
+    "notes": [
+      "docs/references/gridlight.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "phetsims/reactants-products-and-leftovers",
+    "urls": [
+      "https://github.com/phetsims/reactants-products-and-leftovers"
+    ],
+    "notes": [
+      "docs/references/stoich.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "phoboslab/q1k3",
+    "urls": [
+      "https://github.com/phoboslab/q1k3"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "PHUMWIWAT/3d-inflate",
+    "urls": [
+      "https://github.com/PHUMWIWAT/3d-inflate"
+    ],
+    "notes": [
+      "docs/visuals.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "pianosnake/ear-training-buddy",
+    "urls": [
+      "https://github.com/pianosnake/ear-training-buddy"
+    ],
+    "notes": [
+      "docs/references/new-studies.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "pixijs/pixijs-skills",
+    "urls": [
+      "https://github.com/pixijs/pixijs-skills/blob/main/skills/pixijs-scene-mesh/SKILL.md"
+    ],
+    "notes": [
+      "docs/references/new-studies.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "playcanvas/engine",
+    "urls": [
+      "https://github.com/playcanvas/engine"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "pmndrs/postprocessing",
+    "urls": [
+      "https://github.com/pmndrs/postprocessing"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "pmndrs/threejs-journey",
+    "urls": [
+      "https://github.com/pmndrs/threejs-journey"
+    ],
+    "notes": [
+      "docs/references/art-pass.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "poliastro/poliastro",
+    "urls": [
+      "https://github.com/poliastro/poliastro/blob/main/docs/source/examples/studying-hohmann-transfers.myst.md"
+    ],
+    "notes": [
+      "docs/references/new-studies.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "remzi-arpacidusseau/ostep-homework",
+    "urls": [
+      "https://github.com/remzi-arpacidusseau/ostep-homework/blob/master/cpu-sched/README.md"
+    ],
+    "notes": [
+      "docs/references/scheduler.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "richardtallent/vite-plugin-singlefile",
+    "urls": [
+      "https://github.com/richardtallent/vite-plugin-singlefile"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "RxLaboratory/Duik",
+    "urls": [
+      "https://github.com/RxLaboratory/Duik/blob/master/src-docs/docs/guide/automation/walk-run.md"
+    ],
+    "notes": [
+      "docs/references/walk-cycle.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "scp93ch/morse-pro",
+    "urls": [
+      "https://github.com/scp93ch/morse-pro"
+    ],
+    "notes": [
+      "docs/references/beacon.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "sharpie7/circuitjs1",
+    "urls": [
+      "https://github.com/sharpie7/circuitjs1/blob/master/src/com/lushprojects/circuitjs1/client/FuseElm.java"
+    ],
+    "notes": [
+      "docs/references/gridlight.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "Shellishack/3d-web-game-dev-skills",
+    "urls": [
+      "https://github.com/Shellishack/3d-web-game-dev-skills"
+    ],
+    "notes": [
+      "docs/visuals.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "skishore/makemeahanzi",
+    "urls": [
+      "https://github.com/skishore/makemeahanzi/blob/master/README.md"
+    ],
+    "notes": [
+      "docs/references/radicals.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "SkyTNT/anime-segmentation",
+    "urls": [
+      "https://github.com/SkyTNT/anime-segmentation"
+    ],
+    "notes": [
+      "docs/references/forge-next-capabilities.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "sparkjsdev/spark",
+    "urls": [
+      "https://github.com/sparkjsdev/spark"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "SpriteCook/skills",
+    "urls": [
+      "https://github.com/SpriteCook/skills"
+    ],
+    "notes": [
+      "docs/research.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "steveruizok/perfect-freehand",
+    "urls": [
+      "https://github.com/steveruizok/perfect-freehand/blob/main/packages/perfect-freehand/src/getStrokeOutlinePoints.ts"
+    ],
+    "notes": [
+      "docs/references/new-studies.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "subprotocol/verlet-js",
+    "urls": [
+      "https://github.com/subprotocol/verlet-js"
+    ],
+    "notes": [
+      "docs/references/art-pass.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "Sudharsan10/TilePuzzelSolver-App",
+    "urls": [
+      "https://github.com/Sudharsan10/TilePuzzelSolver-App"
+    ],
+    "notes": [
+      "docs/references/radicals.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "supertuxkart/stk-code",
+    "urls": [
+      "https://github.com/supertuxkart/stk-code/blob/master/src/tracks/check_line.hpp"
+    ],
+    "notes": [
+      "docs/references/slalom.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "Tau-J/rtmlib",
+    "urls": [
+      "https://github.com/Tau-J/rtmlib"
+    ],
+    "notes": [
+      "docs/references/forge-next-capabilities.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "TheAlgorithms/JavaScript",
+    "urls": [
+      "https://github.com/TheAlgorithms/JavaScript/blob/master/Sorts/InsertionSort.js",
+      "https://github.com/TheAlgorithms/JavaScript/blob/master/Sorts/SelectionSort.js"
+    ],
+    "notes": [
+      "docs/references/sequence.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "urls": [
+      "https://github.com/TheAlgorithms/Python/blob/master/sorts/binary_insertion_sort.py"
+    ],
+    "notes": [
+      "docs/references/sequence.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "tonaljs/tonal",
+    "urls": [
+      "https://github.com/tonaljs/tonal",
+      "https://github.com/tonaljs/tonal/blob/main/README.md"
+    ],
+    "notes": [
+      "docs/references/new-studies.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "Unidata/MetPy",
+    "urls": [
+      "https://github.com/Unidata/MetPy/blob/main/examples/meteogram_metpy.py"
+    ],
+    "notes": [
+      "docs/references/fronts.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "upbrew-tech/svg-creator-skill",
+    "urls": [
+      "https://github.com/upbrew-tech/svg-creator-skill"
+    ],
+    "notes": [
+      "docs/visuals.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "vercel-labs/skills",
+    "urls": [
+      "https://github.com/vercel-labs/skills"
+    ],
+    "notes": [
+      "docs/install.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "waynchi/gamedevbench",
+    "urls": [
+      "https://github.com/waynchi/gamedevbench/blob/54589a477d6c1a15255707a861db6b01126797aa/README.md"
+    ],
+    "notes": [
+      "docs/references/playx-skill-quality-review.md"
+    ],
+    "revisions": [
+      "54589a477d6c1a15255707a861db6b01126797aa"
+    ],
+    "review": "历史记录"
+  },
+  {
+    "repo": "with-pebbly/aseprite-ai-artist",
+    "urls": [
+      "https://github.com/with-pebbly/aseprite-ai-artist"
+    ],
+    "notes": [
+      "docs/research.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "WU-HAOTIAN34/2dimg2motion",
+    "urls": [
+      "https://github.com/WU-HAOTIAN34/2dimg2motion"
+    ],
+    "notes": [
+      "docs/research.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "XCSoar/XCSoar",
+    "urls": [
+      "https://github.com/XCSoar/XCSoar/blob/master/src/Polar/PolarStore.hpp"
+    ],
+    "notes": [
+      "docs/references/lift.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "xikhar/pixelcore",
+    "urls": [
+      "https://github.com/xikhar/pixelcore"
+    ],
+    "notes": [
+      "docs/research.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "xuebinqin/DIS",
+    "urls": [
+      "https://github.com/xuebinqin/DIS"
+    ],
+    "notes": [
+      "docs/references/forge-next-capabilities.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "xuebinqin/U-2-Net",
+    "urls": [
+      "https://github.com/xuebinqin/U-2-Net"
+    ],
+    "notes": [
+      "docs/references/forge-next-capabilities.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "ybuild-ai/ai-game-art-pipeline-skill",
+    "urls": [
+      "https://github.com/ybuild-ai/ai-game-art-pipeline-skill"
+    ],
+    "notes": [
+      "docs/visuals.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "yoannmoinet/nipplejs",
+    "urls": [
+      "https://github.com/yoannmoinet/nipplejs"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "yomotsu/camera-controls",
+    "urls": [
+      "https://github.com/yomotsu/camera-controls"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "yuchen0426/MacroEconGame",
+    "urls": [
+      "https://github.com/yuchen0426/MacroEconGame"
+    ],
+    "notes": [
+      "docs/references/ledger.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "ZP5DXS/morse-practice",
+    "urls": [
+      "https://github.com/ZP5DXS/morse-practice"
+    ],
+    "notes": [
+      "docs/references/beacon.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "ZyFou/ProceduralTerrains",
+    "urls": [
+      "https://github.com/ZyFou/ProceduralTerrains"
+    ],
+    "notes": [
+      "docs/references/game-components-motion.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  }
+]

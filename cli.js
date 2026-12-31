@@ -4,6 +4,8 @@ import path from "node:path";
 import { parseLocale, translator } from "./src/locale.js";
 import { manage, runStudio, usage, demo } from "./src/hosts.js";
 import { profile } from "./src/profile.js";
+import { locate } from "./skills/playx-anything/scripts/project.mjs";
+import { releaseEvidence } from "./skills/playx-anything/scripts/evidence.mjs";
 import { prepare } from "./platforms/domiyou/draft.js";
 function load(file, readInput, lang) {
   const t = translator(lang);
@@ -49,7 +51,48 @@ function load(file, readInput, lang) {
   return entries;
 }
 async function run({ lang, args: [command, ...args] }) {
-  const [input, dest, planFile] = args;
+  const [input, dest, requestedPlan] = args;
+  const typed = command === "release" && input?.endsWith(".ts");
+  const project =
+    command === "release" && input
+      ? locate(input, { plan: requestedPlan })
+      : null;
+  if (project?.status === "ambiguous")
+    throw Error(
+      "Ambiguous game or plan. Choose a unique build entry and specify the plan.",
+    );
+  const planFile = project?.plan;
+  if (command === "phaser") {
+    if (input !== "audit") return runStudio(command, args, lang);
+    if (!dest || args.length !== 2) throw Error("phaser audit <game.ts>");
+    const { auditPhaser } = await import("./dist/author.js");
+    const result = auditPhaser(dest);
+    console.log(JSON.stringify(result, null, 2));
+    if (
+      result.errors.length ||
+      result.findings.some((f) => f.level === "excluded")
+    )
+      process.exitCode = 1;
+    return;
+  }
+  if (command === "project") {
+    const { workspace } = await import("./dist/workspace.js");
+    return console.log(JSON.stringify(workspace(args), null, 2));
+  }
+  if (command === "atlas") {
+    const { atlas } = await import("./dist/atlas.js");
+    return console.log(JSON.stringify(atlas(args)));
+  }
+  if (command === "quality") {
+    if (
+      ["probe", "journey"].includes(input) ||
+      (input === "check" && args.includes("--entry"))
+    ) {
+      const { quality } = await import("./dist/quality.js");
+      return console.log(JSON.stringify(await quality(args, lang), null, 2));
+    }
+    return runStudio(command, args, lang);
+  }
   const t = translator(lang);
   if (
     ["styles", "stylebook", "editor", "listen", "mcp-config"].includes(command)
@@ -66,6 +109,21 @@ async function run({ lang, args: [command, ...args] }) {
   if (["studio", "starter", "remix"].includes(command)) {
     const { studioCommand } = await import("./studio/build.js");
     return studioCommand(command, input, dest, lang);
+  }
+  if (command === "create" || command === "build") {
+    const { createProject, author } = await import("./dist/author.js");
+    if (
+      command === "create" &&
+      !(
+        args.length === 1 ||
+        (args.length === 2 && args[1] === "--canvas") ||
+        (args.length === 3 && args[1] === "--template")
+      )
+    )
+      throw Error("playx create <new-folder> [--canvas | --template id]");
+    return command === "create"
+      ? createProject(input, args[1] === "--canvas", args[2])
+      : author(args);
   }
   if (command === "cloudflare") {
     const { cloudflare } = await import("./src/cloudflare.js");
@@ -109,7 +167,19 @@ async function run({ lang, args: [command, ...args] }) {
       ),
     );
   const { inspect, readInput } = await import("./src/core.js");
-  let r = inspect(load(input, readInput, lang), lang);
+  const author = typed ? await import("./dist/author.js") : null;
+  const compiled = typed ? await author.compileGame(input) : null;
+  const plan =
+    command === "release"
+      ? JSON.parse(fs.readFileSync(planFile, "utf8"))
+      : null;
+  const source = typed ? author.sourceArchive(compiled, plan) : null;
+  let r = inspect(
+    typed
+      ? [["index.html", Buffer.from(compiled.html)]]
+      : load(input, readInput, lang),
+    lang,
+  );
   if (command !== "check" && r.archive) {
     if (fs.existsSync(dest))
       throw Error(t("Choose a new output directory", "请选择未使用的输出目录"));
@@ -118,13 +188,13 @@ async function run({ lang, args: [command, ...args] }) {
     if (r.archive) {
       const proof =
         command === "release"
-          ? await verify(
-              r,
-              JSON.parse(fs.readFileSync(planFile, "utf8")),
-              path.dirname(path.resolve(dest)),
-              lang,
-            )
+          ? await verify(r, plan, path.dirname(path.resolve(dest)), lang)
           : { report: { offline: "not-tested" }, screenshots: {} };
+      if (source) {
+        proof.source = source;
+        proof.report.editable = "source.zip";
+      }
+      if (plan) proof.report.quality = releaseEvidence(project, plan, proof);
       Object.assign(r.report, proof.report);
       const draft = prepare(r, path.parse(input).name);
       const { writeRelease } = await import("./src/release.js");
@@ -134,9 +204,13 @@ async function run({ lang, args: [command, ...args] }) {
   console.log(JSON.stringify(r.report, null, 2));
   if (!r.archive) process.exitCode = 1;
 }
-let options;
+let options, finish;
 try {
   options = parseLocale(process.argv.slice(2));
+  if (fs.existsSync(new URL("./dist/activity.js", import.meta.url))) {
+    const { startActivity } = await import("./dist/activity.js");
+    finish = startActivity(options.args);
+  }
   await run(options);
 } catch (e) {
   // Only localize known filesystem failures. Preserve OS codes and the exact user path.
@@ -152,4 +226,6 @@ try {
     console.error(`${e.code} · ${errors[e.code]} · ${e.dest ?? e.path}`);
   else console.error(e.message);
   process.exitCode = 2;
+} finally {
+  finish?.(!process.exitCode);
 }

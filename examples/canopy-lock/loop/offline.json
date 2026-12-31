@@ -1,0 +1,257 @@
+{
+  "fixedClock": true,
+  "mobile": true,
+  "reducedMotion": false,
+  "size": [1120, 700],
+  "promo": {
+    "lang": "zh",
+    "title": "尾巴画个圈",
+    "hook": "走出一条彩色小路，把花圈进来，让整座岛换色。",
+    "controls": "划出路线或按方向键行走。围住所有花，避开刺球。",
+    "shots": ["ruby", "trail", "wave", "blue", "sunset", "violet"],
+    "hero": "ruby",
+    "translations": {
+      "en": {
+        "title": "Tail Loop",
+        "hook": "Bring a whole island into bloom with a single loop.",
+        "controls": "Draw a route or use the arrow keys. Loop around all flowers and leave the thorns outside."
+      }
+    }
+  },
+  "steps": [
+    {
+      "expect": {
+        "selector": "body[data-loaded=yes] #state",
+        "text": "1 0 0 island"
+      }
+    },
+    {
+      "tick": 3
+    },
+    {
+      "tap": "#view"
+    },
+    {
+      "tick": 35
+    },
+    {
+      "capture": "ruby"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 0 0 close"
+      }
+    },
+    {
+      "drag": [470, 350, 540, 350]
+    },
+    {
+      "tick": 20
+    },
+    {
+      "tap": "#view"
+    },
+    {
+      "tick": 20
+    },
+    {
+      "down": "ArrowRight"
+    },
+    {
+      "tick": 70
+    },
+    {
+      "up": "ArrowRight"
+    },
+    {
+      "down": "ArrowUp"
+    },
+    {
+      "tick": 50
+    },
+    {
+      "up": "ArrowUp"
+    },
+    {
+      "down": "ArrowLeft"
+    },
+    {
+      "tick": 70
+    },
+    {
+      "up": "ArrowLeft"
+    },
+    {
+      "capture": "trail"
+    },
+    {
+      "down": "ArrowDown"
+    },
+    {
+      "tick": 50
+    },
+    {
+      "up": "ArrowDown"
+    },
+    {
+      "tick": 20
+    },
+    {
+      "capture": "wave"
+    },
+    {
+      "tick": 65
+    },
+    {
+      "capture": "blue"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "2 1 1 island"
+      }
+    },
+    {
+      "down": "ArrowRight"
+    },
+    {
+      "tick": 70
+    },
+    {
+      "up": "ArrowRight"
+    },
+    {
+      "down": "ArrowUp"
+    },
+    {
+      "tick": 50
+    },
+    {
+      "up": "ArrowUp"
+    },
+    {
+      "down": "ArrowLeft"
+    },
+    {
+      "tick": 70
+    },
+    {
+      "up": "ArrowLeft"
+    },
+    {
+      "down": "ArrowDown"
+    },
+    {
+      "tick": 50
+    },
+    {
+      "up": "ArrowDown"
+    },
+    {
+      "tick": 87
+    },
+    {
+      "capture": "sunset"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "3 3 2 island"
+      }
+    },
+    {
+      "down": "ArrowUp"
+    },
+    {
+      "tick": 60
+    },
+    {
+      "up": "ArrowUp"
+    },
+    {
+      "down": "ArrowRight"
+    },
+    {
+      "tick": 25
+    },
+    {
+      "up": "ArrowRight"
+    },
+    {
+      "down": "ArrowDown"
+    },
+    {
+      "tick": 48
+    },
+    {
+      "up": "ArrowDown"
+    },
+    {
+      "down": "ArrowRight"
+    },
+    {
+      "tick": 20
+    },
+    {
+      "up": "ArrowRight"
+    },
+    {
+      "down": "ArrowUp"
+    },
+    {
+      "tick": 48
+    },
+    {
+      "up": "ArrowUp"
+    },
+    {
+      "down": "ArrowRight"
+    },
+    {
+      "tick": 30
+    },
+    {
+      "up": "ArrowRight"
+    },
+    {
+      "down": "ArrowDown"
+    },
+    {
+      "tick": 80
+    },
+    {
+      "up": "ArrowDown"
+    },
+    {
+      "down": "ArrowLeft"
+    },
+    {
+      "tick": 75
+    },
+    {
+      "up": "ArrowLeft"
+    },
+    {
+      "down": "ArrowUp"
+    },
+    {
+      "tick": 20
+    },
+    {
+      "up": "ArrowUp"
+    },
+    {
+      "tick": 95
+    },
+    {
+      "capture": "violet"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 6 3 island finish"
+      }
+    }
+  ]
+}

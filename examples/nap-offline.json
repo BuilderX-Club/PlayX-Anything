@@ -1,5 +1,133 @@
-{"size":[396,724],"fixedClock":true,"steps":[
- {"down":"Space"},{"tick":448},{"up":"Space"},{"expect":{"selector":"#state","text":"missed"}},
- {"key":"Enter"},{"down":"Space"},{"tick":334},{"up":"Space"},{"tick":11},{"key":"Enter"},
- {"expect":{"selector":"#state","text":"rested"}},{"capture":"home"},{"key":"Enter"},{"expect":{"selector":"#state","text":"ready"}}
-]}
+{
+  "size": [
+    396,
+    724
+  ],
+  "fixedClock": true,
+  "steps": [
+    {
+      "touchDown": [
+        90,
+        650
+      ]
+    },
+    {
+      "tick": 20
+    },
+    {
+      "touchCancel": true
+    },
+    {
+      "tick": 8
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "ride"
+      }
+    },
+    {
+      "key": "r"
+    },
+    {
+      "touchDown": [
+        90,
+        650
+      ]
+    },
+    {
+      "tick": 140
+    },
+    {
+      "touchMove": [
+        130,
+        670
+      ]
+    },
+    {
+      "tick": 308
+    },
+    {
+      "touchUp": true
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "missed"
+      }
+    },
+    {
+      "capture": "miss"
+    },
+    {
+      "touch": [
+        290,
+        650
+      ]
+    },
+    {
+      "touchDown": "canvas"
+    },
+    {
+      "touchCancel": true
+    },
+    {
+      "touchDown": [
+        90,
+        650
+      ]
+    },
+    {
+      "tick": 334
+    },
+    {
+      "touchUp": true
+    },
+    {
+      "tick": 11
+    },
+    {
+      "capture": "peek"
+    },
+    {
+      "touch": [
+        290,
+        650
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "rested"
+      }
+    },
+    {
+      "capture": "home"
+    },
+    {
+      "touch": [
+        290,
+        650
+      ]
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "ready"
+      }
+    }
+  ],
+  "mobile": true,
+  "promo": {
+    "lang": "zh",
+    "title": "就眯五分钟",
+    "hook": "闭上眼能多睡一会，也可能错过那一站。",
+    "controls": "按住打盹，松开看站，到站后点下车。",
+    "hero": "peek",
+    "shots": [
+      "peek",
+      "miss",
+      "home"
+    ]
+  }
+}

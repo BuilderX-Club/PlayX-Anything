@@ -1,38 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { createRequire } from "node:module";
-import { build } from "esbuild";
+import { threeLicense, threeOffline, offlineMeta } from "../../scripts/three-offline.mjs";
 import { withLicense } from "../../skills/playx-anything/scripts/attribution.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
 const glbPath = process.argv[2] || "out/creature-frog/v2/tree-frog-textured.glb";
 const outHtml = process.argv[3] || "out/creature-frog/Tree-Frog-3D-Transfer.html";
-
-const req = createRequire(import.meta.url);
-const threeLicense = fs.readFileSync(
-  path.resolve(path.dirname(req.resolve("three")), "../LICENSE"),
-  "utf8",
-);
-
-const offlineThreePlugin = {
-  name: "offline-three-gltf",
-  setup(b) {
-    b.onLoad({ filter: /GLTFLoader\.js$/ }, (args) => {
-      let src = fs.readFileSync(args.path, "utf8");
-      src = src.replace(
-        "this.textureLoader = new ImageBitmapLoader( this.options.manager );",
-        "this.textureLoader = new TextureLoader( this.options.manager );",
-      );
-      src = src.replace(
-        "isObjectURL = true;\n\t\t\t\tconst blob = new Blob( [ bufferView ], { type: sourceDef.mimeType } );\n\t\t\t\tsourceURI = URL.createObjectURL( blob );\n\t\t\t\treturn sourceURI;",
-        "return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(new Blob([bufferView], { type: sourceDef.mimeType || 'image/png' })); });",
-      );
-      return { contents: src, loader: "js" };
-    });
-  },
-};
 
 const viewerEntry = `
 import * as THREE from "three";
@@ -251,36 +226,15 @@ function frame(now) {
 requestAnimationFrame(frame);
 `;
 
-const bundled = await build({
-  absWorkingDir: here,
-  stdin: { contents: viewerEntry, resolveDir: here, sourcefile: "frog-viewer.js", loader: "js" },
-  bundle: true,
-  format: "iife",
-  target: "es2021",
-  minify: true,
-  legalComments: "inline",
-  write: false,
-  plugins: [offlineThreePlugin],
-  nodePaths: [path.join(root, "node_modules")],
-  banner: { js: "const __offlineFetch=()=>Promise.reject(Error('offline'));" },
-  define: {
-    "process.env.NODE_ENV": '"production"',
-    fetch: "__offlineFetch",
-    "window.fetch": "__offlineFetch",
-    "self.fetch": "__offlineFetch",
-    "globalThis.fetch": "__offlineFetch",
-  },
-});
-
-const engineCode = bundled.outputFiles[0].text.replace(/[ \t]+$/gm, "");
+const engineCode = await threeOffline(here,{stdin:{contents:viewerEntry,resolveDir:here,sourcefile:"frog-viewer.js",loader:"js"}});
 const glbBase64 = fs.readFileSync(glbPath).toString("base64");
 
 const html = `<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+${offlineMeta}
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
 <title>PlayX · 跨物种 Skill 复用验证：翡翠树蛙 3D 审核台</title>
 <style>
 *{box-sizing:border-box}

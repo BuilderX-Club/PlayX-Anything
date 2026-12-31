@@ -36,9 +36,22 @@ export function edits(steps) {
   return [cuts[0], middle, cuts.at(-1)];
 }
 
+export function captureCuts(steps, names) {
+  let tick = 0,
+    prev = 0;
+  return steps.flatMap((step, i) => {
+    tick += step.tick ?? 0;
+    if (!names.includes(step.capture)) return [];
+    const from = Math.max(prev, tick - 180);
+    prev = tick;
+    return [{ from, to: tick, step: i + 1, moment: step.capture }];
+  });
+}
 export function recorder(plan) {
   if (!plan.fixedClock || plan.promo?.trailer === false) return;
-  const cuts = edits(plan.steps);
+  const cuts = plan.promo?.moments
+    ? captureCuts(plan.steps, plan.promo.moments)
+    : edits(plan.steps);
   if (
     !cuts.length ||
     spawnSync("ffmpeg", ["-version"], { stdio: "ignore", timeout: 3000 })

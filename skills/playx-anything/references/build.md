@@ -2,10 +2,25 @@
 
 The agent operates the tools. S is the absolute path of the installed Skill folder containing SKILL.md. Use an isolated working folder in the user's project. Never work in or overwrite the source project. Node 22+ is sufficient for the built-in first-person, procedural model, flight and 2D tools. No npm installation or network is required for these builders. Output paths must be new. Use a trusted source file you author for the JS route. Read only the section needed.
 
+## TypeScript starter
+
+For a new project use the version-matched CLI. If only this Skill is installed, stay in the creator workspace and run `node "$S/scripts/tools.mjs" setup <trusted-local-tgz-or-https-url> <verified-sha256>` once with a known release artifact. Use `node "$S/scripts/tools.mjs"` in place of `playx` from that same workspace. Do not install inside S. With no matching compiler, report the limitation. The independent JS builders below still work offline.
+
+    playx doctor --require-browser
+    playx create story
+    playx build story/game.ts prototype.html
+    playx release story/game.ts release-v1
+
+For an unfamiliar API consult just its [Phaser section](phaser.md). Use [exceptions](engines.md) only when the default cannot meet a requirement.
+
+The default project is an editable **Phaser 4** game. Import phaser in game.ts or a scene it imports. Keep one title and the /*GAME*/ script slot in shell.html. For a turn-based route puzzle try `playx create pond --template pond-lights`. Use it to study atomic undo, conditional traversal, and hints computed from actual game rules. Do not inherit the puzzle or character by default. Import named animation helpers from playx/forge or the optional sound bus from playx/effects. Preserve vendor/playx files and notices when moving a project. Replace the example mechanics, art, copy and replay to match the brief. Use the installed offline Phaser engine, not a CDN. Import local images/audio from TS as data URLs. Use inline assets or generated textures. The offline profile omits Matter, World3D and remote XHR. Use Arcade Physics when needed. Do not add a second physics owner. Keep upstream license files beside the modules. Forge handles distance-based gait and hit events. feel.ts owns one input stream, SFX unlock and camera response. The initial game demonstrates using Phaser for rendering and scene lifecycle without a second input or audio manager.
+
+Use `playx create story --canvas` for the lighter Stage option. Only this option uses `playx build story/game.ts compare.html --proofs`, Factory from playx (type-only) and directions. Both formats use sibling offline.json by default. Release writes index.html, editable source.zip, game.zip, evidence and promo into a new directory. Only game.zip is for platform upload. For unrelated engines, produce a licensed self-contained HTML and use HTML release.
+
 ## Choose a route
 
-- Original mechanic, meme, illustration, interaction, narrative or physics toy → **Canvas** below or your own single HTML.
-- Walkable world, target challenge, exploration or first-person game → **Spatial** below.
+- New 2D mechanics, puzzles, platformers, maps and simulation → **Phaser** above. A single gesture without scenes, camera or physics may use **Canvas**.
+- True depth, spatial camera or rigged models → **Three.js production**. For a quick navigation greybox see **Spatial**.
 - A standalone mesh and a look comparison → **Model** below.
 - Pixel frames or turning pixel props → art.md. The pixel renderer needs ply2d.
 - Free flight → visual guide. An existing engine → keep its entry point. For complex requirements the helpers are optional. Do not turn an unrelated game into a shooter for convenience.
@@ -38,6 +53,10 @@ Author game.js with a top-level directions array and a function named createGame
     node "$S/scripts/stage.mjs" game.js play.html paper
 
 The host calls draw immediately. Draw a meaningful first frame. Time starts on first input. For a path traced through small targets, return dragStep:12 (maximum logical pixels between interpolated events). For different portrait and landscape compositions add layout(windowWidth,windowHeight) returning {width,height}. Keep progress while the device rotates. tick receives seconds at 60 Hz. DOM input maps to logical coordinates. action receives down, drag, up, cancel, key or release. Keyboard key is a KeyboardEvent.code. R resets. input exposes x/y, dx/dy, down and a Set of keys. Clear held actions on cancel. Implement a visible replay control, touch input, and a keyboard equivalent. Use status() for short, observable state descriptions. cue(fromHz,toHz,durationMs) is an optional synthesized effect after a gesture. still is true during art comparison. motion is true for reduced motion. rect accepts optional corner radius. path accepts SVG path data, fill, stroke and width. Avoid network calls. The text builder only embeds source, it does not run JS or generate ideas.
+
+## Three.js production
+
+For actual 3D inspect the project's pinned Three.js build and model pipeline first. The standalone Skill does not ship a general Three.js starter. The PlayX source checkout uses scripts/three-offline.mjs for its examples. Keep that build dependency outside the Skill. Embed authorized local assets and licenses, use one update clock, and verify camera occlusion, model contact and device support on the sealed HTML. If the toolchain is unavailable, explain the limit. The JSON recipe below can test navigation only when appropriate. It does not establish model fidelity or Three.js availability.
 
 ## Spatial: prove movement and purpose before decoration
 
@@ -112,11 +131,11 @@ Replay the same actions in both games and save a PNG for the same simulation tic
 
 ## Offline delivery
 
-Use the full repo's CLI on trusted builds. Keep the play plan outside the submitted files.
+Use the matching CLI on trusted builds. Keep the play plan outside the submitted files.
 
     node cli.js check game.html
     node cli.js pack game.html new-draft
-    node cli.js release game.html new-export plan.json
+    playx release game.html new-export plan.json
 
 A local draft is not a tested game. release requires installed dependencies including playwright-core and Chrome. Follow the host's browser launcher rules for this command. It verifies the actual local ZIP in a new browser context. A minimum plan is {"steps":[{"click":"#start"},{"expect":{"selector":"#objective","text":"Find"}}]}. Adapt the selector to your game. Exercise at least one consequential move, a different outcome, end and restart where possible. Mouse drag and mobile swipe take [x1,y1,x2,y2] in viewport pixels. Use mobile:true for swipe, touch [x,y] and tap selectors. For a curved stroke or multi-turn steering under one held finger, use `{"trail":[[24,70],[80,90],[75,165]]}` with 2–36 viewport points. Also test what happens when the finger lifts early. key, down and up accept browser key names. tick requires fixedClock:true and advances requestAnimationFrame callbacks only. For games built with stage.mjs, check status() via #state. Example:
 
@@ -124,10 +143,18 @@ A local draft is not a tested game. release requires installed dependencies incl
 
 Keep delivery local unless the creator has authorized the specific deployment. If only the Skill folder is installed, inspect your output and run offline browser checks with available tools, or explicitly report missing checks. Never report a simulation, unsupported device or path as tested.
 
+For a held gesture set mobile and fixedClock to true. Use a selector or viewport point for touchDown and touchMove. End with touchUp:true or touchCancel:true. Example steps:
+
+    [{"touchDown":"canvas"},{"tick":36},{"touchMove":[150,220]},{"touchCancel":true},{"expect":{"selector":"#state","text":"ready"}}]
+
 ## Launch kit and Cloudflare
 
-Use the full repository CLI. Add a top-level "promo" object to the offline plan, for example `{"lang":"en","title":"Cable Shift","hook":"When do you release the crate in a crosswind?","controls":"Tap to release.","shots":["first"]}`. Use one to six existing capture names or omit shots for automatic selection. The language also sets the test browser locale. Check screenshots, the 1200×630 card, 1080×1920 story and post in promo/. With FFmpeg and fixedClock, include tick steps and visible expect checkpoints after actions, including a setback and recovery where relevant. PlayX samples every three ticks for up to three clips, holds each ending for eight extra frames and exports a silent trailer.mp4. Inspect the timing and the final cut before sharing. Set promo.trailer to false to skip gameplay recording. A fallback slideshow.mp4 is labeled separately. Never present either as a performance benchmark. Review claims, localize for actual players and preserve credits.
+For bilingual players and promotion, use [language.md](language.md). Check both language releases against one game ZIP digest.
 
-Use a dedicated Worker. From a stable workspace, install the pinned tool with `npm ci --prefix platforms/cloudflare --ignore-scripts`. Let the owner sign in locally via `platforms/cloudflare/node_modules/.bin/cf auth login --profile default`. Never collect credentials in chat. Run local tests and `node cli.js cloudflare RELEASE WORKER --dry-run`. With account access run the same command using `--remote-check --profile default` to discover or check the target. Supply `--url https://WORKER.SUFFIX.workers.dev` if needed.
+Use the matching CLI. Add a top-level "promo" object to the offline plan, for example `{"lang":"en","title":"Cable Shift","hook":"When do you release the crate in a crosswind?","controls":"Tap to release.","shots":["first"]}`. Use one to six existing capture names or omit shots for automatic selection. Set hero to the name of a gameplay capture within shots. Check the action is visible, no intro obscures it, and both layouts read well. The language also sets the test browser locale. Check screenshots, the 1200×630 card, 1080×1920 story and post in promo/. With FFmpeg and fixedClock, include tick steps and visible expect checkpoints after actions, including a setback and recovery where relevant. PlayX samples every three ticks for up to three clips, holds each ending for eight extra frames and exports a silent trailer.mp4. Inspect the timing and the final cut before sharing. Set promo.trailer to false to skip gameplay recording. A fallback slideshow.mp4 is labeled separately. Never present either as a performance benchmark. Review claims, localize for actual players and preserve credits.
+
+Use a dedicated Worker. From a stable workspace, install the pinned tool with `playx cloudflare --setup`. Let the owner sign in locally via `node "<returned-tool-path>" auth login --profile default`. Never collect credentials in chat. Run local tests and `playx cloudflare RELEASE WORKER --project . --dry-run`. With account access run the same command using `--remote-check --profile default` to discover or check the target. Supply `--url https://WORKER.SUFFIX.workers.dev` if needed.
 
 Explain the exact profile, public origin, build tag, previous version, public source assets, traffic replacement and potential Cloudflare usage charges. Only after explicit approval of that target use `--publish --profile default --url ORIGIN` in place of the check flags. Do not deploy the project tree. Use the verified receipt and check the playable URL separately. Never post to social channels automatically. For an interruption keep the same release and .playx/cloudflare receipt, run --remote-check and resume the same approved command. To restore an earlier verified ZIP use its release directory through the same authorized checks. Never erase state to bypass drift.
+
+See [quality checks](quality.md) for version-bound evidence, contrast routes, reference frames and relative contact measurements.

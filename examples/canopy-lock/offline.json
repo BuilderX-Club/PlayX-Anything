@@ -1,331 +1,206 @@
 {
-  "fixedClock": true,
   "mobile": true,
-  "size": [
-    1280,
-    720
-  ],
+  "fixedClock": true,
+  "size": [1080, 660],
+  "reducedMotion": false,
   "promo": {
     "lang": "zh",
-    "title": "翠冠捕风",
-    "hook": "攀行 24 米立体云雾巨木树冠，蓄力合焦弹射分叶长舌，捕猎昆虫、牵引古藤、困缚胡蜂。",
-    "controls": "W/D 或方向键沿三维树枝攀行，按住左键或空格蓄力合焦、松开弹射长舌，Shift/C 开启树皮拟态，右键环视 / V 切换视角。",
-    "shots": [
-      "cover",
-      "strike",
-      "ravine",
-      "win"
-    ]
+    "title": "杏霞漫游",
+    "hook": "贴着地砖，穿过河街。把六处风景的颜色带在身上。",
+    "controls": "按方向键或用左侧摇杆行走，拖动环视。空格采色。",
+    "shots": ["market", "walk", "bridge", "blue", "valley", "ridge"],
+    "hero": "market",
+    "translations": {
+      "en": {
+        "title": "Apricot Vale",
+        "hook": "Roam the waterfront at ground level and wear the colours you find.",
+        "controls": "Use arrows or the left stick. Drag to look. Press Space to sample colour."
+      }
+    }
   },
   "steps": [
     {
       "expect": {
-        "selector": "#state",
-        "text": "ready 0/6"
+        "selector": "body[data-loaded=yes] #state",
+        "text": "0 0 roam land idle"
       }
     },
     {
-      "capture": "cover"
+      "tick": 3
+    },
+    {
+      "capture": "market"
+    },
+    {
+      "down": "KeyW"
+    },
+    {
+      "tick": 42
+    },
+    {
+      "capture": "walk"
+    },
+    {
+      "up": "KeyW"
+    },
+    {
+      "tick": 16
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "bumped"
+      }
+    },
+    {
+      "tap": "#dye"
+    },
+    {
+      "tick": 36
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "0 1 roam"
+      }
+    },
+    {
+      "tap": "#map"
+    },
+    {
+      "tap": "#place1"
+    },
+    {
+      "tick": 56
+    },
+    {
+      "capture": "bridge"
+    },
+    {
+      "key": "b"
+    },
+    {
+      "tick": 3
+    },
+    {
+      "capture": "valley"
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "1 1 aerial"
+      }
+    },
+    {
+      "key": "b"
+    },
+    {
+      "tick": 3
     },
     {
       "key": "Space"
     },
     {
-      "down": "KeyD"
+      "tick": 40
     },
     {
-      "tick": 50
-    },
-    {
-      "up": "KeyD"
-    },
-    {
-      "down": "Space"
-    },
-    {
-      "tick": 24
-    },
-    {
-      "up": "Space"
-    },
-    {
-      "tick": 6
-    },
-    {
-      "capture": "strike"
-    },
-    {
-      "tick": 16
+      "capture": "blue"
     },
     {
       "expect": {
         "selector": "#state",
-        "text": "play 1/6"
+        "text": "1 2 roam land"
       }
     },
     {
-      "down": "KeyD"
+      "tap": "#map"
     },
     {
-      "tick": 62
+      "tap": "#place2"
     },
     {
-      "up": "KeyD"
+      "tick": 52
     },
     {
-      "down": "Space"
+      "key": "Space"
     },
     {
-      "tick": 24
+      "tick": 35
     },
     {
-      "up": "Space"
-    },
-    {
-      "tick": 20
+      "capture": "fern"
     },
     {
       "expect": {
         "selector": "#state",
-        "text": "play 2/6"
+        "text": "2 3 roam"
       }
     },
     {
-      "down": "KeyD"
+      "tap": "#map"
+    },
+    {
+      "tap": "#place4"
+    },
+    {
+      "tick": 52
+    },
+    {
+      "tap": "#dye"
+    },
+    {
+      "tick": 36
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "4 4 roam"
+      }
+    },
+    {
+      "tap": "#map"
+    },
+    {
+      "tap": "#place5"
+    },
+    {
+      "tick": 55
+    },
+    {
+      "tap": "#dye"
+    },
+    {
+      "tick": 37
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "5 5 roam"
+      }
+    },
+    {
+      "tap": "#map"
+    },
+    {
+      "tap": "#place3"
+    },
+    {
+      "tick": 54
+    },
+    {
+      "tap": "#dye"
     },
     {
       "tick": 46
     },
     {
-      "up": "KeyD"
-    },
-    {
-      "down": "Space"
-    },
-    {
-      "tick": 16
-    },
-    {
-      "up": "Space"
-    },
-    {
-      "tick": 32
-    },
-    {
-      "key": "KeyC"
-    },
-    {
-      "down": "Space"
-    },
-    {
-      "tick": 24
-    },
-    {
-      "up": "Space"
-    },
-    {
-      "tick": 20
+      "capture": "ridge"
     },
     {
       "expect": {
         "selector": "#state",
-        "text": "play 3/6"
+        "text": "3 6 roam land"
       }
-    },
-    {
-      "key": "KeyC"
-    },
-    {
-      "down": "KeyD"
-    },
-    {
-      "tick": 30
-    },
-    {
-      "up": "KeyD"
-    },
-    {
-      "down": "Space"
-    },
-    {
-      "tick": 25
-    },
-    {
-      "up": "Space"
-    },
-    {
-      "tick": 28
-    },
-    {
-      "down": "KeyD"
-    },
-    {
-      "tick": 30
-    },
-    {
-      "up": "KeyD"
-    },
-    {
-      "down": "Space"
-    },
-    {
-      "tick": 25
-    },
-    {
-      "up": "Space"
-    },
-    {
-      "tick": 28
-    },
-    {
-      "expect": {
-        "selector": "#state",
-        "text": "bridge1"
-      }
-    },
-    {
-      "down": "KeyD"
-    },
-    {
-      "tick": 132
-    },
-    {
-      "up": "KeyD"
-    },
-    {
-      "capture": "ravine"
-    },
-    {
-      "key": "KeyC"
-    },
-    {
-      "down": "Space"
-    },
-    {
-      "tick": 24
-    },
-    {
-      "up": "Space"
-    },
-    {
-      "tick": 20
-    },
-    {
-      "down": "Space"
-    },
-    {
-      "tick": 24
-    },
-    {
-      "up": "Space"
-    },
-    {
-      "tick": 20
-    },
-    {
-      "key": "KeyC"
-    },
-    {
-      "down": "KeyD"
-    },
-    {
-      "tick": 44
-    },
-    {
-      "up": "KeyD"
-    },
-    {
-      "down": "Space"
-    },
-    {
-      "tick": 24
-    },
-    {
-      "up": "Space"
-    },
-    {
-      "tick": 22
-    },
-    {
-      "down": "KeyD"
-    },
-    {
-      "tick": 48
-    },
-    {
-      "up": "KeyD"
-    },
-    {
-      "down": "Space"
-    },
-    {
-      "tick": 18
-    },
-    {
-      "up": "Space"
-    },
-    {
-      "tick": 34
-    },
-    {
-      "down": "Space"
-    },
-    {
-      "tick": 25
-    },
-    {
-      "up": "Space"
-    },
-    {
-      "tick": 20
-    },
-    {
-      "down": "KeyD"
-    },
-    {
-      "tick": 24
-    },
-    {
-      "up": "KeyD"
-    },
-    {
-      "down": "Space"
-    },
-    {
-      "tick": 25
-    },
-    {
-      "up": "Space"
-    },
-    {
-      "tick": 26
-    },
-    {
-      "expect": {
-        "selector": "#state",
-        "text": "bridge2"
-      }
-    },
-    {
-      "key": "KeyC"
-    },
-    {
-      "down": "KeyD"
-    },
-    {
-      "tick": 375
-    },
-    {
-      "up": "KeyD"
-    },
-    {
-      "expect": {
-        "selector": "#state",
-        "text": "win"
-      }
-    },
-    {
-      "capture": "win"
     }
   ]
 }

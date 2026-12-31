@@ -65,10 +65,10 @@ for (const { id: name, source: file, entry } of catalog.filter(
   (game) => game.canvas,
 )) {
   const source = fs.readFileSync(file, "utf8");
-  fs.writeFileSync(entry, canvasGame(source));
+  fs.writeFileSync(entry, canvasGame(source, "default", false, false, file));
   fs.writeFileSync(
     "out/" + name + "-proofs.html",
-    canvasGame(source, "", true),
+    canvasGame(source, "", true, false, file),
   );
 }
 

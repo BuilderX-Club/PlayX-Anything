@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>云层邮差 · Cloud Post</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #10192c;
+        color: #fff2cd;
+        display: grid;
+        place-items: center;
+        height: 100svh;
+        font: 600 clamp(10px, 2.2vw, 17px) system-ui;
+      }
+      main {
+        position: relative;
+        width: min(100vw, 177.77svh);
+        aspect-ratio: 16/9;
+        touch-action: none;
+        user-select: none;
+        overflow: hidden;
+      }
+      #view,
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      header,
+      footer {
+        position: absolute;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        left: 0;
+        padding: 0 4%;
+      }
+      header {
+        top: 6%;
+      }
+      header strong {
+        font-size: 1.35em;
+        letter-spacing: 0.12em;
+      }
+      header span {
+        border: 1px solid #fff6;
+        padding: 0.25em 0.85em;
+        border-radius: 2em;
+      }
+      footer {
+        bottom: 4%;
+        color: #fff;
+        gap: 2%;
+      }
+      #meter {
+        position: absolute;
+        bottom: 13%;
+        left: 4%;
+        width: 92%;
+        height: 2.7%;
+        background: #0b1328;
+        border-radius: 0.5em;
+      }
+      #meter > * {
+        position: absolute;
+        height: 100%;
+        border-radius: 0.5em;
+      }
+      #aim {
+        background: #ffd27a;
+        box-shadow: 0 0 10px #ffd27a80;
+      }
+      #power {
+        background: #33e7c6;
+      }
+      #state {
+        position: absolute;
+        clip-path: inset(50%);
+        height: 1px;
+        overflow: hidden;
+      }
+      aside {
+        display: none;
+      }
+      @media (max-aspect-ratio: 4/5) {
+        body {
+          background: linear-gradient(#192948, #15203a);
+          overflow: hidden;
+        }
+        main {
+          overflow: visible;
+        }
+        aside {
+          position: absolute;
+          display: flex;
+          width: 100%;
+          align-items: center;
+          justify-content: center;
+        }
+        #dispatch {
+          bottom: calc(100% + 5svh);
+          letter-spacing: 0.2em;
+          font: 700 13px system-ui;
+          color: #ffc97a;
+        }
+        #panel {
+          top: calc(100% + 3svh);
+          gap: 10px;
+          flex-wrap: wrap;
+          font-size: 16px;
+        }
+        #panel span {
+          width: 100%;
+          text-align: center;
+          margin-bottom: 6px;
+        }
+        #panel button {
+          font: 700 16px system-ui;
+          color: #14213a;
+          background: #ffce7d;
+          border: none;
+          border-radius: 30px;
+          min-height: 52px;
+          padding: 0 22px;
+          touch-action: none;
+        }
+        #panel #hold {
+          width: 56%;
+        }
+        #panel #retry {
+          color: #fff1d2;
+          background: #2c3e64;
+        }
+        #panel #hold:active {
+          background: #3ae5c3;
+        }
+      }
+      #sound,
+      #lang {
+        pointer-events: auto;
+        cursor: pointer;
+        touch-action: manipulation;
+        color: #fff3cf;
+        border: 1px solid #fff6;
+        background: #12244388;
+        border-radius: 2em;
+        font: inherit;
+        min-height: 32px;
+        padding: 0 1em;
+      }
+      #sound[aria-pressed="true"] {
+        opacity: 0.75;
+      }
+      #view canvas {
+        touch-action: none;
+      }
+      @media (max-height: 430px) {
+        header {
+          top: 3%;
+        }
+      }
+      :lang(en) header strong,
+      :lang(en) header span {
+        letter-spacing: 0.02em;
+      }
+      #state {
+        pointer-events: none;
+      }
+      @media (max-width: 540px) {
+        header {
+          gap: 4px;
+        }
+        header strong {
+          letter-spacing: 0.05em;
+        }
+        header span,
+        #sound,
+        #lang {
+          padding: 0.25em 0.55em;
+          white-space: nowrap;
+        }
+        #prompt {
+          max-width: 63%;
+        }
+        :lang(en) #controls {
+          font-size: 0.88em;
+        }
+        #panel button {
+          padding: 0 12px;
+        }
+        #brief {
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <aside id="dispatch">CLOUD POST　 /　 山 城 邮 路</aside>
+      <aside id="panel">
+        <span id="brief"></span><button id="hold">按住蓄力</button
+        ><button id="retry">重开</button>
+      </aside>
+      <div id="view"></div>
+      <header>
+        <strong id="name">云层邮差</strong><button id="lang">EN</button
+        ><button id="sound" aria-pressed="false">音效开</button
+        ><span id="level"></span>
+      </header>
+      <div id="meter">
+        <div id="aim"></div>
+        <div id="power"></div>
+      </div>
+      <footer>
+        <span id="prompt"></span
+        ><span id="controls">SPACE / 触控 · R 重开</span>
+      </footer>
+      <output id="state"></output>
+    </main>
+    <script>
+      /*GAME*/
+    </script>
+  </body>
+</html>

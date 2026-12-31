@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0 auto;max-width:1030px;background:#f9f7f1;color:#24363d;font:16px/1.65 system-ui;padding:36px 24px}a{color:#00645e;text-underline-offset:4px}b,small{color:#516664}h1{font-size:clamp(26px,5vw,40px);letter-spacing:-1px;margin:8px 0}header{display:flex;justify-content:space-between;border-top:3px solid;padding:13px 0;font:bold 14px monospace}nav{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:16px 0}input,select{color:inherit;background:white;padding:12px;border:1px solid #a5b0ac;border-radius:7px;min-width:0;font:inherit}input{flex:1 1 260px}article{padding:14px 0;border-top:1px solid #c2cdc6;overflow-wrap:anywhere}h2{font-size:18px;margin:1px 0}p{margin:6px 0}summary{cursor:pointer}video{max-width:100%;max-height:55vh;display:block;margin:9px 0}section{background:#e6efea;padding:12px 18px;border-radius:9px;margin:22px 0}#count{font:600 14px monospace}small{display:block}
 </style>
-<header><span>PLAYX / FIELD NOTES</span><a href="README.md">目录 ↗</a></header>
+<header><span>PLAYX / FIELD NOTES</span><a href="projects.md">项目目录 ↗</a><a href="field-production.md">借鉴记录 ↗</a><a href="README.md">来源 ↗</a></header>
 <h1>研发参考库</h1>
 <p>在本机检索方法、来源和项目笔记。原始网页需要联网打开。历史记录未逐条重新核验。</p>
 <section>

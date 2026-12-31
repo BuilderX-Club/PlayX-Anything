@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>尾巴画个圈</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:#123832;background:#c4efd7;overflow:hidden;font:650 15px/1.35 system-ui,"PingFang SC",sans-serif;touch-action:none}
+canvas{width:100vw;height:100dvh;display:block;cursor:crosshair}
+header,footer,#mission,aside{position:fixed;display:flex;align-items:center;gap:9px;pointer-events:none}
+header{left:3vw;top:4vh;gap:11px}
+h1{margin:0;font-size:clamp(24px,2.7vw,46px);line-height:1.14;font-weight:950;letter-spacing:-.05em}
+small{font:bold 11px/1.3 ui-monospace,monospace;letter-spacing:.25em}
+svg{width:46px;height:46px}
+aside{top:4vh;right:3vw}
+button,#msg,#mission{border-radius:40px;border:1px solid #fff9;background:#fffde7f5;box-shadow:0 4px 0 #08281f1c}
+button{font:inherit;color:inherit;pointer-events:auto;cursor:pointer;padding:10px 17px;min-height:42px;touch-action:manipulation}
+button:hover,button:active,button[aria-pressed=true],#view{background:#123832;color:#fffde7;border-color:#123832}
+button:focus-visible{outline:3px solid #fd4067;outline-offset:3px}
+#mission{top:4vh;left:50%;transform:translateX(-50%);padding:10px 22px;gap:12px;white-space:nowrap}
+#level{font:bold 13px monospace;color:#aa2341}
+#msg{position:fixed;left:50%;bottom:5vh;transform:translateX(-50%);padding:13px 23px;pointer-events:none;text-align:center;background:#113934ef;color:#fff9e5;font-size:15px;border-color:#fff4;max-width:52vw}
+#msg[data-ok=yes]{background:#ffe199;color:#602e26}
+footer{bottom:5vh;left:3vw;right:3vw;justify-content:space-between}
+footer div {display:flex;gap:8px}
+#state{position:fixed;top:0;left:0;opacity:0;pointer-events:none}
+#start{position:fixed;inset:0;display:grid;place-items:center;background:#cef0db;z-index:9}
+#start[hidden]{display:none}
+@media(max-width:920px),(max-height:510px){
+header{top:2.4vh}aside{top:2.4vh}svg{width:33px;height:33px}small{font-size:8px}h1{font-size:22px}
+button{font-size:13px;padding:8px 12px;min-height:36px}
+#mission{top:2.4vh;padding:8px 13px;font-size:13px}#msg{font-size:13px;bottom:3vh;padding:10px 13px;max-width:47vw}
+footer{bottom:3vh}
+}
+@media(max-aspect-ratio:1/1),(max-width:660px) and (orientation:portrait){
+header,aside{top:max(22px,env(safe-area-inset-top));gap:6px}h1{font-size:clamp(17px,5vw,26px)}
+#mission{top:14vh}#msg{bottom:15vh;width:max-content;max-width:91vw;font-size:14px;padding:12px 16px}
+footer{bottom:max(4.5vh,env(safe-area-inset-bottom));left:5vw;right:5vw}
+button{padding:8px 10px}aside button{padding:7px 9px;font-size:12px}
+}
+@media(max-width:370px){header svg{display:none}aside{gap:4px}aside button{padding:6px}}
+@media(max-height:510px) and (orientation:landscape){header svg,small{display:none} h1{font-size:17px}button{padding:6px 8px;font-size:11px;min-height:30px}#mission,#msg{font-size:11px;padding:7px 9px}#mission{left:45%}}
+body[data-close=true] #mission,body[data-close=true] footer div{visibility:hidden}
+</style></head>
+<body><canvas id="map"></canvas>
+<header><svg viewBox="0 0 54 54" fill="none" stroke="#123832" stroke-width="4.6" stroke-linecap="round"><path d="M47 26a20 20 0 1 1-20-20c13 0 18 11 14 20-4 11-21 14-22 3s10-10 10-4"/><circle cx="46" cy="16" r="6" fill="#f04b54" stroke="none"/></svg><div><small>TAIL · LOOP</small><h1 id="name"></h1></div></header>
+<div id="mission"><b id="level"></b><span id="goal"></span></div>
+<aside><button id="restart"></button><button id="lang"></button><button id="sound" aria-pressed="false"></button></aside>
+<footer><div><button id="hint"></button><button id="clear"></button></div><button id="view"></button></footer>
+<div role="status" id="msg"></div><output id="state">loading</output><div id="start">TAIL · LOOP</div><script>/*GAME*/</script></body></html>

@@ -1,6 +1,6 @@
 <div align="center">
 
-[English](README.md) · 简体中文
+[English](README.md) · 简体中文 · [游戏和宣发的中英文支持](docs/i18n.zh-CN.md) · [创作与交付验收](docs/quality.zh-CN.md)
 
 <img src="docs/images/mark.svg" alt="PlayX" width="76">
 

@@ -1,9 +1,11 @@
 # 独立三维生物角色制作与跨物种复用实验 · 变色龙（v1→v6）与翡翠树蛙
 
+当前作品入口为[杏霞漫游](../../examples/canopy-lock/valley/README.md)，以换色和三维街区探索为主题。下文的生物动作、捕猎和旧验收报告均属于早期独立实验。
+
 2026-12-30 · PlayX 自主三维生物建模、审美调优、解析逆运动学（IK）绑定、非节拍器有机步态、离线 3D 玩法切片与跨物种 Skill 复用全链路记录。全部几何拓扑、程序化细胞鳞片贴图、骨骼蒙皮、运动曲线与实时 WebGL 游戏均在本地 Blender 5.1.2 与 PlayX 离线工具链中独立研发生成，零外部模型下载、零第三方网格导入、实机运行零网络请求。
 
 - **变色龙 `v6` 定版**：[360° 离线三维审核台](../../out/creature-chameleon/Chameleon-3D-Review.html) · [v6 四视图与素模对照板](../../out/creature-chameleon/chameleon-views-v6.png) · [v6 双视角呼吸步态短片](../../out/creature-chameleon/chameleon-gait-v6.mp4) · [v4→v5 审美重塑对照板](../../out/creature-chameleon/chameleon-v4-vs-v5.png)
-- **离线可玩 3D 小游戏《翠冠捕风 · Canopy Lock》**：[直接离线试玩 HTML](../../out/Canopy-Lock.html) · [PlayX 封包验收 `game.zip`](../../out/Canopy-Lock-release/game.zip) · [双端实测报告 JSON](../../out/Canopy-Lock-playtest-report.json)
+- **离线可玩 3D 小游戏《翠冠捕风 · Canopy Lock》**：[直接离线试玩 HTML](../../out/canopy-classic.html) · [PlayX 封包验收 `game.zip`](../../out/Canopy-Lock-release/game.zip) · [双端实测报告 JSON](../../out/Canopy-Lock-playtest-report.json)
 - **第二物种复用验证（翡翠树蛙）**：[360° 树蛙离线三维审核台](../../out/creature-frog/Tree-Frog-3D-Transfer.html) · [树蛙四视图与腾跃分解板](../../out/creature-frog/tree-frog-views.png) · [树蛙鸣囊呼吸与弹道腾跃短片](../../out/creature-frog/tree-frog-motion.mp4)
 
 ## 一、公开文献与技术规范来源（合法公开参考及使用范围）

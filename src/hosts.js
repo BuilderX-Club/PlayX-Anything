@@ -1,3 +1,4 @@
+import { cfRoot } from "../platforms/cloudflare/tools.js";
 import fs from "node:fs";
 import { translator } from "./locale.js";
 import path from "node:path";
@@ -71,22 +72,37 @@ ${t("Offline play and delivery", "离线试玩与交付")}
   playx demo <${t("new-arcade.html", "新试玩馆.html")}>
   playx check <${t("html|zip|directory", "html|zip|目录")}>
   playx pack <${t("input", "输入")}> <${t("new-folder", "新目录")}>
-  playx cloudflare <${t("release-dir", "验收目录")}> <worker-name> [--profile default] [--url https://worker.account.workers.dev] --dry-run | --remote-check | --publish
+  playx create <new-folder> [--canvas | --template id]
+  playx build <game.ts> <new.html> [look|--proofs]
+  playx cloudflare --setup [--project root] [--offline]
+  playx cloudflare <${t("release-dir", "验收目录")}> <worker-name> [--project root] [--profile default] [--url https://worker.account.workers.dev] --dry-run | --remote-check | --publish
+  playx release <game.ts> <new-folder> [plan.json]
   playx release <${t("trusted-input", "可信输入")}> <${t("new-folder", "新目录")}> <${t("play-plan.json", "操作计划.json")}>
 
 ${t("Creation and review", "创作与评审")}
-  playx motion plan <brief.json> <${t("new-dir","新目录")}>
-  playx motion fit <timing.json> <sheet.webp> <${t("new.json","新文件.json")}>
-  playx motion bake <job.json> <${t("new-dir","新目录")}>
-  playx motion build <${t("motion-dir","动作目录")}> <game.js> <${t("new.html","新文件.html")}>
+  playx motion plan <brief.json> <${t("new-dir", "新目录")}>
+  playx motion fit <timing.json> <sheet.webp> <${t("new.json", "新文件.json")}>
+  playx motion bake <job.json> <${t("new-dir", "新目录")}>
+  playx motion build <${t("motion-dir", "动作目录")}> <game.js> <${t("new.html", "新文件.html")}>
   playx motion craft <pixelize|lock-palette|select-loop|retime|audit-turnaround|breakable|export|slice-props> ...
-  playx compare <a.png> <b.png> <${t("new.html", "新文件.html")}> [${t("brief.json","要求.json")}]
+  playx compare <a.png> <b.png> <${t("new.html", "新文件.html")}> [${t("brief.json", "要求.json")}]
   playx blender <${t("input.glb|input.blend", "模型.glb|工程.blend")}> <${t("new-folder", "新目录")}> [${t("brief.json", "要求.json")}]
   playx play|review <${t("recipe.json", "配方.json")}> <${t("new.html", "新文件.html")}> [${t("direction or review model", "方向或评审模型")}]
   playx model <${t("recipe.json", "配方.json")}> <${t("new.glb", "新模型.glb")}> <${t("model", "模型")}> [${t("direction", "方向")}] [--instances]
   playx canvas <${t("authored.js", "自编源码.js")}> <${t("new.html", "新文件.html")}> [${t("direction | --proofs", "方向 | --proofs")}]
   playx art <${t("sprite.json", "精灵.json")}> <${t("new-folder", "新目录")}>
-  playx session status
+  playx session status | handoff <entry> [--root folder] [--id game] [--plan file]
+  playx project env [entry.ts] | bind <entry.ts> <release> <variant> [parent]
+  playx project art <release> <art.json> <proof-dir>
+  playx phaser list | route <task> | read <topic> [section] | audit <game.ts>
+  playx quality engine <facts.json>
+  playx quality lessons <keywords>
+  playx atlas <transparent.png> <new-folder> <columns> <rows> [anchors.json]
+  playx quality directions <drafts.json> <new.html>
+  playx quality route <brief> | trace <observations.json>
+  playx quality check <release> [proof-dirs...] [--entry game.ts|index.html] [--plan file]
+  playx quality report <release> <new.html> [proof-dirs...] [--plan file]
+  playx quality probe|journey|design|visual|motion|players <release> <spec.json> <new-dir>
 
 ${t("Agent IDs", "Agent 标识")}  ${Object.keys(hosts).join(", ")}
 ${t(`Default location in this workspace only: .agents/skills/${name}`, `默认只安装到当前工作区 .agents/skills/${name}`)}
@@ -100,10 +116,14 @@ function stat(p) {
     throw e;
   }
 }
+// Never distribute author-machine caches. Keep the installed tree fully
+// checked so user edits still prevent update and removal.
+const generated = (item) => item === "__pycache__" || item.endsWith(".pyc");
 function digest(dir, t, relative = "") {
   const hasher = createHash("sha256");
   for (const item of fs.readdirSync(path.join(dir, relative)).sort()) {
-    if (!relative && item === stamp) continue;
+    if ((!relative && item === stamp) || (dir === skill && generated(item)))
+      continue;
     const p = path.join(relative, item),
       f = path.join(dir, p),
       s = fs.lstatSync(f);
@@ -173,7 +193,11 @@ function planAt(workspace, folder, expected, op, t) {
   }
   if (!stat(dir)) return { dir, action: op === "init" ? "install" : "absent" };
   const marker = path.join(dir, stamp);
-  if (!stat(marker)?.isFile()) return { dir, action: "unmanaged" };
+  if (!stat(marker)?.isFile()) {
+    if (op === "doctor" && digest(dir, t) === expected)
+      return { dir, action: "external (matching)" };
+    return { dir, action: "unmanaged" };
+  }
   let m;
   try {
     m = JSON.parse(fs.readFileSync(marker));
@@ -202,6 +226,7 @@ function apply(plan, expected, t) {
       moves.push(move);
       if (action !== "remove") {
         fs.cpSync(skill, move.tmp, {
+          filter: (item) => !generated(path.basename(item)),
           recursive: true,
           errorOnExist: true,
           force: false,
@@ -260,6 +285,7 @@ export async function manage(op, args, lang = "en") {
   const actions = {
     install: "安装",
     absent: "未安装",
+    "external (matching)": "外部安装（文件一致）",
     unmanaged: "非托管目录",
     "locally modified": "本地已有修改",
     remove: "移除",
@@ -286,6 +312,29 @@ export async function manage(op, args, lang = "en") {
         console.log(label + t(": missing (optional)", "：未安装（可选）"));
       }
     }
+    const ff = spawnSync("ffmpeg", ["-version"], {
+      encoding: "utf8",
+      timeout: 3000,
+    });
+    console.log(
+      "FFmpeg " +
+        (ff.status === 0
+          ? ff.stdout.split("\n")[0]
+          : t("missing (optional)", "未安装（可选）")),
+    );
+    console.log(
+      "cf " +
+        (cfRoot(workspace)
+          ? "1.0.0"
+          : t("missing (optional)", "未安装（可选）")),
+    );
+    if (!browser)
+      console.log(
+        t(
+          "Chrome / WebGL 2: not probed (use --require-browser)",
+          "Chrome / WebGL 2：未检查，使用 --require-browser 实测",
+        ),
+      );
     if (browser) {
       const { chromium } = await import("playwright-core");
       const b = await chromium.launch({
@@ -310,7 +359,11 @@ export async function manage(op, args, lang = "en") {
         await b.close();
       }
     }
-    if (plan.some((item) => item.action !== "current"))
+    if (
+      plan.some(
+        (item) => !["current", "external (matching)"].includes(item.action),
+      )
+    )
       throw Error(
         t(
           "Not current. Inspect the paths above. This check verifies files, not host discovery.",
@@ -353,6 +406,8 @@ export function runStudio(action, args, lang = "en") {
     canvas: "stage",
     art: "art",
     session: "session",
+    quality: "quality",
+    phaser: "phaser",
     flight: "flight",
     blender: "blender",
     compare: "compare",

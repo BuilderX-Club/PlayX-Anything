@@ -30,12 +30,16 @@ function createGame({ ctx: c, rect, dot, text, input, motion }) {
     c.stroke();
   };
   const base = (j) => [j < 2 ? 285 : 672, 131 + Math.sin(t * 2 + j) * 6];
+  function reset() {
+    clips.clear();
+    t = selected = 0;
+    planted.clear();
+    fault = false;
+  }
   function restore(j) {
     if (clips.sample("arm", t)) return;
     if (planted.size === 4) {
-      planted.clear();
-      selected = 0;
-      fault = false;
+      reset();
       return;
     }
     fault = planted.has(j);
@@ -56,6 +60,7 @@ function createGame({ ctx: c, rect, dot, text, input, motion }) {
     else dot(...end, 4, "#ffdf96");
   }
   return {
+    reset,
     width: 960,
     height: 540,
     lang: zh ? "zh-CN" : "en",
