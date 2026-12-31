@@ -1,6 +1,6 @@
 # PlayX 外部项目目录
 
-按 GitHub 仓库去重，共 141 个项目，本轮复查 24 个。包含同类产品、工具库、测试基准和领域案例。只读过其中部分文件，未对整个仓库作质量或授权背书。
+按 GitHub 仓库去重，共 142 个项目，本轮复查 24 个。包含同类产品、工具库、测试基准和领域案例。只读过其中部分文件，未对整个仓库作质量或授权背书。
 
 [引擎与技术取舍](renderer-decisions.md) · [制作工具取舍](field-production.md) · [按关键词检索](index.html) · [逐文件及版本记录](projects.json)
 
@@ -44,6 +44,7 @@
 |[danielgatis/rembg](https://github.com/danielgatis/rembg)|历史记录|1|0|[forge-next-capabilities](forge-next-capabilities.md)|
 |[DanielSWolf/rhubarb-lip-sync](https://github.com/DanielSWolf/rhubarb-lip-sync)|历史记录|2|0|[hearing](hearing.md) · [sprite-forge-plan](sprite-forge-plan.md)|
 |[danielwh2/ply2d](https://github.com/danielwh2/ply2d)|历史记录|2|1|[NOTICE](../../NOTICE.md) · [art-direction](../art-direction.md) · [research](../research.md)|
+|[DefinitelyTyped/DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped)|历史记录|1|0|[NOTICE](../../NOTICE.md)|
 |[dgreenheck/ez-tree](https://github.com/dgreenheck/ez-tree)|历史记录|1|0|[game-components-motion](game-components-motion.md)|
 |[dimforge/rapier](https://github.com/dimforge/rapier)|历史记录|1|0|[game-components-motion](game-components-motion.md)|
 |[dmotz/trystero](https://github.com/dmotz/trystero)|历史记录|1|0|[game-components-motion](game-components-motion.md)|

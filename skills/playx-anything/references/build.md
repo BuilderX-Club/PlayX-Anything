@@ -47,9 +47,22 @@ The host calls draw immediately. Draw a meaningful first frame. Time starts on f
 
 ## Three.js production
 
-For actual 3D inspect the project's pinned Three.js build and model pipeline first. The standalone Skill does not ship a general Three.js starter. The PlayX source checkout uses scripts/three-offline.mjs for its examples. Keep that build dependency outside the Skill. Embed authorized local assets and licenses, use one update clock, and verify camera occlusion, model contact and device support on the sealed HTML. If the toolchain is unavailable, explain the limit. The JSON recipe below can test navigation only when appropriate. It does not establish model fidelity or Three.js availability.
+For actual depth, a spatial camera or 3D rigs. The matching CLI builds it with the same commands as a 2D game. `playx` is explained in [start.md](start.md).
 
-Packages stop at 8 MB. A walkable 3D scene may declare itself with `<meta name="playx:kind" content="scene">` in the head of index.html and use up to 24 MB. Re-encode textures, audio and models first. Every megabyte delays the first step, so time the load on a real phone. This is a local rule. An upload target can still refuse the file.
+    playx create place --template blank-3d
+    playx build place/game.ts preview.html
+    playx verify place/game.ts --quick
+    playx release place/game.ts release-v1
+
+create writes one lit object to tap. The entry imports `three`, version pinned, and only the addons listed by `playx build --help`. shell.html must keep its own `<canvas>`, passed to WebGLRenderer. No URLs, Workers, Draco, KTX2 or WebGPU.
+
+- **Models and textures.** `import model from "./hero.glb"` gives bytes: `new GLTFLoader().parseAsync(model.buffer, "").then(({ scene }) => …)`. `import bark from "./bark.webp"` works with TextureLoader. There is no top-level await. Show `loading` in #state until the models are in.
+- **One clock.** setAnimationLoop drives rules, animation and camera. Clamp the step after a hidden page. Keep rules in a module without three imports.
+- **Screen.** Keep the starter's fit(): a tall phone needs a different camera distance, not a crop. Draw once after resizing, which clears the canvas and updates the camera used for aiming.
+- **Touch.** Aim at a sphere or box around the object. A ray can slip between two triangles, and fingers are wide.
+- **Size.** Packages stop at 8 MB. A walkable place may declare `<meta name="playx:kind" content="scene">` in shell.html and use up to 24 MB. Re-encode textures, audio and models first, and time the load on a real phone. This is a local rule. An upload target can still refuse the file.
+
+Verify camera occlusion, model contact and the portrait framing on the sealed HTML. Emulated GPUs do not measure a phone's frame rate. If the CLI is unavailable, explain the limit. The JSON recipe below can test navigation only when appropriate. It does not establish model fidelity.
 
 ## Spatial: prove movement and purpose before decoration
 

@@ -13,7 +13,7 @@ fs.mkdirSync(out, { recursive: true });
 const stats = {};
 for (const mode of ["control", "game"]) {
   const engine = mode === "game";
-  const { html } = await bundleScene(path.join(dir, mode + ".ts"), engine);
+  const { html } = await bundleScene(path.join(dir, mode + ".ts"), engine && "phaser");
   fs.writeFileSync(path.join(out, mode + ".html"), html);
 
   const checked = inspect([["index.html", bytes(html)]]);

@@ -4,6 +4,7 @@ import path from "node:path";
 import { usage } from "../src/hosts.js";
 import { shared } from "../src/phaser.js";
 import { profile } from "../src/profile.js";
+import { addons, version as threeVersion } from "../src/three.js";
 import { version } from "../skills/playx-anything/scripts/phaser.mjs";
 
 const screens: Record<string, () => string> = {
@@ -17,6 +18,7 @@ Copies a small working game into a new folder. Its parent folder must exist.
 
   (default)                blank Phaser ${version} scene, one tap and a restart. The canvas
                            fills the page, sharp on phones. Place things in layout()
+  --template blank-3d      blank Three.js scene for real depth. Same tap and restart
   --template pond-lights   undo, conditional moves and hints computed from rules
   --template cloud-post    a held jump, a tracking camera, one input for touch and keys
   --canvas                 a one-gesture toy on Canvas Stage, without Phaser`,
@@ -25,17 +27,24 @@ Copies a small working game into a new folder. Its parent folder must exist.
 Type-checks the entry and writes one HTML file that plays offline.
 
   Bundled      every .ts the entry imports, shell.html, and imported
-               .png .jpg .webp .svg .wav files, each as a data: URL string
-  Engine       Phaser ${version} with Arcade Physics. No Matter or World3D
+               .png .jpg .webp .svg .wav files, each as a data: URL string.
+               .glb models arrive as bytes, for GLTFLoader.parseAsync
+  Engine       whichever the entry imports, never both:
+               phaser   ${version} with Arcade Physics. No Matter or World3D
+               three    ${threeVersion}, WebGL 2, with these addons:
+${addons.map((a) => "                        three/addons/" + a).join("\n")}
   Credits      CREDITS.md beside the entry travels with the game
   look, --proofs   for --canvas projects only
 
 check, verify, pack and release stop on:
-  over ${profile.maxBytes / 1e6} MB, no canvas, any network API or remote URL
+  over ${profile.maxBytes / 1e6} MB, or ${profile.scene.maxBytes / 1e6} MB for a place to walk through that declares
+    ${profile.scene.mark} in shell.html
+  no canvas, any network API or remote URL
   <a> <link> <form> <iframe> <base> <object> <embed>, inline on… handlers
   open() and location changes. Rename a method of your own called open
 
-Optional modules, imported by name and shipped with source.zip:
+Optional modules, imported by name and shipped with source.zip. feel and stagecraft
+need Phaser:
   playx/feel         one event drives sound, camera and picture. Safe touch contact
   playx/soundscape   short procedural sounds and a quiet background, with mute
   playx/effects      press, jump, stamp and miss sounds with a #sound button

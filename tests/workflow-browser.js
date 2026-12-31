@@ -368,8 +368,38 @@ try {
   } finally {
     await chrome.close();
   }
+
+  // 8. The same commands check a Three.js entry: a tap on the starter, then a drag
+  // around an imported model. Both keep their state through every size and turn.
+  createProject(path.join(dir, "place"), false, "blank-3d");
+  const place = play("verify", "place/game.ts", "--full");
+  assert.equal(place.status, 1, place.stderr);
+  assert.deepEqual(JSON.parse(place.stdout).notProven, ["success", "contrast", "reset"]);
+  createProject(path.join(dir, "lantern"), false, "blank-3d");
+  fs.copyFileSync("tests/fixtures/lantern.ts", path.join(dir, "lantern/game.ts"));
+  fs.copyFileSync("examples/tide-lantern.glb", path.join(dir, "lantern/lantern.glb"));
+  save("lantern/offline.json", {
+    ...phone,
+    steps: [
+      say("front of 97 parts"),
+      { swipe: [240, 422, 180, 422] },
+      { tick: 2 },
+      say("right of 97 parts", "success"),
+      { capture: "right" },
+      { swipe: [150, 422, 280, 422] },
+      { tick: 2 },
+      say("left of", "contrast"),
+      { key: "r" },
+      { tick: 2 },
+      say("front of", "reset"),
+    ],
+    promo: { title: "Lantern", shots: ["right"] },
+  });
+  const round = pass("verify", "lantern/game.ts", "--full");
+  assert.equal(round.rotation, "progress kept");
+  assert.equal(round.networkAttempts, 0);
   console.log(
-    "PASS verify quick and full, 30px bar, rotation, plan draft, main picture, one-event feedback and a sharp canvas after turning",
+    "PASS verify quick and full, 30px bar, rotation, plan draft, main picture, one-event feedback, a sharp canvas after turning and Three.js entries",
   );
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });

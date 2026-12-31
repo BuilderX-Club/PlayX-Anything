@@ -1,6 +1,6 @@
 # 可走进的场景：从 Anime Meadow 学到什么
 
-2026-12-30 · 只做了研究和仓库外的移植探针。没有新增依赖。下文“建议”中只采用了第 5 条，其余未动。
+2026-12-30 · 只做了研究和仓库外的移植探针。没有新增依赖。下文“建议”已采用第 1 条的核心部分和第 5 条，进度见 [#9](https://github.com/BuilderX-Club/PlayX-Anything/issues/9)。
 
 ## 来源与许可
 
@@ -36,8 +36,8 @@
 
 ## 现状缺口
 
-- `playx build` 只认 Phaser 场景和 Canvas 入口。导入 `three` 的 TypeScript 入口报 `TS2307`。
-- Three.js 打包脚本在 `scripts/three-offline.mjs`，不随 Skill 分发。每个三维示例各写一套构建、相机、输入和天空。
+- ~~`playx build` 只认 Phaser 场景和 Canvas 入口。~~ 已解决，见下文“已采用：三维构建”。
+- 每个三维示例各写一套相机、输入和天空。已有示例的构建脚本也没有迁移。
 - 静态检查只认页面里的 `<canvas>` 或 `createElement("canvas")`。Three.js 默认在运行时另行创建画布，会被误报“未检测到 Canvas”。目前要在页面里自己放画布，再传给渲染器。
 - 验收步骤支持按住按键与触控轨迹，但没有机位、构图、帧时间的检查。软件渲染下逐帧回放代价很高。
 
@@ -50,5 +50,23 @@
 3. **场景验收。** 计划里声明机位，横竖屏各截一组；用真实输入走过去；转变过程取帧；检查体积、显卡帧时间和竖屏构图。受控时钟下只在取帧时绘制。
 4. **Skill。** 只在走场景路线时读一份专门指引，入口保持在 [#2](https://github.com/BuilderX-Club/PlayX-Anything/issues/2) 的 1,500 tokens 以内。首个可玩切片定义为：一个成立的构图、能走动、世界有一个回应。
 5. **体积（2026-12-31 已定）。** 放宽。`index.html` 里写 `<meta name="playx:kind" content="scene">` 的场景上限为 24 MB，读取上限从 16 MB 提到 32 MB，其他作品仍为 8 MB（`src/profile.js`）。24 MB 低于 [Cloudflare 静态文件单个 25 MiB 的上限](https://developers.cloudflare.com/workers/platform/limits/#static-assets)（2026-12-31 查阅）。这是本地规则，其他平台可能另有限制。上文 18.5 MB 的移植版加上声明后，通过了封包和断网 Chrome 回放，ZIP 为 12.7 MB（桌面显卡，未测手机）。先重新编码素材仍然值得：体积直接决定手机上多久能走第一步。
+
+## 已采用：三维构建
+
+2026-12-31。`playx create / build / verify / release` 支持导入 `three` 的 TypeScript 入口，起步用 `--template blank-3d`。
+
+|项目|记录|
+|---|---|
+|版本与许可|three 0.172.0（MIT），类型来自 @types/three 0.172.0 与 @types/webxr 0.5.24（MIT）。与仓库原有的三维示例同一版本|
+|附加模块|OrbitControls、GLTFLoader、BufferGeometryUtils。未收的模块会在构建时点名报错|
+|改动|只去掉联网加载，并让 GLTF 贴图走 data URL，沿用 `scripts/three-offline.mjs` 已有的补丁|
+|成本|CLI 解包后增加约 1.6 MB。空白模板成品 546 KB，ZIP 147 KB。二维作品的成品不变|
+|对照题材|空白模板（点按）；八方潮灯（GLB 模型，拖动环绕），均通过四种屏幕与旋转检查。杏霞漫游改走同一命令，52 步回放的 7 张截图与原脚本逐像素相同（桌面显卡），体积多 0.4%|
+|回归|`tests/three-build.test.js`、`tests/workflow-browser.js` 第 8 节、`tests/installed.js`|
+|退路|已有三维示例仍用各自的构建脚本。移除 `src/three.js` 和 `dist/three` 不影响二维路径|
+
+做的时候踩到一处：射线正好落在两个三角面的公共边上会两边都不命中。空白模板改用球形触区。
+
+没有包含压缩音频、Draco、KTX2、WebGPU。真机未测。
 
 不引入 Clay：专有许可、没有网页产物，现有的离线封包检查无法覆盖。

@@ -2,7 +2,7 @@
 
 [打开本地搜索页](index.html) · [按仓库浏览](projects.md) · [引擎选型](renderer-decisions.md) · [从实际作品回看制作工具](field-production.md)
 
-共 499 条去重来源。按项目名、问题或关键词在本页搜索。完整的本地笔记上下文、文件位置和已有的提交号见 [sources.json](sources.json)。
+共 500 条去重来源。按项目名、问题或关键词在本页搜索。完整的本地笔记上下文、文件位置和已有的提交号见 [sources.json](sources.json)。
 
 [Game-Anything 24 项玩法覆盖核对](game-anything-coverage.md) · [轮滑交错与交接](relay-motion.md) · [视频](relay-comparison.mp4)
 
@@ -14,7 +14,7 @@
 
 先搜已有方法和开源实现。新专题在本目录另建 Markdown，记录实际查阅日期、问题、来源、关键方法、采用情况、许可或适配限制、验证和未决项。视频写时间点，讨论写到具体帖子。只读过摘要的资料要标明。采用标准 Markdown 链接，尽量固定提交号。文档写完后从仓库根目录运行 `python3 docs/references/index.py`，原始笔记不被覆盖。不要直接编辑派生索引。
 
-## GitHub · 294
+## GitHub · 295
 
 - [00vchannel/00GameDevs-VFX-Library](https://github.com/00vchannel/00GameDevs-VFX-Library) · 00vchannel/00GameDevs-VFX-Library · [笔记](game-components-motion.md) · 20 个上游项目
 - [按任务选取约定](https://github.com/0x0funky/agent-game-forge/blob/96c8e15e450fc6fa4c96c60d1ddef41b0df43276/apps/daemon/src/templates/conventions.ts#L19-L62) · 0x0funky/agent-game-forge · [笔记](renderer-decisions.md) · Forge 的实际做法
@@ -112,6 +112,7 @@
 - [ply2d](https://github.com/danielwh2/ply2d) · danielwh2/ply2d · [笔记](../art-direction.md) · 参考项目和采用的做法
 - [ply2d](https://github.com/danielwh2/ply2d/tree/ff25a42226608bbe260a7e44b9a68554c56145b4/skills/sprite-stacking) · danielwh2/ply2d · [笔记](../research.md) · Art tools by use case
 - [mwg](https://github.com/datamoc/mwg/blob/6d2fe85cb5b2d14812b324906bfb741d05902131/tools/emit-page.mjs) · datamoc/mwg · [笔记](renderer-decisions.md) · 备选与适用条件
+- [@types/three 0.172.0 and @types/webxr 0.5.24](https://github.com/DefinitelyTyped/DefinitelyTyped) · DefinitelyTyped/DefinitelyTyped · [笔记](../../NOTICE.md) · Cloud Post and the TS starters
 - [dgreenheck/ez-tree](https://github.com/dgreenheck/ez-tree) · dgreenheck/ez-tree · [笔记](game-components-motion.md) · 20 个上游项目
 - [dimforge/rapier](https://github.com/dimforge/rapier) · dimforge/rapier · [笔记](game-components-motion.md) · 20 个上游项目
 - [dmotz/trystero](https://github.com/dmotz/trystero) · dmotz/trystero · [笔记](game-components-motion.md) · 20 个上游项目

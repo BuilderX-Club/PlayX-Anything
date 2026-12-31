@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { policy } from "./offline.js";
+import { isThree, three, threeFile } from "./three.js";
 import { withLicense } from "../skills/playx-anything/scripts/attribution.mjs";
 export const runtime = fileURLToPath(
   new URL("../dist/phaser/", import.meta.url),
@@ -31,10 +32,11 @@ export const attribution = [
   "vendor/LICENSE-Forge.txt",
   "vendor/NOTICE-GameFactory-3A.md",
 ];
-export async function bundleScene(entry, engine = true) {
+// engine names what the entry must use: "phaser", "three" or false for neither.
+export async function bundleScene(entry, engine = "phaser") {
   const dir = path.dirname(entry);
   const read = (f) => fs.readFileSync(path.join(dir, f), "utf8");
-  const engineFile = path.join(runtime, "engine.js");
+  const used = new Set();
   const aliases = kits(dir);
   const b = await build({
     absWorkingDir: dir,
@@ -53,15 +55,25 @@ export async function bundleScene(entry, engine = true) {
     alias: aliases,
     plugins: [
       {
-        name: "playx-offline-phaser",
+        name: "playx-offline-engine",
         setup(b) {
-          b.onResolve({ filter: /^phaser$/ }, () => ({
-            namespace: "playx",
-            path: "engine.js",
-          }));
-          b.onLoad({ namespace: "playx", filter: /^engine\.js$/ }, () => ({
+          b.onResolve({ filter: /^(phaser|three)(\/|$)/ }, ({ path: name }) => {
+            if (!isThree(name) && name !== "phaser") return;
+            const file = isThree(name)
+              ? path.join(three, threeFile(name))
+              : path.join(runtime, "engine.js");
+            used.add(isThree(name) ? "three" : "phaser");
+            // A stable virtual path. The output never depends on where PlayX is installed.
+            return {
+              namespace: "playx",
+              path: name.replace("examples/jsm", "addons"),
+              pluginData: file,
+              sideEffects: name === "phaser",
+            };
+          });
+          b.onLoad({ namespace: "playx", filter: /./ }, ({ pluginData }) => ({
             loader: "js",
-            contents: fs.readFileSync(engineFile, "utf8"),
+            contents: fs.readFileSync(pluginData, "utf8"),
           }));
         },
       },
@@ -72,18 +84,22 @@ export async function bundleScene(entry, engine = true) {
       ".webp": "dataurl",
       ".svg": "dataurl",
       ".wav": "dataurl",
+      ".glb": "binary",
     },
   });
   if (b.outputFiles.length !== 1)
     throw Error("The offline scene must have one script");
-  const inputs = new Set(Object.keys(b.metafile.inputs));
-  const hasEngine = inputs.delete("playx:engine.js");
   const files = new Set(
-    [...inputs].map((f) => fs.realpathSync(path.resolve(dir, f))),
+    Object.keys(b.metafile.inputs)
+      .filter((f) => !f.startsWith("playx:"))
+      .map((f) => fs.realpathSync(path.resolve(dir, f))),
   );
-
-  if (engine !== hasEngine)
-    throw Error("Phaser entry must import and use phaser");
+  if (used.size > 1)
+    throw Error("Use Phaser or Three.js in one game. Two engines mean two clocks");
+  if ([...used][0] !== (engine || undefined))
+    throw Error(
+      engine ? `The entry must import and use ${engine}` : "Unexpected engine",
+    );
   const notices = new Set();
   if (files.has(aliases["playx/forge"])) {
     notices.add(
@@ -117,7 +133,10 @@ export async function bundleScene(entry, engine = true) {
     files.add(f);
   }
   if (engine)
-    notice += fs.readFileSync(path.join(runtime, "LICENSE.md"), "utf8");
+    notice += fs.readFileSync(
+      path.join(engine === "three" ? three : runtime, "LICENSE.md"),
+      "utf8",
+    );
   const js = b.outputFiles[0].text,
     shell = read("shell.html");
   if (

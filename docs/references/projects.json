@@ -694,6 +694,17 @@
     "review": "历史记录"
   },
   {
+    "repo": "DefinitelyTyped/DefinitelyTyped",
+    "urls": [
+      "https://github.com/DefinitelyTyped/DefinitelyTyped"
+    ],
+    "notes": [
+      "NOTICE.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
     "repo": "dgreenheck/ez-tree",
     "urls": [
       "https://github.com/dgreenheck/ez-tree"

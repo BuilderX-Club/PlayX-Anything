@@ -18,3 +18,8 @@ declare module "*.wav" {
   const url: string;
   export default url;
 }
+// A model arrives as bytes: new GLTFLoader().parseAsync(model.buffer, "").then(…)
+declare module "*.glb" {
+  const data: Uint8Array<ArrayBuffer>;
+  export default data;
+}

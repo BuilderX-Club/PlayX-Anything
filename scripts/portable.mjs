@@ -80,8 +80,11 @@ try {
   const reference = (id) => path.resolve("out", id + ".html");
   call("create", "pond", "--template", "pond-lights");
   call("build", "pond/game.ts", "pond.html");
+  call("create", "place", "--template", "blank-3d");
+  call("build", "place/game.ts", "place.html");
   for (const [id, file] of [
     ["blank", "blank.html"],
+    ["blank-3d", "place.html"],
     ["cloud-post", "demo.html"],
     ["pond-lights", "pond.html"],
   ]) {

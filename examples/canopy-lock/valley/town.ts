@@ -1,7 +1,7 @@
 import { details } from "./street";
 import * as T from "three";
 import { seed } from "./land";
-import { Batch, P, V, tex, tau, wall, solid } from "./mesh";
+import { Batch, type P, V, tex, tau, wall, solid } from "./mesh";
 const dark = "#233938",
   cream = "#ffeed1",
   red = "#bf4622",
