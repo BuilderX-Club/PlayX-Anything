@@ -28,6 +28,11 @@ function verify(html, id) {
   );
   if (["canopy-lock", "jialing"].includes(id))
     assert(html.includes(three), "Missing Three.js MIT license: " + id);
+  if (id === "blank")
+    assert(
+      html.includes(fs.readFileSync("dist/phaser/LICENSE.md", "utf8").trim()),
+      "Missing Phaser license: " + id,
+    );
   if (["cloud-post", "pond-lights"].includes(id)) {
     for (const file of [
       "dist/phaser/LICENSE.md",
@@ -108,6 +113,8 @@ for (const p of [
   "skills/playx-anything/scripts/quality.mjs",
   "skills/playx-anything/references/quality.md",
   "dist/phaser/engine.js",
+  "dist/report.js",
+  "dist/phaser/starters/blank/game.ts",
   "dist/phaser/starters/cloud-post/game.ts",
   "dist/phaser/starters/pond-lights/scene.ts",
   "runtime/effects.ts",

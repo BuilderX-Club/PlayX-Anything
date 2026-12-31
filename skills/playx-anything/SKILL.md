@@ -11,7 +11,7 @@ Creators direct meaning, play and appearance. Speak their language. Own implemen
 ## Scope first
 
 - Ideas or review only? Answer and stop. No edits, builds, interviews or releases. When unclear, check the last confirmed request and actual files. Optional local scope hint: `node "$S/scripts/quality.mjs" route "<short non-private brief>"`. Hints never grant permission.
-- Continuing? Preserve the existing entry, engine, confirmed decisions and uncommitted changes. Run `node "$S/scripts/session.mjs" handoff game.ts` on the real entry. Check journal, replay, edition and pending delivery. For [remakes](references/iteration.md) protect approved choices. Retest adjacent states. For character-only changes compare the same pose and camera, contact and recovery, then replay without changing rules.
+- Continuing? Preserve the existing entry, engine, confirmed decisions and uncommitted changes. Run `node "$S/scripts/session.mjs" handoff game.ts` on the real entry. Check journal, last run, edition and pending delivery. To [move to a fresh task](references/session.md#handing-work-to-a-fresh-task) add --brief. For [remakes](references/iteration.md) protect approved choices. Retest adjacent states. For character-only changes compare the same pose and camera, contact and recovery, then replay without changing rules.
 - New game? If clear, build one playable action immediately. If open, suggest three distinct moments, recommend one and ask one consequential creative question. Respect requests to decide first. If delegated, state the important assumption and proceed locally. Preserve the premise in what the player actually does.
 - Delivery only? Skip design and engine selection. Check the requested version.
 

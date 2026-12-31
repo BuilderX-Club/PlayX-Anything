@@ -4,16 +4,23 @@ The agent operates the tools. S is the absolute path of the installed Skill fold
 
 ## TypeScript starter
 
-For a new project use the version-matched CLI. If only this Skill is installed, stay in the creator workspace and run `node "$S/scripts/tools.mjs" setup <trusted-local-tgz-or-https-url> <verified-sha256>` once with a known release artifact. Use `node "$S/scripts/tools.mjs"` in place of `playx` from that same workspace. Do not install inside S. With no matching compiler, report the limitation. The independent JS builders below still work offline.
+Use the version-matched CLI. With only this Skill, run `node "$S/scripts/tools.mjs" setup <trusted-local-tgz-or-https-url> <verified-sha256>` once from the creator workspace, never inside S. Then use that script in place of `playx`. With no matching compiler, say so and use the JS builders below.
 
-    playx doctor --require-browser
     playx create story
     playx build story/game.ts prototype.html
     playx release story/game.ts release-v1
 
-For an unfamiliar API consult just its [Phaser section](phaser.md). Use [exceptions](engines.md) only when the default cannot meet a requirement.
+This is a blank **Phaser 4** scene in a movable folder. Replace the rule in game.ts, then the replay in offline.json. Release plays the sealed ZIP offline and writes player, source, evidence and promo to a new folder. A failure prints step, last input, expected and actual. Open the record it names under .playx/runs only if that is not enough.
 
-The default project is an editable **Phaser 4** game. Import phaser in game.ts or a scene it imports. Keep one title and the /*GAME*/ script slot in shell.html. For a turn-based route puzzle try `playx create pond --template pond-lights`. Use it to study atomic undo, conditional traversal, and hints computed from actual game rules. Do not inherit the puzzle or character by default. Import named animation helpers from playx/forge or the optional sound bus from playx/effects. Preserve vendor/playx files and notices when moving a project. Replace the example mechanics, art, copy and replay to match the brief. Use the installed offline Phaser engine, not a CDN. Import local images/audio from TS as data URLs. Use inline assets or generated textures. The offline profile omits Matter, World3D and remote XHR. Use Arcade Physics when needed. Do not add a second physics owner. Keep upstream license files beside the modules. Forge handles distance-based gait and hit events. feel.ts owns one input stream, SFX unlock and camera response. The initial game demonstrates using Phaser for rendering and scene lifecycle without a second input or audio manager.
+**Scene API.** Use only Phaser's input, clock, sound and Arcade Physics. Write short status to #state. `import hero from "./hero.png"`, then `this.load.image("hero", hero)` in preload; WAV works the same way. No URLs, Matter or World3D. offline.json steps: tick (60 per second), touch [x,y], swipe [x1,y1,x2,y2], key, down, up, expect {selector,text}, capture.
+
+## Starter options
+
+If release cannot start Chrome, run `playx doctor --require-browser`. For an unfamiliar API consult just its [Phaser section](phaser.md). Use [exceptions](engines.md) only when the default cannot meet a requirement.
+
+Examples are opt-in. `playx create pond --template pond-lights` studies atomic undo, conditional traversal and hints computed from game rules. `playx create post --template cloud-post` studies a held jump, a tracking camera and one shared input stream in feel.ts. Do not inherit their puzzle, character, art or copy. Keep one title and the /*GAME*/ script slot in shell.html.
+
+Import named animation helpers from playx/forge or the optional sound bus from playx/effects. Forge handles distance-based gait and hit events. Preserve any vendor/playx files and notices when moving a project, and keep upstream license files beside the modules. Do not add a second physics owner, input owner or audio manager.
 
 Use `playx create story --canvas` for the lighter Stage option. Only this option uses `playx build story/game.ts compare.html --proofs`, Factory from playx (type-only) and directions. Both formats use sibling offline.json by default. Release writes index.html, editable source.zip, game.zip, evidence and promo into a new directory. Only game.zip is for platform upload. For unrelated engines, produce a licensed self-contained HTML and use HTML release.
 
@@ -133,11 +140,11 @@ Replay the same actions in both games and save a PNG for the same simulation tic
 
 Use the matching CLI on trusted builds. Keep the play plan outside the submitted files.
 
-    node cli.js check game.html
+    node cli.js check game.html --full
     node cli.js pack game.html new-draft
     playx release game.html new-export plan.json
 
-A local draft is not a tested game. release requires installed dependencies including playwright-core and Chrome. Follow the host's browser launcher rules for this command. It verifies the actual local ZIP in a new browser context. A minimum plan is {"steps":[{"click":"#start"},{"expect":{"selector":"#objective","text":"Find"}}]}. Adapt the selector to your game. Exercise at least one consequential move, a different outcome, end and restart where possible. Mouse drag and mobile swipe take [x1,y1,x2,y2] in viewport pixels. Use mobile:true for swipe, touch [x,y] and tap selectors. For a curved stroke or multi-turn steering under one held finger, use `{"trail":[[24,70],[80,90],[75,165]]}` with 2–36 viewport points. Also test what happens when the finger lifts early. key, down and up accept browser key names. tick requires fixedClock:true and advances requestAnimationFrame callbacks only. For games built with stage.mjs, check status() via #state. Example:
+check, pack and release print a short summary. The complete report is report.json in the new folder, or use --full. A local draft is not a tested game. release requires installed dependencies including playwright-core and Chrome. Follow the host's browser launcher rules for this command. It verifies the actual local ZIP in a new browser context. A minimum plan is {"steps":[{"click":"#start"},{"expect":{"selector":"#objective","text":"Find"}}]}. Adapt the selector to your game. Exercise at least one consequential move, a different outcome, end and restart where possible. Mouse drag and mobile swipe take [x1,y1,x2,y2] in viewport pixels. Use mobile:true for swipe, touch [x,y] and tap selectors. For a curved stroke or multi-turn steering under one held finger, use `{"trail":[[24,70],[80,90],[75,165]]}` with 2–36 viewport points. Also test what happens when the finger lifts early. key, down and up accept browser key names. tick requires fixedClock:true and advances requestAnimationFrame callbacks only. For games built with stage.mjs, check status() via #state. Example:
 
     {"size":[360,660],"mobile":true,"steps":[{"swipe":[180,483,67,483]},{"expect":{"selector":"#state","text":"1/4"}},{"capture":"first"}]}
 

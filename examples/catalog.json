@@ -933,6 +933,14 @@
     ]
   },
   {
+    "id": "blank",
+    "starter": true,
+    "kind": "game",
+    "source": "examples/blank/game.ts",
+    "entry": "out/blank.html",
+    "plan": "examples/blank/offline.json"
+  },
+  {
     "id": "cloud-post",
     "ruleSource":"examples/cloud-post/route.ts",
     "starter": true,

@@ -227,6 +227,6 @@ test("Cold-start reading has a small dependency-free byte guard", () => {
     .split("## TypeScript starter\n")[1]
     .split("\n## ")[0];
   assert.match(recipe, /playx create story/);
-  assert(Buffer.byteLength(entry) <= 6400);
-  assert(Buffer.byteLength(entry + recipe) <= 9200);
+  assert(Buffer.byteLength(entry) <= 6100);
+  assert(Buffer.byteLength(entry + recipe) <= 7200);
 });

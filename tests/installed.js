@@ -79,7 +79,12 @@ try {
   );
   assert(fs.existsSync(path.join(tool, "dist/author.js")));
   assert.match(play("doctor", "--require-browser"), /external \(matching\)/);
-  play("create", "post");
+  play("create", "blank");
+  const blank = JSON.parse(play("release", "blank/game.ts", "blank-v1"));
+  assert.equal(blank.offline, "passed-for-tested-path");
+  assert.equal(blank.networkAttempts, 0);
+  assert.equal(blank.full, path.join("blank-v1", "report.json"));
+  play("create", "post", "--template", "cloud-post");
   play("build", "post/game.ts", "phaser.html");
   assert.equal(JSON.parse(play("check", "phaser.html")).status, "checked");
   play("create", "pond", "--template", "pond-lights");

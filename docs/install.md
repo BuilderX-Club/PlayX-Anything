@@ -173,8 +173,8 @@ node "$S/scripts/tools.mjs" setup "$ARCHIVE" "$SHA256" --offline
 
 ## Phaser 4 离线创作
 
-`playx create story` 默认生成包含 Phaser 4、Forge 动画与触控音效辅助模块的两关 TS 项目。轻量作品仍可用 `playx create story --canvas`。Phaser 项目可从入口或任意场景子模块导入 phaser，保留 shell.html 中的游戏插槽。构建使用 CLI 自带的离线引擎，修改玩法、画面与 offline.json 后重新运行 `playx release story/game.ts releases/v1`，先创建 releases 父目录。已有项目不用迁移。离线包不支持远程加载、Matter 或 World3D。声明文件来自 Phaser 官方完整版，实际可用范围以离线配置为准。
+`playx create story` 默认生成空白的 Phaser 4 TS 项目，只含一个可点按的圆和对应回放，不带示例角色、路线或文案。从 game.ts 写规则，再改 offline.json。轻量作品仍可用 `playx create story --canvas`。Phaser 项目可从入口或任意场景子模块导入 phaser，保留 shell.html 中的游戏插槽。构建使用 CLI 自带的离线引擎，修改玩法、画面与 offline.json 后重新运行 `playx release story/game.ts releases/v1`，先创建 releases 父目录。已有项目不用迁移。离线包不支持远程加载、Matter 或 World3D。声明文件来自 Phaser 官方完整版，实际可用范围以离线配置为准。
 
 ### Phaser 项目如何续作
 
-默认命令保留《云层邮差》。使用 `playx create pond --template pond-lights` 获得独立的三关路线谜题。用 `playx build pond/game.ts pond.html` 预览，`playx release pond/game.ts pond-v1` 生成玩家包与可编辑源码。两套示例共用 playx/forge 和 playx/effects，源码包仅携带该项目使用的模块、声明和署名。复开时优先解析项目里的 vendor/playx。请保留其中的许可。使用与 BUILD.txt 对应版本的 CLI 复验。
+示例需要显式选择。`playx create post --template cloud-post` 生成《云层邮差》两关项目，`playx create pond --template pond-lights` 获得独立的三关路线谜题。之前创建的项目不受影响，可继续构建。用 `playx build pond/game.ts pond.html` 预览，`playx release pond/game.ts pond-v1` 生成玩家包与可编辑源码。两套示例共用 playx/forge 和 playx/effects，源码包仅携带该项目使用的模块、声明和署名。复开时优先解析项目里的 vendor/playx。请保留其中的许可。使用与 BUILD.txt 对应版本的 CLI 复验。

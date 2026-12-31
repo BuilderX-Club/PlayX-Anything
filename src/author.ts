@@ -23,7 +23,7 @@ const starter = path.join(skill, "starter");
 export function createProject(
   folder: string,
   canvas = false,
-  template = "cloud-post",
+  template = "blank",
 ) {
   const source = canvas ? starter : path.join(runtime, "starters", template);
   if (
@@ -284,7 +284,12 @@ function check(entry: string, proofs: boolean, audit = false) {
     const hints = [
       ...new Set(findings.map((f) => "playx phaser read " + f.topic)),
     ];
-    throw Error(formatted.join("") + hints.join("\n"));
+    const more = formatted.length - 8;
+    throw Error(
+      formatted.slice(0, 8).join("") +
+        (more > 0 ? `${more} more type errors after these\n` : "") +
+        hints.join("\n"),
+    );
   }
   const inputs = program
     .getSourceFiles()
