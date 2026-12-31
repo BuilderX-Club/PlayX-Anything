@@ -26,7 +26,7 @@
     "phaser:sync": "node scripts/phaser-guides.mjs --write",
     "phaser:check": "node scripts/phaser-guides.mjs",
     "typecheck": "tsc -p tsconfig.json",
-    "build:tools": "npm run phaser:check && npm run typecheck && esbuild src/author.ts src/quality.ts src/activity.ts src/atlas.ts src/workspace.ts src/report.ts src/verify.ts src/draft.ts --platform=node --target=node22 --format=esm --outdir=dist && node scripts/phaser-offline.mjs && node scripts/starters.mjs",
+    "build:tools": "npm run phaser:check && npm run typecheck && esbuild src/author.ts src/quality.ts src/activity.ts src/atlas.ts src/workspace.ts src/report.ts src/verify.ts src/draft.ts src/assets.ts --platform=node --target=node22 --format=esm --outdir=dist && node scripts/phaser-offline.mjs && node scripts/starters.mjs",
     "prepack": "npm run build:tools",
     "verify:canopy": "node tests/canopy-lock.js",
     "verify:blender": "node --test tests/blender.js",
