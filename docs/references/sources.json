@@ -5164,7 +5164,7 @@
       },
       {
         "source": "NOTICE.md",
-        "line": 94,
+        "line": 96,
         "topic": "License scope and third-party components",
         "section": "Phaser author references",
         "context": "The local author guides under skills/playx-anything/references/phaser include the 33 Phaser 4.3.0 Agent Skills and the custom rendering appendix from Phaser, copyright (c) 2026 Richard Davey, Phaser Studio Inc., under the [MIT license](skills/playx-anything/references/phaser/LICENSE.txt). PlayX removes host-discovery metadata, rewrites links and adds compatibility notes. These references are separate from game exports."
@@ -6709,6 +6709,81 @@
     ]
   },
   {
+    "title": "andrewtdiz/anime-meadow",
+    "url": "https://github.com/andrewtdiz/anime-meadow/tree/2b8ebe1bd25abede1ca88bc25ca9e80ad8ca8ce7",
+    "kind": "GitHub",
+    "revision": "2b8ebe1bd25abede1ca88bc25ca9e80ad8ca8ce7",
+    "notes": [
+      {
+        "source": "docs/references/walkable-places.md",
+        "line": 7,
+        "topic": "可走进的场景：从 Anime Meadow 学到什么",
+        "section": "来源与许可",
+        "context": "andrewtdiz/anime-meadow，MIT © 2026 Andrew DiZenzo。单次提交，约 6,400 行 TypeScript 与 GLSL，另有 Python、Go 贴图与音效脚本。复用代码或素材须保留版权与许可声明。"
+      }
+    ]
+  },
+  {
+    "title": "Clay Engine",
+    "url": "https://clayengine.com",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/walkable-places.md",
+        "line": 8,
+        "topic": "可走进的场景：从 Anime Meadow 学到什么",
+        "section": "来源与许可",
+        "context": "运行环境是 Clay Engine。条款为专有 EULA，可随作品分发其运行时，但引擎不开源。构建文档列出桌面与移动原生目标，未提到网页导出。"
+      }
+    ]
+  },
+  {
+    "title": "条款",
+    "url": "https://clayengine.com/terms",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/walkable-places.md",
+        "line": 8,
+        "topic": "可走进的场景：从 Anime Meadow 学到什么",
+        "section": "来源与许可",
+        "context": "运行环境是 Clay Engine。条款为专有 EULA，可随作品分发其运行时，但引擎不开源。构建文档列出桌面与移动原生目标，未提到网页导出。"
+      }
+    ]
+  },
+  {
+    "title": "构建文档",
+    "url": "https://docs.clayengine.com/publish/build.html",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/walkable-places.md",
+        "line": 8,
+        "topic": "可走进的场景：从 Anime Meadow 学到什么",
+        "section": "来源与许可",
+        "context": "运行环境是 Clay Engine。条款为专有 EULA，可随作品分发其运行时，但引擎不开源。构建文档列出桌面与移动原生目标，未提到网页导出。"
+      }
+    ]
+  },
+  {
+    "title": "Cloudflare 静态文件单个 25 MiB 的上限",
+    "url": "https://developers.cloudflare.com/workers/platform/limits/#static-assets",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/walkable-places.md",
+        "line": 52,
+        "topic": "可走进的场景：从 Anime Meadow 学到什么",
+        "section": "建议",
+        "context": "5. **体积（2026-12-31 已定）。** 放宽。`index.html` 里写 `<meta name=\"playx:kind\" content=\"scene\">` 的场景上限为 24 MB，读取上限从 16 MB 提到 32 MB，其他作品仍为 8 MB（`src/profile.js`）。24 MB 低于 Cloudflare 静态文件单个 25 MiB 的上限（2026-12-31 查阅）。这是本地规则，其他平台可能另有限制。上文 18.5 MB 的移植版加上声明后，通过了封包和断网 Chrome 回放，ZIP 为 12.7 MB（桌面显卡，未测手机）。先重新编码素材仍然值得：体积直接决定手机上多久能走第一步。"
+      }
+    ]
+  },
+  {
     "title": "参考作品的 Steam 画廊",
     "url": "https://store.steampowered.com/app/3176500/Wizard_Cats/?l=schinese",
     "kind": "文章与文档",
@@ -7954,6 +8029,13 @@
         "topic": "License scope and third-party components",
         "section": "3D biological creatures and Canopy Lock",
         "context": "The generalized rigging toolkit `skills/playx-anything/scripts/creature_rig.py`, Blender inspection helpers, Skill documentation, and builder/game scripts under `examples/chameleon/`, `examples/tree-frog/`, and `examples/canopy-lock/` are original repository code and documentation distributed under [Apache License 2.0](LICENSE). The standalone offline 3D viewers and [Canopy Lock](examples/canopy-lock/) bundle Three.js r172 under its MIT license (retained inline in the built HTML)."
+      },
+      {
+        "source": "NOTICE.md",
+        "line": 64,
+        "topic": "License scope and third-party components",
+        "section": "Cloud Post and the TS starters",
+        "context": "The blank Three.js starter in examples/blank-3d is original code under the same terms and ships no art. The CLI includes a pinned build of Three.js r172 with OrbitControls, GLTFLoader and BufferGeometryUtils, MIT, copyright 2010-2024 three.js authors. scripts/three-engine.mjs removes its network loading and keeps GLTF textures as data URLs. Every player built from it carries the MIT notice. The editor types join @types/three 0.172.0 and @types/webxr 0.5.24, MIT, with their notice at the top of the file."
       }
     ]
   },
@@ -7995,6 +8077,21 @@
     ]
   },
   {
+    "title": "@types/three 0.172.0 and @types/webxr 0.5.24",
+    "url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "NOTICE.md",
+        "line": 64,
+        "topic": "License scope and third-party components",
+        "section": "Cloud Post and the TS starters",
+        "context": "The blank Three.js starter in examples/blank-3d is original code under the same terms and ships no art. The CLI includes a pinned build of Three.js r172 with OrbitControls, GLTFLoader and BufferGeometryUtils, MIT, copyright 2010-2024 three.js authors. scripts/three-engine.mjs removes its network loading and keeps GLTF textures as data URLs. Every player built from it carries the MIT notice. The editor types join @types/three 0.172.0 and @types/webxr 0.5.24, MIT, with their notice at the top of the file."
+      }
+    ]
+  },
+  {
     "title": "OpenGame",
     "url": "https://github.com/nexu-io/opengame/tree/8b497f8fa76efedcfa763bd20bb793b12366e5a9/templates/game-kits",
     "kind": "GitHub",
@@ -8002,7 +8099,7 @@
     "notes": [
       {
         "source": "NOTICE.md",
-        "line": 64,
+        "line": 66,
         "topic": "License scope and third-party components",
         "section": "Cloud Post and the TS starters",
         "context": "Cloud Post (云层邮差) and the TS starter (潮灯归港) contain original programmatic game art and code supplied under this repository's Apache-2.0 terms. Cloud Post bundles selected exports of [Agent Sprite Forge 1.2.1](runtime/README.md) with [its MIT notice](runtime/LICENSE-Forge.txt). Its Phaser variant also includes the Phaser 4.3.0 MIT notice from the pinned package. The offline build also retains the eventemitter3 MIT terms. The input, sound and camera code is a modified 2D adaptation of OpenGame and its [GameFactory-3A notices](runtime/NOTICE-GameFactory-3A.md) under Apache-2.0. The HTML player does not include Forge test fixtures or media services. Original author additions to any starter remain separate from the template license."
@@ -8017,7 +8114,7 @@
     "notes": [
       {
         "source": "NOTICE.md",
-        "line": 74,
+        "line": 76,
         "topic": "License scope and third-party components",
         "section": "Apricot Vale / 杏霞漫游",
         "context": "The offline scene reuses the Ruby character described under Tail Loop. Street geometry, buildings, props, terrain, map and lighting were built for this game. The following Poly Haven CC0 assets supply local surface maps and cutouts in examples/canopy-lock/valley/tex. They were packed to WebP, combining diffuse colour with the corresponding alpha mask for plants. The player makes no requests to the asset service."
@@ -8032,7 +8129,7 @@
     "notes": [
       {
         "source": "NOTICE.md",
-        "line": 76,
+        "line": 78,
         "topic": "License scope and third-party components",
         "section": "Apricot Vale / 杏霞漫游",
         "context": "bark.webp — pine_bark by Dimitrios Savva"
@@ -8047,7 +8144,7 @@
     "notes": [
       {
         "source": "NOTICE.md",
-        "line": 77,
+        "line": 79,
         "topic": "License scope and third-party components",
         "section": "Apricot Vale / 杏霞漫游",
         "context": "cobble.webp — brick_pavement_02 by Charlotte Baglioni"
@@ -8062,7 +8159,7 @@
     "notes": [
       {
         "source": "NOTICE.md",
-        "line": 78,
+        "line": 80,
         "topic": "License scope and third-party components",
         "section": "Apricot Vale / 杏霞漫游",
         "context": "concrete.webp — concrete_floor_02 by Rob Tuytel"
@@ -8077,7 +8174,7 @@
     "notes": [
       {
         "source": "NOTICE.md",
-        "line": 79,
+        "line": 81,
         "topic": "License scope and third-party components",
         "section": "Apricot Vale / 杏霞漫游",
         "context": "fern.webp — fern_02 by Rob Tuytel, Rico Cilliers"
@@ -8092,7 +8189,7 @@
     "notes": [
       {
         "source": "NOTICE.md",
-        "line": 80,
+        "line": 82,
         "topic": "License scope and third-party components",
         "section": "Apricot Vale / 杏霞漫游",
         "context": "fir.webp — fir_tree_01 by Rob Tuytel, Rico Cilliers"
@@ -8107,7 +8204,7 @@
     "notes": [
       {
         "source": "NOTICE.md",
-        "line": 81,
+        "line": 83,
         "topic": "License scope and third-party components",
         "section": "Apricot Vale / 杏霞漫游",
         "context": "grass.webp — grass_medium_01 by Rob Tuytel, Rico Cilliers"
@@ -8122,7 +8219,7 @@
     "notes": [
       {
         "source": "NOTICE.md",
-        "line": 82,
+        "line": 84,
         "topic": "License scope and third-party components",
         "section": "Apricot Vale / 杏霞漫游",
         "context": "leaf.webp — jacaranda_tree by Rob Tuytel, Rico Cilliers"
@@ -8137,7 +8234,7 @@
     "notes": [
       {
         "source": "NOTICE.md",
-        "line": 83,
+        "line": 85,
         "topic": "License scope and third-party components",
         "section": "Apricot Vale / 杏霞漫游",
         "context": "moss.webp — leafy_grass by Charlotte Baglioni"
@@ -8152,7 +8249,7 @@
     "notes": [
       {
         "source": "NOTICE.md",
-        "line": 84,
+        "line": 86,
         "topic": "License scope and third-party components",
         "section": "Apricot Vale / 杏霞漫游",
         "context": "plaster.webp — white_stucco_02 by Dimitrios Savva"
@@ -8167,7 +8264,7 @@
     "notes": [
       {
         "source": "NOTICE.md",
-        "line": 85,
+        "line": 87,
         "topic": "License scope and third-party components",
         "section": "Apricot Vale / 杏霞漫游",
         "context": "sand.webp — forest_ground_04 by Rob Tuytel, Rico Cilliers"
@@ -8182,7 +8279,7 @@
     "notes": [
       {
         "source": "NOTICE.md",
-        "line": 86,
+        "line": 88,
         "topic": "License scope and third-party components",
         "section": "Apricot Vale / 杏霞漫游",
         "context": "soil.webp — brown_mud_leaves_01 by Rob Tuytel"
@@ -8197,7 +8294,7 @@
     "notes": [
       {
         "source": "NOTICE.md",
-        "line": 87,
+        "line": 89,
         "topic": "License scope and third-party components",
         "section": "Apricot Vale / 杏霞漫游",
         "context": "stone.webp — mossy_rock by Rob Tuytel"
@@ -8212,7 +8309,7 @@
     "notes": [
       {
         "source": "NOTICE.md",
-        "line": 88,
+        "line": 90,
         "topic": "License scope and third-party components",
         "section": "Apricot Vale / 杏霞漫游",
         "context": "tile.webp — clay_roof_tiles_02 by Amal Kumar"
@@ -8227,7 +8324,7 @@
     "notes": [
       {
         "source": "NOTICE.md",
-        "line": 89,
+        "line": 91,
         "topic": "License scope and third-party components",
         "section": "Apricot Vale / 杏霞漫游",
         "context": "wood.webp — weathered_brown_planks by Dimitrios Savva, Rico Cilliers"
@@ -8242,7 +8339,7 @@
     "notes": [
       {
         "source": "NOTICE.md",
-        "line": 90,
+        "line": 92,
         "topic": "License scope and third-party components",
         "section": "Apricot Vale / 杏霞漫游",
         "context": "worn.webp — worn_plaster_wall by Dimitrios Savva"

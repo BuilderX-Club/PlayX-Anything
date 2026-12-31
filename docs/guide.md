@@ -210,7 +210,7 @@ Browser checks use installed Chrome. Spatial examples require WebGL 2. Open `exa
 | Build a first-person scene | `node cli.js play out/drift.json mission.html violet` |
 | Verify an offline game | `node cli.js release out/cable.html city-release examples/cable-offline.json` |
 
-Use new output paths and inspect unfamiliar code before running it. `check` is static. `pack` produces a local draft. `release` tests the resulting ZIP in offline Chrome. Evidence is limited to the paths executed. The local 8 MB profile is provisional. The DomiYou adapter only prepares a draft.
+Use new output paths and inspect unfamiliar code before running it. `check` is static. `pack` produces a local draft. `release` tests the resulting ZIP in offline Chrome. Evidence is limited to the paths executed. The local 8 MB profile is provisional. A walkable 3D scene that declares itself may use 24 MB. The DomiYou adapter only prepares a draft.
 
 [Authoring reference](../skills/playx-anything/references/build.md) · [Evaluation & contributions](../evals/README.md) · [Source research](research.md) · [Component credits and license status](../NOTICE.md)
 

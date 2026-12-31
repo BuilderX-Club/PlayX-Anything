@@ -2,7 +2,7 @@
 
 [打开本地搜索页](index.html) · [按仓库浏览](projects.md) · [引擎选型](renderer-decisions.md) · [从实际作品回看制作工具](field-production.md)
 
-共 494 条去重来源。按项目名、问题或关键词在本页搜索。完整的本地笔记上下文、文件位置和已有的提交号见 [sources.json](sources.json)。
+共 500 条去重来源。按项目名、问题或关键词在本页搜索。完整的本地笔记上下文、文件位置和已有的提交号见 [sources.json](sources.json)。
 
 [Game-Anything 24 项玩法覆盖核对](game-anything-coverage.md) · [轮滑交错与交接](relay-motion.md) · [视频](relay-comparison.mp4)
 
@@ -14,7 +14,7 @@
 
 先搜已有方法和开源实现。新专题在本目录另建 Markdown，记录实际查阅日期、问题、来源、关键方法、采用情况、许可或适配限制、验证和未决项。视频写时间点，讨论写到具体帖子。只读过摘要的资料要标明。采用标准 Markdown 链接，尽量固定提交号。文档写完后从仓库根目录运行 `python3 docs/references/index.py`，原始笔记不被覆盖。不要直接编辑派生索引。
 
-## GitHub · 293
+## GitHub · 295
 
 - [00vchannel/00GameDevs-VFX-Library](https://github.com/00vchannel/00GameDevs-VFX-Library) · 00vchannel/00GameDevs-VFX-Library · [笔记](game-components-motion.md) · 20 个上游项目
 - [按任务选取约定](https://github.com/0x0funky/agent-game-forge/blob/96c8e15e450fc6fa4c96c60d1ddef41b0df43276/apps/daemon/src/templates/conventions.ts#L19-L62) · 0x0funky/agent-game-forge · [笔记](renderer-decisions.md) · Forge 的实际做法
@@ -96,6 +96,7 @@
 - [88de670](https://github.com/A7s-AI/a7s-builder/tree/88de6702858e4d7497622851ee4fbb059d715b75) · A7s-AI/a7s-builder · [笔记](../i18n.zh-CN.md) · 借鉴 A7s 的哪些设计
 - [agentic-gamedev-skills](https://github.com/abagames/agentic-gamedev-skills/blob/85d072d6237d8b4531fcdb31ca6fe3d413d11200/.agents/skills/exploring-game-design-space/references/search-guards.md) · abagames/agentic-gamedev-skills · [笔记](field-production.md) · 这轮具体学了什么
 - [anaStruct](https://github.com/anastruct/anaStruct) · anastruct/anaStruct · [笔记](span.md) · 雾岭试车局 · 2026-12-29
+- [andrewtdiz/anime-meadow](https://github.com/andrewtdiz/anime-meadow/tree/2b8ebe1bd25abede1ca88bc25ca9e80ad8ca8ce7) · andrewtdiz/anime-meadow · [笔记](walkable-places.md) · 来源与许可
 - [skill-creator 组件授权](https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/LICENSE.txt) · anthropics/skills · [笔记](playx-skill-quality-review.md) · 3 · 开源取舍
 - [Anthropic · skill-creator](https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/SKILL.md) · anthropics/skills · [笔记](playx-skill-quality-review.md) · 3 · 开源取舍
 - [Mendelian Inheritance Simulator](https://github.com/APonder-Dev/Mendelian-Inheritance-Simulator) · APonder-Dev/Mendelian-Inheritance-Simulator · [笔记](new-studies.md) · 月翅标本室 · 让概率可见
@@ -111,6 +112,7 @@
 - [ply2d](https://github.com/danielwh2/ply2d) · danielwh2/ply2d · [笔记](../art-direction.md) · 参考项目和采用的做法
 - [ply2d](https://github.com/danielwh2/ply2d/tree/ff25a42226608bbe260a7e44b9a68554c56145b4/skills/sprite-stacking) · danielwh2/ply2d · [笔记](../research.md) · Art tools by use case
 - [mwg](https://github.com/datamoc/mwg/blob/6d2fe85cb5b2d14812b324906bfb741d05902131/tools/emit-page.mjs) · datamoc/mwg · [笔记](renderer-decisions.md) · 备选与适用条件
+- [@types/three 0.172.0 and @types/webxr 0.5.24](https://github.com/DefinitelyTyped/DefinitelyTyped) · DefinitelyTyped/DefinitelyTyped · [笔记](../../NOTICE.md) · Cloud Post and the TS starters
 - [dgreenheck/ez-tree](https://github.com/dgreenheck/ez-tree) · dgreenheck/ez-tree · [笔记](game-components-motion.md) · 20 个上游项目
 - [dimforge/rapier](https://github.com/dimforge/rapier) · dimforge/rapier · [笔记](game-components-motion.md) · 20 个上游项目
 - [dmotz/trystero](https://github.com/dmotz/trystero) · dmotz/trystero · [笔记](game-components-motion.md) · 20 个上游项目
@@ -310,7 +312,7 @@
 - [Morse Practice](https://github.com/ZP5DXS/morse-practice) · ZP5DXS/morse-practice · [笔记](beacon.md) · 延迟回信与手键
 - [ZyFou/ProceduralTerrains](https://github.com/ZyFou/ProceduralTerrains) · ZyFou/ProceduralTerrains · [笔记](game-components-motion.md) · 20 个上游项目
 
-## 文章与文档 · 191
+## 文章与文档 · 195
 
 - [康奈尔鸟类学实验室的鸮类转头介绍](https://academy.allaboutbirds.org/can-owls-turn-their-heads-360-degrees/) · academy.allaboutbirds.org · [笔记](echobells.md) · 星钟回廊 · 聆听和反馈
 - [Agent Skills 规范](https://agentskills.io/specification) · agentskills.io · [笔记](playx-skill-quality-review.md) · 还值得吸收的研究方法
@@ -319,6 +321,8 @@
 - [Aseprite Frame](https://aseprite.org/api/frame) · aseprite.org · [笔记](sprite-forge-plan.md) · 互补调研
 - [Aseprite 动画预览](https://aseprite.org/docs/animation) · aseprite.org · [笔记](art-pass.md) · 研究和转化
 - [Aseprite 精灵表](https://aseprite.org/docs/sprite-sheet/) · aseprite.org · [笔记](../art-direction.md) · 参考项目和采用的做法
+- [Clay Engine](https://clayengine.com) · clayengine.com · [笔记](walkable-places.md) · 来源与许可
+- [条款](https://clayengine.com/terms) · clayengine.com · [笔记](walkable-places.md) · 来源与许可
 - [PhET 直流搭建](https://clixplatform.tiss.ac.in/phet/en/simulation/circuit-construction-kit-dc.html) · clixplatform.tiss.ac.in · [笔记](gridlight.md) · 第二轮对标与试验
 - [Claude Code](https://code.claude.com/docs/en/skills) · code.claude.com · [笔记](../install.md) · Host matrix · 适配范围
 - [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) · creativecommons.org · [笔记](../../NOTICE.md) · 3D biological creatures and Canopy Lock
@@ -329,6 +333,7 @@
 - [Web Audio 实践](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices) · developer.mozilla.org · [笔记](nocturne-production.md) · 2026-12-31 · 借秒大盗的制作工具
 - [PlayCanvas](https://developer.playcanvas.com/user-manual/graphics/) · developer.playcanvas.com · [笔记](renderer-decisions.md) · 备选与适用条件
 - [Cloudflare CLI](https://developers.cloudflare.com/cf/projects/) · developers.cloudflare.com · [笔记](../cloudflare.zh-CN.md) · 更新与恢复
+- [Cloudflare 静态文件单个 25 MiB 的上限](https://developers.cloudflare.com/workers/platform/limits/#static-assets) · developers.cloudflare.com · [笔记](walkable-places.md) · 建议
 - [OR-Tools 多背包](https://developers.google.com/optimization/pack/multiple_knapsack) · developers.google.com · [笔记](stoich.md) · 第二轮对标与试验
 - [OpenAI 的 Skill 行为评测](https://developers.openai.com/blog/eval-skills) · developers.openai.com · [笔记](playx-skill-quality-review.md) · 还值得吸收的研究方法
 - [Codex](https://developers.openai.com/codex/skills) · developers.openai.com · [笔记](../install.md) · Host matrix · 适配范围
@@ -338,6 +343,7 @@
 - [Blender 中间帧](https://docs.blender.org/manual/en/2.83/grease_pencil/animation/interpolation.html) · docs.blender.org · [笔记](video-motion.md) · 代码与取舍
 - [Blender 形态键说明](https://docs.blender.org/manual/en/5.3/animation/shape_keys/introduction.html) · docs.blender.org · [笔记](ledger.md) · 前版表演复核（已由整姿动画替代）
 - [Blender Asset Browser](https://docs.blender.org/manual/en/latest/editors/asset_browser.html) · docs.blender.org · [笔记](../art-direction.md) · 参考项目和采用的做法
+- [构建文档](https://docs.clayengine.com/publish/build.html) · docs.clayengine.com · [笔记](walkable-places.md) · 来源与许可
 - [多种物理方案](https://docs.dillpixel.io/fundamentals/physics/overview/) · docs.dillpixel.io · [笔记](renderer-decisions.md) · 备选与适用条件
 - [Dill Pixel](https://docs.dillpixel.io/guides/introduction/) · docs.dillpixel.io · [笔记](renderer-decisions.md) · 备选与适用条件
 - [GIMP 图层模式](https://docs.gimp.org/2.2/en/gimp-concepts-layer-modes.html) · docs.gimp.org · [笔记](art-pass.md) · 研究和转化

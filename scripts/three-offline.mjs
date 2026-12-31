@@ -5,9 +5,12 @@ import { build } from "esbuild";
 
 export const offlineMeta =
   "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'\">";
-const req = createRequire(import.meta.url);
+export const threeRoot = path.resolve(
+  path.dirname(createRequire(import.meta.url).resolve("three")),
+  "..",
+);
 export const threeLicense = fs.readFileSync(
-  path.resolve(path.dirname(req.resolve("three")), "../LICENSE"),
+  path.join(threeRoot, "LICENSE"),
   "utf8",
 );
 
@@ -29,7 +32,7 @@ export function replaceOnce(src, find, replacement) {
     );
   return src.replace(find, () => replacement);
 }
-const offlineThreePlugin = {
+export const offlineLoader = {
   name: "offline-three-gltf",
   setup(b) {
     b.onLoad({ filter: /GLTFLoader\.js$/ }, (args) => {
@@ -60,7 +63,7 @@ export async function threeOffline(here, input) {
     minify: true,
     legalComments: "inline",
     write: false,
-    plugins: [offlineThreePlugin],
+    plugins: [offlineLoader],
     nodePaths: [path.resolve(here, "../../node_modules")],
     banner: {
       js: "const __offlineFetch=()=>Promise.reject(Error('offline'));",

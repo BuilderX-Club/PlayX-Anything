@@ -941,6 +941,14 @@
     "plan": "examples/blank/offline.json"
   },
   {
+    "id": "blank-3d",
+    "kind": "game",
+    "source": "examples/blank-3d/game.ts",
+    "entry": "out/blank-3d.html",
+    "plan": "examples/blank-3d/offline.json",
+    "starter": true
+  },
+  {
     "id": "cloud-post",
     "ruleSource":"examples/cloud-post/route.ts",
     "starter": true,

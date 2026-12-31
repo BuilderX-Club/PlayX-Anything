@@ -5,6 +5,7 @@ import {
   shared,
   kits,
 } from "../src/phaser.js";
+import { isThree, three, threeFile } from "../src/three.js";
 import ts from "typescript";
 import { zipSync } from "fflate";
 import { build } from "esbuild";
@@ -20,6 +21,11 @@ const skill = fileURLToPath(
   new URL("../skills/playx-anything/", import.meta.url),
 );
 const starter = path.join(skill, "starter");
+type Engine = "phaser" | "three";
+const typings: Record<Engine, string[]> = {
+  phaser: ["matter.d.ts", "phaser.d.ts"].map((f) => path.join(runtime, f)),
+  three: [path.join(three, "three.d.ts")],
+};
 export function createProject(
   folder: string,
   canvas = false,
@@ -39,11 +45,9 @@ export function createProject(
   });
   if (!canvas) {
     fs.mkdirSync(path.join(folder, "types"));
-    for (const file of ["matter.d.ts", "phaser.d.ts"])
-      fs.copyFileSync(
-        path.join(runtime, file),
-        path.join(folder, "types", file),
-      );
+    const config = fs.readFileSync(path.join(folder, "tsconfig.json"), "utf8");
+    for (const file of typings[config.includes('"three"') ? "three" : "phaser"])
+      fs.copyFileSync(file, path.join(folder, "types", path.basename(file)));
     fs.copyFileSync(
       path.join(starter, "assets.d.ts"),
       path.join(folder, "assets.d.ts"),
@@ -206,8 +210,13 @@ function phaserFindings(program: ts.Program, guard: string) {
   return results;
 }
 export function auditPhaser(file: string) {
-  const { scene, findings, errors } = check(fs.realpathSync(file), false, true);
-  if (!scene) throw Error("Choose a TypeScript Phaser scene entry");
+  const { engine, findings, errors } = check(
+    fs.realpathSync(file),
+    false,
+    true,
+  );
+  if (engine !== "phaser")
+    throw Error("Choose a TypeScript Phaser scene entry");
   return {
     profile: "playx-offline-arcade",
     version: JSON.parse(
@@ -233,6 +242,8 @@ function check(entry: string, proofs: boolean, audit = false) {
     types: [],
     paths: {
       phaser: [path.join(runtime, "phaser.d.ts")],
+      three: typings.three,
+      "three/*": typings.three,
       "playx/forge": [aliases["playx/forge"].replace(/\.mjs$/, ".d.mts")],
       "playx/feel": [aliases["playx/feel"]],
       "playx/stagecraft": [aliases["playx/stagecraft"]],
@@ -262,25 +273,35 @@ function check(entry: string, proofs: boolean, audit = false) {
     options,
   );
   // Follow TS imports through nested scenes. The Canvas guard never runs in the player.
-  const scene = program
-    .getSourceFiles()
-    .some(
-      (file) =>
-        !file.isDeclarationFile &&
-        file.statements.some(
-          (node) =>
+  const imported = new Set(
+    program.getSourceFiles().flatMap((file) =>
+      file.isDeclarationFile
+        ? []
+        : file.statements.flatMap((node) =>
             ((ts.isImportDeclaration(node) && !node.importClause?.isTypeOnly) ||
               (ts.isExportDeclaration(node) && !node.isTypeOnly)) &&
             node.moduleSpecifier &&
-            ts.isStringLiteral(node.moduleSpecifier) &&
-            node.moduleSpecifier.text === "phaser",
-        ),
-    );
+            ts.isStringLiteral(node.moduleSpecifier)
+              ? [node.moduleSpecifier.text]
+              : [],
+          ),
+    ),
+  );
+  // Name a missing addon before the type checker reports it as a broken file.
+  const spatial = [...imported].filter(isThree);
+  spatial.forEach(threeFile);
+  const engine: Engine | undefined = imported.has("phaser")
+    ? "phaser"
+    : spatial.length
+      ? "three"
+      : undefined;
   const errors = ts
     .getPreEmitDiagnostics(program)
-    .filter((e) => !scene || e.file?.fileName !== guard);
+    .filter((e) => !engine || e.file?.fileName !== guard);
   const findings =
-    scene && (audit || errors.length) ? phaserFindings(program, guard) : [];
+    engine === "phaser" && (audit || errors.length)
+      ? phaserFindings(program, guard)
+      : [];
   const formatted = errors.map((e) => ts.formatDiagnostics([e], options));
   if (errors.length && !audit) {
     const hints = [
@@ -299,7 +320,7 @@ function check(entry: string, proofs: boolean, audit = false) {
       (f) => !program.isSourceFileDefaultLibrary(f) && f.fileName !== guard,
     )
     .map((f) => f.fileName);
-  return { inputs, scene, findings, errors: formatted };
+  return { inputs, engine, findings, errors: formatted };
 }
 
 export async function author([file, out, variant, ...rest]: string[]) {
@@ -324,22 +345,24 @@ export async function compileGame(file: string, variant = "default") {
 async function compileEntry(file: string, variant: string) {
   const entry = fs.realpathSync(file),
     proofs = variant === "--proofs";
-  const { scene, inputs } = check(entry, proofs);
-  if (scene && variant !== "default")
+  const { engine, inputs } = check(entry, proofs);
+  const scene = engine !== undefined;
+  if (engine && variant !== "default")
     throw Error("Look variants are available for Canvas entries only");
 
-  if (scene) {
-    const result = await bundleScene(entry);
+  if (engine) {
+    const result = await bundleScene(entry, engine);
     for (const f of inputs) {
       if (
         f === path.join(starter, "assets.d.ts") ||
         f === path.join(starter, "playx.d.ts") ||
-        f.startsWith(runtime)
+        f.startsWith(runtime) ||
+        f.startsWith(three)
       )
         continue;
       result.files.add(fs.realpathSync(f));
     }
-    return { ...result, entry, scene };
+    return { ...result, entry, scene, engine };
   }
   const boot =
     'import {stage} from "playx:stage"; import {createGame' +
@@ -377,7 +400,7 @@ async function compileEntry(file: string, variant: string) {
   files.delete(path.join(skill, "assets/stage.js"));
   files.delete(path.join(starter, "playx.d.ts"));
   files.delete(path.join(starter, "assets.d.ts"));
-  return { html, entry, files, scene };
+  return { html, entry, files, scene, engine };
 }
 
 // Export only the actual author inputs, never the workspace or the installed Skill.
@@ -396,7 +419,7 @@ export function sourceArchive(
       !rel ||
       path.isAbsolute(rel) ||
       rel.split("/").some((p) => p.startsWith(".") || p === "node_modules") ||
-      (!/[.](ts|png|webp|svg|jpg|wav)$/.test(rel) &&
+      (!/[.](ts|png|webp|svg|jpg|wav|glb)$/.test(rel) &&
         rel !== "CREDITS.md" &&
         !(
           game.scene &&
@@ -419,12 +442,12 @@ export function sourceArchive(
       throw Error("Two author inputs resolve to " + rel);
     sources[rel] = fs.readFileSync(file);
   }
-  if (game.scene) {
-    for (const f of ["phaser.d.ts", "matter.d.ts"])
-      sources["types/" + f] = fs.readFileSync(path.join(runtime, f));
+  if (game.engine) {
+    for (const f of typings[game.engine])
+      sources["types/" + path.basename(f)] = fs.readFileSync(f);
     sources["assets.d.ts"] = fs.readFileSync(path.join(starter, "assets.d.ts"));
     sources["tsconfig.json"] = fs.readFileSync(
-      path.join(runtime, "tsconfig.json"),
+      path.join(game.engine === "three" ? three : runtime, "tsconfig.json"),
     );
   } else
     for (const f of ["playx.d.ts", "assets.d.ts", "tsconfig.json"])

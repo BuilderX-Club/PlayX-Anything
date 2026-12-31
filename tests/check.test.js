@@ -34,3 +34,30 @@ test("Offline rules reject common incompatible inputs", () => {
     ]),
   );
 });
+test("Only a declared scene may pass 8 MB, and it still has a limit", () => {
+  const mark = '<meta name="playx:kind" content="scene">';
+  const page = (megabytes, head = "") => [
+    "index.html",
+    bytes(head + "<canvas></canvas><!--" + "x".repeat(megabytes * 1e6) + "-->"),
+  ];
+  const plain = inspect([page(9)]).report;
+  assert.deepEqual(
+    plain.issues.map((i) => i.code),
+    ["size"],
+  );
+  assert.match(plain.issues[0].detail, /exceeds 8 MB.*playx:kind.*24 MB/);
+  const scene = inspect([page(20, mark)]);
+  assert(scene.archive);
+  assert.equal(scene.report.profile, "playx-offline-scene-v0");
+  assert.match(scene.report.notes[0], /real phone/);
+  assert.match(
+    inspect([page(25, mark)]).report.issues[0].detail,
+    /exceeds 24 MB/,
+  );
+  // The mark counts in the entry only, and a small scene needs no reminder.
+  const nested = inspect([page(9), ["about.html", bytes(mark)]]).report;
+  assert.equal(nested.profile, "playx-offline-canvas-v0");
+  assert.equal(nested.status, "blocked");
+  assert.deepEqual(inspect([page(1, mark)]).report.notes, []);
+  assert.throws(() => readInput("a.html", page(33, mark)[1]), /32 MB/);
+});

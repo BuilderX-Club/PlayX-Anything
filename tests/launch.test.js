@@ -149,13 +149,13 @@ test("Changed ZIP, reserved files and modified cf output fail closed", async (t)
   const { profile } = await import("../src/profile.js");
   const folder = temp(t);
   const html = Buffer.from("<canvas></canvas>");
-  function write(extra = {}, bad = false) {
+  function write(extra = {}, bad = false, kind = profile) {
     const zip = zipSync({ "index.html": html, ...extra });
     fs.writeFileSync(path.join(folder, "game.zip"), zip);
     fs.writeFileSync(
       path.join(folder, "report.json"),
       JSON.stringify({
-        profile: profile.id,
+        profile: kind.id,
         offline: "passed-for-tested-path",
         steps: 2,
         networkAttempts: 0,
@@ -185,6 +185,17 @@ test("Changed ZIP, reserved files and modified cf output fail closed", async (t)
   write();
   await assert.rejects(dry(), /differs/);
   assert.equal(builds, 1);
+  // A larger scene release is accepted only when its page declares one.
+  write({}, false, profile.scene);
+  await assert.rejects(dry(), /Invalid/);
+  assert.equal(builds, 1);
+  write(
+    { "index.html": Buffer.from(profile.scene.mark + html) },
+    false,
+    profile.scene,
+  );
+  await assert.rejects(dry(), /differs/);
+  assert.equal(builds, 2);
 });
 test("Failed output leaves no partial delivery and retries preserve existing files", async (t) => {
   const { writeRelease } = await import("../src/release.js");

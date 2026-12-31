@@ -93,6 +93,17 @@ try {
   assert.equal(blank.offline, "passed-for-tested-path");
   assert.equal(blank.networkAttempts, 0);
   assert.equal(blank.full, path.join("blank-v1", "report.json"));
+  // The installed tools carry Three.js themselves. The project has no node_modules.
+  assert(!fs.existsSync(path.join(tool, "node_modules/three")));
+  play("create", "place", "--template", "blank-3d");
+  assert.equal(
+    JSON.parse(play("verify", "place/game.ts", "--quick")).firstInput.to,
+    "count 1",
+  );
+  assert.equal(
+    JSON.parse(play("release", "place/game.ts", "place-v1")).networkAttempts,
+    0,
+  );
   play("create", "post", "--template", "cloud-post");
   play("build", "post/game.ts", "phaser.html");
   assert.equal(JSON.parse(play("check", "phaser.html")).status, "checked");

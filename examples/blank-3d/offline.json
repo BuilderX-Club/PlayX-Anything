@@ -1,0 +1,17 @@
+{
+  "size": [390, 844],
+  "mobile": true,
+  "fixedClock": true,
+  "steps": [
+    { "expect": { "selector": "#state", "text": "count 0" } },
+    { "touch": [195, 422] },
+    { "expect": { "selector": "#state", "text": "count 1" } },
+    { "key": "Space" },
+    { "tick": 2 },
+    { "expect": { "selector": "#state", "text": "count 2" } },
+    { "capture": "played" },
+    { "key": "r" },
+    { "tick": 2 },
+    { "expect": { "selector": "#state", "text": "count 0" } }
+  ]
+}
