@@ -94,7 +94,8 @@
     {
       "expect": {
         "selector": "#state",
-        "text": "1 stuck 4"
+        "text": "1 stuck 4",
+        "proves": "contrast"
       }
     },
     {
@@ -103,7 +104,8 @@
     {
       "expect": {
         "selector": "#state",
-        "text": "1 play 8"
+        "text": "1 play 8",
+        "proves": "reset"
       }
     },
     {
@@ -373,7 +375,8 @@
     {
       "expect": {
         "selector": "#state",
-        "text": "3 won 11 3"
+        "text": "3 won 11 3",
+        "proves": "success"
       }
     },
     {

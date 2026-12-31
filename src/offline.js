@@ -39,6 +39,9 @@ export function seal(result, lang = "en") {
   });
   return inspect(entries, lang);
 }
+// What one expectation stands for in the creator's game: the intended outcome,
+// a different one, or getting back through undo or restart.
+export const proofs = ["success", "contrast", "reset"];
 export function reviewPlan(plan, lang = "en", observing = false) {
   const t = translator(lang);
   const steps = plan?.steps;
@@ -74,7 +77,8 @@ export function reviewPlan(plan, lang = "en", observing = false) {
     "wait",
     "expect",
     "capture",
-    ...(observing ? ["resize", "layout"] : []),
+    "resize",
+    "layout",
   ];
   let interaction = false,
     asserted = false;
@@ -102,6 +106,7 @@ export function reviewPlan(plan, lang = "en", observing = false) {
       throw Error("Invalid resize");
     if (
       op === "layout" &&
+      v !== true &&
       (!Array.isArray(v) ||
         !v.length ||
         v.length > 32 ||
@@ -119,6 +124,10 @@ export function reviewPlan(plan, lang = "en", observing = false) {
             "Expect needs a selector and visible text",
             "expect 需要选择器和可见文本",
           ),
+        );
+      if (v.proves !== undefined && !proofs.includes(v.proves))
+        throw Error(
+          t("proves is one of ", "proves 可选值为 ") + proofs.join(", "),
         );
       if (interaction) asserted = true;
     }
@@ -163,6 +172,38 @@ export function reviewPlan(plan, lang = "en", observing = false) {
   )
     throw Error(t("Invalid viewport", "视口尺寸无效"));
 }
+const pointed = (op, v) =>
+  Array.isArray(v) &&
+  ["touch", "swipe", "trail", "drag", "touchDown", "touchMove"].includes(op);
+// Runs in the page. Remember which element a point hit and where inside it.
+function placeOf(v) {
+  const flat = v.flat();
+  const el =
+    document.elementFromPoint(flat[0], flat[1]) ?? document.documentElement;
+  const path = [];
+  for (let n = el; n.parentElement; n = n.parentElement)
+    path.unshift([...n.parentElement.children].indexOf(n));
+  const b = el.getBoundingClientRect();
+  return {
+    path,
+    pairs: Array.isArray(v[0]),
+    at: flat.map((n, i) =>
+      i % 2 ? (n - b.top) / b.height : (n - b.left) / b.width,
+    ),
+  };
+}
+function placeAt({ path, pairs, at }) {
+  let el = document.documentElement;
+  for (const i of path) el = el?.children[i];
+  if (!el) throw Error("The control is missing at this size");
+  const b = el.getBoundingClientRect();
+  const flat = at.map((n, i) =>
+    i % 2 ? b.top + n * b.height : b.left + n * b.width,
+  );
+  return pairs
+    ? flat.flatMap((n, i) => (i % 2 ? [[flat[i - 1], n]] : []))
+    : flat;
+}
 export async function auditFile(
   browser,
   entry,
@@ -173,9 +214,15 @@ export async function auditFile(
   observation = /** @type {{selector:string,locale?:string,hash?:string}|null} */ (
     null
   ),
+  // watch requires the first input to change its state text. aim replays pointer
+  // steps at the same place inside the same element at another size. explore
+  // replaces the plan with a caller that drives the guarded page.
+  probe = /** @type {{watch?:boolean,record?:Map<number,object>,aim?:Map<number,object>,explore?:Function}} */ (
+    {}
+  ),
 ) {
   const t = translator(lang);
-  reviewPlan(plan, lang, !!observation && !collect);
+  if (!probe.explore) reviewPlan(plan, lang, !!observation && !collect);
   const events = [];
   const admit = new Set(files.map((file) => path.resolve(file)));
   const [width, height] = plan.size || [896, 540];
@@ -363,12 +410,33 @@ export async function auditFile(
       );
       if (plan.fixedClock) await frames(2);
     }
+    if (probe.explore) {
+      const found = await probe.explore({ page: p, frames, assertion });
+      await assertion();
+      return found;
+    }
     const layouts = [];
-    let finger;
+    let finger, first;
+    const opening = collect ? await captureFrame() : undefined;
     for (const spec of plan.steps) {
       step++;
-      const [op] = Object.keys(spec),
-        v = spec[op];
+      const [op] = Object.keys(spec);
+      let v = spec[op];
+      if (pointed(op, v)) {
+        const at = probe.aim?.get(step);
+        if (at) v = await p.evaluate(placeAt, at);
+        else probe.record?.set(step, await p.evaluate(placeOf, v));
+      }
+      if (probe.watch && !first && inputOps.includes(op)) {
+        const next = plan.steps.slice(step).find((s) => s.expect)?.expect;
+        if (next)
+          first = {
+            step,
+            input: spec,
+            selector: next.selector,
+            before: await p.locator(next.selector).first().innerText(),
+          };
+      }
       if (op === "resize") {
         // Viewport emulation can return before Chrome dispatches resize. Do not
         // allow an old orientation's cancellation to consume the next gesture.
@@ -398,12 +466,45 @@ export async function auditFile(
       } else if (op === "layout") {
         const faults = await p.evaluate((selectors) => {
           const bad = [];
+          // true means everything a player can currently see and use.
+          const auto = selectors === true;
+          const outside = (b) =>
+            Object.entries({
+              left: -b.left,
+              top: -b.top,
+              right: b.right - innerWidth,
+              bottom: b.bottom - innerHeight,
+            })
+              .filter(([, n]) => n > 0.5)
+              .map(([side, n]) => ` ${side} +${Math.round(n)}px`)
+              .join("");
+          if (auto)
+            selectors = [
+              "canvas,button,a[href],input,select,textarea,[role=button]",
+            ];
           for (const selector of selectors) {
-            const nodes = document.querySelectorAll(selector);
-            if (!nodes.length) bad.push(selector + " missing");
+            const nodes = [...document.querySelectorAll(selector)].filter(
+              (el) =>
+                !auto ||
+                el.checkVisibility({
+                  opacityProperty: true,
+                  visibilityProperty: true,
+                }),
+            );
+            if (!nodes.length)
+              bad.push((auto ? "Visible controls" : selector) + " missing");
             for (const el of nodes) {
               const b = el.getBoundingClientRect();
-              const id = el.id ? "#" + el.id : selector;
+              const id = el.id
+                ? "#" + el.id
+                : auto
+                  ? el.localName +
+                    (el.textContent.trim()
+                      ? ` “${el.textContent.trim().slice(0, 24)}”`
+                      : "")
+                  : selector;
+              // A visually hidden native control keeps its label as the target.
+              if (auto && b.width <= 1 && b.height <= 1) continue;
               if (
                 !b.width ||
                 !b.height ||
@@ -412,7 +513,8 @@ export async function auditFile(
                 b.right > innerWidth + 0.5 ||
                 b.bottom > innerHeight + 0.5
               )
-                bad.push(id + " outside viewport");
+                bad.push(id + " outside viewport" + outside(b));
+              else if (auto) continue;
               else if (
                 !el.checkVisibility({
                   opacityProperty: true,
@@ -433,7 +535,27 @@ export async function auditFile(
           }
           return bad;
         }, v);
-        layouts.push({ step, size: p.viewportSize(), selectors: v, faults });
+        layouts.push({
+          step,
+          size: p.viewportSize(),
+          selectors: v,
+          faults,
+          scene: await p.evaluate(
+            () =>
+              document.querySelector("canvas")?.getBoundingClientRect().width,
+          ),
+        });
+        if (faults.length && !observation) {
+          const { width, height } = p.viewportSize();
+          throw differs(
+            `Controls inside ${width}×${height}`,
+            faults.slice(0, 6).join("; "),
+            t(
+              `At ${width}×${height}: ${faults[0]}`,
+              `${width}×${height} 下控件不可用：${faults[0]}`,
+            ),
+          );
+        }
         if (faults.length)
           screenshots["layout-" + step + ".png"] = await captureFrame();
       } else if (gestureOps.includes(op)) {
@@ -456,6 +578,17 @@ export async function auditFile(
           );
         });
         const actual = await target.innerText();
+        if (first && first.after === undefined && v.selector === first.selector)
+          first.after = actual;
+        if (first?.after === first?.before && first)
+          throw differs(
+            `${v.selector} changes after ${JSON.stringify(first.input)}`,
+            actual.slice(0, 400),
+            t(
+              `The first input changed nothing in ${v.selector}`,
+              `首次操作后 ${v.selector} 没有变化`,
+            ),
+          );
         if (!actual.includes(v.text))
           throw differs(
             v.text,
@@ -546,6 +679,9 @@ export async function auditFile(
       frames: still,
       reel,
       artwork,
+      opening,
+      first,
+      layouts,
       ...metadata,
     };
   } catch (e) {

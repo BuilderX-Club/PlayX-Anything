@@ -80,6 +80,14 @@ try {
   assert(fs.existsSync(path.join(tool, "dist/author.js")));
   assert.match(play("doctor", "--require-browser"), /external \(matching\)/);
   play("create", "blank");
+  assert.equal(
+    JSON.parse(play("verify", "blank/game.ts", "--quick")).status,
+    "passed",
+  );
+  assert.equal(
+    JSON.parse(play("plan", "blank/game.ts", "blank/draft.json")).replayed,
+    "passed",
+  );
   const blank = JSON.parse(play("release", "blank/game.ts", "blank-v1"));
   assert.equal(blank.offline, "passed-for-tested-path");
   assert.equal(blank.networkAttempts, 0);

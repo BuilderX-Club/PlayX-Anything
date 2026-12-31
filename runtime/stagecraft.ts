@@ -1,5 +1,6 @@
 import type Phaser from "phaser";
 import { frameAt, eventsCrossed, type Clip } from "playx/forge";
+export { impulse } from "playx/feel";
 export type Sheet = {
   url: string;
   frames: readonly (readonly [number, number, number, number])[];
@@ -69,25 +70,6 @@ export class PerformanceClip {
     ];
   }
 }
-export function impulse(
-  scene: Phaser.Scene,
-  amount: number,
-  ms: number,
-  reduced: boolean,
-) {
-  const camera = scene.cameras.main;
-  scene.tweens.killTweensOf(camera);
-  camera.setZoom(1);
-  if (!reduced)
-    scene.tweens.add({
-      targets: camera,
-      zoom: 1 + Math.min(0.04, Math.max(0, amount)),
-      duration: ms / 2,
-      yoyo: true,
-      ease: "Sine.easeInOut",
-    });
-}
-
 // Only presentation is scheduled. Rules and undo history remain authoritative.
 export class ActionTrack<T> {
   private wait = 0;

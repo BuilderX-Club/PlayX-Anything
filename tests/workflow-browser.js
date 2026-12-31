@@ -1,0 +1,305 @@
+// Browser regression for playx verify, playx plan and playx/feel.
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
+import { createProject } from "../dist/author.js";
+import { withBuild } from "../dist/verify.js";
+
+const root = path.resolve("."),
+  cli = path.join(root, "cli.js");
+fs.mkdirSync("out", { recursive: true });
+const dir = path.resolve(fs.mkdtempSync("out/workflow-"));
+const play = (...args) =>
+  spawnSync(process.execPath, [cli, ...args], {
+    cwd: dir,
+    encoding: "utf8",
+    timeout: 240000,
+    env: { ...process.env, PLAYX_LANG: "en" },
+  });
+const pass = (...args) => {
+  const r = play(...args);
+  assert.equal(r.status, 0, r.stderr + r.stdout);
+  return JSON.parse(r.stdout);
+};
+const edit = (file, from, to) => {
+  const f = path.join(dir, file),
+    s = fs.readFileSync(f, "utf8");
+  assert.equal(s.split(from).length, 2, "Missing in " + file + ": " + from);
+  fs.writeFileSync(f, s.replace(from, () => to));
+};
+const save = (file, plan) =>
+  fs.writeFileSync(path.join(dir, file), JSON.stringify(plan));
+const project = (name, fixture) => {
+  createProject(path.join(dir, name));
+  if (fixture)
+    fs.copyFileSync("tests/fixtures/" + fixture, path.join(dir, name, "game.ts"));
+};
+const say = (text, proves) => ({
+  expect: { selector: "#state", text, ...(proves ? { proves } : {}) },
+});
+const phone = { size: [390, 844], mobile: true, fixedClock: true };
+const hash = (b) => createHash("sha256").update(b).digest("hex");
+
+try {
+  // 1. The blank project starts, reacts and can be drafted without editing.
+  project("blank");
+  const quick = pass("verify", "blank/game.ts", "--quick");
+  assert.equal(quick.status, "passed");
+  assert.equal(quick.firstInput.from, "count 0");
+  assert.equal(quick.firstInput.to, "count 1");
+  const draft = pass("plan", "blank/game.ts", "blank/draft.json");
+  assert.equal(draft.replayed, "passed");
+  assert.deepEqual(draft.reset, { key: "r" });
+  assert.equal(draft.todo.length, 3);
+  pass("release", "blank/game.ts", "blank-v1", "blank/draft.json");
+  assert.equal(play("plan", "blank/game.ts", "blank/draft.json").status, 2);
+
+  // 2. A game that shows nothing observable gets no invented plan.
+  project("mute");
+  edit("mute/game.ts", 'state.textContent = "count " + this.count;', "");
+  const none = play("plan", "mute/game.ts", "mute/draft.json");
+  assert.equal(none.status, 2);
+  assert.match(none.stderr, /#state/);
+  assert(!fs.existsSync(path.join(dir, "mute/draft.json")));
+  // A dead first input is caught although the plan's text matches.
+  project("dead");
+  edit("dead/game.ts", "this.count += 1;", "");
+  save("dead/offline.json", {
+    ...phone,
+    steps: [{ touch: [195, 422] }, say("count")],
+  });
+  assert.match(
+    play("verify", "dead/game.ts", "--quick").stderr,
+    /first input changed nothing in #state/,
+  );
+
+  // 3. A bottom bar 30px below the screen fails, says where, and passes once fixed.
+  project("bar", "stamp.ts");
+  const bar = (bottom) =>
+    `<footer style="position:fixed;left:0;right:0;bottom:${bottom};height:56px"><button id="undo" style="width:100%;height:100%">Undo</button></footer>`;
+  edit("bar/shell.html", '<div id="view"></div>', '<div id="view"></div>' + bar("-30px"));
+  const press = [{ touch: [195, 700] }, { tick: 20 }];
+  save("bar/offline.json", {
+    ...phone,
+    steps: [
+      say("prints 0"),
+      ...press,
+      say("prints 1", "success"),
+      { capture: "print" },
+      { touchDown: [195, 700] },
+      { touchCancel: true },
+      { tick: 4 },
+      say("prints 1 lost 1", "contrast"),
+      { key: "r" },
+      { tick: 4 },
+      say("prints 0 lost 0", "reset"),
+    ],
+    promo: { title: "Seal", shots: ["print"] },
+  });
+  const broken = play("verify", "bar/game.ts", "--quick");
+  assert.equal(broken.status, 2);
+  assert.match(broken.stderr, /At 390×844: #undo outside viewport bottom \+30px/);
+  const line = JSON.parse(broken.stderr.trim().split("\n").at(-1));
+  assert.equal(line.check, "first input");
+  assert.equal(line.expected, "Controls inside 390×844");
+  assert(fs.existsSync(path.join(dir, line.screenshot)));
+  edit("bar/shell.html", bar("-30px"), bar("0"));
+  const whole = pass("verify", "bar/game.ts", "--full");
+  assert.equal(whole.status, "passed");
+  assert.equal(whole.rotation, "progress kept");
+  assert.equal(whole.promo.hero, "print");
+  assert.deepEqual(fs.readdirSync(path.join(dir, whole.screens)).sort(), [
+    "1200x800.png",
+    "320x568.png",
+    "390x844.png",
+    "844x390.png",
+  ]);
+  // A release folder is compared by hash, both ZIP and promo.
+  pass("release", "bar/game.ts", "bar-v1");
+  assert.equal(
+    pass("verify", "bar/game.ts", "--full", "--release", "bar-v1").release,
+    "matches",
+  );
+  edit("bar/game.ts", "0x8c2f24", "0x8c2f25");
+  assert.match(
+    play("verify", "bar/game.ts", "--full", "--release", "bar-v1").stderr,
+    /different source/,
+  );
+
+  // 4. Losing progress on rotation fails. So does a plan that proves too little.
+  project("turn", "bell.ts");
+  const still = {
+    ...phone,
+    steps: [{ touch: [195, 620] }, { tick: 90 }, say("tolls 1")],
+  };
+  save("turn/offline.json", still);
+  // A clip exists only where ffmpeg does. Without it there is nothing to judge.
+  if (spawnSync("ffmpeg", ["-version"]).status === 0)
+    assert.match(
+      play("verify", "turn/game.ts", "--full").stderr,
+      /Nothing visibly changes in the clip.*reducedMotion:false/,
+    );
+  save("turn/offline.json", {
+    ...phone,
+    reducedMotion: false,
+    steps: [{ touch: [195, 620] }, { tick: 90 }, say("tolls 1", "success"), { capture: "toll" }],
+  });
+  const partial = play("verify", "turn/game.ts", "--full");
+  assert.equal(partial.status, 1, partial.stderr);
+  assert.deepEqual(JSON.parse(partial.stdout).notProven, ["contrast", "reset"]);
+  edit(
+    "turn/game.ts",
+    'this.input.keyboard?.on("keydown-R", () => this.scene.restart());',
+    "this.scale.once('resize', () => this.scene.restart());",
+  );
+  const turned = play("verify", "turn/game.ts", "--full");
+  assert.equal(turned.status, 2);
+  assert.match(turned.stderr, /^rotation: .*tolls 1.*tolls 0/);
+
+  // 5. An opening card that survives the first input is not the main picture.
+  project("cover", "stamp.ts");
+  edit(
+    "cover/game.ts",
+    "    this.show();\n  }\n  private show() {",
+    `    const card = this.add.rectangle(195, 422, 390, 844, 0x112233).setDepth(9);
+    this.time.delayedCall(500, () => card.destroy());
+    this.show();
+  }
+  private show() {`,
+  );
+  save("cover/offline.json", {
+    ...phone,
+    steps: [
+      { touch: [195, 700] },
+      { tick: 4 },
+      say("prints 1"),
+      { capture: "early" },
+      { tick: 60 },
+      { capture: "late" },
+    ],
+    promo: { title: "Seal", shots: ["early", "late"] },
+  });
+  assert.equal(
+    pass("release", "cover/game.ts", "cover-v1").promo.hero,
+    "late",
+  );
+
+  // 6. One contact, one event, for two unrelated subjects.
+  project("stamp", "stamp.ts");
+  project("bell", "bell.ts");
+  // Count voices from outside. The player ships no test hook.
+  const listen = () => {
+    window.heard = 0;
+    for (const type of [OscillatorNode, AudioBufferSourceNode]) {
+      const start = type.prototype.start;
+      type.prototype.start = function (...a) {
+        // The looping air bed is not a cue.
+        if (!this.loop) window.heard++;
+        return start.apply(this, a);
+      };
+    }
+  };
+  for (const [name, spot, word, voices] of [
+    ["stamp", [195, 700], "prints", 1],
+    ["bell", [195, 620], "tolls", 2],
+  ]) {
+    const stats = {};
+    const visit = (motion, drive) =>
+      withBuild(path.join(dir, name, "game.ts"), "en", ({ visit }) =>
+        visit(
+          { ...phone, reducedMotion: !motion, steps: [] },
+          {
+            explore: async (tools) => {
+              const { page, frames } = tools;
+              await page.evaluate(listen);
+              const touch = await page.context().newCDPSession(page);
+              const send = (type, ...points) =>
+                touch.send("Input.dispatchTouchEvent", {
+                  type,
+                  touchPoints: points.map(([x, y], id) => ({ x, y, id })),
+                });
+              const state = () => page.locator("#state").innerText();
+              const heard = () => page.evaluate(() => window.heard);
+              return drive({ page, frames, send, state, heard });
+            },
+          },
+        ),
+      );
+    const shots = [];
+    for (const motion of [true, true, false])
+      shots.push(
+        await visit(motion, async ({ page, frames, send, state, heard }) => {
+          const seen = [];
+          await send("touchStart", spot);
+          await frames(2);
+          assert.match(await state(), new RegExp(word + " 0"));
+          // A second finger never adds a second action.
+          await send("touchStart", spot, [spot[0] + 12, spot[1] + 6]);
+          await frames(2);
+          await send("touchEnd");
+          for (const n of [3, 4, 5, 80]) {
+            await frames(n);
+            seen.push(hash(await page.screenshot()));
+          }
+          assert.match(await state(), new RegExp(word + " 1"));
+          assert.equal(await heard(), voices);
+          return seen;
+        }),
+      );
+    // The same ticks give the same pixels. Reduced motion skips the movement and
+    // reaches the same resting picture.
+    assert.deepEqual(shots[0], shots[1], name + " repeats");
+    assert.equal(new Set(shots[0]).size, 4, name + " moves");
+    assert.equal(new Set(shots[2]).size, 1, name + " stays still");
+    assert.equal(shots[2][3], shots[0][3], name + " rests alike");
+    await visit(true, async ({ page, frames, send, state, heard }) => {
+      const none = new RegExp(word + " 0");
+      await send("touchStart", spot);
+      await frames(2);
+      await send("touchCancel");
+      await frames(4);
+      assert.match(await state(), none, "a cancelled touch");
+      await send("touchStart", spot);
+      await frames(2);
+      await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+      await frames(2);
+      await send("touchEnd");
+      await frames(4);
+      assert.match(await state(), none, "lost focus");
+      await send("touchStart", spot);
+      await frames(2);
+      await send("touchMove", [20, 60]);
+      await frames(2);
+      await send("touchEnd");
+      await frames(4);
+      assert.match(await state(), none, "lifting elsewhere");
+      assert.equal(await heard(), 0);
+      await page.touchscreen.tap(...spot);
+      await frames(4);
+      assert.match(await state(), new RegExp(word + " 1"), "still usable");
+      await page.keyboard.press("r");
+      await frames(4);
+      assert.match(await state(), none);
+      await page.touchscreen.tap(...spot);
+      await frames(4);
+      assert.match(await state(), new RegExp(word + " 1"), "once after restart");
+      assert.equal(await heard(), 2 * voices);
+      if (name === "stamp") {
+        await page.keyboard.press("m");
+        await page.touchscreen.tap(...spot);
+        await frames(4);
+        assert.match(await state(), /prints 2/, "muted play still counts");
+        assert.equal(await heard(), 2 * voices);
+      }
+      stats.done = true;
+    });
+    assert(stats.done);
+  }
+  console.log(
+    "PASS verify quick and full, 30px bar, rotation, plan draft, main picture and one-event feedback",
+  );
+} finally {
+  fs.rmSync(dir, { recursive: true, force: true });
+}

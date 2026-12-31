@@ -13,6 +13,7 @@ export type Report = {
   [key: string]: unknown;
 };
 export type Failure = {
+  check?: string;
   step: number;
   lastInput?: object;
   at: unknown;
@@ -68,12 +69,14 @@ export function summary(report: Report, saved?: string) {
 // One private record per entry of its latest browser run, beside the decision
 // journal. Checking a copy or another game leaves the others alone.
 export function record(
-  run: { status: "passed" | "failed"; input: string; plan: string } & Record<
-    string,
-    unknown
-  >,
+  run: {
+    status: "passed" | "failed" | "incomplete";
+    input: string;
+    plan: string;
+  } & Record<string, unknown>,
   screenshot?: Uint8Array | null,
   dir = ".playx",
+  screens: Record<string, Uint8Array> = {},
 ) {
   const name = path
     .relative(".", run.input)
@@ -82,17 +85,27 @@ export function record(
   dir = path.join(dir, "runs");
   fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
   const file = path.join(dir, name + ".json"),
-    image = path.join(dir, name + ".png");
+    image = path.join(dir, name + ".png"),
+    folder = path.join(dir, name);
+  fs.rmSync(folder, { recursive: true, force: true });
+  if (Object.keys(screens).length) fs.mkdirSync(folder, { mode: 0o700 });
+  for (const [id, data] of Object.entries(screens))
+    fs.writeFileSync(path.join(folder, id), data, { mode: 0o600 });
   if (screenshot) fs.writeFileSync(image, screenshot, { mode: 0o600 });
   else fs.rmSync(image, { force: true });
   fs.writeFileSync(file, JSON.stringify(run, null, 2) + "\n", { mode: 0o600 });
-  return { file, screenshot: screenshot ? image : undefined };
+  return {
+    file,
+    screenshot: screenshot ? image : undefined,
+    folder: Object.keys(screens).length ? folder : undefined,
+  };
 }
 export function failureLine(
   f: Failure,
   saved: { file: string; screenshot?: string },
 ) {
   return JSON.stringify({
+    check: f.check,
     step: f.step,
     lastInput: f.lastInput,
     at: f.at,

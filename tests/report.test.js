@@ -116,7 +116,7 @@ test("A failed run reaches a fresh task with its action, and a pass clears it", 
   // Checking a moved copy keeps this entry's own record.
   record({ status: "passed", input: "moved/game.ts", plan: "p" }, null, play);
   assert.equal(JSON.parse(handoff()).run.status, "failed");
-  assert.match(brief, /Verify: playx release story\/game\.ts/);
+  assert.match(brief, /Verify: playx verify story\/game\.ts.*playx release story\/game\.ts/);
   assert.match(brief, /API: .*#state/);
   assert.doesNotMatch(brief, /private log/);
   // Another entry never inherits this failure.

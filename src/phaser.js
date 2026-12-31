@@ -9,6 +9,7 @@ export const runtime = fileURLToPath(
 );
 export const shared = fileURLToPath(new URL("../runtime/", import.meta.url));
 export const modules = {
+  "playx/feel": "feel.ts",
   "playx/stagecraft": "stagecraft.ts",
   "playx/soundscape": "soundscape.ts",
   "playx/coach": "coach.ts",

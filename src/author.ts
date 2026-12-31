@@ -233,6 +233,7 @@ function check(entry: string, proofs: boolean, audit = false) {
     paths: {
       phaser: [path.join(runtime, "phaser.d.ts")],
       "playx/forge": [aliases["playx/forge"].replace(/\.mjs$/, ".d.mts")],
+      "playx/feel": [aliases["playx/feel"]],
       "playx/stagecraft": [aliases["playx/stagecraft"]],
       "playx/soundscape": [aliases["playx/soundscape"]],
       "playx/coach": [aliases["playx/coach"]],
