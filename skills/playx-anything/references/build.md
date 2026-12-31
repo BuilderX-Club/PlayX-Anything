@@ -23,6 +23,8 @@ Examples are opt-in. `playx create pond --template pond-lights` studies atomic u
 
 Import named animation helpers from playx/forge or the optional sound bus from playx/effects. Forge handles distance-based gait and hit events. Preserve any vendor/playx files and notices when moving a project, and keep upstream license files beside the modules. Do not add a second physics owner, input owner or audio manager.
 
+Before drawing or generating art or sound, run `playx assets story/game.ts` or `playx assets <folder>`. See [assets first](production.md#assets-first).
+
 For touch actions use playx/feel. One event plays the sound, moves the camera and draws the result. One finger owns a contact, and a cancelled touch, lost focus or lifting elsewhere never counts. [Example](production.md#one-event-one-response).
 
 Use `playx create story --canvas` for the lighter Stage option. Only this option uses `playx build story/game.ts compare.html --proofs`, Factory from playx (type-only) and directions. Both formats use sibling offline.json by default. Release writes index.html, editable source.zip, game.zip, evidence and promo into a new directory. Only game.zip is for platform upload. For unrelated engines, produce a licensed self-contained HTML and use HTML release.

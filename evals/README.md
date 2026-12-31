@@ -91,3 +91,34 @@ npm run eval:cost -- report out/ledger.json
 - null 显示为未测，0 表示测得为零，没有进入的阶段记 0。部分阶段缺数时合计标为部分。environment、interventions、passed 和媒体成本由评测者按实际填写。
 - 仓库和 Issue 只提交汇总表。原始日志留在本机。
 - 单次结果只用于定位问题，不能代表平均水平，也不能换算为账单金额。
+
+## Clean-session A/B/C · 干净会话对照
+
+这组评测会产生模型费用，需要单独授权。未授权时只保留方案，不用单次试跑代替结论。
+
+|组|Skill 与 CLI|其余条件|
+|---|---|---|
+|A|无，只给需求|同一模型与设置、同一工具权限、同一台机器|
+|B|改造前固定版本 `dc9e88b`|同上|
+|C|改造后待测提交，记录完整哈希|同上|
+
+1. 每次运行使用新目录和新会话，不带历史讨论、解题答案和其他组的产物。冷安装与已装环境分开记录，不混合平均。
+2. 需求一，棋盘：3×3 反色拼图。点一格连同上下左右反色，五关从全白开始，目标位图为 186、427、491、327、256，含撤销、重置、提示、触控和键盘。最短步数由评测者独立求解，不告诉创作方。
+3. 需求二，非棋盘：夜航灯塔。按住转动灯光，被照到的船会避开礁石。三艘船依次进港，漏照一艘即失败，可重来。含触控、键盘、声音和静音。
+4. 每组每个需求至少 3 次，运行顺序交错。失败样本照常计入。
+5. 用 `eval:cost` 记录各阶段。三组成品都交给 C 版 `playx verify --full` 和同一位评测者验收，避免各组自己判自己。
+6. 报告首玩时间、各阶段成本、技术干预、通过率和全部失败样本，给出每次结果，不只给平均值。自动通关与真人试玩分开写。
+
+### 运行与结果
+
+脚本在 `evals/abc/`，编译方式与 `eval:cost` 相同。首次结果见 [abc/results.md](abc/results.md)，逐次数据见 [abc/results.json](abc/results.json)。
+
+B、C 两组各需一个装好工具包的空目录：在对应提交上 `npm ci --ignore-scripts && npm run build && npm pack`，把该版本的 `skills/playx-anything` 复制到空目录的 `.claude/skills/`，再在空目录里运行 `node .claude/skills/playx-anything/scripts/tools.mjs setup <tgz> <sha256>`。
+
+```sh
+npm run eval:abc -- run tiles:1 lighthouse:1 --work <记录目录> --tool B=<目录> --tool C=<目录>
+npm run eval:abc -- judge --work <记录目录>
+npm run eval:abc -- report --work <记录目录> --cli <C 版 cli.js>
+```
+
+记录目录和运行目录（`--runs`，默认系统临时目录下的 `playx-abc`）放在仓库外。`run` 会启动付费会话。`report` 读取本机 `~/.claude/projects` 下的会话日志，只把数字写进 `results.json`。

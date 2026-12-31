@@ -84,6 +84,7 @@ try {
     JSON.parse(play("verify", "blank/game.ts", "--quick")).status,
     "passed",
   );
+  assert.equal(JSON.parse(play("assets", "blank/game.ts")).found, 0);
   assert.equal(
     JSON.parse(play("plan", "blank/game.ts", "blank/draft.json")).replayed,
     "passed",

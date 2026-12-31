@@ -308,7 +308,19 @@ export async function author([file, out, variant, ...rest]: string[]) {
   fs.writeFileSync(out, html, { flag: "wx" });
 }
 
+// Authorship travels inside the player and the source ZIP, like the licenses do.
 export async function compileGame(file: string, variant = "default") {
+  const game = await compileEntry(file, variant);
+  const credits = path.join(path.dirname(game.entry), "CREDITS.md");
+  if (fs.existsSync(credits)) {
+    const text = fs.readFileSync(credits, "utf8").trim();
+    if (text.includes("-->")) throw Error("Invalid text in CREDITS.md");
+    game.html += "\n<!--\nCredits\n" + text + "\n-->\n";
+    game.files.add(credits);
+  }
+  return game;
+}
+async function compileEntry(file: string, variant: string) {
   const entry = fs.realpathSync(file),
     proofs = variant === "--proofs";
   const { scene, inputs } = check(entry, proofs);
@@ -384,6 +396,7 @@ export function sourceArchive(
       path.isAbsolute(rel) ||
       rel.split("/").some((p) => p.startsWith(".") || p === "node_modules") ||
       (!/[.](ts|png|webp|svg|jpg|wav)$/.test(rel) &&
+        rel !== "CREDITS.md" &&
         !(
           game.scene &&
           [

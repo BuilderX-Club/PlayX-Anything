@@ -2,6 +2,22 @@
 
 Use the matching PlayX CLI (rc.6 or newer). Use the installed tools.mjs from the creator's root if playx is not on PATH. Keep the source entry and assets together. Start with one readable decision, and match the desired medium before spending time on variants. A custom game does not need every module.
 
+## Assets first
+
+    playx assets game.ts
+    playx assets ../our-shared-art
+
+The list shows size, transparency, length, copies, what the game already uses and what has no credit. It reads headers and changes nothing. Then stop at the first line that works:
+
+1. Use a listed file. Ask before using one with no known source or license.
+2. Adapt it. `playx atlas` crops cells and keeps anchors. Phaser's setTint and setFlipX make variants without another file.
+3. Draw simple shapes, plates and repeating marks in code.
+4. Generate or commission only what is still missing. Say what it costs before a paid request.
+
+Import images as WebP where you can. In one tile puzzle the same picture took 1,840 tokens of drawing code or 321 tokens of imports. The ZIP grew by 203 KB with PNG and 42 KB with WebP. That compares authoring only, not the cost of making the files. Do not replace good drawn art just to save tokens.
+
+Write CREDITS.md beside game.ts. Name each file or folder/ with its source, author and license. It travels inside the player and source.zip. Visible credit in the game is still needed where a license asks for it.
+
 ## Layers and movement
 
 Separate a background plate, interactable props, character poses, legibility cues and promotional art. Keep full resolution masters outside the shipping bundle. Save editable recipes and licenses beside them. Check the scene and character together at phone size. Check the silhouette and feet, particularly when an action changes its bounding box.

@@ -116,6 +116,7 @@ for (const p of [
   "dist/report.js",
   "dist/verify.js",
   "dist/draft.js",
+  "dist/assets.js",
   "runtime/feel.ts",
   "dist/phaser/starters/blank/game.ts",
   "dist/phaser/starters/cloud-post/game.ts",

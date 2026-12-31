@@ -125,6 +125,43 @@ async function verifyCommand(args, lang) {
 }
 async function run({ lang, args: [command, ...args] }) {
   if (command === "verify") return verifyCommand(args, lang);
+  if (command === "assets") {
+    if (args.length !== 1) throw Error("playx assets <game.ts|folder>");
+    const { listAssets } = await import("./dist/assets.js");
+    const list = await listAssets(args[0]);
+    // One line per file. A long library shows its first forty and a count.
+    const show = (rows) =>
+      rows && {
+        files: rows
+          .slice(0, 40)
+          .map(({ file, bytes, size, alpha, seconds, same }) =>
+            [
+              file,
+              size?.join("×"),
+              alpha ? "alpha" : undefined,
+              seconds !== undefined ? seconds + "s" : undefined,
+              bytes + "B",
+              same ? "same as " + same : undefined,
+            ]
+              .filter(Boolean)
+              .join(" "),
+          ),
+        more: rows.length > 40 ? rows.length - 40 : undefined,
+      };
+    return console.log(
+      rows({
+        found: list.found,
+        bytes: list.bytes,
+        used: show(list.used),
+        unused: show(list.unused),
+        assets: show(list.assets),
+        uncredited: list.uncredited.slice(0, 40),
+        next: list.uncredited.length
+          ? "Name each file or folder/ with its source and license in CREDITS.md"
+          : undefined,
+      }),
+    );
+  }
   if (command === "plan") {
     if (args.length !== 2)
       throw Error("playx plan <game.ts|html|zip> <new-plan.json>");

@@ -1,0 +1,23 @@
+{
+  "mobile": true,
+  "size": [390, 844],
+  "promo": {
+    "lang": "zh",
+    "title": "夜航灯塔",
+    "hook": "按住转动灯光，护送三艘船进港。",
+    "controls": "按住屏幕左右半边，或左右方向键。",
+    "shots": ["start", "turn"],
+    "hero": "turn"
+  },
+  "steps": [
+    { "capture": "start" },
+    { "down": "ArrowRight" },
+    { "wait": 900 },
+    { "up": "ArrowRight" },
+    { "expect": { "selector": "#state", "text": "status=playing" } },
+    { "capture": "turn" },
+    { "key": "r" },
+    { "wait": 600 },
+    { "expect": { "selector": "#state", "text": "ship=1" } }
+  ]
+}
