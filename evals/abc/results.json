@@ -18,6 +18,13 @@
     "usd": 1.5503619000000004,
     "failures": [],
     "playx": "blocked: Remove or replace <link>",
+    "reading": {
+      "guides": 0,
+      "help": 0,
+      "source": 0,
+      "templates": 0,
+      "other": 10124
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {
@@ -173,6 +180,13 @@
     "usd": 2.596552899999999,
     "failures": ["picture cut off after rotation"],
     "playx": "failed: rotation: Offline step 6 failed: At 320×568: canvas outside viewport right +70px bottom +276px",
+    "reading": {
+      "guides": 35884,
+      "help": 0,
+      "source": 36369,
+      "templates": 8993,
+      "other": 37771
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {
@@ -328,6 +342,13 @@
     "usd": 2.6160312,
     "failures": [],
     "playx": "passed",
+    "reading": {
+      "guides": 27869,
+      "help": 3939,
+      "source": 22764,
+      "templates": 5044,
+      "other": 40782
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {
@@ -483,6 +504,13 @@
     "usd": 1.9854779000000002,
     "failures": [],
     "playx": "blocked: Remove or replace <link>",
+    "reading": {
+      "guides": 0,
+      "help": 0,
+      "source": 0,
+      "templates": 0,
+      "other": 11279
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {
@@ -603,6 +631,13 @@
     "usd": 2.2685119,
     "failures": [],
     "playx": "passed",
+    "reading": {
+      "guides": 19025,
+      "help": 4620,
+      "source": 4758,
+      "templates": 4391,
+      "other": 20116
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {
@@ -723,6 +758,13 @@
     "usd": 4.246062500000001,
     "failures": [],
     "playx": "passed",
+    "reading": {
+      "guides": 59016,
+      "help": 4595,
+      "source": 27557,
+      "templates": 11759,
+      "other": 49089
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {
@@ -843,6 +885,13 @@
     "usd": 1.3024515999999997,
     "failures": [],
     "playx": "blocked: Remove or replace <link>; Missing file #n; No canvas detected. Check how the game renders",
+    "reading": {
+      "guides": 0,
+      "help": 0,
+      "source": 0,
+      "templates": 0,
+      "other": 7073
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {
@@ -998,6 +1047,13 @@
     "usd": 2.5322929,
     "failures": [],
     "playx": "passed",
+    "reading": {
+      "guides": 11761,
+      "help": 0,
+      "source": 52175,
+      "templates": 8194,
+      "other": 38822
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {
@@ -1153,6 +1209,13 @@
     "usd": 3.2948444999999995,
     "failures": [],
     "playx": "passed",
+    "reading": {
+      "guides": 37416,
+      "help": 3296,
+      "source": 60387,
+      "templates": 5314,
+      "other": 37461
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {
@@ -1308,6 +1371,13 @@
     "usd": 2.0181742999999996,
     "failures": [],
     "playx": "blocked: Remove or replace <link>",
+    "reading": {
+      "guides": 0,
+      "help": 0,
+      "source": 0,
+      "templates": 0,
+      "other": 10132
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {
@@ -1428,6 +1498,13 @@
     "usd": 3.520168400000001,
     "failures": [],
     "playx": "passed",
+    "reading": {
+      "guides": 41673,
+      "help": 6506,
+      "source": 4968,
+      "templates": 4300,
+      "other": 35190
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {
@@ -1548,6 +1625,13 @@
     "usd": 2.2385968000000003,
     "failures": [],
     "playx": "passed",
+    "reading": {
+      "guides": 23451,
+      "help": 2208,
+      "source": 18741,
+      "templates": 1140,
+      "other": 33824
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {
@@ -1668,6 +1752,13 @@
     "usd": 1.7456080000000003,
     "failures": [],
     "playx": "blocked: Remove or replace <link>; Missing file #n; No canvas detected. Check how the game renders",
+    "reading": {
+      "guides": 0,
+      "help": 0,
+      "source": 0,
+      "templates": 0,
+      "other": 12067
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {
@@ -1823,6 +1914,13 @@
     "usd": 2.250955,
     "failures": [],
     "playx": "passed",
+    "reading": {
+      "guides": 39009,
+      "help": 3728,
+      "source": 23765,
+      "templates": 1655,
+      "other": 69431
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {
@@ -1978,6 +2076,13 @@
     "usd": 2.2085894,
     "failures": [],
     "playx": "passed",
+    "reading": {
+      "guides": 27278,
+      "help": 3577,
+      "source": 16858,
+      "templates": 7655,
+      "other": 17901
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {
@@ -2133,6 +2238,13 @@
     "usd": 2.5266580000000003,
     "failures": [],
     "playx": "blocked: Remove or replace <link>",
+    "reading": {
+      "guides": 0,
+      "help": 0,
+      "source": 0,
+      "templates": 0,
+      "other": 14508
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {
@@ -2253,6 +2365,13 @@
     "usd": 3.1511232000000007,
     "failures": [],
     "playx": "passed",
+    "reading": {
+      "guides": 33231,
+      "help": 7908,
+      "source": 18809,
+      "templates": 4320,
+      "other": 28126
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {
@@ -2373,6 +2492,13 @@
     "usd": 2.1509810000000007,
     "failures": [],
     "playx": "passed",
+    "reading": {
+      "guides": 24662,
+      "help": 7339,
+      "source": 8177,
+      "templates": 17483,
+      "other": 10598
+    },
     "files": ["index.html", "source", "promo.png", "promo.txt"],
     "phases": {
       "playable": {

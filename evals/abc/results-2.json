@@ -1,0 +1,869 @@
+[
+  {
+    "need": "tiles",
+    "rep": 1,
+    "group": "C",
+    "run": "wd92f0cf9",
+    "models": ["claude-sonnet-5-6/xhigh"],
+    "outsideWorkspace": 0,
+    "denials": 0,
+    "ended": "success",
+    "firstPlayableSeconds": 438,
+    "totalSeconds": 1246,
+    "calls": 42,
+    "firstPlayableCalls": 15,
+    "uncachedPlusOutput": 280188,
+    "firstPlayableUncachedPlusOutput": 178416,
+    "cachedInput": 4109441,
+    "usd": 2.2040141000000006,
+    "failures": [],
+    "playx": "passed",
+    "reading": {
+      "guides": 21969,
+      "help": 9692,
+      "source": 6970,
+      "templates": 1703,
+      "other": 20846
+    },
+    "files": ["index.html", "source", "promo.png", "promo.txt"],
+    "phases": {
+      "playable": {
+        "seconds": 438.066,
+        "calls": 15,
+        "input": 557170,
+        "cachedInput": 452007,
+        "output": 73253,
+        "toolReturnBytes": 50960,
+        "toolReturnImages": 0,
+        "mediaCostUSD": null
+      },
+      "production": {
+        "seconds": 22.66,
+        "calls": 2,
+        "input": 214645,
+        "cachedInput": 211537,
+        "output": 3934,
+        "toolReturnBytes": 142,
+        "toolReturnImages": 1,
+        "mediaCostUSD": null
+      },
+      "rework": {
+        "seconds": 0,
+        "calls": 0,
+        "input": 0,
+        "cachedInput": 0,
+        "output": 0,
+        "toolReturnBytes": 0,
+        "toolReturnImages": 0,
+        "mediaCostUSD": null
+      },
+      "delivery": {
+        "seconds": 784.967,
+        "calls": 25,
+        "input": 3505733,
+        "cachedInput": 3445897,
+        "output": 34894,
+        "toolReturnBytes": 10078,
+        "toolReturnImages": 6,
+        "mediaCostUSD": null
+      }
+    },
+    "evaluator": {
+      "keyboard": {
+        "levels": [
+          {
+            "level": 1,
+            "begins": true,
+            "undo": true,
+            "reset": true,
+            "hint": true,
+            "solved": true
+          },
+          {
+            "level": 2,
+            "begins": true,
+            "undo": true,
+            "reset": true,
+            "hint": true,
+            "solved": true
+          },
+          {
+            "level": 3,
+            "begins": true,
+            "undo": true,
+            "reset": true,
+            "hint": true,
+            "solved": true
+          },
+          {
+            "level": 4,
+            "begins": true,
+            "undo": true,
+            "reset": true,
+            "hint": true,
+            "solved": true
+          },
+          {
+            "level": 5,
+            "begins": true,
+            "undo": true,
+            "reset": true,
+            "hint": true,
+            "solved": true
+          }
+        ],
+        "pass": true
+      },
+      "stateText": "level=1 board=0 steps=0 status=playing",
+      "start": "direct",
+      "sound": 400,
+      "touch": {
+        "cells": 9,
+        "points": {
+          "0": [136, 400],
+          "1": [184, 400],
+          "2": [256, 400],
+          "3": [136, 424],
+          "4": [184, 424],
+          "5": [256, 424],
+          "6": [136, 544],
+          "7": [184, 544],
+          "8": [256, 544]
+        },
+        "undo": true,
+        "reset": true
+      },
+      "sizes": {
+        "320x568": {
+          "overflow": false,
+          "cells": 9
+        },
+        "390x844": {
+          "overflow": false,
+          "cells": 9
+        },
+        "844x390": {
+          "overflow": false,
+          "cells": 9
+        },
+        "1200x800": {
+          "overflow": false,
+          "cells": 9
+        }
+      },
+      "rotation": {
+        "kept": true,
+        "fitsBefore": true,
+        "fitsAfter": true,
+        "cells": 9
+      },
+      "pageErrors": [],
+      "networkRequests": []
+    }
+  },
+  {
+    "need": "lighthouse",
+    "rep": 1,
+    "group": "C",
+    "run": "w9d6f0e4d",
+    "models": ["claude-sonnet-5-6/xhigh"],
+    "outsideWorkspace": 0,
+    "denials": 0,
+    "ended": "success",
+    "firstPlayableSeconds": 500,
+    "totalSeconds": 1027,
+    "calls": 38,
+    "firstPlayableCalls": 16,
+    "uncachedPlusOutput": 293223,
+    "firstPlayableUncachedPlusOutput": 196168,
+    "cachedInput": 3688677,
+    "usd": 2.2523437,
+    "failures": [],
+    "playx": "passed",
+    "reading": {
+      "guides": 1313,
+      "help": 14931,
+      "source": 22989,
+      "templates": 1003,
+      "other": 12190
+    },
+    "files": ["index.html", "source", "promo.png", "promo.txt"],
+    "phases": {
+      "playable": {
+        "seconds": 499.642,
+        "calls": 16,
+        "input": 712734,
+        "cachedInput": 600024,
+        "output": 83458,
+        "toolReturnBytes": 41023,
+        "toolReturnImages": 0,
+        "mediaCostUSD": null
+      },
+      "production": {
+        "seconds": 19.282,
+        "calls": 2,
+        "input": 231388,
+        "cachedInput": 226501,
+        "output": 3150,
+        "toolReturnBytes": 169,
+        "toolReturnImages": 2,
+        "mediaCostUSD": null
+      },
+      "rework": {
+        "seconds": 0,
+        "calls": 0,
+        "input": 0,
+        "cachedInput": 0,
+        "output": 0,
+        "toolReturnBytes": 0,
+        "toolReturnImages": 0,
+        "mediaCostUSD": null
+      },
+      "delivery": {
+        "seconds": 508.244,
+        "calls": 20,
+        "input": 2919322,
+        "cachedInput": 2862152,
+        "output": 31848,
+        "toolReturnBytes": 11234,
+        "toolReturnImages": 7,
+        "mediaCostUSD": null
+      }
+    },
+    "evaluator": {
+      "stateText": "ship=1 angle=180 bearing=325 lit=0 status=playing",
+      "start": "tap",
+      "rotate": {
+        "right": 54,
+        "stopsOnRelease": true,
+        "left": -56
+      },
+      "idle": "lost",
+      "restart": true,
+      "keys": {
+        "status": "won",
+        "ships": [1, 2, 3],
+        "seconds": 27.809,
+        "litShare": 0.89
+      },
+      "peak": {
+        "on": 0.3322,
+        "muted": 0
+      },
+      "sound": 451,
+      "touch": {
+        "status": "won",
+        "ships": [1, 2, 3],
+        "seconds": 27.936,
+        "litShare": 0.88
+      },
+      "missSecond": {
+        "status": "lost",
+        "ships": [1, 2],
+        "seconds": 14.283,
+        "litShare": 0.24
+      },
+      "soundsStartedWhileMuted": 347,
+      "sizes": {
+        "320x568": {
+          "overflow": false
+        },
+        "844x390": {
+          "overflow": false
+        },
+        "1200x800": {
+          "overflow": false
+        }
+      },
+      "rotation": {
+        "kept": true,
+        "fitsBefore": true,
+        "fitsAfter": true,
+        "turns": {
+          "left": -56,
+          "right": 56
+        }
+      },
+      "pageErrors": [],
+      "networkRequests": []
+    }
+  },
+  {
+    "need": "tiles",
+    "rep": 2,
+    "group": "C",
+    "run": "wb2d2af62",
+    "models": ["claude-sonnet-5-6/xhigh"],
+    "outsideWorkspace": 0,
+    "denials": 0,
+    "ended": "success",
+    "firstPlayableSeconds": 299,
+    "totalSeconds": 791,
+    "calls": 43,
+    "firstPlayableCalls": 14,
+    "uncachedPlusOutput": 230386,
+    "firstPlayableUncachedPlusOutput": 119001,
+    "cachedInput": 3679649,
+    "usd": 1.8431728999999997,
+    "failures": [],
+    "playx": "passed",
+    "reading": {
+      "guides": 5577,
+      "help": 10172,
+      "source": 4000,
+      "templates": 0,
+      "other": 30171
+    },
+    "files": ["index.html", "source", "promo.png", "promo.txt"],
+    "phases": {
+      "playable": {
+        "seconds": 299.213,
+        "calls": 14,
+        "input": 466448,
+        "cachedInput": 398465,
+        "output": 51018,
+        "toolReturnBytes": 30375,
+        "toolReturnImages": 0,
+        "mediaCostUSD": null
+      },
+      "production": {
+        "seconds": 334.981,
+        "calls": 21,
+        "input": 2237271,
+        "cachedInput": 2182821,
+        "output": 30967,
+        "toolReturnBytes": 13857,
+        "toolReturnImages": 10,
+        "mediaCostUSD": null
+      },
+      "rework": {
+        "seconds": 0,
+        "calls": 0,
+        "input": 0,
+        "cachedInput": 0,
+        "output": 0,
+        "toolReturnBytes": 0,
+        "toolReturnImages": 0,
+        "mediaCostUSD": null
+      },
+      "delivery": {
+        "seconds": 156.741,
+        "calls": 8,
+        "input": 1114010,
+        "cachedInput": 1098363,
+        "output": 10321,
+        "toolReturnBytes": 5688,
+        "toolReturnImages": 2,
+        "mediaCostUSD": null
+      }
+    },
+    "evaluator": {
+      "keyboard": {
+        "levels": [
+          {
+            "level": 1,
+            "begins": true,
+            "undo": true,
+            "reset": true,
+            "hint": true,
+            "solved": true
+          },
+          {
+            "level": 2,
+            "begins": true,
+            "undo": true,
+            "reset": true,
+            "hint": true,
+            "solved": true
+          },
+          {
+            "level": 3,
+            "begins": true,
+            "undo": true,
+            "reset": true,
+            "hint": true,
+            "solved": true
+          },
+          {
+            "level": 4,
+            "begins": true,
+            "undo": true,
+            "reset": true,
+            "hint": true,
+            "solved": true
+          },
+          {
+            "level": 5,
+            "begins": true,
+            "undo": true,
+            "reset": true,
+            "hint": true,
+            "solved": true
+          }
+        ],
+        "pass": true
+      },
+      "stateText": "level=1 board=0 steps=0 status=playing",
+      "start": "direct",
+      "sound": 229,
+      "touch": {
+        "cells": 9,
+        "points": {
+          "0": [136, 424],
+          "1": [184, 424],
+          "2": [256, 424],
+          "3": [136, 448],
+          "4": [184, 448],
+          "5": [256, 448],
+          "6": [136, 544],
+          "7": [184, 544],
+          "8": [256, 544]
+        },
+        "undo": true,
+        "reset": true
+      },
+      "sizes": {
+        "320x568": {
+          "overflow": false,
+          "cells": 9
+        },
+        "390x844": {
+          "overflow": false,
+          "cells": 9
+        },
+        "844x390": {
+          "overflow": false,
+          "cells": 9
+        },
+        "1200x800": {
+          "overflow": false,
+          "cells": 9
+        }
+      },
+      "rotation": {
+        "kept": true,
+        "fitsBefore": true,
+        "fitsAfter": true,
+        "cells": 9
+      },
+      "pageErrors": [],
+      "networkRequests": []
+    }
+  },
+  {
+    "need": "lighthouse",
+    "rep": 2,
+    "group": "C",
+    "run": "w667c6d3a",
+    "models": ["claude-sonnet-5-6/xhigh"],
+    "outsideWorkspace": 0,
+    "denials": 0,
+    "ended": "success",
+    "firstPlayableSeconds": 385,
+    "totalSeconds": 1348,
+    "calls": 37,
+    "firstPlayableCalls": 16,
+    "uncachedPlusOutput": 239590,
+    "firstPlayableUncachedPlusOutput": 146698,
+    "cachedInput": 3295456,
+    "usd": 1.8629535999999995,
+    "failures": [],
+    "playx": "passed",
+    "reading": {
+      "guides": 7303,
+      "help": 9576,
+      "source": 6731,
+      "templates": 1492,
+      "other": 16926
+    },
+    "files": ["index.html", "source", "promo.png", "promo.txt"],
+    "phases": {
+      "playable": {
+        "seconds": 384.776,
+        "calls": 16,
+        "input": 837742,
+        "cachedInput": 755669,
+        "output": 64625,
+        "toolReturnBytes": 32509,
+        "toolReturnImages": 0,
+        "mediaCostUSD": null
+      },
+      "production": {
+        "seconds": 82.483,
+        "calls": 3,
+        "input": 285730,
+        "cachedInput": 277012,
+        "output": 7865,
+        "toolReturnBytes": 1064,
+        "toolReturnImages": 4,
+        "mediaCostUSD": null
+      },
+      "rework": {
+        "seconds": 0,
+        "calls": 0,
+        "input": 0,
+        "cachedInput": 0,
+        "output": 0,
+        "toolReturnBytes": 0,
+        "toolReturnImages": 0,
+        "mediaCostUSD": null
+      },
+      "delivery": {
+        "seconds": 880.497,
+        "calls": 18,
+        "input": 2315708,
+        "cachedInput": 2262775,
+        "output": 23376,
+        "toolReturnBytes": 8455,
+        "toolReturnImages": 8,
+        "mediaCostUSD": null
+      }
+    },
+    "evaluator": {
+      "stateText": "ship=1 angle=180 bearing=324 lit=0 status=playing",
+      "start": "tap",
+      "rotate": {
+        "right": 43,
+        "stopsOnRelease": true,
+        "left": -45
+      },
+      "idle": "lost",
+      "restart": true,
+      "keys": {
+        "status": "won",
+        "ships": [1, 2, 3],
+        "seconds": 12.237,
+        "litShare": 0.71
+      },
+      "peak": {
+        "on": 0.385,
+        "muted": 0
+      },
+      "sound": 188,
+      "touch": {
+        "status": "won",
+        "ships": [1, 2, 3],
+        "seconds": 12.28,
+        "litShare": 0.69
+      },
+      "missSecond": {
+        "status": "lost",
+        "ships": [1, 2],
+        "seconds": 12.889,
+        "litShare": 0.12
+      },
+      "soundsStartedWhileMuted": 0,
+      "sizes": {
+        "320x568": {
+          "overflow": false
+        },
+        "844x390": {
+          "overflow": false
+        },
+        "1200x800": {
+          "overflow": false
+        }
+      },
+      "rotation": {
+        "kept": true,
+        "fitsBefore": true,
+        "fitsAfter": true,
+        "turns": {
+          "left": -46,
+          "right": 46
+        }
+      },
+      "pageErrors": [],
+      "networkRequests": []
+    }
+  },
+  {
+    "need": "tiles",
+    "rep": 3,
+    "group": "C",
+    "run": "w0881625f",
+    "models": ["claude-sonnet-5-6/xhigh"],
+    "outsideWorkspace": 0,
+    "denials": 0,
+    "ended": "success",
+    "firstPlayableSeconds": 415,
+    "totalSeconds": 1183,
+    "calls": 43,
+    "firstPlayableCalls": 10,
+    "uncachedPlusOutput": 286625,
+    "firstPlayableUncachedPlusOutput": 154569,
+    "cachedInput": 4847736,
+    "usd": 2.348647600000001,
+    "failures": [],
+    "playx": "passed",
+    "reading": {
+      "guides": 1739,
+      "help": 9250,
+      "source": 0,
+      "templates": 1534,
+      "other": 28945
+    },
+    "files": ["index.html", "source", "promo.png", "promo.txt"],
+    "phases": {
+      "playable": {
+        "seconds": 415.343,
+        "calls": 10,
+        "input": 422455,
+        "cachedInput": 338223,
+        "output": 70337,
+        "toolReturnBytes": 25071,
+        "toolReturnImages": 0,
+        "mediaCostUSD": null
+      },
+      "production": {
+        "seconds": 582.534,
+        "calls": 25,
+        "input": 3218327,
+        "cachedInput": 3145389,
+        "output": 44313,
+        "toolReturnBytes": 13056,
+        "toolReturnImages": 8,
+        "mediaCostUSD": null
+      },
+      "rework": {
+        "seconds": 0,
+        "calls": 0,
+        "input": 0,
+        "cachedInput": 0,
+        "output": 0,
+        "toolReturnBytes": 0,
+        "toolReturnImages": 0,
+        "mediaCostUSD": null
+      },
+      "delivery": {
+        "seconds": 185.214,
+        "calls": 8,
+        "input": 1373988,
+        "cachedInput": 1364124,
+        "output": 4941,
+        "toolReturnBytes": 3341,
+        "toolReturnImages": 1,
+        "mediaCostUSD": null
+      }
+    },
+    "evaluator": {
+      "keyboard": {
+        "levels": [
+          {
+            "level": 1,
+            "begins": true,
+            "undo": true,
+            "reset": true,
+            "hint": true,
+            "solved": true
+          },
+          {
+            "level": 2,
+            "begins": true,
+            "undo": true,
+            "reset": true,
+            "hint": true,
+            "solved": true
+          },
+          {
+            "level": 3,
+            "begins": true,
+            "undo": true,
+            "reset": true,
+            "hint": true,
+            "solved": true
+          },
+          {
+            "level": 4,
+            "begins": true,
+            "undo": true,
+            "reset": true,
+            "hint": true,
+            "solved": true
+          },
+          {
+            "level": 5,
+            "begins": true,
+            "undo": true,
+            "reset": true,
+            "hint": true,
+            "solved": true
+          }
+        ],
+        "pass": true
+      },
+      "stateText": "level=1 board=0 steps=0 status=playing",
+      "start": "direct",
+      "sound": 194,
+      "touch": {
+        "cells": 9,
+        "points": {
+          "0": [136, 400],
+          "1": [184, 400],
+          "2": [256, 400],
+          "3": [136, 424],
+          "4": [184, 424],
+          "5": [256, 424],
+          "6": [136, 544],
+          "7": [184, 544],
+          "8": [256, 544]
+        },
+        "undo": true,
+        "reset": true
+      },
+      "sizes": {
+        "320x568": {
+          "overflow": false,
+          "cells": 9
+        },
+        "390x844": {
+          "overflow": false,
+          "cells": 9
+        },
+        "844x390": {
+          "overflow": false,
+          "cells": 9
+        },
+        "1200x800": {
+          "overflow": false,
+          "cells": 9
+        }
+      },
+      "rotation": {
+        "kept": true,
+        "fitsBefore": true,
+        "fitsAfter": true,
+        "cells": 9
+      },
+      "pageErrors": [],
+      "networkRequests": []
+    }
+  },
+  {
+    "need": "lighthouse",
+    "rep": 3,
+    "group": "C",
+    "run": "wef2e3a03",
+    "models": ["claude-sonnet-5-6/xhigh"],
+    "outsideWorkspace": 0,
+    "denials": 0,
+    "ended": "success",
+    "firstPlayableSeconds": 434,
+    "totalSeconds": 1721,
+    "calls": 46,
+    "firstPlayableCalls": 13,
+    "uncachedPlusOutput": 285150,
+    "firstPlayableUncachedPlusOutput": 161260,
+    "cachedInput": 5078437,
+    "usd": 2.3375097,
+    "failures": [],
+    "playx": "passed",
+    "reading": {
+      "guides": 8585,
+      "help": 11905,
+      "source": 9850,
+      "templates": 1110,
+      "other": 24376
+    },
+    "files": ["index.html", "source", "promo.png", "promo.txt"],
+    "phases": {
+      "playable": {
+        "seconds": 433.932,
+        "calls": 13,
+        "input": 479418,
+        "cachedInput": 390669,
+        "output": 72511,
+        "toolReturnBytes": 33835,
+        "toolReturnImages": 0,
+        "mediaCostUSD": null
+      },
+      "production": {
+        "seconds": 917.96,
+        "calls": 26,
+        "input": 3558833,
+        "cachedInput": 3490223,
+        "output": 34043,
+        "toolReturnBytes": 19048,
+        "toolReturnImages": 13,
+        "mediaCostUSD": null
+      },
+      "rework": {
+        "seconds": 0,
+        "calls": 0,
+        "input": 0,
+        "cachedInput": 0,
+        "output": 0,
+        "toolReturnBytes": 0,
+        "toolReturnImages": 0,
+        "mediaCostUSD": null
+      },
+      "delivery": {
+        "seconds": 369.109,
+        "calls": 7,
+        "input": 1210461,
+        "cachedInput": 1197545,
+        "output": 8321,
+        "toolReturnBytes": 2943,
+        "toolReturnImages": 2,
+        "mediaCostUSD": null
+      }
+    },
+    "evaluator": {
+      "stateText": "ship=1 angle=0 bearing=326 lit=0 status=playing",
+      "start": "direct",
+      "rotate": {
+        "right": 59,
+        "stopsOnRelease": true,
+        "left": -59
+      },
+      "idle": "lost",
+      "restart": true,
+      "keys": {
+        "status": "won",
+        "ships": [1, 2, 3],
+        "seconds": 62.194,
+        "litShare": 0.95
+      },
+      "peak": {
+        "on": 0.3204,
+        "muted": 0
+      },
+      "sound": 320,
+      "touch": {
+        "status": "won",
+        "ships": [1, 2, 3],
+        "seconds": 62.182,
+        "litShare": 0.95
+      },
+      "missSecond": {
+        "status": "lost",
+        "ships": [1, 2],
+        "seconds": 24.401,
+        "litShare": 0.73
+      },
+      "soundsStartedWhileMuted": 246,
+      "sizes": {
+        "320x568": {
+          "overflow": false
+        },
+        "844x390": {
+          "overflow": false
+        },
+        "1200x800": {
+          "overflow": false
+        }
+      },
+      "rotation": {
+        "kept": true,
+        "fitsBefore": true,
+        "fitsAfter": true,
+        "turns": {
+          "left": -61,
+          "right": 61
+        }
+      },
+      "pageErrors": [],
+      "networkRequests": []
+    }
+  }
+]
