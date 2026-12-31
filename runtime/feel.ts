@@ -1,6 +1,9 @@
 import type Phaser from "phaser";
 
-// The camera answers an action once. Reduced motion suppresses it.
+type Pulse = { zoom: number; shown: number; tween?: Phaser.Tweens.Tween };
+const pulses = new WeakMap<object, Pulse>();
+// The camera answers an action once. Reduced motion suppresses it. A game may keep its
+// camera at any zoom, or change it on rotation. A pulse scales that and returns to it.
 export function impulse(
   scene: Phaser.Scene,
   amount: number,
@@ -8,16 +11,27 @@ export function impulse(
   reduced: boolean,
 ) {
   const camera = scene.cameras.main;
-  scene.tweens.killTweensOf(camera);
-  camera.setZoom(1);
-  if (!reduced)
-    scene.tweens.add({
-      targets: camera,
-      zoom: 1 + Math.min(0.04, Math.max(0, amount)),
-      duration: ms / 2,
-      yoyo: true,
-      ease: "Sine.easeInOut",
-    });
+  const { zoom } = camera;
+  const pulse = pulses.get(camera) ?? { zoom, shown: zoom };
+  const show = (scale: number) => {
+    if (camera.zoom !== pulse.shown) pulse.zoom = camera.zoom;
+    camera.setZoom(pulse.zoom * scale);
+    pulse.shown = camera.zoom;
+  };
+  pulses.set(camera, pulse);
+  pulse.tween?.stop();
+  show(1);
+  if (reduced) return;
+  const lens = { scale: 1 };
+  pulse.tween = scene.tweens.add({
+    targets: lens,
+    scale: 1 + Math.min(0.04, Math.max(0, amount)),
+    duration: ms / 2,
+    yoyo: true,
+    ease: "Sine.easeInOut",
+    onUpdate: () => show(lens.scale),
+    onComplete: () => show(1),
+  });
 }
 
 // Soundscape and Effects both fit. Feel never creates a second bus.

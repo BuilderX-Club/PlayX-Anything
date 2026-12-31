@@ -1,6 +1,6 @@
 # PlayX · 尺寸与旋转 · core
 
-For FIT, measure the displayed canvas for DOM-to-world input. Resize events can repeat. Remove scale listeners on shutdown.
+The blank starter already fills the page at screen density: keep its resize before setZoom order. For FIT, measure the displayed canvas for DOM-to-world input. Resize events can repeat. Remove scale listeners on shutdown.
 
 **Verify.** Rotate mid-play and check visible controls and state after a real gesture. Include 320 × 568 and landscape.
 
