@@ -1,21 +1,8 @@
 import * as T from "three";
-import { Batch, V, tex, tau, solid, surface } from "./mesh";
-import {
-  terrain,
-  shore,
-  deck,
-  noise,
-  seed,
-  sites,
-  dist,
-  step,
-  ground,
-} from "./land";
-const common = `
-float h(vec2 x){vec3 p=fract(x.xyx*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
-float n(vec2 x){vec2 i=floor(x);vec2 f=fract(x); f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-float layers(vec2 x){return .54*n(x)+.28*n(x*2.13)+.13*n(x*4.25)+.05*n(x*9.1);}
-`;
+import { V, tex, tau, solid, surface, type P } from "./mesh";
+import { terrain, shore, deck, sites, ground } from "./land";
+import { noise, random } from "../../../runtime/walk";
+import { NOISE, Scatter, carpet } from "../../../runtime/vista";
 export function weather(scene: T.Scene, reflections = true) {
   const time = { value: 0 },
     sun = V(0.42, 0.34, -0.91).normalize();
@@ -30,7 +17,7 @@ export function weather(scene: T.Scene, reflections = true) {
  void main(){dir=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);}
  `,
       fragmentShader:
-        common +
+        NOISE +
         `
  uniform vec3 sun;uniform float time;varying vec3 dir;
  void main(){
@@ -59,7 +46,7 @@ export function weather(scene: T.Scene, reflections = true) {
  varying vec3 wp;void main(){wp=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}
  `,
       fragmentShader:
-        common +
+        NOISE +
         `
  uniform float time;uniform vec3 sun;uniform sampler2D mirror;uniform mat4 mirrorVP;
  varying vec3 wp;
@@ -176,13 +163,13 @@ export function landscape(scene: T.Scene) {
         "#include <begin_vertex>\nearth=position;slope=normal.y;",
       );
     s.fragmentShader =
-      common +
+      NOISE +
       "uniform sampler2D stone,moss,sand;varying vec3 earth;varying float slope;\n" +
       s.fragmentShader.replace(
         "#include <map_fragment>",
         `
    #include <map_fragment>
-   vec2 p=earth.xz;float patchwork=layers(p*.27)+.13*n(p*1.6);
+   vec2 p=earth.xz;float patchwork=layers(p*.27)+.13*noise2(p*1.6);
    vec3 mud=diffuseColor.rgb*1.35;
    vec3 lawn=texture2D(moss,p*.41).rgb;
    vec3 rock=texture2D(stone,p*.32+earth.y*.14).rgb;
@@ -190,7 +177,7 @@ export function landscape(scene: T.Scene) {
    vec3 a=mix(mud,lawn,smoothstep(.38,.66,patchwork)*.88);
    a=mix(a,bank,smoothstep(.35,-.04,earth.y-.24*patchwork));
    a=mix(a,rock,1.-smoothstep(.68,.94,slope+.12*(patchwork-.5)));
-   diffuseColor.rgb=a*(.81+.41*n(p*.32));
+   diffuseColor.rgb=a*(.81+.41*noise2(p*.32));
    `.replace(
           "smoothstep(.35,-.04,earth.y-.24*patchwork)",
           "(1.-smoothstep(-.04,.35,earth.y-.24*patchwork))",
@@ -226,7 +213,7 @@ function crown() {
   sheet.height = 1024;
   const c = sheet.getContext("2d")!,
     img = tex.fir.image as HTMLImageElement,
-    r = seed(91, 3);
+    r = random(91, 3);
   c.fillStyle = "#493924";
   c.beginPath();
   c.moveTo(253, 32);
@@ -256,23 +243,23 @@ function patch(u: number, v: number, w: number, h: number) {
 }
 export function forest(scene: T.Scene) {
   crown();
-  const r = seed(112, 617),
-    pine = new T.PlaneGeometry(1, 1),
-    dummy = new T.Object3D();
-  const trees = new T.InstancedMesh(pine, surface("pine"), 18000);
-  const trunks = new T.InstancedMesh(
+  const r = random(112, 617);
+  const trees = new Scatter(new T.PlaneGeometry(1, 1), surface("pine"), 18000);
+  const trunks = new Scatter(
     new T.CylinderGeometry(0.09, 0.28, 1, 9),
     surface("bark"),
     6000,
   );
-  const rockGeo = new T.IcosahedronGeometry(1, 1);
-  const rocks = new T.InstancedMesh(rockGeo, surface("stone"), 4500);
-  const leaves = patch(0.15, 0.51, 0.845, 0.469);
-  const bush = new T.InstancedMesh(leaves, surface("leaf"), 6200);
-  let total = 0,
-    n = 0,
-    k = 0,
-    l = 0;
+  const rocks = new Scatter(
+    new T.IcosahedronGeometry(1, 1),
+    surface("stone"),
+    4500,
+  );
+  const bush = new Scatter(
+    patch(0.15, 0.51, 0.845, 0.469),
+    surface("leaf"),
+    6200,
+  );
   const coordinates = (x: number, z: number) =>
     Math.max(Math.abs(z) - 49, -53 - x, x - 45) > 0 &&
     !sites.some((a) => Math.abs(x - a.x) < 5 && Math.abs(z - a.z) < 5);
@@ -288,115 +275,93 @@ export function forest(scene: T.Scene) {
     const y = terrain(x, z),
       height = 4 + r() * 13,
       width = height * (0.32 + r() * 0.17);
-    dummy.scale.set(width, height, 1);
-    dummy.position.set(x, y + height * 0.46, z);
-    for (let j = 0; j < 2; j++) {
-      dummy.rotation.set(0, i + (j * Math.PI) / 2, 0);
-      dummy.updateMatrix();
-      trees.setMatrixAt(total++, dummy.matrix);
-    }
-    dummy.position.y = y + height * 0.21;
-    dummy.scale.set(width * 0.22, height * 0.68, width * 0.22);
-    dummy.updateMatrix();
-    trunks.setMatrixAt(n++, dummy.matrix);
+    for (let j = 0; j < 2; j++)
+      trees.put(
+        [x, y + height * 0.46, z],
+        [width, height, 1],
+        [0, i + (j * Math.PI) / 2, 0],
+      );
+    trunks.put(
+      [x, y + height * 0.21, z],
+      [width * 0.22, height * 0.68, width * 0.22],
+      [0, i + Math.PI / 2, 0],
+    );
     solid.push({ x, z, r: width * 0.043 });
   }
-  for (let i = 0; i < 4300; i++) {
+  for (let i = 0, k = 0; i < 4300; i++) {
     const x = (r() - 0.5) * 350,
       z = (r() - 0.5) * 350;
     if (!coordinates(x, z)) continue;
     const y = terrain(x, z),
       w = 0.12 + r() ** 2 * 1.48;
-    dummy.scale.set(w, w * 0.78, w * 0.73);
-    dummy.position.set(x, y - w * 0.33, z);
-    dummy.rotation.set(r(), r() * 6, r());
-    dummy.updateMatrix();
-    rocks.setMatrixAt(k++, dummy.matrix);
+    rocks.put(
+      [x, y - w * 0.33, z],
+      [w, w * 0.78, w * 0.73],
+      [r(), r() * 6, r()],
+    );
     if (w > 0.45) solid.push({ x, z, r: w * 0.69 });
-    if (k % 4 === 0)
+    if (++k % 4 === 0)
       for (let j = 0; j < 6; j++) {
-        dummy.rotation.set(r() - 0.5, r() * 6, r() * 1.4);
-        dummy.scale.set(1.6, 1.13, 1);
-        dummy.position.set(x + r() - 0.5, y + 0.54, z + r() - 0.5);
-        dummy.updateMatrix();
-        bush.setMatrixAt(l++, dummy.matrix);
+        const turn: P = [r() - 0.5, r() * 6, r() * 1.4];
+        bush.put(
+          [x + r() - 0.5, y + 0.54, z + r() - 0.5],
+          [1.6, 1.13, 1],
+          turn,
+        );
       }
   }
-  trees.count = total;
-  trunks.count = n;
-  rocks.count = k;
-  bush.count = l;
-  scene.add(trees, trunks, rocks, bush);
-  for (const mesh of [trunks, rocks, bush, trees]) mesh.receiveShadow = true;
-  trunks.castShadow = rocks.castShadow = true;
-  const grass = new T.InstancedMesh(
+  for (const plant of [trees, trunks, rocks, bush]) {
+    scene.add(plant.done());
+    plant.mesh.receiveShadow = true;
+  }
+  trunks.mesh.castShadow = rocks.mesh.castShadow = true;
+  const grass = new Scatter(
     patch(0.185, 0.014, 0.29, 0.09),
     surface("grass"),
     9400,
   );
-  const ferns = new T.InstancedMesh(
+  const ferns = new Scatter(
     patch(0.077, 0.059, 0.169, 0.85),
     surface("fern"),
     4200,
   );
-  ferns.receiveShadow = grass.receiveShadow = true;
-  scene.add(ferns, grass);
-  let tx = -999,
-    tz = -999;
-  return (x: number, z: number) => {
-    const a = Math.round(x / 5),
-      b = Math.round(z / 5);
-    if (tx === a && tz === b) return;
-    tx = a;
-    tz = b;
-    let g = 0,
-      f = 0;
-    for (let i = a - 3; i <= a + 3; i++)
-      for (let j = b - 3; j <= b + 3; j++) {
-        const rand = seed(i + 351, j - 121);
-        for (let m = 0; m < 92; m++) {
-          const X = (i + rand() - 0.5) * 5,
-            Z = (j + rand() - 0.5) * 5,
-            y = ground(X, Z);
-          if (
-            y < 0.1 ||
-            deck(X, Z) ||
-            Math.hypot(x - X, z - Z) < 1.32 ||
-            sites.some((site) => Math.hypot(X - site.x, Z - site.z) < 1.32)
-          )
-            continue;
-          const h = 0.07 + rand() * 0.36;
-          dummy.position.set(X, y + h * 0.31, Z);
-          dummy.scale.set(h * 1.75, h, 1);
-          for (let v = 0; v < 2; v++) {
-            dummy.rotation.set(0.055, rand() * tau, 0);
-            dummy.updateMatrix();
-            grass.setMatrixAt(g++, dummy.matrix);
-          }
-          if (m % 13 === 0 && y > 0.4)
-            for (let s = 0; s < 9; s++) {
-              const az = s * 2.4,
-                L = 0.23 + rand() * 0.66;
-              dummy.position.set(
-                X + Math.sin(az) * L * 0.31,
-                y + L * 0.34,
-                Z + Math.cos(az) * L * 0.31,
-              );
-              dummy.scale.set(L * 0.275, L, 1);
-              dummy.rotation.order = "YXZ";
-              dummy.rotation.set(0.48 + rand() * 0.8, az, 0.05);
-              dummy.updateMatrix();
-              ferns.setMatrixAt(f++, dummy.matrix);
-            }
+  ferns.mesh.receiveShadow = grass.mesh.receiveShadow = true;
+  scene.add(ferns.mesh, grass.mesh);
+  return carpet(5, 3, [grass, ferns], (i, j, walker) => {
+    const rand = random(i + 351, j - 121);
+    for (let m = 0; m < 92; m++) {
+      const x = (i + rand() - 0.5) * 5,
+        z = (j + rand() - 0.5) * 5,
+        y = ground(x, z);
+      if (
+        y < 0.1 ||
+        deck(x, z) ||
+        [walker, ...sites].some((a) => Math.hypot(x - a.x, z - a.z) < 1.32)
+      )
+        continue;
+      const h = 0.07 + rand() * 0.36;
+      for (let v = 0; v < 2; v++)
+        grass.put(
+          [x, y + h * 0.31, z],
+          [h * 1.75, h, 1],
+          [0.055, rand() * tau, 0],
+          "YXZ",
+        );
+      if (m % 13 === 0 && y > 0.4)
+        for (let s = 0; s < 9; s++) {
+          const az = s * 2.4,
+            size = 0.23 + rand() * 0.66;
+          ferns.put(
+            [
+              x + Math.sin(az) * size * 0.31,
+              y + size * 0.34,
+              z + Math.cos(az) * size * 0.31,
+            ],
+            [size * 0.275, size, 1],
+            [0.48 + rand() * 0.8, az, 0.05],
+            "YXZ",
+          );
         }
-      }
-    for (const [mesh, num] of [
-      [grass, g],
-      [ferns, f],
-    ] as const) {
-      mesh.count = num;
-      mesh.instanceMatrix.needsUpdate = true;
-      mesh.computeBoundingSphere();
     }
-  };
+  });
 }

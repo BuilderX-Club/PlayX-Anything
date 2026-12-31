@@ -33,7 +33,7 @@ function verify(html, id) {
       html.includes(fs.readFileSync("dist/phaser/LICENSE.md", "utf8").trim()),
       "Missing Phaser license: " + id,
     );
-  if (id === "blank-3d") {
+  if (["blank-3d", "moonbloom"].includes(id)) {
     assert(html.includes(three), "Missing Three.js MIT license: " + id);
     assert(!html.includes("Phaser Studio"), "Unused engine in " + id);
   }
@@ -69,6 +69,7 @@ for (const g of catalog.filter((g) => g.kind === "game")) {
     "drift-sol",
     "album-reed",
     "blank-3d",
+    "moonbloom",
   ].includes(g.id);
   rows.push({
     id: g.id,
@@ -125,10 +126,13 @@ for (const p of [
   "runtime/feel.ts",
   "dist/phaser/starters/blank/game.ts",
   "dist/phaser/starters/blank-3d/game.ts",
+  "dist/phaser/starters/moonbloom/dunes.ts",
   "dist/phaser/starters/cloud-post/game.ts",
   "dist/phaser/starters/pond-lights/scene.ts",
   "runtime/effects.ts",
   "runtime/language.ts",
+  "runtime/walk.ts",
+  "runtime/vista.ts",
   "runtime/forge-runtime.mjs",
   "dist/phaser/phaser.d.ts",
   "dist/phaser/LICENSE.md",

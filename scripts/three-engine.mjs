@@ -141,6 +141,7 @@ const config = JSON.parse(fs.readFileSync("dist/phaser/tsconfig.json", "utf8"));
 const { paths } = config.compilerOptions;
 for (const name of ["phaser", "playx/feel", "playx/stagecraft"])
   delete paths[name];
+paths["playx/vista"] = ["./vendor/playx/vista.ts"];
 paths.three = paths["three/*"] = ["./types/three.d.ts"];
 fs.writeFileSync(
   path.join(out, "tsconfig.json"),

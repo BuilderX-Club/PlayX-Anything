@@ -1,6 +1,6 @@
 import { details } from "./street";
 import * as T from "three";
-import { seed } from "./land";
+import { random } from "../../../runtime/walk";
 import { Batch, type P, V, tex, tau, wall, solid } from "./mesh";
 const dark = "#233938",
   cream = "#ffeed1",
@@ -48,7 +48,7 @@ export function town(scene: T.Scene) {
   group.position.y = 1.168;
   details(group);
   const b = new Batch(),
-    rng = seed(421, 873);
+    rng = random(421, 873);
   const box = b.box.bind(b),
     rod = b.rod.bind(b);
   const pot = (x: number, z: number, h: number) => {

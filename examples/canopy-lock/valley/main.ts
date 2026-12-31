@@ -1,8 +1,9 @@
-import { Explore, clamp, terrain, sites, deck } from "./land";
+import { Explore, terrain, sites, deck } from "./land";
 import { world } from "./world";
 import { solid } from "./mesh";
 import { createLanguage } from "../../../runtime/language";
 import { Effects } from "../../../runtime/effects";
+import { Clock, STEP, WalkInput, clamp } from "../../../runtime/walk";
 const ui = createLanguage("apricot-vale", {
   zh: {
     title: "杏霞漫游",
@@ -52,35 +53,20 @@ const canvas = el("scene") as HTMLCanvasElement,
   atlas = el("atlas") as HTMLCanvasElement;
 const g = new Explore(),
   fx = new Effects(),
-  keys = new Set<string>(),
+  clock = new Clock(),
   coarse = matchMedia("(pointer:coarse)");
 let aerial = false,
   open = false,
   photo = false,
   run = false,
-  t = 0,
-  bank = 0,
-  last = 0,
   hint = 7,
   saved = [0, 0, 0],
   stamp = "",
   prevWave = 1;
-let stick = -1,
-  drag = -1,
-  x0 = 0,
-  y0 = 0,
-  mx = 0,
-  my = 0,
-  distance = 0,
-  sx = 0,
-  sy = 0;
+let input: WalkInput;
 const reset = () => {
-  stick = drag = -1;
-  sx = sy = 0;
-  keys.clear();
+  input.release();
   g.target = undefined;
-  el("knob").style.transform = "";
-  el("stick").removeAttribute("style");
 };
 function drawMap() {
   const c = atlas.getContext("2d")!;
@@ -220,6 +206,7 @@ function portrait() {
   aerial = false;
   reset();
   photo = !photo;
+  input.walking = !photo;
   if (photo) {
     saved = [g.yaw, g.pitch, g.facing];
     g.yaw = 0;
@@ -235,7 +222,7 @@ function map() {
   sync();
 }
 async function init() {
-  const view = await world(canvas);
+  const view = await world(canvas, g);
   ui.bind(el("lang"), sync);
   el("sky").onclick = () => {
     reset();
@@ -255,127 +242,58 @@ async function init() {
     g.dye();
     sync();
   };
-  canvas.onpointerdown = (e) => {
-    if (open) {
-      map();
-      return;
-    }
-    fx.unlock();
-    canvas.setPointerCapture(e.pointerId);
-    if (
-      e.pointerType === "touch" &&
-      !photo &&
-      e.clientX < innerWidth * 0.42 &&
-      e.clientY > innerHeight * 0.44 &&
-      stick < 0
-    ) {
-      stick = e.pointerId;
-      x0 = e.clientX;
-      y0 = e.clientY;
-      Object.assign(el("stick").style, {
-        display: "block",
-        left: x0 - 53 + "px",
-        top: y0 - 53 + "px",
-      });
-    } else if (drag < 0) {
-      drag = e.pointerId;
-      mx = e.clientX;
-      my = e.clientY;
-      distance = 0;
-    }
-  };
-  canvas.onpointermove = (e) => {
-    if (stick === e.pointerId) {
-      const x = e.clientX - x0,
-        y = e.clientY - y0,
-        d = Math.max(36, Math.hypot(x, y));
-      sx = x / d;
-      sy = -y / d;
-      el("knob").style.transform =
-        "translate(" + sx * 36 + "px," + -sy * 36 + "px)";
-    } else if (drag === e.pointerId) {
-      const dx = e.clientX - mx,
-        dy = e.clientY - my;
-      distance += Math.abs(dx) + Math.abs(dy);
-      if (photo) g.facing += dx * 0.012;
-      else g.yaw -= dx * 0.0065;
-      g.pitch = clamp(g.pitch + dy * 0.004, 0.035, 1.24);
-      mx = e.clientX;
-      my = e.clientY;
-    }
-  };
-  function up(e: PointerEvent) {
-    if (stick === e.pointerId) {
-      stick = -1;
-      sx = sy = 0;
-      el("knob").style.transform = "";
-      el("stick").removeAttribute("style");
-    }
-    if (drag === e.pointerId) {
-      if (distance < 6 && !photo && e.type === "pointerup")
-        g.target = view.pick(e.clientX, e.clientY);
-      drag = -1;
-    }
-  }
-  canvas.onpointerup =
-    canvas.onpointercancel =
-    canvas.onlostpointercapture =
-      up;
-  canvas.onwheel = (e) => {
-    e.preventDefault();
-    g.range = clamp(g.range + e.deltaY * 0.003, 0.73, 8);
-  };
-  window.onkeydown = (e) => {
-    if (e.ctrlKey || e.altKey || e.metaKey) return;
-    if (e.code === "Space" || e.code.startsWith("Arrow")) e.preventDefault();
-    if (e.repeat) return;
-    if (e.code === "KeyM" || (e.code === "Escape" && open)) {
-      map();
-      return;
-    }
-    if (open) return;
-    if (e.code === "KeyB") el("sky").click();
-    if (e.code === "KeyV" || (e.code === "Escape" && photo)) portrait();
-    if (e.code === "Space") el("dye").click();
-    if (photo && /^(Arrow|Key[ASDW])/.test(e.code)) portrait();
-    keys.add(e.code);
-  };
-  window.onkeyup = (e) => keys.delete(e.code);
-  window.onblur = () => {
-    reset();
-    last = 0;
-    fx.suspend(true);
-  };
-  window.onfocus = () => fx.suspend(false);
-  document.onvisibilitychange = () => {
-    reset();
-    last = 0;
-    fx.suspend(document.hidden);
-  };
-  const press = (a: string, b: string) =>
-    Number(keys.has("Arrow" + a) || keys.has("Key" + b));
+  input = new WalkInput(
+    canvas,
+    {
+      press() {
+        if (open) {
+          map();
+          return false;
+        }
+        fx.unlock();
+      },
+      look(dx, dy) {
+        if (photo) g.facing += dx * 0.012;
+        else g.yaw -= dx * 0.0065;
+        g.pitch = clamp(g.pitch + dy * 0.004, 0.035, 1.24);
+      },
+      tap(x, y) {
+        if (!photo) g.target = view.pick(x, y);
+      },
+      zoom(delta) {
+        g.range = clamp(g.range + delta * 0.003, 0.73, 8);
+      },
+      key(code) {
+        if (code === "KeyM" || (code === "Escape" && open)) {
+          map();
+          return true;
+        }
+        if (open) return true;
+        if (code === "KeyB") el("sky").click();
+        if (code === "KeyV" || (code === "Escape" && photo)) portrait();
+        if (code === "Space") el("dye").click();
+        if (photo && /^(Arrow|Key[ASDW])/.test(code)) portrait();
+      },
+      pause(paused) {
+        g.target = undefined;
+        clock.pause();
+        fx.suspend(paused);
+      },
+    },
+    el("stick"),
+  );
   function frame(now: number) {
-    bank += last ? clamp(now - last, 0, 100) : 0;
-    last = now;
-    while (bank >= 1000 / 60 - 0.000001) {
-      bank -= 1000 / 60;
-      t += 1 / 60;
-      hint -= 1 / 60;
-      if (!open)
-        g.tick(
-          sx + press("Right", "D") - press("Left", "A"),
-          sy + press("Up", "W") - press("Down", "S"),
-          run || keys.has("ShiftLeft") || keys.has("ShiftRight"),
-          solid,
-        );
+    clock.run(now, () => {
+      hint -= STEP;
+      if (!open) g.tick(input.aside, input.ahead, run || input.run, solid);
       if (g.wave < prevWave) fx.play("stamp");
       prevWave = g.wave;
-    }
+    });
     sync();
-    if (!open) view.render(g, t, photo, aerial);
+    if (!open) view.render(clock.time, photo, aerial);
     requestAnimationFrame(frame);
   }
-  view.render(g, 0, false);
+  view.render(0, false);
   sync();
   el("start").hidden = true;
   document.body.dataset.loaded = "yes";

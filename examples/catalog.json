@@ -949,6 +949,15 @@
     "starter": true
   },
   {
+    "id": "moonbloom",
+    "ruleSource":"examples/moonbloom/dunes.ts",
+    "starter": true,
+    "kind": "game",
+    "source": "examples/moonbloom/game.ts",
+    "entry": "out/moonbloom.html",
+    "plan": "examples/moonbloom/offline.json"
+  },
+  {
     "id": "cloud-post",
     "ruleSource":"examples/cloud-post/route.ts",
     "starter": true,

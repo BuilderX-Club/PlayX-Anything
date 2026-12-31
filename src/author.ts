@@ -251,6 +251,8 @@ function check(entry: string, proofs: boolean, audit = false) {
       "playx/coach": [aliases["playx/coach"]],
       "playx/effects": [aliases["playx/effects"]],
       "playx/language": [aliases["playx/language"]],
+      "playx/walk": [aliases["playx/walk"]],
+      "playx/vista": [aliases["playx/vista"]],
       playx: [path.join(starter, "playx.d.ts")],
     },
   };
