@@ -30,6 +30,20 @@ const clip = new PerformanceClip([0,1,2], {
 
 Choose onset, response and recovery timings for the specific action. Show both the first and final pose. For rapid moves decide how to interrupt the last clip. Check events across slow frames, input cancellations and restarts.
 
+## One event, one response
+
+playx/feel keeps rules, sound, camera and picture on the same event. It adds no clock, input owner or audio bus. Create one Feel per scene inside create.
+
+```ts
+import { Feel } from "playx/feel"
+const feel = new Feel(this, fx, {
+  land: { zoom: .03, ms: 240, show: (reduced) => { /* draw the mark, tween it unless reduced */ } }
+})
+feel.contact(seal, { press: () => {}, release: () => { score(); feel.hit("land") }, cancel: () => {} })
+```
+
+fx is a Soundscape or Effects. The target needs setInteractive. contact unlocks sound on the gesture. Hiding the page suspends it. A muted or reduced-motion game must still show the result. Tweens follow the game loop, so the same ticks give the same picture. Test one tap, a cancelled touch, mute and restart.
+
 ## Sound linked to actions
 
 Use playx/soundscape for procedural effects and filtered air. It generates no soundtrack. Start on a gesture. Route hits and footsteps from crossed animation events and gameplay outcomes, never repeatedly from an idle render. Each voice uses frequencies in Hz, a positive duration in ms and a small gain. Keep a visual equivalent.

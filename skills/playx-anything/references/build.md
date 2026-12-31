@@ -7,20 +7,23 @@ The agent operates the tools. S is the absolute path of the installed Skill fold
 Use the version-matched CLI. With only this Skill, run `node "$S/scripts/tools.mjs" setup <trusted-local-tgz-or-https-url> <verified-sha256>` once from the creator workspace, never inside S. Then use that script in place of `playx`. With no matching compiler, say so and use the JS builders below.
 
     playx create story
-    playx build story/game.ts prototype.html
+    playx verify story/game.ts --quick
+    playx verify story/game.ts --full
     playx release story/game.ts release-v1
 
-This is a blank **Phaser 4** scene in a movable folder. Replace the rule in game.ts, then the replay in offline.json. Release plays the sealed ZIP offline and writes player, source, evidence and promo to a new folder. A failure prints step, last input, expected and actual. Open the record it names under .playx/runs only if that is not enough.
+This is a blank **Phaser 4** scene in a movable folder. Replace the rule in game.ts, then the replay in offline.json. Use --quick while editing and [--full](#one-check-before-release) once before release. Release writes player, source, evidence and promo to a new folder. A failure prints step, last input, expected and actual. Open the record it names under .playx/runs only if that is not enough.
 
 **Scene API.** Use only Phaser's input, clock, sound and Arcade Physics. Write short status to #state. `import hero from "./hero.png"`, then `this.load.image("hero", hero)` in preload; WAV works the same way. No URLs, Matter or World3D. offline.json steps: tick (60 per second), touch [x,y], swipe [x1,y1,x2,y2], key, down, up, expect {selector,text}, capture.
 
 ## Starter options
 
-If release cannot start Chrome, run `playx doctor --require-browser`. For an unfamiliar API consult just its [Phaser section](phaser.md). Use [exceptions](engines.md) only when the default cannot meet a requirement.
+`playx build story/game.ts preview.html` writes one playable file. If a check cannot start Chrome, run `playx doctor --require-browser`. For an unfamiliar API consult just its [Phaser section](phaser.md). Use [exceptions](engines.md) only when the default cannot meet a requirement.
 
 Examples are opt-in. `playx create pond --template pond-lights` studies atomic undo, conditional traversal and hints computed from game rules. `playx create post --template cloud-post` studies a held jump, a tracking camera and one shared input stream in feel.ts. Do not inherit their puzzle, character, art or copy. Keep one title and the /*GAME*/ script slot in shell.html.
 
 Import named animation helpers from playx/forge or the optional sound bus from playx/effects. Forge handles distance-based gait and hit events. Preserve any vendor/playx files and notices when moving a project, and keep upstream license files beside the modules. Do not add a second physics owner, input owner or audio manager.
+
+For touch actions use playx/feel. One event plays the sound, moves the camera and draws the result. One finger owns a contact, and a cancelled touch, lost focus or lifting elsewhere never counts. [Example](production.md#one-event-one-response).
 
 Use `playx create story --canvas` for the lighter Stage option. Only this option uses `playx build story/game.ts compare.html --proofs`, Factory from playx (type-only) and directions. Both formats use sibling offline.json by default. Release writes index.html, editable source.zip, game.zip, evidence and promo into a new directory. Only game.zip is for platform upload. For unrelated engines, produce a licensed self-contained HTML and use HTML release.
 
@@ -153,6 +156,22 @@ Keep delivery local unless the creator has authorized the specific deployment. I
 For a held gesture set mobile and fixedClock to true. Use a selector or viewport point for touchDown and touchMove. End with touchUp:true or touchCancel:true. Example steps:
 
     [{"touchDown":"canvas"},{"tick":36},{"touchMove":[150,220]},{"touchCancel":true},{"expect":{"selector":"#state","text":"ready"}}]
+
+## One check before release
+
+    playx plan game.ts offline.json
+    playx verify game.ts --quick
+    playx verify game.ts --full --release release-v1
+
+plan drafts a replay by playing. It records inputs that change #state, replays them from a fresh start and lists what is left to decide. It never overwrites a file or claims a win. Games whose status changes by itself need a plan by hand.
+
+--quick opens the sealed build once. It fails on page errors, network attempts, a first input that changes nothing in the asserted text, and visible controls outside the screen.
+
+--full adds the whole replay, 320×568, 390×844, 844×390 and 1200×800, rotation without losing progress, and the promo kit. The first action is repeated at the same place inside the same element at each size. Read the four screenshots it saves. With --release it also compares the ZIP and promo hashes. Without ffmpeg there is no clip to check.
+
+Mark what an expect stands for with `"proves":"success"`, `"contrast"` or `"reset"`. contrast is any different outcome, such as a failure or another choice. reset is undo or restart. If a game has none, say why in the plan: `"without":{"reset":"An endless toy"}`. Missing ones give status incomplete and exit code 1.
+
+`{"resize":[844,390]}` and `{"layout":["#undo"]}` or `{"layout":true}` are ordinary replay steps. Emulated screens are not real devices. Report those separately.
 
 ## Launch kit and Cloudflare
 

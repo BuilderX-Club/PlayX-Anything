@@ -50,7 +50,89 @@ function load(file, readInput, lang) {
   visit(file);
   return entries;
 }
+// One line per field. Nested coordinates would otherwise take a line each.
+const rows = (o) =>
+  "{\n" +
+  Object.entries(o)
+    .filter(([, v]) => v !== undefined)
+    .map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`)
+    .join(",\n") +
+  "\n}";
+// Keep the evidence of a failed replay beside the project, then let it fail.
+const failed = (brief, input, plan) => (e) => {
+  if (brief && e.failure)
+    e.evidence = brief.failureLine(
+      e.failure,
+      brief.record({ status: "failed", input, plan, ...e.failure }, e.screenshot),
+    );
+  throw e;
+};
+async function verifyCommand(args, lang) {
+  const usage =
+    "playx verify <game.ts|html|zip> [plan.json] [--quick | --full] [--release folder]";
+  const full = args.includes("--full");
+  if (full && args.includes("--quick")) throw Error(usage);
+  args = args.filter((arg) => !["--full", "--quick"].includes(arg));
+  let release;
+  const at = args.indexOf("--release");
+  if (at >= 0) [, release] = args.splice(at, 2);
+  const [input, requested] = args;
+  if (!input || args.length > 2 || (at >= 0 && (!release || !full)))
+    throw Error(usage);
+  const { plan: planFile } = locate(input, { plan: requested });
+  if (!planFile)
+    throw Error(
+      `No replay plan beside ${input}. Draft one: playx plan ${input} offline.json`,
+    );
+  const plan = JSON.parse(fs.readFileSync(planFile, "utf8"));
+  const brief = await import("./dist/report.js");
+  const { verifyGame } = await import("./dist/verify.js");
+  const result = await verifyGame(input, plan, { full, release, lang }).catch(
+    failed(brief, input, planFile),
+  );
+  if (result.blocked) {
+    process.exitCode = 1;
+    return console.log(JSON.stringify(brief.summary(result.blocked), null, 2));
+  }
+  const status = result.missing.length ? "incomplete" : "passed";
+  const { file, folder } = brief.record(
+    { status, input, plan: planFile, ...result.report },
+    null,
+    undefined,
+    result.screenshots,
+  );
+  if (status !== "passed") process.exitCode = 1;
+  console.log(
+    rows({
+      status,
+      mode: full ? "full" : "quick",
+      ...result.report,
+      ...(result.missing.length
+        ? {
+            notProven: result.missing,
+            next:
+              (result.missing.some((k) => k !== "touch")
+                ? 'Add "proves" to the matching expect. '
+                : "") +
+              (result.missing.includes("touch") ? "Replay one touch action. " : "") +
+              'Or explain a missing one in "without"',
+          }
+        : {}),
+      full: file,
+      screens: folder,
+    }),
+  );
+}
 async function run({ lang, args: [command, ...args] }) {
+  if (command === "verify") return verifyCommand(args, lang);
+  if (command === "plan") {
+    if (args.length !== 2)
+      throw Error("playx plan <game.ts|html|zip> <new-plan.json>");
+    const { draftPlan } = await import("./dist/draft.js");
+    const { report, blocked } = await draftPlan(args[0], args[1], lang);
+    if (blocked) process.exitCode = 1;
+    return console.log(report ? rows(report) : JSON.stringify(blocked, null, 2));
+  }
   const full =
     ["check", "pack", "release"].includes(command) && args.includes("--full");
   if (full) args = args.filter((arg) => arg !== "--full");
@@ -196,17 +278,7 @@ async function run({ lang, args: [command, ...args] }) {
       const proof =
         command === "release"
           ? await verify(r, plan, path.dirname(path.resolve(dest)), lang).catch(
-              (e) => {
-                if (brief && e.failure)
-                  e.evidence = brief.failureLine(
-                    e.failure,
-                    brief.record(
-                      { status: "failed", input, plan: planFile, ...e.failure },
-                      e.screenshot,
-                    ),
-                  );
-                throw e;
-              },
+              failed(brief, input, planFile),
             )
           : { report: { offline: "not-tested" }, screenshots: {} };
       if (source) {

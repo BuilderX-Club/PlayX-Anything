@@ -76,6 +76,8 @@ ${t("Offline play and delivery", "离线试玩与交付")}
   playx build <game.ts> <new.html> [look|--proofs]
   playx cloudflare --setup [--project root] [--offline]
   playx cloudflare <${t("release-dir", "验收目录")}> <worker-name> [--project root] [--profile default] [--url https://worker.account.workers.dev] --dry-run | --remote-check | --publish
+  playx plan <game.ts> <new-plan.json>
+  playx verify <game.ts> [plan.json] [--quick | --full] [--release folder]
   playx release <game.ts> <new-folder> [plan.json]
   playx release <${t("trusted-input", "可信输入")}> <${t("new-folder", "新目录")}> <${t("play-plan.json", "操作计划.json")}>
 

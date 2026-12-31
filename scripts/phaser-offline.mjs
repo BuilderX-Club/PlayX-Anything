@@ -61,6 +61,26 @@ const edits = {
    module.exports = Key;`,
     );
   },
+  "input/touch/TouchManager.js"(s) {
+    // A system-cancelled touch cannot be prevented. Chrome logs an error for trying,
+    // which failed every replay that lifts a finger this way.
+    const handler = "manager.onTouchCancel(event);\n\n                if (_this.capture)";
+    return replace(s, handler, handler.slice(0, -1) + " && event.cancelable)");
+  },
+  "tweens/TweenManager.js"(s) {
+    // Tweens follow the game loop like timers and animations already do. The wall
+    // clock made the same controlled frames end at different positions.
+    s = replace(
+      s,
+      "this.startTime = Date.now();",
+      "this.startTime = this.scene.sys.game.loop.time;",
+    );
+    return replace(
+      s,
+      "var elapsed = Date.now() - this.prevTime;",
+      "var elapsed = this.scene.sys.game.loop.time - this.prevTime;",
+    );
+  },
   "renderer/webgl/wrappers/WebGLVAOWrapper.js"(s) {
     s = replace(s, "layout.location = attributeInfo.location;", "");
     return replace(
@@ -155,6 +175,7 @@ fs.writeFileSync(
         types: [],
         paths: {
           phaser: ["./types/phaser.d.ts"],
+          "playx/feel": ["./vendor/playx/feel.ts"],
           "playx/stagecraft": ["./vendor/playx/stagecraft.ts"],
           "playx/soundscape": ["./vendor/playx/soundscape.ts"],
           "playx/coach": ["./vendor/playx/coach.ts"],

@@ -177,4 +177,6 @@ node "$S/scripts/tools.mjs" setup "$ARCHIVE" "$SHA256" --offline
 
 ### Phaser 项目如何续作
 
+用 `playx plan story/game.ts story/draft.json` 自动试玩并生成验收与宣发草案，再补充预期结局、对照结果和精彩时刻。编辑时用 `playx verify story/game.ts --quick` 快速检查，发布前用 `--full` 检查完整回放、四种屏幕、旋转和宣发物料。
+
 示例需要显式选择。`playx create post --template cloud-post` 生成《云层邮差》两关项目，`playx create pond --template pond-lights` 获得独立的三关路线谜题。之前创建的项目不受影响，可继续构建。用 `playx build pond/game.ts pond.html` 预览，`playx release pond/game.ts pond-v1` 生成玩家包与可编辑源码。两套示例共用 playx/forge 和 playx/effects，源码包仅携带该项目使用的模块、声明和署名。复开时优先解析项目里的 vendor/playx。请保留其中的许可。使用与 BUILD.txt 对应版本的 CLI 复验。

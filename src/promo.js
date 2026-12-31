@@ -63,9 +63,52 @@ export function heroFor(keys, plan) {
   );
 }
 
+// Share of pixels that visibly differ from the first picture, and whether each
+// picture is one flat colour. A name such as "start" proves nothing by itself.
+async function differences(page, pictures) {
+  return page.evaluate(
+    async (list) => {
+      const c = document.createElement("canvas"),
+        g = c.getContext("2d", { willReadFrequently: true });
+      let base;
+      const out = [];
+      for (const src of list) {
+        const img = new Image();
+        img.src = src;
+        await img.decode();
+        c.width = img.width;
+        c.height = img.height;
+        g.drawImage(img, 0, 0);
+        const { data } = g.getImageData(0, 0, c.width, c.height);
+        base ??= data;
+        let moved = 0,
+          varied = 0;
+        const total = data.length / 4;
+        for (let i = 0; i < data.length; i += 4) {
+          const far = (a, j) =>
+            Math.max(
+              Math.abs(data[i] - a[j]),
+              Math.abs(data[i + 1] - a[j + 1]),
+              Math.abs(data[i + 2] - a[j + 2]),
+            ) > 24;
+          if (base.length !== data.length || far(base, i)) moved++;
+          if (far(data, 0)) varied++;
+        }
+        out.push({ change: moved / total, blank: varied / total < 0.001 });
+      }
+      return out;
+    },
+    pictures.map(
+      (b) =>
+        `data:image/${b[0] === 0x89 ? "png" : "jpeg"};base64,` +
+        b.toString("base64"),
+    ),
+  );
+}
+
 export async function promoKit(
   browser,
-  { frames, title, description, language, reel, artwork },
+  { frames, title, description, language, reel, artwork, opening },
   plan,
   sha256,
 ) {
@@ -87,9 +130,8 @@ export async function promoKit(
       })
     : Object.values(frames);
   const names = meta.shots ?? Object.keys(frames);
-  const hero = heroFor(names, plan);
+  let hero = heroFor(names, plan);
   if (!hero || !frames[hero]) throw Error("No gameplay frame");
-  const featured = [frames[hero], ...shots.slice(names.indexOf(hero) + 1)];
   const files = {};
   shots.forEach((data, i) => (files["screen-" + (i + 1) + ".png"] = data));
   const theme = meta.theme;
@@ -99,9 +141,38 @@ export async function promoKit(
   )
     throw Error("Missing embedded img[data-playx-cover]");
   let intro;
+  const picture = {};
   const ctx = await browser.newContext({ offline: true });
   try {
     const page = await ctx.newPage();
+    if (opening) {
+      const [, ...seen] = await differences(page, [
+        opening,
+        ...names.map((k) => frames[k]),
+      ]);
+      const change = (k) => seen[names.indexOf(k)]?.change ?? 0;
+      // An opening card can survive the first input. Take the frame that moved
+      // most instead, unless the creator chose the picture.
+      if (!plan.promo?.hero && change(hero) < 0.005)
+        hero = names.reduce((a, b) => (change(b) > change(a) ? b : a), hero);
+      picture.hero = Number(change(hero).toFixed(4));
+    }
+    const clip = reel?.frames;
+    if (clip?.length > 1) {
+      const at = [...Array(8)].map((_, i) =>
+        Math.round((i / 7) * (clip.length - 1)),
+      );
+      const seen = await differences(
+        page,
+        at.map((i) => clip[i]),
+      );
+      picture.clip = {
+        turn: Number(Math.max(...seen.map((s) => s.change)).toFixed(4)),
+        blankStart: seen[0].blank,
+        blankEnd: seen.at(-1).blank,
+      };
+    }
+    const featured = [frames[hero], ...shots.slice(names.indexOf(hero) + 1)];
     const result = await page.evaluate(
       async ({
         label,
@@ -404,6 +475,7 @@ export async function promoKit(
       lang: zh ? "zh" : "en",
       playerHash: meta.translations ? "#" + meta.lang : undefined,
       hero,
+      picture,
       theme,
       controls: meta.controls,
       shots: names,

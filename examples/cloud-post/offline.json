@@ -1,14 +1,14 @@
 {
-  "size":[960,540],"fixedClock":true,
+  "size":[960,540],"mobile":true,"fixedClock":true,
   "promo":{"lang":"zh",
     "translations": {"en": {"title": "Cloud Post", "hook": "Two letters. Two rooftops. How far will you fly?", "controls": "Hold to charge. Release in gold. Watch the low wire."}},
     "title":"云层邮差","hook":"飞过山城的屋顶，把最后一封信送到月亮下。","controls":"按住蓄力，在金色区间松开。第二关小心低空电缆。","hero":"jump","shots":["jump","cable","delivered"]},
   "steps":[
     {"expect":{"selector":"#state","text":"1 ready"}},
-    {"down":"Space"},{"tick":8},{"up":"Space"},{"tick":130},{"expect":{"selector":"#state","text":"1 miss"}},
+    {"touchDown":"canvas"},{"tick":8},{"touchUp":true},{"tick":130},{"expect":{"selector":"#state","text":"1 miss","proves":"contrast"}},
     {"key":"Space"},{"tick":6},{"down":"Space"},{"tick":43},{"up":"Space"},{"tick":60},{"capture":"jump"},{"tick":70},{"expect":{"selector":"#state","text":"1 next stamps=1"}},
     {"key":"Space"},{"tick":6},{"down":"Space"},{"tick":43},{"up":"Space"},{"tick":130},{"expect":{"selector":"#state","text":"2 miss"}},
-    {"key":"Space"},{"tick":6},{"down":"Space"},{"tick":25},{"up":"Space"},{"tick":60},{"capture":"cable"},{"tick":70},{"expect":{"selector":"#state","text":"2 done stamps=1"}},{"capture":"delivered"},
-    {"key":"r"},{"tick":6},{"expect":{"selector":"#state","text":"1 ready stamps=0"}}
+    {"key":"Space"},{"tick":6},{"down":"Space"},{"tick":25},{"up":"Space"},{"tick":60},{"capture":"cable"},{"tick":70},{"expect":{"selector":"#state","text":"2 done stamps=1","proves":"success"}},{"capture":"delivered"},
+    {"key":"r"},{"tick":6},{"expect":{"selector":"#state","text":"1 ready stamps=0","proves":"reset"}}
   ]
 }

@@ -5,7 +5,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,6 +23,7 @@ jobs:
       - run: npm run verify:pond
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: npm run verify:production
+      - run: npm run verify:workflow
       - run: |
           mkdir -p out/quality
           for game in cloud-post pond-lights nap canopy-lock; do

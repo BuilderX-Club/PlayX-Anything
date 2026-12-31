@@ -255,7 +255,7 @@ export function brief(info) {
       ? `Current failure: ${JSON.stringify({ ...run, status: undefined })}`
       : "Current failure: none known. Last offline run: " + run.status,
     "API: " + info.api,
-    `Verify: playx release ${entry} <new-folder>${plan ? " " + plan : ""}. It must pass offline with a contrasting outcome and reset.`,
+    `Verify: playx verify ${entry}${plan ? " " + plan : ""} --quick while editing, --full once, then playx release ${entry} <new-folder>${plan ? " " + plan : ""}. Prove success, a contrasting outcome and reset.`,
   ].join("\n");
 }
 // Restrict implicit lookup to the game workspace. Keep plan discovery separate.

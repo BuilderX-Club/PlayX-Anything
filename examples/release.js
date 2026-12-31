@@ -35,7 +35,7 @@ if (!item || !dest || extra.length) {
         dest,
         file,
       ],
-      { stdio: "inherit", timeout: 300000 },
+      { stdio: "inherit", timeout: 600000 },
     );
     if (result.error) throw result.error;
     process.exitCode = result.status ?? 1;
