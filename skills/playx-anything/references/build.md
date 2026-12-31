@@ -64,6 +64,8 @@ create writes one lit object to tap. The entry imports `three`, version pinned, 
 
 **A place to walk through.** Start from `playx create night --template moonbloom` and replace its rules (dunes.ts) and its look (view.ts). `playx/walk` has the walker, solid things, height on the drawn ground, the clock, keys, drag and thumb stick. `playx/vista` has the canvas, light, haze and plants. One `Wave` carries the change: rules, ground, plants and sky all ask it how long ago it passed. First prove one view that holds on a tall and a wide screen, the walk there, and one answer from the world. Then add detail.
 
+Name the landmarks in `showSights`, then let the plan prove all three: `{"view":{"name":"night","shows":["arch","moon"]}}`, `{"walk":{"to":"stone"}}` with an expect on arrival, and `{"film":{"name":"opening","ticks":180,"shots":5}}`. `verify --full` replays them upright and on its side with real input. Open scene.png: it only knows that the ground, text and buttons hide things, not walls or trees. Its frame time belongs to this computer.
+
 Verify camera occlusion, model contact and the portrait framing on the sealed HTML. Emulated GPUs do not measure a phone's frame rate. If the CLI is unavailable, explain the limit. The JSON recipe below can test navigation only when appropriate. It does not establish model fidelity.
 
 ## Spatial: prove movement and purpose before decoration

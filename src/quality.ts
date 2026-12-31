@@ -84,7 +84,9 @@ export function expand(spec: unknown) {
       ...Array.from({ length: c.repeat }, () => c.steps).flat(),
       ...(c.wait ? [{ tick: c.wait }] : []),
     ];
-    if (steps.some((s) => "capture" in s || "wait" in s))
+    if (
+      steps.some((s) => ["capture", "wait", "view", "film"].some((k) => k in s))
+    )
       throw Error(
         "Use controlled ticks only. Final frames are captured automatically.",
       );
@@ -151,6 +153,8 @@ export function journeyPlan(spec: unknown) {
         needsLayout = false;
       for (const s of c.steps) {
         if ("wait" in s) throw Error("Use controlled ticks");
+        if ("view" in s || "film" in s)
+          throw Error("Use tick and capture here");
         if ("resize" in s) needsLayout = true;
         if ("layout" in s) needsLayout = false;
         if ("tick" in s) tick += Number(s.tick);

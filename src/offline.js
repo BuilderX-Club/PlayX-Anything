@@ -2,12 +2,14 @@ import {
   inputOps,
   gestureOps,
   gesture,
+  sceneOps,
   validateGestures,
   validatePromo,
+  validateScene,
   selectPromoLanguage,
 } from "./plan.js";
 import { recorder } from "./trailer.js";
-import { moments, promoKit } from "./promo.js";
+import { differences, moments, promoKit } from "./promo.js";
 import { createHash } from "node:crypto";
 import { translator } from "./locale.js";
 import fs from "node:fs";
@@ -71,6 +73,7 @@ export function reviewPlan(plan, lang = "en", observing = false) {
   )
     throw Error("reducedMotion must be boolean");
   validateGestures(steps, plan.mobile);
+  validateScene(steps, plan.fixedClock);
   const actions = [
     ...inputOps,
     "tick",
@@ -79,6 +82,8 @@ export function reviewPlan(plan, lang = "en", observing = false) {
     "capture",
     "resize",
     "layout",
+    "view",
+    "film",
   ];
   let interaction = false,
     asserted = false;
@@ -223,9 +228,7 @@ export async function auditFile(
   // watch requires the first input to change its state text. aim replays pointer
   // steps at the same place inside the same element at another size. explore
   // replaces the plan with a caller that drives the guarded page.
-  probe = /** @type {{watch?:boolean,record?:Map<number,object>,aim?:Map<number,object>,explore?:Function}} */ (
-    {}
-  ),
+  probe = /** @type {{watch?:boolean,record?:Map<number,object>,aim?:Map<number,object>,explore?:Function}} */ ({}),
 ) {
   const t = translator(lang);
   if (!probe.explore) reviewPlan(plan, lang, !!observation && !collect);
@@ -399,7 +402,20 @@ export async function auditFile(
         throw Error(t("Unexpected navigation", "出现意外页面跳转"));
     };
     const reel = collect ? recorder(plan) : null;
-    const frames = (n) => p.evaluate((k) => window.__playxTick(k), n);
+    // A long walk needs no pictures. playx/vista then moves everything but skips drawing.
+    const frames = (n, draw = true) =>
+      p.evaluate(
+        ([k, paint]) => {
+          document.documentElement.dataset.playxPaint = paint;
+          window.__playxTick(k);
+        },
+        [n, draw ? "on" : "hold"],
+      );
+    const seen = {
+      views: /** @type {Record<string,object>} */ ({}),
+      walks: /** @type {Record<string,object>} */ ({}),
+      films: /** @type {Record<string,object>} */ ({}),
+    };
     if (plan.fixedClock) await frames(2);
     if (
       await p.evaluate(
@@ -564,6 +580,43 @@ export async function auditFile(
         }
         if (faults.length)
           screenshots["layout-" + step + ".png"] = await captureFrame();
+      } else if (Object.hasOwn(sceneOps, op)) {
+        const scene = await import("../dist/scene.js");
+        if (op === "view") {
+          // The picture comes first, so a fault has something to look at.
+          screenshots[v.name + ".png"] = await captureFrame();
+          seen.views[v.name] = await scene.view(p, v);
+        } else if (op === "walk") {
+          if (plan.mobile) finger ??= await ctx.newCDPSession(p);
+          seen.walks[step] = {
+            to: v.to,
+            ...(await scene.walk(p, finger, frames, v)),
+          };
+        } else {
+          const shots = v.shots ?? 5,
+            reelOf = [await captureFrame()];
+          for (let i = 1; i <= shots; i++) {
+            if (reel) await reel.advance(v.ticks / shots, frames, p);
+            else await frames(v.ticks / shots);
+            const png = await captureFrame();
+            reelOf.push(png);
+            screenshots[`${v.name}-${i}.png`] = png;
+          }
+          // How far each picture has come from the one before the change.
+          const moved = (await differences(p, reelOf))
+            .slice(1)
+            .map((d) => Number(d.change.toFixed(3)));
+          if (Math.max(...moved) < 0.002)
+            throw differs(
+              "a visible change during film " + v.name,
+              "all pictures look alike",
+              t(
+                `Nothing visible changes in film ${v.name}`,
+                `取帧 ${v.name} 期间画面没有变化`,
+              ),
+            );
+          seen.films[v.name] = moved;
+        }
       } else if (gestureOps.includes(op)) {
         finger ??= await ctx.newCDPSession(p);
         await gesture(p, finger, op, v);
@@ -688,6 +741,7 @@ export async function auditFile(
       opening,
       first,
       layouts,
+      scene: seen,
       ...metadata,
     };
   } catch (e) {
@@ -720,7 +774,7 @@ export async function auditFile(
     await ctx.close();
   }
 }
-export async function verify(result, plan, parent, lang = "en") {
+export async function verify(result, plan, parent, lang = "en", probe = {}) {
   const t = translator(lang);
   if (!result.archive)
     throw Error(t("Static preflight failed", "静态检查未通过"));
@@ -751,6 +805,8 @@ export async function verify(result, plan, parent, lang = "en") {
       plan,
       lang,
       true,
+      null,
+      probe,
     );
 
     const sha256 = createHash("sha256").update(result.archive).digest("hex");
@@ -774,6 +830,9 @@ export async function verify(result, plan, parent, lang = "en") {
         promo: promoStatus,
         offline: "passed-for-tested-path",
         steps: outcome.steps,
+        ...(plan.steps.some((s) => Object.keys(sceneOps).some((k) => k in s))
+          ? { scene: outcome.scene }
+          : {}),
         playerLanguage: plan.promo?.translations ? outcome.language : undefined,
         reducedMotion: plan.reducedMotion !== false,
         networkAttempts: 0,

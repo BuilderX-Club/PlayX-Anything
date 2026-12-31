@@ -122,6 +122,7 @@ for (const p of [
   "dist/report.js",
   "dist/verify.js",
   "dist/draft.js",
+  "dist/scene.js",
   "dist/assets.js",
   "runtime/feel.ts",
   "dist/phaser/starters/blank/game.ts",

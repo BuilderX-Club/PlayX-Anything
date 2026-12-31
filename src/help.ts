@@ -57,7 +57,8 @@ need Phaser, vista needs Three.js:
   playx/walk         keys, stick and drag to look, solid things, one clock, a wave
                      that spreads from a spot. No engine, so rules run in a test
   playx/vista        light, haze, shadows, plants by the thousand and a canvas
-                     that suits the device. Example: --template moonbloom
+                     that suits the device. showSights tells verify where the
+                     landmarks are. Example: --template moonbloom
   Typed source: ${path.relative(process.cwd(), shared) || "."}
   A playx/feel example: "One event, one response" in references/production.md`,
 
@@ -86,6 +87,17 @@ overwrites a file or claims a win. Write the plan by hand if #state changes by i
   capture "name"   screenshot, also usable in promo
   resize [844,390]   layout true or ["#undo"]   controls stay inside the screen
 
+A place to walk through names its landmarks with showSights from playx/vista. Then:
+  view {"name":"gate","shows":["arch","moon"]}   screenshot. Each landmark is inside the
+                picture, at least 0.08 of its short side ("least"), and not behind the
+                ground, text or a button
+  walk {"to":"arch","within":1.5}   turns and walks there with the stick, or with the
+                mouse and arrow keys. Gives up after 120 s or six ways around. Distance
+                is along the ground, so expect the state you want on arrival
+  film {"name":"bloom","ticks":300,"shots":5}   plays on and takes bloom-1 to bloom-5.
+                Fails if nothing visible changes
+  walk and film need "fixedClock":true
+
 Beside steps:
   "without":{"reset":"An endless toy"}   why a game has no such outcome
   "promo":{"lang":"en","title":"…","hook":"…","controls":"…","shots":["won"],"hero":"won"}
@@ -101,6 +113,11 @@ entry unless named. Needs Chrome. playx doctor --require-browser checks that.
             rotation without losing progress, and the promo kit
   --release folder   with --full, compares a release that already exists. It does
             not make one. Run playx release first
+
+A plan with view, walk or film plays again at 390×844 and 844×390. The report adds
+landmark sizes, walking times, file size and the time this computer's graphics card
+needs for a frame. scene.png shows all pictures side by side: look at it. A page
+that declares ${profile.scene.mark} needs at least one view.
 
 The first input and its expect repeat at every size, at the same place inside the
 same element. If a canvas moves its buttons between sizes, start with a key.

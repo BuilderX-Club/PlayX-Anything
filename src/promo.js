@@ -1,4 +1,5 @@
 import { inputOps } from "./plan.js";
+import { pictures } from "../skills/playx-anything/scripts/evidence.mjs";
 import { spawnSync } from "node:child_process";
 
 // The controlled animation advances three 60 Hz ticks per gameplay frame.
@@ -40,7 +41,9 @@ function preview(shots, gameplay = false) {
 export function moments(steps) {
   const start = steps.findIndex((s) => inputOps.some((k) => k in s));
   const choices = steps.flatMap((s, i) =>
-    i > start && ("expect" in s || "tick" in s || "wait" in s) ? [i + 1] : [],
+    i > start && ["expect", "tick", "wait", "film"].some((k) => k in s)
+      ? [i + 1]
+      : [],
   );
   return new Set(
     [0, 0.35, 0.68].map((f) => choices[Math.floor(choices.length * f)]),
@@ -51,7 +54,7 @@ export function heroFor(keys, plan) {
   if (plan.promo?.hero) return plan.promo.hero;
   const start = plan.steps.findIndex((s) => inputOps.some((k) => k in s));
   const gameplay = keys.filter(
-    (name) => plan.steps.findIndex((s) => s.capture === name) > start,
+    (name) => plan.steps.findIndex((s) => pictures(s).includes(name)) > start,
   );
   return (
     gameplay.find(
@@ -65,7 +68,7 @@ export function heroFor(keys, plan) {
 
 // Share of pixels that visibly differ from the first picture, and whether each
 // picture is one flat colour. A name such as "start" proves nothing by itself.
-async function differences(page, pictures) {
+export async function differences(page, shots) {
   return page.evaluate(
     async (list) => {
       const c = document.createElement("canvas"),
@@ -98,7 +101,7 @@ async function differences(page, pictures) {
       }
       return out;
     },
-    pictures.map(
+    shots.map(
       (b) =>
         `data:image/${b[0] === 0x89 ? "png" : "jpeg"};base64,` +
         b.toString("base64"),

@@ -183,6 +183,11 @@ test("A contact label must explain the anchor. A sequence must span an input and
   }
   assert.throws(() => run([{ tick: 3 }]));
   assert.throws(() => run([{ key: "Space" }]));
+  // A film takes its own pictures. It must not pass for the player's input.
+  assert.throws(
+    () => run([{ film: { name: "f", ticks: 12, shots: 2 } }, { tick: 3 }]),
+    /tick and capture/,
+  );
   assert.throws(() =>
     run([{ key: "Space" }, { tick: 3 }, { resize: [700, 320] }]),
   );

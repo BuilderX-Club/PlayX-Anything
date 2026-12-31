@@ -1,4 +1,8 @@
 import { z } from "zod";
+import {
+  pictures,
+  played,
+} from "../skills/playx-anything/scripts/evidence.mjs";
 
 export const gestureOps = ["touchDown", "touchMove", "touchUp", "touchCancel"];
 export const inputOps = [
@@ -11,10 +15,53 @@ export const inputOps = [
   "touch",
   "swipe",
   "trail",
+  "walk",
   ...gestureOps,
 ];
 
 const frameName = z.string().regex(/^[a-z0-9_-]{1,36}$/i);
+const mark = z.string().trim().min(1).max(40);
+// Steps for a place to walk through. src/scene.ts performs them.
+export const sceneOps = {
+  view: z.strictObject({
+    name: frameName,
+    shows: z.array(mark).min(1).max(8),
+    least: z.number().positive().max(1).optional(),
+  }),
+  walk: z.strictObject({
+    to: mark,
+    within: z.number().min(0.1).max(50).optional(),
+  }),
+  film: z
+    .strictObject({
+      name: frameName,
+      ticks: z.number().int().min(12).max(900),
+      shots: z.number().int().min(2).max(8).optional(),
+    })
+    .refine((f) => f.ticks % (f.shots ?? 5) === 0, "ticks divides by shots"),
+};
+export function validateScene(steps, fixedClock) {
+  const names = new Set(),
+    place = steps.some((s) => s?.view || s?.film);
+  for (const s of steps) {
+    const [op] = Object.keys(s ?? {});
+    if (Object.hasOwn(sceneOps, op)) {
+      const read = sceneOps[op].safeParse(s[op]);
+      if (!read.success) {
+        const [issue] = read.error.issues;
+        throw Error(`${[op, ...issue.path].join(".")}: ${issue.message}`);
+      }
+      if (op !== "view" && !fixedClock)
+        throw Error(op + ' requires "fixedClock":true');
+    }
+    // Two pictures with one name would hide the first.
+    if (!place) continue;
+    for (const name of pictures(s)) {
+      if (names.has(name)) throw Error("Two pictures are called " + name);
+      names.add(name);
+    }
+  }
+}
 const copy = z
   .string()
   .max(200)
@@ -83,8 +130,11 @@ export function validatePromo(plan) {
       tick = 0,
       order = 0;
     for (const step of plan.steps) {
-      if (step.tick) tick += step.tick;
-      if (step.capture === data.data.moments[order] && step.capture) {
+      tick += played(step);
+      if (
+        pictures(step).at(-1) === data.data.moments[order] &&
+        order < data.data.moments.length
+      ) {
         if (tick - previous < 3) return false;
         previous = tick;
         order++;
@@ -94,7 +144,7 @@ export function validatePromo(plan) {
       order !== data.data.moments.length ||
       new Set(data.data.moments).size !== order ||
       data.data.moments.some(
-        (n) => plan.steps.filter((s) => s.capture === n).length !== 1,
+        (n) => plan.steps.filter((s) => pictures(s).at(-1) === n).length !== 1,
       )
     )
       return false;
@@ -104,7 +154,7 @@ export function validatePromo(plan) {
     return false;
   if (hero) names.add(hero);
   return [...names].every(
-    (name) => plan.steps.filter((s) => s?.capture === name).length === 1,
+    (name) => plan.steps.filter((s) => pictures(s).includes(name)).length === 1,
   );
 }
 
@@ -143,7 +193,7 @@ export function validateGestures(steps, mobile) {
     const op = Object.keys(s ?? {})[0];
     if (
       active &&
-      ["tap", "touch", "swipe", "trail", "drag", "click"].includes(op)
+      ["tap", "touch", "swipe", "trail", "drag", "click", "walk"].includes(op)
     )
       throw Error("Finish touch before starting another pointer action");
     if (!gestureOps.includes(op)) continue;
