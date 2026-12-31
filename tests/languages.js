@@ -10,7 +10,7 @@ const browser = await chromium.launch({
   chromiumSandbox: true,
   timeout: 18000,
 });
-const timer = setTimeout(() => browser.close().catch(() => {}), 90000);
+const timer = setTimeout(() => browser.close().catch(() => {}), 180000);
 try {
   const dir = "out/languages";
   fs.mkdirSync(dir, { recursive: true });
@@ -39,10 +39,21 @@ try {
     try {
       const p = await ctx.newPage(),
         errors = [];
-      p.setDefaultTimeout(8000);
+      const spatial = title === "Apricot Vale";
+      p.setDefaultTimeout(spatial ? 30000 : 8000);
+      if (spatial) {
+        // Exercise real touch and resize events without saturating a software
+        // GPU with continuous redraws while waiting on the automation host.
+        const epoch = new Date("2026-01-01T00:00:00Z");
+        await p.clock.install({ time: epoch });
+        await p.clock.pauseAt(new Date(epoch.getTime() + 1000));
+      }
       p.on("pageerror", (e) => errors.push(e.message));
       const el = (id) => p.locator("#" + id);
-      const tap = (id) => el(id).tap();
+      const tap = async (id) => {
+        await el(id).tap();
+        if (spatial) await p.clock.runFor(34);
+      };
       const state = (value) =>
         p.waitForFunction(
           (text) =>
@@ -55,6 +66,10 @@ try {
           value,
         );
       await p.goto(pathToFileURL(path).href + "#en");
+      if (spatial) {
+        await p.locator("body[data-loaded=yes]").waitFor();
+        await p.clock.runFor(34);
+      }
       await name(title);
       await tap("sound");
       if (title === "Pond Lights") await tap("pad4");
