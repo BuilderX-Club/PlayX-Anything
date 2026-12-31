@@ -102,7 +102,7 @@ export async function cloudflare(args, lang = "en", makeClient = client) {
   const archive = fs.readFileSync(path.join(dir, "game.zip"));
   const sha256 = createHash("sha256").update(archive).digest("hex");
   if (
-    report.profile !== profile.id ||
+    ![profile.id, profile.scene.id].includes(report.profile) ||
     report.offline !== "passed-for-tested-path" ||
     report.networkAttempts !== 0 ||
     report.sha256 !== sha256 ||
@@ -113,8 +113,10 @@ export async function cloudflare(args, lang = "en", makeClient = client) {
       t("Expected a matching offline release", "离线验收记录与游戏包不符"),
     );
   const entries = readInput("game.zip", archive, lang);
+  const checked = inspect(entries, lang);
   if (
-    !inspect(entries, lang).archive ||
+    !checked.archive ||
+    checked.report.profile !== report.profile ||
     entries.some(([p]) =>
       /(^|\/)(\.|_headers$|_redirects$|_worker\.js$|_routes\.json$|functions\/|wrangler\.|cloudflare\.config\.)/i.test(
         p,

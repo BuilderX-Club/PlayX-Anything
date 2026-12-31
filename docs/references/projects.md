@@ -1,6 +1,6 @@
 # PlayX 外部项目目录
 
-按 GitHub 仓库去重，共 140 个项目，本轮复查 24 个。包含同类产品、工具库、测试基准和领域案例。只读过其中部分文件，未对整个仓库作质量或授权背书。
+按 GitHub 仓库去重，共 141 个项目，本轮复查 24 个。包含同类产品、工具库、测试基准和领域案例。只读过其中部分文件，未对整个仓库作质量或授权背书。
 
 [引擎与技术取舍](renderer-decisions.md) · [制作工具取舍](field-production.md) · [按关键词检索](index.html) · [逐文件及版本记录](projects.json)
 
@@ -34,6 +34,7 @@
 |[0xheycat/isometric-game-skills](https://github.com/0xheycat/isometric-game-skills)|历史记录|1|0|[research](../research.md)|
 |[424431185/pixel-asset-master-skills](https://github.com/424431185/pixel-asset-master-skills)|历史记录|1|0|[research](../research.md)|
 |[anastruct/anaStruct](https://github.com/anastruct/anaStruct)|历史记录|1|0|[span](span.md)|
+|[andrewtdiz/anime-meadow](https://github.com/andrewtdiz/anime-meadow)|历史记录|1|1|[walkable-places](walkable-places.md)|
 |[anthropics/skills](https://github.com/anthropics/skills)|历史记录|2|1|[playx-skill-quality-review](playx-skill-quality-review.md)|
 |[APonder-Dev/Mendelian-Inheritance-Simulator](https://github.com/APonder-Dev/Mendelian-Inheritance-Simulator)|历史记录|1|0|[new-studies](new-studies.md)|
 |[asahidari/rigid_origami_folding_b3d](https://github.com/asahidari/rigid_origami_folding_b3d)|历史记录|1|0|[radicals](radicals.md)|

@@ -6709,6 +6709,81 @@
     ]
   },
   {
+    "title": "andrewtdiz/anime-meadow",
+    "url": "https://github.com/andrewtdiz/anime-meadow/tree/2b8ebe1bd25abede1ca88bc25ca9e80ad8ca8ce7",
+    "kind": "GitHub",
+    "revision": "2b8ebe1bd25abede1ca88bc25ca9e80ad8ca8ce7",
+    "notes": [
+      {
+        "source": "docs/references/walkable-places.md",
+        "line": 7,
+        "topic": "可走进的场景：从 Anime Meadow 学到什么",
+        "section": "来源与许可",
+        "context": "andrewtdiz/anime-meadow，MIT © 2026 Andrew DiZenzo。单次提交，约 6,400 行 TypeScript 与 GLSL，另有 Python、Go 贴图与音效脚本。复用代码或素材须保留版权与许可声明。"
+      }
+    ]
+  },
+  {
+    "title": "Clay Engine",
+    "url": "https://clayengine.com",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/walkable-places.md",
+        "line": 8,
+        "topic": "可走进的场景：从 Anime Meadow 学到什么",
+        "section": "来源与许可",
+        "context": "运行环境是 Clay Engine。条款为专有 EULA，可随作品分发其运行时，但引擎不开源。构建文档列出桌面与移动原生目标，未提到网页导出。"
+      }
+    ]
+  },
+  {
+    "title": "条款",
+    "url": "https://clayengine.com/terms",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/walkable-places.md",
+        "line": 8,
+        "topic": "可走进的场景：从 Anime Meadow 学到什么",
+        "section": "来源与许可",
+        "context": "运行环境是 Clay Engine。条款为专有 EULA，可随作品分发其运行时，但引擎不开源。构建文档列出桌面与移动原生目标，未提到网页导出。"
+      }
+    ]
+  },
+  {
+    "title": "构建文档",
+    "url": "https://docs.clayengine.com/publish/build.html",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/walkable-places.md",
+        "line": 8,
+        "topic": "可走进的场景：从 Anime Meadow 学到什么",
+        "section": "来源与许可",
+        "context": "运行环境是 Clay Engine。条款为专有 EULA，可随作品分发其运行时，但引擎不开源。构建文档列出桌面与移动原生目标，未提到网页导出。"
+      }
+    ]
+  },
+  {
+    "title": "Cloudflare 静态文件单个 25 MiB 的上限",
+    "url": "https://developers.cloudflare.com/workers/platform/limits/#static-assets",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/walkable-places.md",
+        "line": 52,
+        "topic": "可走进的场景：从 Anime Meadow 学到什么",
+        "section": "建议",
+        "context": "5. **体积（2026-12-31 已定）。** 放宽。`index.html` 里写 `<meta name=\"playx:kind\" content=\"scene\">` 的场景上限为 24 MB，读取上限从 16 MB 提到 32 MB，其他作品仍为 8 MB（`src/profile.js`）。24 MB 低于 Cloudflare 静态文件单个 25 MiB 的上限（2026-12-31 查阅）。这是本地规则，其他平台可能另有限制。上文 18.5 MB 的移植版加上声明后，通过了封包和断网 Chrome 回放，ZIP 为 12.7 MB（桌面显卡，未测手机）。先重新编码素材仍然值得：体积直接决定手机上多久能走第一步。"
+      }
+    ]
+  },
+  {
     "title": "参考作品的 Steam 画廊",
     "url": "https://store.steampowered.com/app/3176500/Wizard_Cats/?l=schinese",
     "kind": "文章与文档",

@@ -6,6 +6,7 @@ import { simple } from "acorn-walk";
 import { profile as cfg } from "./profile.js";
 import { translator } from "./locale.js";
 const text = (b) => new TextDecoder("utf-8", { fatal: true }).decode(b);
+const mb = (n) => n / 1e6 + " MB";
 function valid(p, t) {
   if (
     !p ||
@@ -24,7 +25,10 @@ export function readInput(name, b, lang = "en") {
   const t = translator(lang);
   if (b.length > cfg.maxInput)
     throw Error(
-      t("Input exceeds the local 16 MB limit", "输入超过本地读取上限 16 MB"),
+      t(
+        `Input exceeds the local ${mb(cfg.maxInput)} limit`,
+        `输入超过本地读取上限 ${mb(cfg.maxInput)}`,
+      ),
     );
   if (/\.html?$/i.test(name)) return [[name, b]];
   if (!/\.zip$/i.test(name))
@@ -105,7 +109,8 @@ export function inspect(entries, lang = "en") {
       );
   }
   let canvas = false,
-    size = 0;
+    size = 0,
+    limits = cfg;
   for (const [file, b] of files) {
     size += b.length;
     const bad = (code, msg) => flag(code, file, msg);
@@ -251,6 +256,13 @@ export function inspect(entries, lang = "en") {
         a = Object.fromEntries((n.attrs || []).map((x) => [x.name, x.value]));
       if (tag === "canvas") canvas = true;
       if (
+        file === cfg.entry &&
+        tag === "meta" &&
+        a.name === "playx:kind" &&
+        a.content === "scene"
+      )
+        limits = cfg.scene;
+      if (
         ["iframe", "a", "link", "base", "object", "embed", "form"].includes(
           tag,
         ) ||
@@ -296,13 +308,27 @@ export function inspect(entries, lang = "en") {
         "未检测到 Canvas，请检查渲染方式",
       ),
     );
-  if (size > cfg.maxBytes)
+  const limit = mb(limits.maxBytes);
+  if (size > limits.maxBytes)
     flag(
       "size",
       "ZIP",
       t(
-        "Unpacked size exceeds 8 MB. Reduce asset size",
-        "解压后超过 8 MB，请精简素材",
+        `Unpacked size exceeds ${limit}. Reduce asset size`,
+        `解压后超过 ${limit}，请精简素材`,
+      ) +
+        (limits === cfg
+          ? t(
+              `. A walkable 3D scene can declare ${cfg.scene.mark} for ${mb(cfg.scene.maxBytes)}`,
+              `。可走动的三维场景可声明 ${cfg.scene.mark}，上限为 ${mb(cfg.scene.maxBytes)}`,
+            )
+          : ""),
+    );
+  else if (size > cfg.maxBytes)
+    notes.push(
+      t(
+        `Scene over ${mb(cfg.maxBytes)}. Time its first load on a real phone`,
+        `场景超过 ${mb(cfg.maxBytes)}，请在真机上测首次加载时间`,
       ),
     );
   const archive = issues.length
@@ -311,13 +337,13 @@ export function inspect(entries, lang = "en") {
         level: 6,
         mtime: new Date(2020, 0, 1),
       });
-  if (archive?.length > cfg.maxBytes)
-    flag("size", "ZIP", t("ZIP exceeds 8 MB", "压缩后超过 8 MB"));
+  if (archive?.length > limits.maxBytes)
+    flag("size", "ZIP", t(`ZIP exceeds ${limit}`, `压缩后超过 ${limit}`));
   return {
     files,
     archive: issues.length ? null : archive,
     report: {
-      profile: cfg.id,
+      profile: limits.id,
       status: issues.length ? "blocked" : "checked",
       size,
       packed: archive?.length,
