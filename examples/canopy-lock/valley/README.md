@@ -27,11 +27,11 @@ node cli.js release examples/canopy-lock/index.html out/vale-release examples/ca
 
 ## 结构
 
-- land.ts 负责地形高度、区域、边界、移动、碰撞、滚动和闭环判定。
+- land.ts 负责地形高度、区域、边界、滚动和闭环判定。行走、碰撞、时钟、输入和染色波来自 runtime/walk.ts。
 - town.ts、street.ts、mesh.ts 负责程序化建模、物件摆放和按材质合并网格。
 - valley.ts 负责地表、远山、树木、近处植被、天空和水面倒影。远景树冠和部分草叶使用带透明通道的贴图。
-- world.ts 负责模型、日照和阴影、场景染色、跟随与俯瞰镜头。
-- main.ts 负责输入、区域图、语言和音效。贴图来源见仓库 NOTICE.md。
+- world.ts 负责模型、场景染色、跟随与俯瞰镜头。光照、画布分辨率、叠加染色和成片植物来自 runtime/vista.ts。
+- main.ts 负责按键含义、区域图、语言和音效。贴图来源见仓库 NOTICE.md。
 
 ## Ruby III 动画验证
 

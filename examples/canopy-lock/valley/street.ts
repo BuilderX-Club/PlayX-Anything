@@ -1,12 +1,12 @@
 import * as T from "three";
-import { seed } from "./land";
+import { random } from "../../../runtime/walk";
 import { Batch, tex, wall, solid, tau, type P } from "./mesh";
 const iron = "#293b3e",
   rubber = "#191d1f",
   cream = "#ffedcd";
 export function details(group: T.Group) {
   const b = new Batch(),
-    rnd = seed(31, 336);
+    rnd = random(31, 336);
   const box = b.box.bind(b),
     rod = b.rod.bind(b);
   // A glazed shopfront with timber shelves, labels and loaves behind the mullions.

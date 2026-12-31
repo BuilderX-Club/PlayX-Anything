@@ -104,6 +104,11 @@ try {
     JSON.parse(play("release", "place/game.ts", "place-v1")).networkAttempts,
     0,
   );
+  play("create", "night", "--template", "moonbloom");
+  assert.equal(
+    JSON.parse(play("verify", "night/game.ts", "--quick")).firstInput.to,
+    "far camp",
+  );
   play("create", "post", "--template", "cloud-post");
   play("build", "post/game.ts", "phaser.html");
   assert.equal(JSON.parse(play("check", "phaser.html")).status, "checked");

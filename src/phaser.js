@@ -17,6 +17,8 @@ export const modules = {
   "playx/forge": "forge-runtime.mjs",
   "playx/effects": "effects.ts",
   "playx/language": "language.ts",
+  "playx/walk": "walk.ts",
+  "playx/vista": "vista.ts",
 };
 export function kits(dir) {
   const local = path.join(dir, "vendor/playx");
@@ -109,6 +111,8 @@ export async function bundleScene(entry, engine = "phaser") {
       path.join(path.dirname(aliases["playx/forge"]), "forge-runtime.d.mts"),
     );
   }
+  // vista only borrows types from walk, which leaves no trace in the bundle.
+  if (files.has(aliases["playx/vista"])) files.add(aliases["playx/walk"]);
   if (files.has(aliases["playx/effects"]))
     notices.add(
       path.join(

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { buildSync } from "esbuild";
 const src = buildSync({
   entryPoints: ["examples/canopy-lock/valley/land.ts"],
+  bundle: true,
   write: false,
   format: "esm",
 }).outputFiles[0].text;

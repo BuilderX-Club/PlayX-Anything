@@ -42,6 +42,7 @@ export function toolSamples(miss = false) {
 export async function footSamples() {
   const code = buildSync({
     entryPoints: ["examples/canopy-lock/valley/land.ts"],
+    bundle: true,
     format: "esm",
     write: false,
   }).outputFiles[0].text;

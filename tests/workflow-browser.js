@@ -5,6 +5,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
+import { buildSync } from "esbuild";
 import { chromium } from "playwright-core";
 import { createProject } from "../dist/author.js";
 import { withBuild } from "../dist/verify.js";
@@ -398,8 +399,116 @@ try {
   const round = pass("verify", "lantern/game.ts", "--full");
   assert.equal(round.rotation, "progress kept");
   assert.equal(round.networkAttempts, 0);
+
+  // 9. A place to walk through. The template's own replay walks up to the stone with a
+  // thumb. Then the shared input owner alone, with two fingers down at once.
+  createProject(path.join(dir, "night"), false, "moonbloom");
+  const stroll = pass("verify", "night/game.ts", "--full");
+  assert.equal(stroll.rotation, "progress kept");
+  assert.equal(stroll.networkAttempts, 0);
+  const walker = buildSync({
+    entryPoints: ["runtime/walk.ts"],
+    bundle: true,
+    write: false,
+    format: "iife",
+    globalName: "walk",
+  }).outputFiles[0].text;
+  const fingers = await chromium.launch({ channel: "chrome", headless: true, chromiumSandbox: true });
+  try {
+    const context = await fingers.newContext({
+      viewport: { width: 400, height: 800 },
+      hasTouch: true,
+    });
+    const page = await context.newPage();
+    await page.setContent(
+      `<body style="margin:0"><canvas style="width:400px;height:800px;touch-action:none"></canvas>
+      <button style="position:fixed;top:0;left:0" onclick="log.clicks++">Sound</button>
+      <div id="pad" style="position:fixed;width:100px;height:100px;display:none"><i></i></div></body>`,
+    );
+    await page.addScriptTag({ content: walker });
+    await page.evaluate(() => {
+      const log = (window.log = { turn: 0, taps: [], pauses: [], keys: [], clicks: 0 });
+      window.input = new walk.WalkInput(
+        document.querySelector("canvas"),
+        {
+          look: (dx) => (log.turn += dx),
+          tap: (x, y) => log.taps.push([x, y]),
+          pause: (on) => log.pauses.push(on),
+          key: (code) => void log.keys.push(code),
+        },
+        document.querySelector("#pad"),
+      );
+    });
+    const read = () =>
+      page.evaluate(() => ({
+        aside: input.aside,
+        ahead: input.ahead,
+        run: input.run,
+        pad: document.querySelector("#pad").style.display,
+        ...log,
+      }));
+    const cdp = await context.newCDPSession(page);
+    const touch = async (type, ...points) => {
+      await cdp.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: points.map(([id, x, y]) => ({ id, x, y })),
+      });
+      // Chrome delivers moves with the next frame.
+      await page.evaluate(
+        () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+      );
+    };
+    await touch("touchStart", [1, 80, 600]);
+    await touch("touchMove", [1, 80, 500]);
+    await touch("touchStart", [1, 80, 500], [2, 300, 300]);
+    await touch("touchMove", [1, 80, 500], [2, 240, 300]);
+    let now = await read();
+    assert.deepEqual([now.aside, now.ahead, now.turn, now.pad], [0, 1, -60, "block"]);
+    // The thumb lifts. The other finger keeps looking and never becomes a stick.
+    await touch("touchEnd", [1, 80, 500]);
+    await touch("touchMove", [2, 200, 700]);
+    now = await read();
+    assert.deepEqual([now.aside, now.ahead, now.turn, now.pad], [0, 0, -100, ""]);
+    await touch("touchEnd");
+    assert.deepEqual((await read()).taps, []);
+    await page.touchscreen.tap(320, 200);
+    assert.deepEqual((await read()).taps, [[320, 200]]);
+    // The system takes the touch away, as an incoming call does.
+    await touch("touchStart", [3, 80, 600]);
+    await touch("touchMove", [3, 116, 600]);
+    assert.equal((await read()).aside, 1);
+    await touch("touchCancel");
+    assert.equal((await read()).aside, 0);
+    // After a tap on a button, Space still belongs to the game. After Tab, to the button.
+    await page.touchscreen.tap(20, 10);
+    await page.keyboard.press("Space");
+    now = await read();
+    assert.deepEqual([now.clicks, now.keys], [1, ["Space"]]);
+    await page.touchscreen.tap(320, 200);
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Space");
+    now = await read();
+    assert.deepEqual([now.clicks, now.keys], [2, ["Space", "Tab"]]);
+    // Keys add up, a shortcut is not a step, and losing focus lets go of everything.
+    await page.keyboard.down("KeyW");
+    await page.keyboard.down("ArrowRight");
+    await page.keyboard.down("Shift");
+    now = await read();
+    assert.deepEqual([now.aside, now.ahead, now.run], [1, 1, true]);
+    await page.evaluate(() => dispatchEvent(new Event("blur")));
+    now = await read();
+    assert.deepEqual([now.aside, now.ahead, now.run, now.pauses], [0, 0, false, [true]]);
+    await page.keyboard.up("Shift");
+    await page.keyboard.up("KeyW");
+    await page.keyboard.up("ArrowRight");
+    await page.keyboard.down("Control");
+    await page.keyboard.down("KeyD");
+    assert.equal((await read()).aside, 0);
+  } finally {
+    await fingers.close();
+  }
   console.log(
-    "PASS verify quick and full, 30px bar, rotation, plan draft, main picture, one-event feedback, a sharp canvas after turning and Three.js entries",
+    "PASS verify quick and full, 30px bar, rotation, plan draft, main picture, one-event feedback, a sharp canvas after turning, Three.js entries and walking with two fingers",
   );
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });

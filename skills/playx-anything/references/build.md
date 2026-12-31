@@ -62,6 +62,8 @@ create writes one lit object to tap. The entry imports `three`, version pinned, 
 - **Touch.** Aim at a sphere or box around the object. A ray can slip between two triangles, and fingers are wide.
 - **Size.** Packages stop at 8 MB. A walkable place may declare `<meta name="playx:kind" content="scene">` in shell.html and use up to 24 MB. Re-encode textures, audio and models first, and time the load on a real phone. This is a local rule. An upload target can still refuse the file.
 
+**A place to walk through.** Start from `playx create night --template moonbloom` and replace its rules (dunes.ts) and its look (view.ts). `playx/walk` has the walker, solid things, height on the drawn ground, the clock, keys, drag and thumb stick. `playx/vista` has the canvas, light, haze and plants. One `Wave` carries the change: rules, ground, plants and sky all ask it how long ago it passed. First prove one view that holds on a tall and a wide screen, the walk there, and one answer from the world. Then add detail.
+
 Verify camera occlusion, model contact and the portrait framing on the sealed HTML. Emulated GPUs do not measure a phone's frame rate. If the CLI is unavailable, explain the limit. The JSON recipe below can test navigation only when appropriate. It does not establish model fidelity.
 
 ## Spatial: prove movement and purpose before decoration

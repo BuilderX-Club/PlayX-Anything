@@ -1,0 +1,65 @@
+{
+  "size": [390, 844],
+  "mobile": true,
+  "fixedClock": true,
+  "reducedMotion": false,
+  "promo": {
+    "lang": "zh",
+    "translations": {
+      "en": {
+        "title": "Moonbloom",
+        "hook": "One touch, and the desert flowers in the middle of the night.",
+        "controls": "Drag left to walk, right to look. Touch the stone under the arch."
+      }
+    },
+    "title": "月下开花",
+    "hook": "碰一下石头，整片沙漠在夜里开花。",
+    "controls": "左手拖动走路，右手拖动环视。走到石拱下，碰一碰种子石。",
+    "hero": "bloom",
+    "shots": ["night", "opening", "bloom"]
+  },
+  "steps": [
+    { "expect": { "selector": "#state", "text": "night camp" } },
+    { "key": "Space" },
+    { "tick": 2 },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "far camp",
+        "proves": "contrast"
+      }
+    },
+    { "tick": 150 },
+    { "capture": "night" },
+    { "touchDown": [80, 640] },
+    { "touchMove": [80, 580] },
+    { "tick": 460 },
+    { "touchUp": true },
+    { "tick": 10 },
+    { "expect": { "selector": "#state", "text": "night stone" } },
+    { "touch": [195, 500] },
+    { "tick": 200 },
+    { "expect": { "selector": "#state", "text": "opening stone" } },
+    { "capture": "opening" },
+    { "tick": 420 },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "bloom stone",
+        "proves": "success"
+      }
+    },
+    { "swipe": [330, 420, 60, 430] },
+    { "tick": 2 },
+    { "capture": "bloom" },
+    { "key": "r" },
+    { "tick": 2 },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "night camp",
+        "proves": "reset"
+      }
+    }
+  ]
+}

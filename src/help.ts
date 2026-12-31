@@ -19,6 +19,8 @@ Copies a small working game into a new folder. Its parent folder must exist.
   (default)                blank Phaser ${version} scene, one tap and a restart. The canvas
                            fills the page, sharp on phones. Place things in layout()
   --template blank-3d      blank Three.js scene for real depth. Same tap and restart
+  --template moonbloom     a place to walk through: ground, stick and keys, one change
+                           that spreads from a touch
   --template pond-lights   undo, conditional moves and hints computed from rules
   --template cloud-post    a held jump, a tracking camera, one input for touch and keys
   --canvas                 a one-gesture toy on Canvas Stage, without Phaser`,
@@ -44,7 +46,7 @@ check, verify, pack and release stop on:
   open() and location changes. Rename a method of your own called open
 
 Optional modules, imported by name and shipped with source.zip. feel and stagecraft
-need Phaser:
+need Phaser, vista needs Three.js:
   playx/feel         one event drives sound, camera and picture. Safe touch contact
   playx/soundscape   short procedural sounds and a quiet background, with mute
   playx/effects      press, jump, stamp and miss sounds with a #sound button
@@ -52,6 +54,10 @@ need Phaser:
   playx/forge        gait by distance, frame events, hit stop
   playx/coach        undo cost, hints and stars computed from rules
   playx/language     Chinese and English players
+  playx/walk         keys, stick and drag to look, solid things, one clock, a wave
+                     that spreads from a spot. No engine, so rules run in a test
+  playx/vista        light, haze, shadows, plants by the thousand and a canvas
+                     that suits the device. Example: --template moonbloom
   Typed source: ${path.relative(process.cwd(), shared) || "."}
   A playx/feel example: "One event, one response" in references/production.md`,
 

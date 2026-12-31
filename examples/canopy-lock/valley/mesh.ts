@@ -1,6 +1,6 @@
 import * as T from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { type Obstacle } from "./land";
+import type { Solid } from "../../../runtime/walk";
 export const V = (x: number, y: number, z: number) => new T.Vector3(x, y, z);
 declare const textures: Record<string, string>;
 export const tex: Record<string, T.Texture> = {};
@@ -144,6 +144,6 @@ export class Batch {
     this.parts.clear();
   }
 }
-export const solid: Obstacle[] = [];
+export const solid: Solid[] = [];
 export const wall = (x: number, z: number, w: number, h: number) =>
   solid.push({ x, z, w: w * 0.5, h: h * 0.5, r: 0 });

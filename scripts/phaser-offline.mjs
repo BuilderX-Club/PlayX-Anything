@@ -182,6 +182,7 @@ fs.writeFileSync(
           "playx/forge": ["./vendor/playx/forge-runtime.d.mts"],
           "playx/effects": ["./vendor/playx/effects.ts"],
           "playx/language": ["./vendor/playx/language.ts"],
+          "playx/walk": ["./vendor/playx/walk.ts"],
         },
       },
     },
