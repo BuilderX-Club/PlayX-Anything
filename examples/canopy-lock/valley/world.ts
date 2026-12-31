@@ -10,7 +10,13 @@ export async function world(canvas: HTMLCanvasElement) {
     antialias: true,
     powerPreference: "high-performance",
   });
-  ren.shadowMap.enabled = true;
+  // Software WebGL shares CPU time with simulation, especially on headless hosts.
+  const gl = ren.getContext();
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const software = /swiftshader|llvmpipe|softpipe|software rasterizer/i.test(
+    String(gl.getParameter(info?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER)),
+  );
+  ren.shadowMap.enabled = !software;
   ren.shadowMap.type = T.PCFShadowMap;
   const scene = new T.Scene(),
     cam = new T.PerspectiveCamera(47, 1, 0.025, 900);
@@ -49,7 +55,7 @@ export async function world(canvas: HTMLCanvasElement) {
   const rim = new T.DirectionalLight(0xffebe7, 0.47);
   rim.position.set(1, 0.65, 2);
   scene.add(light, light.target, ambient, rim);
-  light.castShadow = true;
+  light.castShadow = !software;
   light.shadow.mapSize.set(1536, 1536);
   Object.assign(light.shadow.camera, {
     left: -8,
@@ -64,7 +70,7 @@ export async function world(canvas: HTMLCanvasElement) {
   light.shadow.normalBias = 0.012;
   const fog = new T.FogExp2(0xffd1ab, 0.011);
   scene.fog = fog;
-  const reflect = weather(scene),
+  const reflect = weather(scene, !software),
     tiles = landscape(scene);
   town(scene);
   const walls = solid.filter((o) => o.w && o.w > 1.5);
@@ -152,10 +158,22 @@ export async function world(canvas: HTMLCanvasElement) {
       if (p.y < Math.max(0.02, ground(p.x, p.z))) return { x: p.x, z: p.z };
     }
   }
+  // A controlled replay can advance several simulation frames in one task.
+  // Keep every pose update, but submit only the final frame before a paint.
+  let pending = false;
+  let paintTime = 0;
+  function paint() {
+    pending = false;
+    const visible = marker.visible;
+    marker.visible = false;
+    reflect(ren, cam, paintTime);
+    marker.visible = visible;
+    ren.render(scene, cam);
+  }
   function render(g: Explore, time: number, photo: boolean, aerial = false) {
     const aspect = innerWidth / innerHeight;
     const scale = Math.min(
-      2,
+      software ? 0.6 : 2,
       devicePixelRatio || 1,
       1760 / innerWidth,
       1580 / innerHeight,
@@ -253,10 +271,11 @@ export async function world(canvas: HTMLCanvasElement) {
         (tile.geometry.computeBoundingSphere(), tile.geometry.boundingSphere!);
       tile.visible = a.center.distanceTo(cam.position) < 156;
     }
-    marker.visible = false;
-    reflect(ren, cam, time);
-    marker.visible = aerial;
-    ren.render(scene, cam);
+    paintTime = time;
+    if (!pending) {
+      pending = true;
+      queueMicrotask(paint);
+    }
   }
   return { render, pick };
 }

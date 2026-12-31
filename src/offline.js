@@ -285,16 +285,19 @@ export async function auditFile(
     const start = pathToFileURL(path.resolve(entry));
     if (observation?.hash) start.hash = observation.hash;
     if (plan.promo?.translations) start.hash = plan.promo.lang;
+    // Headless Linux runners can be busy compiling the first WebGL scene
+    // after load. Bound startup separately from the per-action timeout.
+    const startupTimeout = process.env.GITHUB_ACTIONS === "true" ? 45000 : 0;
     await p.goto(start.href, {
       waitUntil: "load",
-      timeout: 16000,
+      timeout: startupTimeout || 16000,
     });
     // Asset decoding is asynchronous even for data URLs. Keep the replay clock
     // at zero until the scene has had a chance to bind the first input.
     await p.waitForFunction(
       () => document.documentElement.dataset.playxArt !== "loading",
       undefined,
-      { polling: 15, timeout: 8000 },
+      { polling: 15, timeout: startupTimeout || 8000 },
     );
     if (plan.promo?.translations) {
       const pageLanguage = await p.evaluate(
@@ -308,6 +311,7 @@ export async function auditFile(
           ),
         );
     }
+    const captureFrame = () => p.screenshot({ timeout: startupTimeout || 6500 });
     const screenshots = {},
       still = Object.create(null);
     const picks =
@@ -421,7 +425,7 @@ export async function auditFile(
         }, v);
         layouts.push({ step, size: p.viewportSize(), selectors: v, faults });
         if (faults.length)
-          screenshots["layout-" + step + ".png"] = await p.screenshot();
+          screenshots["layout-" + step + ".png"] = await captureFrame();
       } else if (gestureOps.includes(op)) {
         finger ??= await ctx.newCDPSession(p);
         await gesture(p, finger, op, v);
@@ -443,7 +447,7 @@ export async function auditFile(
       } else if (op === "capture") {
         if (!/^[a-z0-9_-]{1,36}$/i.test(v))
           throw Error(t("Invalid capture name", "截图名称无效"));
-        screenshots[v + ".png"] = await p.screenshot();
+        screenshots[v + ".png"] = await captureFrame();
       } else if (op === "key") await p.keyboard.press(v);
       else if (op === "down" || op === "up") await p.keyboard[op](v);
       else if (op === "swipe" || op === "trail") {
@@ -477,7 +481,7 @@ export async function auditFile(
         await p.mouse.up();
       } else if (op === "touch") await p.touchscreen.tap(...v);
       else await p.locator(v)[op]();
-      if (picks.has(step)) still["step-" + step] = await p.screenshot();
+      if (picks.has(step)) still["step-" + step] = await captureFrame();
       await assertion();
     }
     if (finger) await finger.detach();
@@ -497,7 +501,7 @@ export async function auditFile(
       const observed = (await node.innerText()).trim();
       if (!observed || observed.length > 1024)
         throw Error("Choose a concise state observation");
-      const image = await p.screenshot();
+      const image = await captureFrame();
       await assertion();
       return {
         screenshots,

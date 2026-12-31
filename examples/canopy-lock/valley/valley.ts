@@ -16,7 +16,7 @@ float h(vec2 x){vec3 p=fract(x.xyx*.1031);p+=dot(p,p.yzx+33.33);return fract((p.
 float n(vec2 x){vec2 i=floor(x);vec2 f=fract(x); f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 float layers(vec2 x){return .54*n(x)+.28*n(x*2.13)+.13*n(x*4.25)+.05*n(x*9.1);}
 `;
-export function weather(scene: T.Scene) {
+export function weather(scene: T.Scene, reflections = true) {
   const time = { value: 0 },
     sun = V(0.42, 0.34, -0.91).normalize();
   const sky = new T.Mesh(
@@ -84,6 +84,13 @@ export function weather(scene: T.Scene) {
   );
   water.name = "River";
   scene.add(water);
+  if (!reflections) {
+    // Reuse the water shader's off-screen sky instead of a second scene pass.
+    water.material.uniforms.mirrorVP.value.elements[15] = -1;
+    return (_ren: T.WebGLRenderer, _cam: T.PerspectiveCamera, t: number) => {
+      time.value = t;
+    };
+  }
   const rt = new T.WebGLRenderTarget(512, 288);
   const mirror = new T.PerspectiveCamera();
   const plane = new T.Plane(V(0, 1, 0), -0.02);
