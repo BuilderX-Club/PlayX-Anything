@@ -572,6 +572,19 @@
     "review": "历史记录"
   },
   {
+    "repo": "andrewtdiz/anime-meadow",
+    "urls": [
+      "https://github.com/andrewtdiz/anime-meadow/tree/2b8ebe1bd25abede1ca88bc25ca9e80ad8ca8ce7"
+    ],
+    "notes": [
+      "docs/references/walkable-places.md"
+    ],
+    "revisions": [
+      "2b8ebe1bd25abede1ca88bc25ca9e80ad8ca8ce7"
+    ],
+    "review": "历史记录"
+  },
+  {
     "repo": "anthropics/skills",
     "urls": [
       "https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/LICENSE.txt",

@@ -212,7 +212,7 @@ npm run verify:jialing
 | 生成第一人称场景 | `node cli.js play out/drift.json mission.html violet` |
 | 运行离线验收 | `node cli.js release out/cable.html city-release examples/cable-offline.json` |
 
-输出请用新文件名。对不熟悉的作品先看源码。`check` 只做静态检查，`pack` 生成本地草稿，`release` 在断网 Chrome 测试真实 ZIP。测试结论限定在已执行的路径。8 MB 是本地检查规则，哆米游接口仍只预留草稿。
+输出请用新文件名。对不熟悉的作品先看源码。`check` 只做静态检查，`pack` 生成本地草稿，`release` 在断网 Chrome 测试真实 ZIP。测试结论限定在已执行的路径。8 MB 是本地检查规则，声明为可走动三维场景的作品上限为 24 MB。哆米游接口仍只预留草稿。
 
 [工具说明](../skills/playx-anything/references/build.md) · [评测与贡献](../evals/README.md) · [参考研究](research.md) · [第三方说明与许可状态](../NOTICE.md)
 

@@ -49,6 +49,8 @@ The host calls draw immediately. Draw a meaningful first frame. Time starts on f
 
 For actual 3D inspect the project's pinned Three.js build and model pipeline first. The standalone Skill does not ship a general Three.js starter. The PlayX source checkout uses scripts/three-offline.mjs for its examples. Keep that build dependency outside the Skill. Embed authorized local assets and licenses, use one update clock, and verify camera occlusion, model contact and device support on the sealed HTML. If the toolchain is unavailable, explain the limit. The JSON recipe below can test navigation only when appropriate. It does not establish model fidelity or Three.js availability.
 
+Packages stop at 8 MB. A walkable 3D scene may declare itself with `<meta name="playx:kind" content="scene">` in the head of index.html and use up to 24 MB. Re-encode textures, audio and models first. Every megabyte delays the first step, so time the load on a real phone. This is a local rule. An upload target can still refuse the file.
+
 ## Spatial: prove movement and purpose before decoration
 
 Save a JSON recipe. This is sufficient for a working greybox:
