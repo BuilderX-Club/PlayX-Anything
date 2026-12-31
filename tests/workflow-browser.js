@@ -4,6 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
+import { chromium } from "playwright-core";
 import { createProject } from "../dist/author.js";
 import { withBuild } from "../dist/verify.js";
 
@@ -297,8 +299,77 @@ try {
     });
     assert(stats.done);
   }
+
+  // 7. The starter's canvas code fills the page at any density and after a turn, for a
+  // layout in page pixels and for a following camera with a second scene on top.
+  project("ferry", "ferry.ts");
+  const chrome = await chromium.launch({ channel: "chrome", headless: true, chromiumSandbox: true });
+  try {
+    for (const name of ["blank", "ferry"]) {
+      const file = path.join(dir, name + ".html");
+      assert.equal(play("build", name + "/game.ts", name + ".html").status, 0);
+      for (const deviceScaleFactor of [1, 1.5, 3]) {
+        const context = await chrome.newContext({
+          viewport: { width: 390, height: 844 },
+          deviceScaleFactor,
+          isMobile: true,
+          hasTouch: true,
+        });
+        const page = await context.newPage();
+        const errors = [];
+        page.on("pageerror", (e) => errors.push(e.message));
+        await page.goto(pathToFileURL(file).href);
+        await page.waitForFunction(() => document.querySelector("#state").textContent);
+        const pictures = [];
+        let taps = 0;
+        // The first wait lets a pulse finish. The second turns the phone during one.
+        for (const rest of [500, 30])
+          for (const [width, height] of [[844, 390], [320, 568], [1200, 800], [390, 844]]) {
+            await page.setViewportSize({ width, height });
+            await page.waitForFunction(
+              ([w, h, density]) => {
+                const c = document.querySelector("canvas"),
+                  b = c.getBoundingClientRect();
+                return (
+                  [b.x, b.y, b.width - w, b.height - h].every((n) => Math.abs(n) < 0.5) &&
+                  c.width === Math.floor(w * density) &&
+                  c.height === Math.floor(h * density)
+                );
+              },
+              [width, height, Math.min(deviceScaleFactor, 2)],
+              { timeout: 4000 },
+            );
+            await page.touchscreen.tap(width / 2, height / 2);
+            taps += 1;
+            await page.waitForFunction(
+              (word) => document.querySelector("#state").textContent.startsWith(word),
+              (name === "blank" ? "count " : "stops ") + taps,
+              { timeout: 4000 },
+            );
+            await page.waitForTimeout(rest);
+          }
+        for (const width of [844, 390]) {
+          await page.setViewportSize({ width, height: 1234 - width });
+          await page.waitForTimeout(500);
+          pictures.push(hash(await page.screenshot()));
+          if (name === "blank") continue;
+          // Turn away and back in the middle of a pulse. The camera returns to rest.
+          await page.touchscreen.tap(width / 2, 300);
+          await page.setViewportSize({ width: 1234 - width, height: width });
+          await page.waitForTimeout(30);
+          await page.setViewportSize({ width, height: 1234 - width });
+          await page.waitForTimeout(500);
+          assert.equal(hash(await page.screenshot()), pictures.at(-1), "the pulse returns");
+        }
+        assert.deepEqual(errors, []);
+        await context.close();
+      }
+    }
+  } finally {
+    await chrome.close();
+  }
   console.log(
-    "PASS verify quick and full, 30px bar, rotation, plan draft, main picture and one-event feedback",
+    "PASS verify quick and full, 30px bar, rotation, plan draft, main picture, one-event feedback and a sharp canvas after turning",
   );
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });

@@ -15,7 +15,8 @@ Copies a small working game into a new folder. Its parent folder must exist.
   offline.json   replay for verify and release. See playx plan --help
   assets.d.ts, tsconfig.json, types/   editor support, never shipped
 
-  (default)                blank Phaser ${version} scene, 390×844, one tap and a restart
+  (default)                blank Phaser ${version} scene, one tap and a restart. The canvas
+                           fills the page, sharp on phones. Place things in layout()
   --template pond-lights   undo, conditional moves and hints computed from rules
   --template cloud-post    a held jump, a tracking camera, one input for touch and keys
   --canvas                 a one-gesture toy on Canvas Stage, without Phaser`,

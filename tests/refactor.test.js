@@ -249,6 +249,8 @@ test("The default project is a blank scene that rebuilds after moving", async (t
   assert.doesNotMatch(game.html, /0x0funky|GameFactory-3A/);
   assert(inspect([["index.html", bytes(game.html)]]).archive);
   reviewPlan(JSON.parse(fs.readFileSync(path.join(first, "offline.json"))));
+  // At zoom 1 Phaser's resize leaves the canvas at its old page size until setZoom.
+  assert.match(authored, /scale\.resize\([^)]*\)\.setZoom\(1 \/ density\)/);
   // The entry alone is enough to change the game.
   fs.writeFileSync(
     entry,
