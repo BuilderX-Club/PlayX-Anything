@@ -7,7 +7,7 @@ import {
   STEP,
 } from "../skills/playx-anything/assets/world.js";
 import { glb } from "../skills/playx-anything/assets/glb.js";
-import { makeForm } from "../skills/playx-anything/assets/forms.js";
+import { makeForm, validateForm } from "../skills/playx-anything/assets/forms.js";
 import { compile, resolve } from "../skills/playx-anything/scripts/playx.mjs";
 import { field } from "../examples/field.js";
 import { bytes, inspect } from "../src/core.js";
@@ -230,4 +230,42 @@ test("Build from minimal input and prune unselected geometry", () => {
   assert(!output.includes("萤火山院"));
   assert(!output.includes("field.js"));
   assert.equal(resolve(spec).scene.objects[0].model, "wall0");
+});
+test("Validation-only compile keeps full-build errors and vertex counts", () => {
+  const sample = field();
+  const used = Object.values(sample.models)
+    .flat()
+    .find((p) => p.mat).mat;
+  const badMaterial = structuredClone(sample);
+  delete badMaterial.looks[1].materials[used];
+  assert.throws(
+    () => compile(badMaterial, { style: badMaterial.looks[0].id }),
+    /Use #rrggbb/,
+  );
+  const badColor = structuredClone(sample);
+  badColor.looks[1].materials[used] = { color: "not-a-color" };
+  assert.throws(
+    () => compile(badColor, { style: badColor.looks[0].id }),
+    /Use #rrggbb/,
+  );
+  const badObject = structuredClone(sample);
+  badObject.scene.objects[0].rot = [0, "x", 0];
+  assert.throws(
+    () => compile(badObject, { style: badObject.looks[0].id }),
+    /Expected XYZ rot at/,
+  );
+  const tiny = structuredClone(sample);
+  tiny.scene.objects[2].scale = 1e-20;
+  assert.throws(
+    () => compile(tiny, { style: tiny.looks[0].id }),
+    /Empty part/,
+  );
+  const models = {
+    rotor: [{ shape: "ring", size: [1, 1, 1], mat: "band" }],
+  };
+  const look = { materials: { band: "#ff2148" } };
+  assert.equal(
+    validateForm(models, "rotor", look).count,
+    makeForm(models, "rotor", look).vertices.length / 13,
+  );
 });

@@ -4,14 +4,21 @@ import { realpathSync } from "node:fs";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { makeForm, rgb } from "../assets/forms.js";
+import { makeForm, rgb, validateForm, material } from "../assets/forms.js";
 import { glb } from "../assets/glb.js";
-import { createWorld } from "../assets/world.js";
-import { buildScene } from "../assets/display.js";
+import { validateWorld } from "../assets/world.js";
+const fileCache = new Map(),
+  sourceCache = new Map();
 function load(file) {
-  return fs.readFileSync(new URL("../assets/" + file, import.meta.url), "utf8");
+  let text = fileCache.get(file);
+  if (text === undefined) {
+    text = fs.readFileSync(new URL("../assets/" + file, import.meta.url), "utf8");
+    fileCache.set(file, text);
+  }
+  return text;
 }
 function source(name) {
+  if (sourceCache.has(name)) return sourceCache.get(name);
   // Bundle our own flat, named modules only. Recipe data never becomes JS source.
   const body = load(name + ".js").replace(
     /^import\s+\{[^}]+\}\s+from\s+['"][^'"]+['"];?\s*/gm,
@@ -22,15 +29,16 @@ function source(name) {
   );
   if (!names.length) throw Error("Empty built-in module " + name);
   const fields = names.join(",");
-  return (
+  const result =
     "const {" +
     fields +
     "}=(()=>{\n" +
     body.replace(/^export /gm, "") +
     "\nreturn {" +
     fields +
-    "};})();\n"
-  );
+    "};})();\n";
+  sourceCache.set(name, result);
+  return result;
 }
 function data(value) {
   return (
@@ -116,8 +124,10 @@ export function verifyDesign(spec) {
     throw Error("Name the project and provide 1 to 4 art directions");
   if (!spec.scene && !Object.keys(spec.models || {}).length)
     throw Error("Define models");
-  const ids = new Set();
-  if (spec.scene) createWorld(spec.scene);
+  const ids = new Set(),
+    geomCache = new Map(),
+    objectCache = new Map();
+  if (spec.scene) validateWorld(spec.scene);
   for (const look of spec.looks) {
     if (!/^[a-z][a-z0-9_-]*$/i.test(look.id) || ids.has(look.id) || !look.name)
       throw Error("Need unique direction ids and names");
@@ -131,10 +141,209 @@ export function verifyDesign(spec) {
         Math.hypot(look.sun[0], look.sun[2]) < 0.0001)
     )
       throw Error("Use a nonvertical sun vector");
-    for (const name of Object.keys(spec.models))
-      makeForm(spec.models, name, look);
-    if (spec.scene) buildScene(spec, look);
+    const sigs = new Map(),
+      validatedMats = new Set();
+    for (const name of Object.keys(spec.models)) {
+      const sig = modelSig(spec.models, name, look, sigs);
+      let form = geomCache.get(sig);
+      if (form) {
+        for (const id of form.mats) material(look.materials, id);
+      } else {
+        const mats = [];
+        form = validateForm(spec.models, name, look, {}, mats);
+        form.mats = mats;
+        geomCache.set(sig, form);
+      }
+      validatedMats.add(sig);
+      let byRot = objectCache.get(sig);
+      if (!byRot) {
+        byRot = new Map();
+        objectCache.set(sig, byRot);
+      }
+      if (!byRot.has("0|1")) byRot.set("0|1", { ...form, at: [0, 0, 0] });
+    }
+    if (spec.scene)
+      validateScene(spec, look, { sigs, geomCache, objectCache, validatedMats });
   }
+}
+// Geometry depends only on resolved model content, variants and facets, not on
+// palette colors, so identical geometry can be reused across art directions.
+function geometrySig(models, name, variants, memo, visiting) {
+  const key = Object.hasOwn(variants, name) ? variants[name] : name;
+  const cached = memo.get(key);
+  if (cached !== undefined) return cached;
+  if (visiting.has(key)) return "cycle:" + JSON.stringify(key);
+  const parts = Object.hasOwn(models, key) ? models[key] : undefined;
+  if (!Array.isArray(parts)) {
+    const bad = "bad:" + JSON.stringify(key) + ":" + typeof parts;
+    memo.set(key, bad);
+    return bad;
+  }
+  visiting.add(key);
+  let out = "{" + JSON.stringify(key) + ":[";
+  for (const p of parts) {
+    if (!p || typeof p !== "object") {
+      out += JSON.stringify(p) + ",";
+      continue;
+    }
+    out += "{";
+    let first = true;
+    for (const k of Object.keys(p)) {
+      out += (first ? "" : ",") + JSON.stringify(k) + ":";
+      first = false;
+      out +=
+        k === "ref"
+          ? JSON.stringify(
+              "@" + geometrySig(models, p.ref, variants, memo, visiting),
+            )
+          : JSON.stringify(p[k]);
+    }
+    out += "},";
+  }
+  out += "]}";
+  visiting.delete(key);
+  memo.set(key, out);
+  return out;
+}
+function modelSig(models, name, look, sigs) {
+  let sig = sigs.get(name);
+  if (sig === undefined) {
+    sig =
+      geometrySig(
+        models,
+        name,
+        look.variants || {},
+        sigs.memo || (sigs.memo = new Map()),
+        sigs.visiting || (sigs.visiting = new Set()),
+      ) +
+      "|" +
+      JSON.stringify(look.facets || 12);
+    sigs.set(name, sig);
+  }
+  return sig;
+}
+const triple = (v) =>
+  Array.isArray(v) && v.length === 3 && v.every(Number.isFinite);
+function rotScaleKey(rot, scale) {
+  let r = "0";
+  if (rot && (rot[0] !== 0 || rot[1] !== 0 || rot[2] !== 0))
+    r = JSON.stringify(rot);
+  let s = "1";
+  if (typeof scale === "number") {
+    if (scale !== 1) s = JSON.stringify([scale, scale, scale]);
+  } else if (scale && (scale[0] !== 1 || scale[1] !== 1 || scale[2] !== 1))
+    s = JSON.stringify(scale);
+  return r + "|" + s;
+}
+function validateTransform(at, rot, scale, model) {
+  if (at != null && !triple(at))
+    throw Error("Expected XYZ at at " + model);
+  if (rot != null && !triple(rot))
+    throw Error("Expected XYZ rot at " + model);
+  if (
+    scale != null &&
+    !(
+      typeof scale === "number"
+        ? scale > 0
+        : triple(scale) && scale[0] > 0 && scale[1] > 0 && scale[2] > 0
+    )
+  )
+    throw Error("Invalid scale " + model);
+}
+// A cached identity/rotation form can be reused for a translated object when its
+// bounds stay far from overflow and no triangle is near the degeneracy threshold.
+function safeShift(entry, at) {
+  for (let i = 0; i < 3; i++) {
+    if (Math.abs(at[i]) > 1000) return false;
+    if (Math.abs(entry.min[i]) > 1000 || Math.abs(entry.max[i]) > 1000)
+      return false;
+    const d = at[i] - entry.at[i];
+    if (Math.abs(entry.min[i] + d) > 1000 || Math.abs(entry.max[i] + d) > 1000)
+      return false;
+  }
+  return true;
+}
+// Validate the scene build without allocating any vertex buffers. It repeats the floor,
+// the size limit and the effect dots of buildScene in display.js. Change both together.
+function validateScene(spec, look, ctx) {
+  const { scene, models } = spec;
+  const { sigs, geomCache, objectCache, validatedMats } = ctx;
+  const checkMats = (sig, form) => {
+    if (validatedMats.has(sig)) return;
+    for (const id of form.mats) material(look.materials, id);
+    validatedMats.add(sig);
+  };
+  let fixed = validateForm(
+    {
+      base: [
+        {
+          size: [scene.size[0] + 6, 0.2, scene.size[1] + 6],
+          at: [0, -0.1, 0],
+          mat: scene.floor,
+        },
+      ],
+    },
+    "base",
+    { materials: look.materials },
+  ).count;
+  for (const o of scene.objects || []) {
+    const { at, rot, scale } = o,
+      model = o.model,
+      sig = modelSig(models, model, look, sigs),
+      rk = rotScaleKey(rot, scale);
+    let byRot = objectCache.get(sig);
+    const entry = byRot?.get(rk);
+    if (entry) {
+      validateTransform(at, rot, scale, model);
+      if (!entry.nearDegenerate && safeShift(entry, at || [0, 0, 0])) {
+        checkMats(sig, entry);
+        fixed += entry.count;
+        continue;
+      }
+      const mats = [];
+      const form = validateForm(models, model, look, { at, rot, scale }, mats);
+      form.mats = mats;
+      validatedMats.add(sig);
+      fixed += form.count;
+      continue;
+    }
+    const mats = [];
+    const form = validateForm(models, model, look, { at, rot, scale }, mats);
+    form.mats = mats;
+    validatedMats.add(sig);
+    if (!byRot) {
+      byRot = new Map();
+      objectCache.set(sig, byRot);
+    }
+    byRot.set(rk, { ...form, at: at || [0, 0, 0] });
+    fixed += form.count;
+  }
+  if (fixed * 13 > 13000000) throw Error("Reduce static mesh detail");
+  const actors = new Set(
+    [
+      scene.tool?.model,
+      ...scene.objectives.map((o) => o.model),
+      ...Object.values(scene.actors || {}).map((a) => a.model),
+    ].filter(Boolean),
+  );
+  for (const name of actors) {
+    const sig = modelSig(models, name, look, sigs);
+    let form = geomCache.get(sig);
+    if (form) checkMats(sig, form);
+    else {
+      const mats = [];
+      form = validateForm(models, name, look, {}, mats);
+      form.mats = mats;
+      geomCache.set(sig, form);
+      validatedMats.add(sig);
+    }
+  }
+  for (const col of [look.accent, look.alarm || "#ff633b", "#ffffdb"])
+    validateForm(
+      { dot: [{ shape: "ball", sides: 6, mat: "c" }] },
+      "dot",
+      { materials: { c: { color: col, glow: 1.9 } } },
+    );
 }
 export function compile(spec, { review = false, model, style } = {}) {
   spec = resolve(spec);
@@ -276,9 +485,10 @@ function main(args) {
     throw Error(
       "playx.mjs review <recipe.json> <new.html> [model] | play <recipe.json> <new.html> [style] | model <recipe.json> <new.glb> <model> [style] [--instances]",
     );
-  const spec = resolve(JSON.parse(fs.readFileSync(file, "utf8")));
+  const raw = JSON.parse(fs.readFileSync(file, "utf8"));
   let result;
   if (op === "model") {
+    const spec = resolve(raw);
     verifyDesign(spec);
     const look =
       spec.looks.find((v) => v.id === (style || spec.selected)) ||
@@ -291,7 +501,7 @@ function main(args) {
       choice,
     );
   } else
-    result = compile(spec, {
+    result = compile(raw, {
       review: op === "review",
       model: op === "review" ? choice : null,
       style: choice,
