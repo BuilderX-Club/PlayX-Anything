@@ -52,28 +52,42 @@ export function captureCuts(steps, names) {
     return [{ from, to: tick, step: i + 1, moment }];
   });
 }
-export function recorder(plan) {
-  if (!plan.fixedClock || plan.promo?.trailer === false) return;
-  const cuts = plan.promo?.moments
-    ? captureCuts(plan.steps, plan.promo.moments)
-    : edits(plan.steps);
-  if (
-    !cuts.length ||
-    spawnSync("ffmpeg", ["-version"], { stdio: "ignore", timeout: 3000 })
-      .status !== 0
-  )
-    return;
+// Takes a picture every few ticks of each cut and rests on the last one. Without cuts of
+// its own it makes the trailer of the promo plan, which needs FFmpeg.
+export function recorder(
+  plan,
+  {
+    cuts = /** @type {{from:number,to:number,step:number}[]|undefined} */ (
+      undefined
+    ),
+    every = 3,
+    hold = 9,
+    budget = 48 * 1024 * 1024,
+  } = {},
+) {
+  if (!plan.fixedClock) return;
+  if (!cuts) {
+    if (plan.promo?.trailer === false) return;
+    cuts = plan.promo?.moments
+      ? captureCuts(plan.steps, plan.promo.moments)
+      : edits(plan.steps);
+    if (
+      !cuts.length ||
+      spawnSync("ffmpeg", ["-version"], { stdio: "ignore", timeout: 3000 })
+        .status !== 0
+    )
+      return;
+  }
   const samples = new Map();
   for (const cut of cuts) {
-    for (let i = cut.to; i > cut.from; i -= 3)
-      samples.set(i, i === cut.to ? 9 : 1);
+    for (let i = cut.to; i > cut.from; i -= every)
+      samples.set(i, i === cut.to ? hold : 1);
   }
   const frames = [];
   // A grainy landscape compresses very differently from a flat sprite.
   // Adapt JPEG quality while retaining the original capture dimensions.
   let quality = 90;
-  const budget = 48 * 1024 * 1024;
-  const perFrame = budget / (samples.size + 8 * cuts.length);
+  const perFrame = budget / (samples.size + (hold - 1) * cuts.length);
   let tick = 0,
     bytes = 0;
   return {

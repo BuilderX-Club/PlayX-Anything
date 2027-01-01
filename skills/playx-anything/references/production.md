@@ -89,6 +89,38 @@ Set an embedded PNG, JPEG or WebP data URL on an img with data-playx-cover durin
 
 Use fixedClock and one to four chronological capture names separated by at least three ticks. Each cut ends at the requested moment with up to 180 ticks of lead-in, bounded by the previous cut. Review share.png, story.png, cover.jpg, the real game screens and the silent trailer. The branded trailer adds title and end frames. Check the logo crop, spelling and local copy against both aspect ratios. Check timeline and ZIP digest in manifest.json. Missing FFmpeg may leave only stills. Publish only on explicit authorization.
 
+## Breakdown film
+
+A trailer shows that a game is fun. A breakdown shows how it is made: one part alone on a plain stage, the real lines of code beside it, one number lit, and the picture changing as that number moves. `playx breakdown game.ts film` makes one silent vertical film for each language. `playx breakdown --help` has every field.
+
+1. Choose two to five numbers a viewer can see at once: how high the sun stands, how many masses make a crown, how far a tap reaches. One number, one change, one short sentence. Skip a number that needs explaining.
+2. Write breakdown.ts beside game.ts. Call the game's own functions, never a copy of them:
+
+```ts
+import type { Parts } from "playx/breakdown";
+import { pads, xy } from "./paint";
+import { Pond } from "./rules";
+export const parts: Parts = {
+  reach({ canvas, height }) {
+    const pen = canvas.getContext("2d")!, k = height / 600;
+    const pond = new Pond(0), at = { ...pond.start, at: 10 };
+    return {
+      draw(seconds) { pen.reset(); pen.scale(k, k); pads(pen, pond, at, seconds, -1); },
+      marks: { reach: () => pond.choices(at).map(xy).map(([x, y]) => [x * k, y * k]) },
+    };
+  },
+};
+```
+
+3. Write breakdown.json with the lines to quote. Copy them from the file. The command finds them again at every build and stops when they have changed.
+4. Run with --quick and look at sheet.png at phone size: the code is readable, the mark touches what it explains, and the picture is different in all three stills. Then make the film.
+
+Every value builds the part again from the source with that number in it. Nothing is animated over the picture, and a number that moves nothing visible is refused. Take marks from results, such as the points of the built mesh, so that they move with it. In three dimensions turntable from playx/breakdown/three brings a stand, light and a camera, and only(mesh) hides the neighbours of a part that the game builds all at once.
+
+A part can stand alone when the game exports a function that makes or draws it from plain arguments. Rules, painters and mesh builders usually do. A number inside a Phaser scene or an update loop does not, because it runs only when the whole game runs. Move that line into an exported function that the scene calls, and change nothing else. Do not add a switch, a setter or a second copy for the film.
+
+A reveal plays the sealed game between two captures of offline.json. Put it last, and choose two moments that differ at a glance. breakdown.ts and breakdown.json never enter the player, game.zip or source.zip, and a game that imports them does not build. manifest.json names the sealed game the film was made from. Publish only on explicit authorization.
+
 For frame anchors, input scheduling and recorded art decisions, see [iteration](iteration.md).
 
 For a specific unresolved production problem see one matching [short prompt](production-prompts.md). Skip the collection for ordinary work.

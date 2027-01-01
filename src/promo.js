@@ -2,37 +2,44 @@ import { inputOps } from "./plan.js";
 import { pictures } from "../skills/playx-anything/scripts/evidence.mjs";
 import { spawnSync } from "node:child_process";
 
+// Frames arrive on stdin. A file is laid out so that it starts playing before it has
+// loaded. A pipe cannot be rewound, so it gets fragments.
+export const encoder = ({ rate, codec, out = "pipe:1", filter = "" }) => [
+  "-loglevel",
+  "error",
+  "-f",
+  "image2pipe",
+  "-framerate",
+  String(rate),
+  "-vcodec",
+  codec,
+  "-i",
+  "pipe:0",
+  "-vf",
+  "scale=trunc(iw/2)*2:trunc(ih/2)*2" + filter,
+  "-an",
+  "-pix_fmt",
+  "yuv420p",
+  "-c:v",
+  "libx264",
+  "-preset",
+  "veryfast",
+  "-movflags",
+  out === "pipe:1" ? "frag_keyframe+empty_moov" : "+faststart",
+  "-f",
+  "mp4",
+  out,
+];
 // The controlled animation advances three 60 Hz ticks per gameplay frame.
 function preview(shots, gameplay = false) {
   if (shots.length < 2) return;
   const r = spawnSync(
     "ffmpeg",
-    [
-      "-loglevel",
-      "error",
-      "-f",
-      "image2pipe",
-      "-framerate",
-      gameplay ? "20" : "1/2",
-      "-vcodec",
-      gameplay ? "mjpeg" : "png",
-      "-i",
-      "pipe:0",
-      "-vf",
-      "scale=trunc(iw/2)*2:trunc(ih/2)*2" + (gameplay ? "" : ",fps=24"),
-      "-an",
-      "-pix_fmt",
-      "yuv420p",
-      "-c:v",
-      "libx264",
-      "-preset",
-      "veryfast",
-      "-movflags",
-      "frag_keyframe+empty_moov",
-      "-f",
-      "mp4",
-      "pipe:1",
-    ],
+    encoder(
+      gameplay
+        ? { rate: 20, codec: "mjpeg" }
+        : { rate: "1/2", codec: "png", filter: ",fps=24" },
+    ),
     { input: Buffer.concat(shots), timeout: 30000, maxBuffer: 16000000 },
   );
   if (r.status === 0 && r.stdout.length) return r.stdout;

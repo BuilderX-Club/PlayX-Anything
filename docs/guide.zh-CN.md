@@ -220,6 +220,8 @@ npm run verify:jialing
 
 运行 `release` 后，在验收目录的 `promo/` 中查看实机截图、横版分享图、竖版海报和发布文案。安装 FFmpeg 后，使用固定时钟的试玩计划会根据操作和验收结果自动剪出最多三段无声实机画面，合成一条预告片。无法生成实机片段且有多张截图时，会尝试输出单独标明的轮播视频。[山城搬运工](../examples/cable-offline.json)指定交付瞬间，[Token 大胃王](../examples/token-feast-offline.json)自动取帧。计划中的 `promo.lang` 也会设置浏览器语言。
 
+拆解片讲作品是怎么做出来的。每个镜头把一个部分单独放在素底上，旁边是带文件名和行号的真实源码，只点亮一个数字，数字一变画面就跟着变。在 `game.ts` 旁放 `breakdown.ts` 和 `breakdown.json`，可以参考[苔灯夜渡](../examples/pond-lights/breakdown.json)。先运行 `node cli.js breakdown examples/pond-lights/game.ts film --quick`，看一遍 `film/sheet.png`。再换一个新目录名、去掉 `--quick`，每种语言各出一条 1080×1920 的成片。代码每次都从源文件读取，每个数值都会重新构建这一部分。这两个文件不会进入试玩包、ZIP 或源码包。全部字段见 `PLAYX_LANG=zh playx breakdown --help`，游戏需要导出什么见[制作说明](../skills/playx-anything/references/production.md#breakdown-film)。
+
 按[上线与恢复指南](cloudflare.zh-CN.md)安装官方 cf 后，运行 `node cli.js cloudflare city-release playx-cable --dry-run`。用 `--remote-check` 核对目标，经授权后用 `--publish --url https://playx-cable.YOUR-SUFFIX.workers.dev` 一条命令上线。
 
 

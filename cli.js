@@ -123,6 +123,44 @@ async function verifyCommand(args, lang) {
     }),
   );
 }
+async function breakdownCommand(args, lang) {
+  const quick = args.includes("--quick");
+  const [input, dest, shots, ...rest] = args.filter((a) => a !== "--quick");
+  if (
+    !dest ||
+    rest.length ||
+    [input, dest, shots].some((a) => a?.startsWith("-"))
+  )
+    throw Error(
+      "playx breakdown <game.ts> <new-folder> [breakdown.json] [--quick]",
+    );
+  const { plan } = locate(input);
+  const { breakdown } = await import("./dist/breakdown.js");
+  const result = await breakdown(input, dest, {
+    shots,
+    plan: plan && JSON.parse(fs.readFileSync(plan, "utf8")),
+    quick,
+    lang,
+  });
+  if (result.blocked) {
+    process.exitCode = 1;
+    const { summary } = await import("./dist/report.js");
+    return console.log(JSON.stringify(summary(result.blocked), null, 2));
+  }
+  const { films, shots: made } = result;
+  console.log(
+    rows({
+      films: quick ? films : films.map((f) => path.join(dest, f)),
+      look: path.join(dest, "sheet.png"),
+      shots: made.map((s) =>
+        s.reveal
+          ? `${s.reveal.from} to ${s.reveal.to}, ${s.seconds} s`
+          : `${s.source} ${s.number.from} to ${s.number.to}, built ${s.builds} times, moves ${Math.round(s.change * 100)}% of the picture`,
+      ),
+      sha256: result.sha256,
+    }),
+  );
+}
 async function run({ lang, args: [command, ...args] }) {
   if (command === "help" && args.length) [command, args] = [args[0], ["-h"]];
   if (command && args.some((arg) => arg === "--help" || arg === "-h")) {
@@ -132,6 +170,7 @@ async function run({ lang, args: [command, ...args] }) {
     return console.log(text || usage(lang));
   }
   if (command === "verify") return verifyCommand(args, lang);
+  if (command === "breakdown") return breakdownCommand(args, lang);
   if (command === "assets") {
     if (args.length !== 1) throw Error("playx assets <game.ts|folder>");
     const { listAssets } = await import("./dist/assets.js");

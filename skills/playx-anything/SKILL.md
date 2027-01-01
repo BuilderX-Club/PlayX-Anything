@@ -32,7 +32,7 @@ Test a contrasting choice from the same start and a shortcut. For sandboxes test
 
 ## Finish
 
-Test real input, alternate outcome and reset on the actual offline ZIP (`playx verify --help`). Changed versions need fresh evidence. For finished games run release and inspect the promo cards and clip. Deliver playable file first, editable source, controls, promo, verified results and limits. Keep evidence and author data outside exports. Preserve runtime licenses without imposing them on independent work. Explain unavailable features honestly. [Cloudflare](references/build.md#launch-kit-and-cloudflare) requires separate publication authorization.
+Test real input, alternate outcome and reset on the actual offline ZIP (`playx verify --help`). Changed versions need fresh evidence. For finished games run release and inspect the promo cards and clip. To show how a game is made: [breakdown film](references/production.md#breakdown-film). Deliver playable file first, editable source, controls, promo, verified results and limits. Keep evidence and author data outside exports. Preserve runtime licenses without imposing them on independent work. Explain unavailable features honestly. [Cloudflare](references/build.md#launch-kit-and-cloudflare) requires separate publication authorization.
 
 ## When extending PlayX
 

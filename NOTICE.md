@@ -93,6 +93,10 @@ The offline scene reuses the Ruby character described under Tail Loop. Street ge
 - wood.webp — [weathered_brown_planks](https://polyhaven.com/a/weathered_brown_planks) by Dimitrios Savva, Rico Cilliers
 - worn.webp — [worn_plaster_wall](https://polyhaven.com/a/worn_plaster_wall) by Dimitrios Savva
 
+## Breakdown film
+
+The form of the breakdown film made by src/breakdown.ts follows the making-of film of [Anime Meadow](https://github.com/andrewtdiz/anime-meadow) by Andrew DiZenzo (MIT, copyright 2026): one part on a stand, its code beside it and one number that moves. PlayX wrote its own implementation. It includes no code, footage or art of that project.
+
 ## Phaser author references
 
 The local author guides under skills/playx-anything/references/phaser include the 33 Phaser 4.3.0 Agent Skills and the custom rendering appendix from [Phaser](https://github.com/phaserjs/phaser/tree/v4.3.0/skills), copyright (c) 2026 Richard Davey, Phaser Studio Inc., under the [MIT license](skills/playx-anything/references/phaser/LICENSE.txt). PlayX removes host-discovery metadata, rewrites links and adds compatibility notes. These references are separate from game exports.
