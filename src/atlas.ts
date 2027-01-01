@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
+import { digest } from "../skills/playx-anything/scripts/project.mjs";
 export function cells(
   rgba: Uint8Array,
   w: number,
@@ -104,7 +104,7 @@ export function atlas([
       "} as const;\n",
   );
   const report = {
-    source: createHash("sha256").update(png).digest("hex"),
+    source: digest(png),
     w,
     h,
     cols: Number(cols),

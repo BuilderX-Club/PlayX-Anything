@@ -3,20 +3,27 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
-import { chromium, type Browser } from "playwright-core";
+import type { Browser } from "playwright-core";
 import { compileGame } from "./author.js";
 import { inspect, readInput } from "../src/core.js";
-import { auditFile, proofs, seal, verify } from "../src/offline.js";
+import {
+  auditFile,
+  openArchive,
+  proofs,
+  seal,
+  verify,
+} from "../src/offline.js";
 import {
   gestureOps,
   inputOps,
   sceneOps,
   selectPromoLanguage,
+  usual,
 } from "../src/plan.js";
 import { profile } from "../src/profile.js";
 import { pictures } from "../skills/playx-anything/scripts/evidence.mjs";
+import { digest } from "../skills/playx-anything/scripts/project.mjs";
 import { pace, sheet, views } from "./scene.js";
 
 export type Step = Record<string, any>;
@@ -42,7 +49,7 @@ const closed = (steps: Step[]) => {
     .map(opOf)
     .filter((op) => gestureOps.includes(op))
     .at(-1);
-  return last === undefined || last === "touchUp" || last === "touchCancel";
+  return !["touchDown", "touchMove"].includes(last ?? "");
 };
 // From the start, or from a given step, through the first result after an input.
 export function firstResult(steps: Step[], from = 0) {
@@ -120,7 +127,7 @@ export function sizePlans(plan: Plan) {
           { layout: true },
           kept,
         ]),
-        { resize: plan.size ?? [896, 540] },
+        { resize: plan.size ?? usual },
         settle,
         kept,
         ...tail.filter((s) => !s.view),
@@ -152,9 +159,6 @@ async function part<T>(name: string, run: () => Promise<T>) {
     throw error;
   }
 }
-const digest = (data: Uint8Array) =>
-  createHash("sha256").update(data).digest("hex");
-
 export function promoFaults(
   promo: Record<string, Uint8Array | string> | undefined,
   sha256: string,
@@ -189,12 +193,15 @@ export function promoFaults(
   return faults;
 }
 
-type Build = {
+export type Opened = {
+  browser: Browser;
+  work: string;
+  entry: string;
+  files: string[];
+};
+type Build = Opened & {
   game: ReturnType<typeof inspect>;
   sha256: string;
-  work: string;
-  browser: Browser;
-  entry: string;
   visit(plan: object, probe?: object): Promise<unknown>;
 };
 // Seal the current source once and open that archive, never the working tree.
@@ -209,40 +216,18 @@ export async function withBuild<T>(
   const checked = inspect(entries, lang);
   const game = checked.archive ? seal(checked, lang) : checked;
   if (!game.archive) return { blocked: game.report };
-  const work = fs.mkdtempSync(path.join(os.tmpdir(), "playx-verify-"));
-  let browser: Browser | undefined;
-  try {
-    const files = readInput("game.zip", game.archive, lang).map(
-      ([name, data]) => {
-        const file = path.join(work, name);
-        fs.mkdirSync(path.dirname(file), { recursive: true });
-        fs.writeFileSync(file, data, { flag: "wx" });
-        return file;
-      },
-    );
-    browser = await chromium.launch({
-      channel: "chrome",
-      headless: true,
-      chromiumSandbox: true,
-      timeout: 18000,
-    });
-    const entry = path.join(work, "index.html");
-    return await use({
+  const { archive } = game;
+  const prefix = path.join(os.tmpdir(), "playx-verify-");
+  return openArchive(archive, prefix, lang, (opened: Opened) => {
+    const { browser, entry, files } = opened;
+    return use({
+      ...opened,
       game,
-      sha256: digest(game.archive),
-      work,
-      browser,
-      entry,
+      sha256: digest(archive),
       visit: (plan, probe = {}) =>
-        auditFile(browser, entry, files, plan, lang, false, null, probe),
+        auditFile(browser, entry, files, plan, { ...probe, lang }),
     });
-  } finally {
-    try {
-      await browser?.close();
-    } finally {
-      fs.rmSync(work, { recursive: true, force: true });
-    }
-  }
+  }) as Promise<T>;
 }
 export async function verifyGame(
   input: string,
@@ -329,7 +314,7 @@ export async function verifyGame(
     const kit = JSON.parse(String(proof.promo!["manifest.json"]));
     let place;
     if (walked) {
-      const own = plan.size ?? [896, 540];
+      const own = plan.size ?? usual;
       const seen: [Size, Pick<Outcome, "scene" | "screenshots">][] = [
         [own, { scene: proof.report.scene, screenshots: proof.screenshots }],
       ];

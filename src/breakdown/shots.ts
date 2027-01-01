@@ -42,13 +42,6 @@ const revealShot = z.strictObject({
   // Takes over at the first picture after the change.
   then: words.optional(),
 });
-const list = z.strictObject({
-  size: z.enum(["tall", "wide"]).optional(),
-  shots: z
-    .array(z.union([codeShot, revealShot]))
-    .min(1)
-    .max(12),
-});
 export type CodeShot = z.infer<typeof codeShot>;
 export type RevealShot = z.infer<typeof revealShot>;
 export type Lang = "en" | "zh";
@@ -66,12 +59,12 @@ export function readShots(data: unknown) {
     );
   if (!shape.success) throw say("", shape.error.issues[0]);
   // Name the fault of the kind of shot that was meant.
-  shape.data.shots.forEach((shot, i) => {
+  const shots = shape.data.shots.map((shot, i): CodeShot | RevealShot => {
     const read = ("reveal" in shot ? revealShot : codeShot).safeParse(shot);
     if (!read.success) throw say("shots." + i, read.error.issues[0]);
+    return read.data;
   });
-  const shots = list.parse(data);
-  const all = shots.shots.flatMap((s) => [
+  const all = shots.flatMap((s) => [
     s.caption,
     ...("then" in s && s.then ? [s.then] : []),
   ]);
@@ -80,7 +73,7 @@ export function readShots(data: unknown) {
     throw Error(
       "breakdown.json: write every caption in en or in zh. A film needs one whole language",
     );
-  return { ...shots, langs };
+  return { size: shape.data.size, shots, langs };
 }
 
 const NUMBER = /(?<![\w.$])(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?(?![\w.])/gi;

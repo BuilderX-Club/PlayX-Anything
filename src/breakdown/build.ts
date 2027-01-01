@@ -4,8 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build, context, type BuildOptions, type Plugin } from "esbuild";
-import { kits, loaders, runtime } from "../../src/phaser.js";
-import { isThree, three, threeFile } from "../../src/three.js";
+import { engineFile, kits, loaders } from "../../src/phaser.js";
 
 const here = fileURLToPath(new URL("../../src/breakdown/", import.meta.url));
 export const shape = {
@@ -60,7 +59,7 @@ function engine(dir: string, used: Set<string>): Plugin {
     name: "playx-breakdown-engine",
     setup(b) {
       b.onResolve({ filter: /^(phaser|three)(\/|$)/ }, ({ path: name }) => {
-        if (!isThree(name) && name !== "phaser") return;
+        if (!engineFile(name)) return;
         used.add(name);
         return { namespace: "engine", path: name };
       });
@@ -112,11 +111,7 @@ export async function engineScript(dir: string, used: Set<string>) {
         setup(b) {
           b.onResolve(
             { filter: /^(phaser|three)(\/|$)/ },
-            ({ path: name }) => ({
-              path: isThree(name)
-                ? path.join(three, threeFile(name))
-                : path.join(runtime, "engine.js"),
-            }),
+            ({ path: name }) => ({ path: engineFile(name) }),
           );
         },
       },
