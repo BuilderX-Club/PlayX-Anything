@@ -145,7 +145,7 @@ function digest(dir, t, relative = "") {
   }
   return hasher.digest("hex");
 }
-function parse(args, t) {
+function parse(args, op, t) {
   let dir,
     agents,
     dry = false,
@@ -171,7 +171,14 @@ function parse(args, t) {
       throw Error(t("Unexpected argument ", "不支持的参数 ") + a);
     else dir = a;
   }
-  agents ??= ["shared"];
+  const workspace = fs.realpathSync(dir || ".");
+  if (!fs.statSync(workspace).isDirectory())
+    throw Error(t("Specify an existing workspace", "请选择已存在的工作区"));
+  // Other installers choose the folder. Without a name, doctor looks where the Skill is.
+  const home = ["shared", "claude", "workbuddy"].find((host) =>
+    fs.existsSync(path.join(workspace, hosts[host][0], "skills", name)),
+  );
+  agents ??= [(op === "doctor" && home) || "shared"];
   const locations = new Set();
   for (const host of agents) {
     if (!Object.hasOwn(hosts, host))
@@ -183,9 +190,6 @@ function parse(args, t) {
       );
     locations.add(hosts[host][0]);
   }
-  const workspace = fs.realpathSync(dir || ".");
-  if (!fs.statSync(workspace).isDirectory())
-    throw Error(t("Specify an existing workspace", "请选择已存在的工作区"));
   return { workspace, dry, browser, agents, locations };
 }
 function planAt(workspace, folder, expected, op, t) {
@@ -273,7 +277,7 @@ function apply(plan, expected, t) {
 }
 export async function manage(op, args, lang = "en") {
   const t = translator(lang);
-  const { workspace, dry, browser, agents, locations } = parse(args, t);
+  const { workspace, dry, browser, agents, locations } = parse(args, op, t);
   if (browser && op !== "doctor")
     throw Error(
       t("Use doctor --require-browser", "--require-browser 只适用于 doctor"),

@@ -4,9 +4,9 @@
 
 ## Quick start · 快速开始
 
-Use Node.js 22.20+ and npm in the project folder. Choose your coding agent and confirm the project location when prompted. Reopen your workspace after installation.
+Use Node.js 22.20+ and npm in the project folder. Choose your coding agent and confirm the project location when prompted. Reopen your workspace after installation. On the first new game the agent also installs the [PlayX tools](#tools).
 
-使用 Node.js 22.20 或更高版本和 npm。在项目目录运行命令，按提示选择客户端，确认安装到当前项目，随后重新打开工作区。
+使用 Node.js 22.20 或更高版本和 npm。在项目目录运行命令，按提示选择客户端，确认安装到当前项目，随后重新打开工作区。做第一个游戏时，Agent 会再安装一次[完整工具](#tools)。
 
 ```sh
 npx skills add BuilderX-Club/PlayX-Anything
@@ -25,7 +25,7 @@ Open a terminal in an existing game workspace. The command uses Node.js 22+ and 
 请在**打算制作游戏的工作区**运行下面的命令。第一次下载需要联网。编程 Agent 负责理解提示词，安装器不会修改模型设置、启动付费会话或上传游戏。
 
 ```sh
-npx --yes --package=https://github.com/BuilderX-Club/PlayX-Anything/archive/refs/heads/main.tar.gz playx init --all
+npx --yes --package=https://github.com/BuilderX-Club/PlayX-Anything/releases/download/v0.1.0/playx-anything-0.1.0.tgz playx init --all
 ```
 
 For one host, replace `--all` with `--agent codex`, `--agent claude`, or an ID below. Use `--agent codex,claude` for several. Omit both to install only under `.agents/skills`. Reopen the workspace. If a host asks about workspace trust, review the files before enabling them.
@@ -116,7 +116,7 @@ The installer refuses to replace unmanaged folders, local edits or symbolic link
 - **Player / 玩家** — save [arcade.html](../examples/arcade.html) and open it locally. No npm, credentials or server. Spatial games need WebGL 2. On mobile, a chat file preview may block scripts. Open the file in a browser.
 - **Skill / 创作** — the Canvas, model and first-person builders need only Node 22+ and the Skill folder. AI reasoning depends on the host. The optional pixel pipeline uses ply2d. Run it from a full checkout with npm ci.
 - **Delivery / 交付** — run npm ci in the checkout, then `node cli.js doctor ../my-game --agent codex --require-browser` to check local Chrome. The command launches and closes headless Chrome. Use your environment's browser launcher where required. An offline test runs only trusted code.
-- **Reproducibility / 复现** — the main archive changes with new commits. To pin a release, replace /archive/refs/heads/main.tar.gz with /archive/FULL_COMMIT_SHA.tar.gz using the desired full commit id.
+- **Reproducibility / 复现** — `npx skills add` takes the Skill from main, which moves on. To keep one release, run `npx skills add 'BuilderX-Club/PlayX-Anything#v0.1.0'`. The Skill of a release always asks for the tools of that release.
 
 ## Troubleshooting · 排查
 
@@ -145,21 +145,37 @@ The Skill installer installs the Skill only. The Studio interface is a separate 
 
 [动作和音效配置 / Motion and sound](../studio/README.md#media) covers the bundled Rigby2D core, optional local Earshot installation and a complete offline example.
 
-## Local candidate / 本地候选版
+<a id="tools"></a>
+## PlayX tools · 完整工具
 
-The GitHub Skill and the full CLI are distinct. A source checkout needs `npm ci --ignore-scripts` and `npm run build`. Run `npm pack` and calculate SHA-256 of the resulting archive for a local candidate. These commands do not publish it. Use the exact Skill from the same revision. This page does not promise the public main branch has been upgraded.
+The Skill is the guide. Building, testing and packaging a TypeScript game also needs the `playx` tools of the same version. The agent installs them on the first new game. To do it yourself, run this in the project root, where S is the installed Skill folder.
 
-独立 Skill 中原有 JS 工具仍可使用。新 TS 工程与验收需要配套 CLI。维护者在仓内执行上述构建和打包，在创作者自己的工作区从受信来源取得同版 tgz 和独立核对的摘要。下例在项目根目录执行，S 指向实际安装的 Skill。
+Skill 是做法，构建、试玩检查和打包由同版本的 `playx` 工具完成。第一次做新游戏时 Agent 会自己安装，也可以在项目根目录手动运行，S 指向安装好的 Skill 目录。
 
 ```sh
-node "$S/scripts/tools.mjs" setup "$ARCHIVE" "$SHA256"
+node "$S/scripts/tools.mjs" setup
 node "$S/scripts/tools.mjs" doctor --require-browser
 node "$S/scripts/tools.mjs" create story
 node "$S/scripts/tools.mjs" build story/game.ts preview.html
 node "$S/scripts/tools.mjs" release story/game.ts release-v1
 ```
 
-首次安装通过 npm 获取依赖。可用同版已缓存工具离线构建。`setup` 支持本地归档与 `--offline`，冷缓存缺少依赖时会失败。外部安装由原安装器更新，doctor 分别报告匹配的外部安装、自有安装与本地修改。素材放在项目里。重开工程可以运行 `session handoff`。工具不会自动读取云账户或发布作品。
+`setup` downloads about 40 MB from [GitHub Releases](https://github.com/BuilderX-Club/PlayX-Anything/releases) and the dependencies from npm. Everything stays in `.playx/tools` of this project, about 210 MB on disk. Delete that folder to remove it. Testing and release need Google Chrome. FFmpeg is optional and makes the trailer.
+
+`setup` 从 GitHub Releases 下载约 40 MB，再从 npm 下载依赖，全部放在本项目的 `.playx/tools`，装好后约占 210 MB，删掉这个目录就是卸载。试玩检查和导出需要 Google Chrome。FFmpeg 可选，用来剪预告片。
+
+The SHA-256 comes from the same release, so it finds a broken download, not a changed release. To check against a digest you got elsewhere, or when the download fails, fetch the archive yourself:
+
+摘要和安装包来自同一个发布页，只能发现下载损坏，不能证明发布页没被改过。想用另外核对过的摘要，或者自动下载失败时，先自己下载再安装：
+
+```sh
+curl -LO https://github.com/BuilderX-Club/PlayX-Anything/releases/download/v0.1.0/playx-anything-0.1.0.tgz
+node "$S/scripts/tools.mjs" setup playx-anything-0.1.0.tgz "$SHA256"
+```
+
+From source, run `npm ci --ignore-scripts`, `npm run build` and `npm pack` in a checkout, and use the Skill of the same commit.
+
+从源码打包：在仓库里运行 `npm ci --ignore-scripts`、`npm run build` 和 `npm pack`，并使用同一提交的 Skill。已缓存依赖时可加 `--offline`。doctor 分别报告匹配的外部安装、自有安装与本地修改。重开工程可以运行 `session handoff`。工具不会自动读取云账户或发布作品。
 
 ### Cold offline install / 首次断网安装
 

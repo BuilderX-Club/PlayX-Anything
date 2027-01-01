@@ -1,6 +1,6 @@
 # TypeScript starter
 
-`playx` means `node "$S/scripts/tools.mjs"` run from the creator workspace. If the tools are not installed, run it once with `setup <trusted-local-tgz-or-https-url> <verified-sha256>`, never inside S. With no matching compiler, say so and use the JS builders in [build.md](build.md).
+`playx` means `node "$S/scripts/tools.mjs"` run from the creator workspace. If the tools are not installed, run it once with `setup`, never inside S. It downloads the same version, about 40 MB. If that fails, say so and use the JS builders in [build.md](build.md).
 
     playx create story
     playx build story/game.ts preview.html

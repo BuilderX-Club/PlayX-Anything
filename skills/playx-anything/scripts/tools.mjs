@@ -10,6 +10,8 @@ const meta = JSON.parse(
 );
 const project = process.cwd();
 const folder = path.join(project, ".playx/tools", "cli-" + meta.version);
+// Skill and tools come from one repository. A release holds the archive and its SHA-256.
+const published = `https://github.com/BuilderX-Club/PlayX-Anything/releases/download/v${meta.version}/playx-anything-${meta.version}.tgz`;
 const packageRoot = (base) => path.join(base, "node_modules/playx-anything");
 function verify(base) {
   const root = packageRoot(base);
@@ -31,15 +33,32 @@ function run(cmd, args, cwd) {
   if (result.error) throw result.error;
   if (result.status !== 0) throw Error("Tool exited with " + result.status);
 }
+async function download(url) {
+  try {
+    const r = await fetch(url, { signal: AbortSignal.timeout(900000) });
+    if (!r.ok) throw Error("HTTP " + r.status);
+    return Buffer.from(await r.arrayBuffer());
+  } catch (e) {
+    throw Error(
+      `CLI download failed: ${url} (${e.cause?.code ?? e.message}). Fetch the archive another way, then run setup <file.tgz> <sha256>`,
+    );
+  }
+}
 async function setup(args) {
-  const [source, sha, mode, ...extra] = args;
+  let [source, sha, mode, ...extra] = args;
+  if (!args.length) {
+    if (fs.existsSync(folder)) return verify(folder);
+    console.error("Downloading PlayX " + meta.version + ", about 40 MB");
+    source = published;
+    sha = (await download(published + ".sha256")).toString().slice(0, 64);
+  }
   if (
     !source ||
     !/^[a-f0-9]{64}$/.test(sha) ||
     extra.length ||
     (mode && mode !== "--offline")
   )
-    throw Error("setup <trusted.tgz|https-url> <sha256> [--offline]");
+    throw Error("setup [<trusted.tgz|https-url> <sha256> [--offline]]");
   if (fs.existsSync(folder)) {
     if (fs.readFileSync(path.join(folder, "source.sha256"), "utf8") !== sha)
       throw Error("Different package already installed for " + meta.version);
@@ -48,9 +67,7 @@ async function setup(args) {
   let data;
   if (/^https:/.test(source)) {
     if (mode) throw Error("Use a local archive when offline");
-    const r = await fetch(source, { signal: AbortSignal.timeout(60000) });
-    if (!r.ok) throw Error("CLI download failed: " + r.status);
-    data = Buffer.from(await r.arrayBuffer());
+    data = await download(source);
   } else data = fs.readFileSync(source);
   if (createHash("sha256").update(data).digest("hex") !== sha)
     throw Error("CLI digest mismatch");
@@ -112,7 +129,7 @@ try {
       throw Error(
         "PlayX " +
           meta.version +
-          " tools not installed. Run tools.mjs setup <trusted.tgz> <sha256> in the project root.",
+          " tools not installed. Run tools.mjs setup in the project root.",
       );
     run(process.execPath, [cli, ...process.argv.slice(2)], project);
   }

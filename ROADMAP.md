@@ -11,13 +11,13 @@
 
 2027-01-01 整理。issue 和 PR 已清空，剩下的事大多需要人、设备或授权。排序依据是：先让别人用得上，再证明真的好用，最后做得更好。完成一项就在这里写上日期和证据链接。
 
-What matters most now: a public release, people and phones that are not ours, and proof that the Skill makes better games. Code comes after that.
+What matters most now: a first install by someone else, people and phones that are not ours, and proof that the Skill makes better games. Code comes after that.
 
 ### 先做 / First
 
 | 没做完的事 | 为什么重要 | 做到什么算完成 | 需要 |
 |---|---|---|---|
-| **1. 发布第一个正式版本** | README 的命令只安装 Skill。新游戏默认要用的 `playx` 命令没有公开下载，没有 Release，npm 上也没有。外部创作者只能从源码自己打包 | 公开一个带 SHA-256 的安装包，起步指引写明地址。一位没参与开发的人在干净电脑上，照 README 做出并导出一个游戏 | 发布授权和版本号，与 PX-01 一起做 |
+| **1. 外人装得上、用得起来** | 0.1.0 已提供公开安装包，Skill 会自己下载同版本工具。目前只有维护者和 CI 装过 | 一位没参与开发的人在干净电脑上，照 README 做出并导出一个游戏。记录下载时间和卡住的地方 | 一位没用过的人，可与第 2 项一起做 |
 | **2. 真人试玩** | 目前只有自动回放和维护者看截图，没有独立玩家的证据 | 至少 3 位非作者，各玩一款二维和一款三维。记录第一次操作、卡在哪里、想不想再玩 | 试玩的人，见 PX-02 |
 | **3. 真机** | 全部结果来自电脑上的 Chrome。手机帧率、首次加载和 iPhone 出声都没验证过 | 一台 iPhone（Safari）和一台安卓（Chrome），各跑一款二维和一款三维。记录加载时间、帧率、出声、转屏和切后台 | 两台手机，见 PX-08 |
 | **4. 证明 Skill 让游戏更好** | [对照实验](evals/abc/results.md)里，带 Skill 的费用约是不带的 1.2 倍，共同验收都是 6/6。已证明的好处是离线封包从 0/6 提高到 6/6。好不好玩没有盲评 | 同一需求的两组作品匿名两两对比，至少 3 人。看不出差别，就继续删减指引 | 试玩的人，可与第 2 项一起做，见 PX-06 |
@@ -39,7 +39,7 @@ What matters most now: a public release, people and phones that are not ours, an
 
 ## 从哪里开始
 
-当前版本 0.8.0-rc.8，还没有正式发布。项目采用 [Apache-2.0](LICENSE)。试玩馆收录 13 款游戏和 2 个工具。[《嘉陵夜驰》](examples/jialing/)展示如何把地理数据改编为游戏，并用同一时刻的不同画质档位检查关键信号。《雾海织星》演示法术编织、敌方反制与本地星谱。首页的游戏动图来自浏览器实录。游戏与 Skill 源码分开，样例规则不决定下一款游戏的题材。现有自动检查覆盖可玩路径和特定输入，无法替代新人试玩。模型升级、品牌触达和用户增长仍需用后续数据验证。
+第一个公开版本是 [0.1.0](CHANGELOG.md)，在 [Releases](https://github.com/BuilderX-Club/PlayX-Anything/releases) 下载。之前内部候选版用过 0.8.0-rc.1 到 rc.8 的编号，没有公开发布过。项目采用 [Apache-2.0](LICENSE)。试玩馆收录 13 款游戏和 2 个工具。[《嘉陵夜驰》](examples/jialing/)展示如何把地理数据改编为游戏，并用同一时刻的不同画质档位检查关键信号。《雾海织星》演示法术编织、敌方反制与本地星谱。首页的游戏动图来自浏览器实录。游戏与 Skill 源码分开，样例规则不决定下一款游戏的题材。现有自动检查覆盖可玩路径和特定输入，无法替代新人试玩。模型升级、品牌触达和用户增长仍需用后续数据验证。
 
 | 阶段 | 提议周期 | 社区交付 | 进入下一阶段的条件 |
 |---|---|---|---|
