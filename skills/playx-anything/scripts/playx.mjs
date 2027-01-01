@@ -49,24 +49,17 @@ function data(value) {
 }
 // Neutral blocks for early testing. Finished art stays in the caller's recipe.
 export function resolve(input) {
-  const spec = { ...input };
-  spec.models =
-    input.models && typeof input.models === "object" && !Array.isArray(input.models)
-      ? { ...input.models }
-      : (input.models ?? {});
-  if (Array.isArray(input.looks))
-    spec.looks = input.looks.map((v) => ({ ...v }));
-  else if (input.looks == null)
-    spec.looks = [
-      {
-        id: "study",
-        name: "灰盒",
-        nameEn: "Blockout",
-        descriptionEn: "Test space, interaction and occlusion.",
-        description: "测试空间、交互和遮挡。",
-      },
-    ];
-  else spec.looks = input.looks;
+  const spec = structuredClone(input);
+  spec.models ??= {};
+  spec.looks ??= [
+    {
+      id: "study",
+      name: "灰盒",
+      nameEn: "Blockout",
+      descriptionEn: "Test space, interaction and occlusion.",
+      description: "测试空间、交互和遮挡。",
+    },
+  ];
   for (const v of spec.looks) {
     v.accent ??= "#ffbc49";
     v.materials = {
@@ -77,34 +70,7 @@ export function resolve(input) {
       ...v.materials,
     };
   }
-  const rawScene = input.scene;
-  const s =
-    rawScene && typeof rawScene === "object"
-      ? (spec.scene = {
-          ...(Array.isArray(rawScene) ? {} : rawScene),
-          ...(Array.isArray(rawScene)
-            ? { ...rawScene }
-            : {}),
-          ...(Array.isArray(rawScene.objects)
-            ? { objects: rawScene.objects.map((o) => ({ ...o })) }
-            : {}),
-          ...(Array.isArray(rawScene.objectives)
-            ? { objectives: rawScene.objectives.map((o) => ({ ...o })) }
-            : {}),
-          ...(rawScene.actors &&
-          typeof rawScene.actors === "object" &&
-          !Array.isArray(rawScene.actors)
-            ? {
-                actors: Object.fromEntries(
-                  Object.entries(rawScene.actors).map(([k, a]) => [
-                    k,
-                    { ...a },
-                  ]),
-                ),
-              }
-            : {}),
-        })
-      : rawScene;
+  const s = spec.scene;
   if (!s) return spec;
   spec.intro ??= s.objectives?.map((o) => o.title).join(" · ");
   s.floor ??= "ground";
