@@ -93,6 +93,18 @@ The offline scene reuses the Ruby character described under Tail Loop. Street ge
 - wood.webp — [weathered_brown_planks](https://polyhaven.com/a/weathered_brown_planks) by Dimitrios Savva, Rico Cilliers
 - worn.webp — [worn_plaster_wall](https://polyhaven.com/a/worn_plaster_wall) by Dimitrios Savva
 
+## Greenwake / 风起草生
+
+The walkable world in examples/meadow follows the look and the opening of [Anime Meadow](https://github.com/andrewtdiz/anime-meadow) by Andrew DiZenzo (MIT, copyright 2026): a gray hall that turns into a painted meadow. Its palette, its way of shading grass, leaves and stone, and the order of the change were studied from that project. The code, the layout, the rules, the words and the sounds were written for PlayX. No file of Anime Meadow is included.
+
+The traveller in examples/meadow/hero is a new figure put together by examples/meadow/hero/build.py from three CC0 1.0 sources:
+
+- Clothes, boots and hands — Male_Ranger of [Modular Character Outfits - Fantasy](https://quaternius.com/packs/modularcharacteroutfitsfantasy.html) by Quaternius, free Standard edition, folder Legacy. SHA-256 of the archive d7d1196601ddeade…, downloaded 2026-12-31. Recoloured, simplified, without hood and pauldron.
+- Standing, walking, running, falling and landing — [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) by Quaternius, free Standard edition, UAL1_Standard.glb, SHA-256 69591853d817488e…
+- Face, hair and neck — the VRoid sample Sakurada Fumiriya by pixiv, from [madjin/vrm-samples](https://github.com/madjin/vrm-samples), SHA-256 d8fb05f33e377df0…. The licence written in the file is CC0. Recoloured, rescaled and simplified, with its own eyes and a mark on the cheek. The school clothes of the sample are not used.
+
+The climb, the glide, the cloak, the scarf, the leaf and the sprig in the hair were made for this game. traveller.glb has SHA-256 215f9f7c8808f0cc…. CC0 asks for no credit. It is given so that others can find the sources. This credit does not suggest that their authors endorse PlayX.
+
 ## Breakdown film
 
 The form of the breakdown film made by src/breakdown.ts follows the making-of film of [Anime Meadow](https://github.com/andrewtdiz/anime-meadow) by Andrew DiZenzo (MIT, copyright 2026): one part on a stand, its code beside it and one number that moves. PlayX wrote its own implementation. It includes no code, footage or art of that project.

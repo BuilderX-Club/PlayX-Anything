@@ -958,6 +958,14 @@
     "plan": "examples/moonbloom/offline.json"
   },
   {
+    "id": "meadow",
+    "ruleSource":"examples/meadow/rules.ts",
+    "kind": "game",
+    "source": "examples/meadow/game.ts",
+    "entry": "out/meadow.html",
+    "plan": "examples/meadow/offline.json"
+  },
+  {
     "id": "cloud-post",
     "ruleSource":"examples/cloud-post/route.ts",
     "starter": true,

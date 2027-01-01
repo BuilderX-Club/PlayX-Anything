@@ -33,7 +33,7 @@ function verify(html, id) {
       html.includes(fs.readFileSync("dist/phaser/LICENSE.md", "utf8").trim()),
       "Missing Phaser license: " + id,
     );
-  if (["blank-3d", "moonbloom"].includes(id)) {
+  if (["blank-3d", "moonbloom", "meadow"].includes(id)) {
     assert(html.includes(three), "Missing Three.js MIT license: " + id);
     assert(!html.includes("Phaser Studio"), "Unused engine in " + id);
   }
@@ -70,6 +70,7 @@ for (const g of catalog.filter((g) => g.kind === "game")) {
     "album-reed",
     "blank-3d",
     "moonbloom",
+    "meadow",
   ].includes(g.id);
   rows.push({
     id: g.id,

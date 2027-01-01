@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="playx:kind" content="scene" />
+    <meta name="theme-color" content="#8f979d" />
+    <title>风起草生</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #8f979d;
+        color: #fff;
+        font:
+          500 15px/1.5 system-ui,
+          sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      header {
+        position: fixed;
+        top: max(14px, env(safe-area-inset-top));
+        left: max(18px, env(safe-area-inset-left));
+        right: max(14px, env(safe-area-inset-right));
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        pointer-events: none;
+      }
+      h1 {
+        margin: 0;
+        font:
+          600 19px/1.3 "Songti SC",
+          "STSong",
+          Georgia,
+          serif;
+        letter-spacing: 0.08em;
+        text-shadow: 0 1px 10px #1230408c;
+      }
+      #chimes {
+        display: flex;
+        gap: 5px;
+        margin-left: 8px;
+      }
+      #chimes i {
+        width: 13px;
+        height: 15px;
+        border: 2px solid #fff;
+        border-radius: 7px 7px 4px 4px;
+        opacity: 0.75;
+        filter: drop-shadow(0 1px 3px #12304066);
+      }
+      #chimes i.on {
+        opacity: 1;
+        background: var(--c);
+      }
+      header span {
+        flex: 1;
+      }
+      button {
+        min-width: 44px;
+        min-height: 40px;
+        padding: 6px 14px;
+        border: 1px solid #ffffff4d;
+        border-radius: 20px;
+        background: #16323c8c;
+        color: inherit;
+        font: inherit;
+        font-size: 13px;
+        white-space: nowrap;
+        cursor: pointer;
+        pointer-events: auto;
+        touch-action: manipulation;
+      }
+      button[aria-pressed="false"] {
+        text-decoration: line-through;
+        opacity: 0.7;
+      }
+      button:focus-visible {
+        outline: 2px solid #e9ff9a;
+        outline-offset: 2px;
+      }
+      #act {
+        position: fixed;
+        right: max(26px, env(safe-area-inset-right));
+        bottom: max(108px, calc(env(safe-area-inset-bottom) + 86px));
+        width: 78px;
+        height: 78px;
+        border: 2px solid #ffffffa6;
+        border-radius: 50%;
+        background: #16323c73;
+        font-size: 16px;
+        font-weight: 600;
+        touch-action: none;
+      }
+      #act:active {
+        scale: 0.93;
+        background: #16323cb3;
+      }
+      @media (pointer: fine) {
+        #act {
+          bottom: 26px;
+          width: 64px;
+          height: 64px;
+          font-size: 14px;
+        }
+      }
+      #breath {
+        --left: 1;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: conic-gradient(
+          #b7f05a calc(var(--left) * 360deg),
+          #10303a73 0
+        );
+        mask: radial-gradient(closest-side, #0000 58%, #000 62%);
+        pointer-events: none;
+      }
+      #breath.low {
+        background: conic-gradient(
+          #ff7a4d calc(var(--left) * 360deg),
+          #10303a73 0
+        );
+      }
+      #tip {
+        position: fixed;
+        left: 50%;
+        bottom: max(22px, env(safe-area-inset-bottom));
+        translate: -50% 0;
+        width: max-content;
+        max-width: min(90vw, 560px);
+        margin: 0;
+        padding: 9px 18px;
+        border-radius: 20px;
+        background: #16323ca6;
+        text-align: center;
+        text-wrap: balance;
+        pointer-events: none;
+      }
+      /* A phone on its side has no height to spare. The bar has room in the middle. */
+      @media (max-height: 480px) {
+        header {
+          gap: 4px;
+        }
+        header button {
+          padding-inline: 10px;
+        }
+        #act {
+          bottom: max(26px, env(safe-area-inset-bottom));
+        }
+        #tip {
+          top: max(12px, env(safe-area-inset-top));
+          bottom: auto;
+          max-width: calc(100vw - 430px);
+          padding-block: 7px;
+          line-height: 1.35;
+        }
+      }
+      /* English words are longer. All of the bar still has to fit on one line. */
+      @media (max-width: 420px) {
+        h1 {
+          font-size: 17px;
+          letter-spacing: 0.02em;
+        }
+        header {
+          left: max(14px, env(safe-area-inset-left));
+          gap: 4px;
+        }
+        header button {
+          padding-inline: 10px;
+        }
+      }
+      @media (max-width: 350px) {
+        h1:has(+ #chimes:not([hidden])) {
+          display: none;
+        }
+        #chimes {
+          margin-left: 0;
+        }
+      }
+      #stick {
+        display: none;
+        position: fixed;
+        width: 108px;
+        height: 108px;
+        border: 1px solid #ffffff80;
+        border-radius: 50%;
+        background: #ffffff1f;
+        pointer-events: none;
+      }
+      #stick i {
+        position: absolute;
+        inset: 33px;
+        border-radius: 50%;
+        background: #f4ffdcb8;
+      }
+      #state {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <header>
+      <h1 id="name"></h1>
+      <div id="chimes" hidden>
+        <i style="--c: #ffd34d"></i><i style="--c: #7fe0ff"></i
+        ><i style="--c: #ff9ec4"></i>
+      </div>
+      <span></span>
+      <button id="again" hidden></button>
+      <button id="sound" aria-pressed="true"></button>
+      <button id="lang"></button>
+    </header>
+    <div id="stick"><i></i></div>
+    <div id="breath" hidden></div>
+    <button id="act" hidden></button>
+    <p id="tip"></p>
+    <output id="state">loading</output>
+    <script>
+      /*GAME*/
+    </script>
+  </body>
+</html>

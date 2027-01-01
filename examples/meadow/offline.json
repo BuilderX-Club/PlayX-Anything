@@ -1,0 +1,67 @@
+{
+  "size": [390, 844],
+  "mobile": true,
+  "fixedClock": true,
+  "reducedMotion": false,
+  "promo": {
+    "lang": "zh",
+    "translations": {
+      "en": {
+        "title": "Greenwake",
+        "hook": "Touch the seed, and a gray hall grows into a world you can climb and glide across.",
+        "controls": "Drag left to walk, right to look. The button jumps, glides and lets go."
+      }
+    },
+    "title": "风起草生",
+    "hook": "碰一下种子，灰色大厅长成一个能爬、能飞的小世界。",
+    "controls": "左手拖动走路，右手拖动环视。按钮用来跳、滑翔和松手。",
+    "hero": "world",
+    "shots": ["hall", "growing-3", "world", "climb", "chime"],
+    "moments": ["growing-5", "chime"]
+  },
+  "steps": [
+    { "expect": { "selector": "#state", "text": "gray foot 000" } },
+    { "view": { "name": "hall", "shows": ["seed"] } },
+    { "key": "Space" },
+    { "tick": 4 },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "gray air 000",
+        "proves": "contrast"
+      }
+    },
+    { "tick": 90 },
+    { "walk": { "to": "seed", "within": 2 } },
+    { "capture": "before" },
+    { "touch": [195, 430] },
+    { "film": { "name": "growing", "ticks": 240, "shots": 5 } },
+    { "tick": 300 },
+    { "expect": { "selector": "#state", "text": "world foot 000" } },
+    { "view": { "name": "world", "shows": ["summit"] } },
+    { "walk": { "to": "chime1", "within": 2 } },
+    { "down": "ArrowUp" },
+    { "tick": 150 },
+    { "capture": "climb" },
+    { "tick": 150 },
+    { "up": "ArrowUp" },
+    { "tick": 60 },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "world foot 100",
+        "proves": "success"
+      }
+    },
+    { "capture": "chime" },
+    { "key": "r" },
+    { "tick": 2 },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "gray foot 000",
+        "proves": "reset"
+      }
+    }
+  ]
+}
