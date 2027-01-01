@@ -6,73 +6,16 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  statuses: read
 # A new commit on a pull request stops the run of the one before. main always finishes.
 concurrency:
   group: verify-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
+# scripts/check.ts holds the commands of every group.
 jobs:
-  # There is no graphics card here, so 3D frames are slow. The suites share the work by
-  # measured time. Add a new command to the shortest one. FFmpeg comes in only where a
-  # film needs it, so the commands before it show that they work without.
-  check:
-    name: check (${{ matrix.suite }})
+  quick:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - suite: rules and releases
-            run: |
-              npm test
-              npm run budget:check
-              npm run eval:quality
-              npm run eval:skill
-              sudo apt-get update && sudo apt-get install -y ffmpeg
-              games="cloud-post pond-lights nap"
-              for game in $games; do
-                npm run release:example -- "$game" "out/quality/$game"
-              done
-              npm run eval:probes -- out/quality $games
-              npm run eval:journeys -- out/quality out/field-journeys
-              npm run eval:report -- out/quality $games
-              npm run verify:installed
-              node cli.js pack examples/harbor/index.html out/check
-              npm ci --prefix platforms/cloudflare --ignore-scripts
-              npm run release:example -- cable out/city-release
-              test -s out/city-release/promo/share.png
-              test -s out/city-release/promo/story.png
-              node cli.js cloudflare out/city-release playx-cable --dry-run
-              npm pack --dry-run --json > out/package-files.json
-              node -e 'const files = require("./out/package-files.json")[0].files.map(f => f.path)
-              if (files.some(p => p.includes("node_modules/")) || !files.includes("platforms/cloudflare/package-lock.json")) process.exit(1)'
-          - suite: pages and films
-            run: |
-              npm run verify:canopy
-              npm run verify:languages
-              npm run trial:verify
-              npm run verify:pond
-              sudo apt-get update && sudo apt-get install -y ffmpeg
-              npm run verify:production
-              npm run verify:breakdown
-              npm run studio:test
-              npm run dispatch:test
-              npm run smoke
-          - suite: games 1
-            run: npm run verify -- 1/2
-          - suite: games 2
-            run: npm run verify -- 2/2
-          - suite: workflow
-            run: |
-              sudo apt-get update && sudo apt-get install -y ffmpeg
-              npm run verify:workflow
-          - suite: 3D release
-            run: |
-              sudo apt-get update && sudo apt-get install -y ffmpeg
-              npm run release:example -- canopy-lock out/quality/canopy-lock
-              npm run eval:probes -- out/quality canopy-lock
-              npm run eval:contacts -- out/quality/canopy-lock out/quality/contact
-              npm run eval:report -- out/quality canopy-lock
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -80,10 +23,59 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts
       - run: npm run build
-      - run: mkdir -p out/quality
-      - run: ${{ matrix.run }}
+      - run: npm run check -- quick
+  # Drawing is slow here, there is no graphics card. A pull request skips it when its last
+  # commit carries the mark of "npm run check -- push". main always draws everything.
+  marked:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      draw: ${{ steps.mark.outputs.draw }}
+    steps:
+      - id: mark
         env:
-          PLAYX_TEST_PARENT: ${{ runner.temp }}
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: |
+          draw=true
+          # The mark follows the push by a moment.
+          for wait in 0 10 10; do
+            test -n "$COMMIT" || break
+            sleep $wait
+            found=$(gh api "repos/$GITHUB_REPOSITORY/commits/$COMMIT/status" --jq '.statuses[] | select(.context == "local rendering" and .state == "success") | .description')
+            if [ -n "$found" ]; then draw=false; echo "$found" | tee "$GITHUB_STEP_SUMMARY"; break; fi
+          done
+          echo "draw=$draw" | tee -a "$GITHUB_OUTPUT"
+  drawing:
+    name: drawing (${{ matrix.group }})
+    needs: marked
+    if: needs.marked.outputs.draw == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # Only the groups with films get FFmpeg. The others show that they work without.
+        include:
+          - group: games 1
+          - group: games 2
+          - group: pages
+          - group: releases
+            films: true
+          - group: workflow
+            films: true
+          - group: films
+            films: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - if: matrix.films
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm run check -- "${{ matrix.group }}"
   motion:
     runs-on: ubuntu-latest
     timeout-minutes: 6

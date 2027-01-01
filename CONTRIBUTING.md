@@ -25,18 +25,17 @@ Start with [the Studio backlog](ROADMAP.md#studio) and [the project format](stud
 Use Node 22+ and Chrome. Run in the checkout, following any host-specific browser launch requirements.
 
 ```sh
-npm ci
-npm run build
-npm test
-npm run smoke
-npm run verify
-npm run budget:check
-npm run verify:canopy
-npm run eval:skill
-npm run eval:quality
-npm run verify:installed
-npm run trial:verify
+npm ci --ignore-scripts
+npm run check              # what your branch changed, with the work in progress
+npm run check -- push      # the same on a clean commit, then push and mark it
+npm run check -- all       # everything
 ```
+
+Films need FFmpeg. One game changed: only that game and the checks about it. Shared code: everything. Text: nothing. The list is in [scripts/check.ts](scripts/check.ts). Each line in it also runs alone. Logs are in `out/checks/`.
+
+CI has no graphics card, so it draws slowly. A pull request runs the types, rules, sizes, packaging and two small games there. It skips the drawing when the last commit carries the mark. Without the mark, as from a fork, it draws everything. `main` draws everything after each merge. Slow machines find problems a fast one hides, so fix a red `main` before the next merge.
+
+渲染检查在本机做。改一款游戏只测这一款，改公用代码全测，改文档不测。`npm run check -- push` 通过后推送并给提交打标记，CI 见到标记就不再渲染。没有标记（例如来自 fork）时 CI 全部渲染。合并到 main 后 CI 总会完整渲染一遍，失败了先修再合下一个。
 
 - **Games.** Keep game-specific content under examples. Include editable source, controls, an offline plan and an evidence-backed replay. No remote assets in the player. For a new style, show a real action at mobile and desktop sizes, a success and a failure. Run `npm run showcase -- grind` as an example of capturing live gameplay with Chrome and FFmpeg. Avoid changing other games' recordings.
 - **Skill.** Keep one discoverable entry. Demonstrate the same method with two unrelated prompts. Show how it handles a clear brief, a creative fork and an interrupted decision. Details belong in the existing references. Compare changes with [paired trials](ROADMAP.md#models).

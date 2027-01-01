@@ -11,8 +11,18 @@ import { pathToFileURL } from "node:url";
 import { auditFile, seal } from "../src/offline.js";
 import { bytes, text, inspect, readInput } from "../src/core.js";
 // 1/2 plays every second game and the viewers, 2/2 the other games. CI runs them apart.
-const [part, parts] = (process.argv[2] ?? "1/1").split("/").map(Number);
-assert(part >= 1 && part <= parts, "node tests/verify.js [part/parts]");
+// Names play only those games. The viewers belong to the skater in the comparison.
+const ids = process.argv.slice(2).filter((word) => !word.includes("/"));
+const [part, parts] = (process.argv[2]?.includes("/") ? process.argv[2] : "1/1")
+  .split("/")
+  .map(Number);
+const games = catalog.filter((item) => item.kind === "game");
+assert(
+  part >= 1 &&
+    part <= parts &&
+    ids.every((id) => games.some((g) => g.id === id)),
+  "node tests/verify.js [part/parts | game-ids...]",
+);
 const b = await chromium.launch({
   channel: "chrome",
   headless: true,
@@ -45,8 +55,10 @@ try {
   author("perform", [score, "examples/kite.js", kite]);
   for (const { id, entry: file, plan: testPlan } of [
     { entry: kite, plan: "examples/kite-offline.json" },
-    ...catalog.filter((item) => item.kind === "game"),
-  ].filter((_, i) => i % parts === part - 1)) {
+    ...games,
+  ].filter(({ id }, i) =>
+    ids.length ? ids.includes(id) : i % parts === part - 1,
+  )) {
     const result = seal(inspect(readInput(file, fs.readFileSync(file))));
     assert(result.archive, JSON.stringify(result.report.issues));
     const [[, buf]] = readInput("game.zip", result.archive);
@@ -57,7 +69,7 @@ try {
     if (id === "post") await testPostcards(b, p);
     console.log(file, steps, "offline steps");
   }
-  if (part === 1) {
+  if (ids.length ? ids.includes("grind") : part === 1) {
     // Exercise the same comparator used by the 3D demo with an unrelated 2D decision.
     const proofs = [];
     for (const look of ["lemon", "dusk"]) {
