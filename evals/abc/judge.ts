@@ -147,6 +147,8 @@ async function open(size: Size = [390, 844]) {
     const data = new Float32Array(2048);
     setInterval(() => {
       for (const tap of taps) {
+        // A closed context keeps its last samples, such as after a game restarts its sound.
+        if (tap.context.state !== "running") continue;
         tap.getFloatTimeDomainData(data);
         for (const v of data)
           window.__max = Math.max(window.__max, Math.abs(v));

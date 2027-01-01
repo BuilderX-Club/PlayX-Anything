@@ -131,4 +131,4 @@ npm run eval:abc -- report --work <记录目录> --cli <C 版 cli.js>
 npm run eval:abc -- run place:1 place:2 place:3 --needs place --groups C --budget 5 --work <新的记录目录> --tool C=<目录>
 ```
 
-`--budget` 是单次会话的美元上限。验收器从开局一直按住 W 走到铜铃，再碰响它，比较碰响前后画面变了多少，然后用触屏重走一遍，并检查重来、静音、四种屏幕和旋转。首图好不好看、回应明不明显仍要人看截图。报告里的 `opened` 列出会话打开过的技能文件。
+`--budget` 是单次会话的美元上限。验收器从开局一直按住 W 走到铜铃，再碰响它，比较碰响前后画面变了多少，然后用触屏重走一遍，并检查重来、静音、四种屏幕和旋转。首图好不好看、回应明不明显仍要人看截图。报告里的 `opened` 列出会话读过的指引和模块源码。结果见 [abc/results.md](abc/results.md#三维指引实测)。
