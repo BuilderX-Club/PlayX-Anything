@@ -3086,7 +3086,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 11,
+        "line": 13,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "pmndrs/postprocessing|Zlib|试验|Three.js 隔离试单个辉光通道，和预烘焙素材同机对比。检查低端关闭效果后仍能辨认目标。"
@@ -3101,7 +3101,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 12,
+        "line": 14,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "patriciogonzalezvivo/lygia|Prosperity / Patron|跟踪|着色器按功能分块的思路值得学习。存在双许可，未确认具体分发授权前不带入代码。"
@@ -3116,7 +3116,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 13,
+        "line": 15,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "00vchannel/00GameDevs-VFX-Library|MIT|试验|只试一个命中或水花效果，接游戏时钟。检查材质释放、缩减动效与着色器兼容，避免全库加载。"
@@ -3131,7 +3131,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 14,
+        "line": 16,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "PavelDoGreat/WebGL-Fluid-Simulation|MIT|自研|学习速度场与拖尾的关系。先用低分辨率扰动和粒子实现局部反馈，对比触控延迟和降级开销。"
@@ -3146,7 +3146,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 15,
+        "line": 17,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "mxgmn/WaveFunctionCollapse|MIT 仅代码|自研|从自有瓦片提取邻接约束，固定随机种子，生成后求解可达性。失败有重试上限与保底地图。样图和瓦片不随代码授权。"
@@ -3161,7 +3161,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 16,
+        "line": 18,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "dgreenheck/ez-tree|MIT|试验|制作期按种子生成树木再烘焙。单独核查树叶纹理来源、三角面和透明覆盖，避免把生成器装进玩家包。"
@@ -3176,7 +3176,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 17,
+        "line": 19,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "ZyFou/ProceduralTerrains|MIT|自研|学习分块与远近细节切换，先试一段漫游路线，检查边界裂缝和镜头转向时的卡顿。"
@@ -3191,7 +3191,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 18,
+        "line": 20,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "sparkjsdev/spark|MIT|跟踪|高斯泼溅只在有授权的实景重建需求时评估。设备、数据量和离线资源是前置条件。"
@@ -3206,7 +3206,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 19,
+        "line": 21,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "mrdoob/three.js|MIT|沿用|维持真实三维生产路径，一个场景时钟、一套模型导入与许可。独立 Skill 不承诺自带完整建模工具链。"
@@ -3221,7 +3221,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 20,
+        "line": 22,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "BabylonJS/Babylon.js|Apache-2.0|跟踪|对照材质、调试与编辑器体验。已有 Three.js 路线，不引入另一套引擎。"
@@ -3236,7 +3236,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 21,
+        "line": 23,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "playcanvas/engine|MIT|跟踪|学习可视化编辑和资源组织。先验证有无无法通过现有 Studio 解决的需求。"
@@ -3251,7 +3251,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 22,
+        "line": 24,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "KilledByAPixel/LittleJS|MIT|自研|研究小型示例的启动路径、按需模块与调试隔离，减少新游戏空模板成本，不替换 Phaser。"
@@ -3266,7 +3266,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 23,
+        "line": 25,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "phoboslab/q1k3|MIT|自研|研究极小包的程序化表现与空间音效取舍，使用原创素材和关卡验证体积。不得复用作品关卡或受保护资产。"
@@ -3281,7 +3281,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 24,
+        "line": 26,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "dimforge/rapier|Apache-2.0|跟踪|已有 Arcade 无法表达旋转刚体或关节时再试。另核对 JS 绑定、WASM 打包、首帧和确定性，禁止双物理世界。"
@@ -3296,7 +3296,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 25,
+        "line": 27,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "yomotsu/camera-controls|MIT|试验|对照现有 Three.js 镜头，实测环绕、阻尼、边界与触控取消。只允许一个输入所有者。"
@@ -3311,7 +3311,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 26,
+        "line": 28,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "KilledByAPixel/ZzFX|MIT|试验|先用现有 Soundscape 复现。缺口明确时隔离比较单个合成音效，核对音量、首触解锁、静音和导出。"
@@ -3326,7 +3326,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 27,
+        "line": 29,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "juliangarnier/anime|MIT|自研|学习交错与缓动编排，转换成既有时间轴上的动作事件。禁止另启独立动画时钟。"
@@ -3341,7 +3341,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 28,
+        "line": 30,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "yoannmoinet/nipplejs|MIT|自研|复用现有输入层，实现死区、触点归属和取消回中。检查双指、旋转、失焦与重新开始。"
@@ -3356,7 +3356,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 29,
+        "line": 31,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "dmotz/trystero|MIT|跟踪|联机涉及信令和网络，单独在线产品再评估。不可改变默认离线包的网络策略。"
@@ -3371,7 +3371,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 30,
+        "line": 32,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "richardtallent/vite-plugin-singlefile|MIT|自研|借鉴资源内联和构建产物检查，扩展现有 esbuild 封包回归。覆盖字体、音频、动态路径，不新增构建器。"
@@ -3386,7 +3386,7 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 32,
+        "line": 34,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "LYGIA 授权说明需单独核查。WFC 的许可末尾排除示例图与瓦片。Trystero 涉及网络信令。不能据帖子中的免费或无服务器宣传批准离线分发。"
@@ -3401,10 +3401,25 @@
     "notes": [
       {
         "source": "docs/references/game-components-motion.md",
-        "line": 32,
+        "line": 34,
         "topic": "游戏组件与动效制作取舍",
         "section": "20 个上游项目",
         "context": "LYGIA 授权说明需单独核查。WFC 的许可末尾排除示例图与瓦片。Trystero 涉及网络信令。不能据帖子中的免费或无服务器宣传批准离线分发。"
+      }
+    ]
+  },
+  {
+    "title": "来源未说明",
+    "url": "https://github.com/dgreenheck/ez-tree/issues/30",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/game-components-motion.md",
+        "line": 53,
+        "topic": "游戏组件与动效制作取舍",
+        "section": "试接结果",
+        "context": "ez-tree 1.1.0|《碧野》的树，源码共 21 KB|一棵橡树 6,800–13,800 面，导出 2.2–2.7 MB。生成器本身 4 MB|树叶贴图来源未说明，其中一张疑似来自商品页。需要写实树木时，可在制作期只用它的枝干，树叶换成自有贴图"
       }
     ]
   },

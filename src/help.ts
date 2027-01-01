@@ -36,7 +36,9 @@ Copies a small working game into a new folder. Its parent folder must exist.
 Type-checks the entry and writes one HTML file that plays offline.
 
   Bundled      every .ts the entry imports, shell.html, and imported
-               .png .jpg .webp .svg .wav files, each as a data: URL string.
+               .png .jpg .webp .svg .wav .mp3 .woff2 files, each as a data: URL
+               string. A path written as text is not bundled. Phaser takes a font in
+               preload: this.load.font("Title", font, "woff2")
                .glb models arrive as bytes, for GLTFLoader.parseAsync
   Engine       whichever the entry imports, never both:
                phaser   ${version} with Arcade Physics. No Matter or World3D
@@ -140,7 +142,8 @@ Replays the plan on the sealed ZIP, then writes a folder that must not exist yet
   game.zip      the only file for a platform upload
   source.zip    editable project with its shared modules and licenses
   promo/        share.png 1200×630, story.png 1080×1920, post.txt, and trailer.mp4
-                when FFmpeg is present and the plan uses fixedClock
+                when FFmpeg is present and the plan uses fixedClock. It is silent,
+                and a shot in which nothing moves is left out
   report.json, draft.json and the captures   evidence, keep private
 
 HTML or ZIP input needs the plan named and has no source.zip. Nothing is uploaded.`,
