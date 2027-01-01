@@ -240,4 +240,10 @@ test("Cold-start reading has a small dependency-free byte guard", () => {
   assert.match(entry, /Three\.js: read only \[three\.md\]\(references\/three\.md\)/);
   assert(!recipe.includes("three.md"));
   assert(Buffer.byteLength(space) <= 5200);
+  // The shelf behind them stays the same size. A new chapter takes the place of an old one.
+  const shelf = fs
+    .readdirSync(root + "references")
+    .filter((f) => f.endsWith(".md"))
+    .reduce((n, f) => n + fs.statSync(root + "references/" + f).size, 0);
+  assert(shelf <= 180_000, "The guides weigh " + shelf + " bytes. Merge or cut before adding");
 });

@@ -298,10 +298,11 @@ export async function walk(
   };
 }
 
-// How long one frame takes on this computer. The game draws as usual, and Chrome's own
-// timer covers everything the page sends to the graphics card.
+// How long one frame of the opening screen takes on this computer. The game draws as usual,
+// and Chrome's own timer covers everything the page sends to the graphics card. What the
+// player finds later can cost several times more, so the report says which screen this is.
 export async function pace(browser: Browser, url: string, touch: boolean) {
-  const report: Record<string, unknown> = {};
+  const report: Record<string, unknown> = { of: "opening screen" };
   for (const [width, height] of views) {
     // A phone packs three pixels into one. A desktop window does not.
     const scale = touch ? 3 : 1;

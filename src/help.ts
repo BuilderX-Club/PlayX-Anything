@@ -123,8 +123,9 @@ entry unless named. Needs Chrome. playx doctor --require-browser checks that.
 
 A plan with view, walk or film plays again at 390×844 and 844×390. The report adds
 landmark sizes, walking times, file size and the time this computer's graphics card
-needs for a frame. scene.png shows all pictures side by side: look at it. A page
-that declares ${profile.scene.mark} needs at least one view.
+needs for a frame of the opening screen, not of what comes later. scene.png shows all
+pictures side by side: look at it. A page that declares
+${profile.scene.mark} needs at least one view.
 
 The first input and its expect repeat at every size, at the same place inside the
 same element. If a canvas moves its buttons between sizes, start with a key.
