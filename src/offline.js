@@ -227,8 +227,9 @@ export async function auditFile(
   ),
   // watch requires the first input to change its state text. aim replays pointer
   // steps at the same place inside the same element at another size. explore
-  // replaces the plan with a caller that drives the guarded page.
-  probe = /** @type {{watch?:boolean,record?:Map<number,object>,aim?:Map<number,object>,explore?:Function}} */ ({}),
+  // replaces the plan with a caller that drives the guarded page. reel records with its
+  // own cuts, at scale pixels for each page pixel.
+  probe = /** @type {{watch?:boolean,record?:Map<number,object>,aim?:Map<number,object>,explore?:Function,reel?:ReturnType<typeof recorder>,scale?:number}} */ ({}),
 ) {
   const t = translator(lang);
   if (!probe.explore) reviewPlan(plan, lang, !!observation && !collect);
@@ -237,6 +238,7 @@ export async function auditFile(
   const [width, height] = plan.size || [896, 540];
   const ctx = await browser.newContext({
     viewport: { width, height },
+    deviceScaleFactor: probe.scale ?? 1,
     locale:
       observation?.locale ??
       (plan.promo?.lang === "zh" ? "zh-CN" : plan.promo?.lang),
@@ -401,7 +403,7 @@ export async function auditFile(
       if (!admit.has(path.resolve(fileURLToPath(p.url()))))
         throw Error(t("Unexpected navigation", "出现意外页面跳转"));
     };
-    const reel = collect ? recorder(plan) : null;
+    const reel = probe.reel ?? (collect ? recorder(plan) : null);
     // A long walk needs no pictures. playx/vista then moves everything but skips drawing.
     const frames = (n, draw = true) =>
       p.evaluate(

@@ -228,7 +228,12 @@ export function auditPhaser(file: string) {
   };
 }
 
-function check(entry: string, proofs: boolean, audit = false) {
+// breakdown.ts is checked like a game entry, against its own contract.
+export function checkParts(file: string) {
+  check(file, false, false, true);
+}
+const film = fileURLToPath(new URL("../src/breakdown/", import.meta.url));
+function check(entry: string, proofs: boolean, audit = false, parts = false) {
   const aliases = kits(path.dirname(entry));
   const opt: ts.CompilerOptions = {
     noEmit: true,
@@ -254,6 +259,12 @@ function check(entry: string, proofs: boolean, audit = false) {
       "playx/walk": [aliases["playx/walk"]],
       "playx/vista": [aliases["playx/vista"]],
       playx: [path.join(starter, "playx.d.ts")],
+      ...(parts
+        ? {
+            "playx/breakdown": [path.join(film, "parts.ts")],
+            "playx/breakdown/three": [path.join(film, "three.ts")],
+          }
+        : {}),
     },
   };
   const options = ts.createCompilerHost(opt);
@@ -263,10 +274,12 @@ function check(entry: string, proofs: boolean, audit = false) {
     "import * as game from " +
     JSON.stringify(relative) +
     ";\n" +
-    'const factory: import("playx").Factory = game.createGame;\n' +
-    (proofs
-      ? 'const looks: readonly import("playx").Direction[] = game.directions;'
-      : "");
+    (parts
+      ? 'const parts: import("playx/breakdown").Parts = game.parts;'
+      : 'const factory: import("playx").Factory = game.createGame;\n' +
+        (proofs
+          ? 'const looks: readonly import("playx").Direction[] = game.directions;'
+          : ""));
   const read = options.readFile.bind(options);
   options.readFile = (file) => (file === guard ? code : read(file));
   const program = ts.createProgram(
@@ -299,7 +312,7 @@ function check(entry: string, proofs: boolean, audit = false) {
       : undefined;
   const errors = ts
     .getPreEmitDiagnostics(program)
-    .filter((e) => !engine || e.file?.fileName !== guard);
+    .filter((e) => parts || !engine || e.file?.fileName !== guard);
   const findings =
     engine === "phaser" && (audit || errors.length)
       ? phaserFindings(program, guard)

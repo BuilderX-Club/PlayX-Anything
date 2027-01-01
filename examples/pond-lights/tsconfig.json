@@ -5,6 +5,9 @@
     "moduleResolution": "Bundler",
     "types": [],
     "paths": {
+      "playx/breakdown": [
+        "../../src/breakdown/parts.ts"
+      ],
       "playx/forge": [
         "../../runtime/forge-runtime.d.mts"
       ],

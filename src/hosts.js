@@ -81,6 +81,7 @@ ${t("Offline play and delivery", "离线试玩与交付")}
   playx plan <game.ts> <new-plan.json>
   playx verify <game.ts> [plan.json] [--quick | --full] [--release folder]
   playx release <game.ts> <new-folder> [plan.json]
+  playx breakdown <game.ts> <${t("new-folder", "新目录")}> [breakdown.json] [--quick]
   playx release <${t("trusted-input", "可信输入")}> <${t("new-folder", "新目录")}> <${t("play-plan.json", "操作计划.json")}>
 
 ${t("Creation and review", "创作与评审")}

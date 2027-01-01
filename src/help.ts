@@ -7,7 +7,14 @@ import { profile } from "../src/profile.js";
 import { addons, version as threeVersion } from "../src/three.js";
 import { version } from "../skills/playx-anything/scripts/phaser.mjs";
 
-const screens: Record<string, () => string> = {
+const shots = `  {"shots":[
+    {"part":"lotus","file":"paint.ts",
+     "code":["lotus(c, x, y + 9, 43, complete ? 1 : 0.39);"],
+     "number":{"text":"0.39","from":1,"to":0.05},
+     "mark":{"kind":"slider","at":"lotus"},
+     "caption":{"en":"Half shut until every firefly is found","zh":"萤火没收齐，莲花半开"}},
+    {"reveal":{"from":"bridge","to":"win"},"caption":{"en":"In the game","zh":"放进游戏里"}}]}`;
+const screens: Record<string, (lang?: string) => string> = {
   create: () => `
 Copies a small working game into a new folder. Its parent folder must exist.
 
@@ -137,6 +144,63 @@ Replays the plan on the sealed ZIP, then writes a folder that must not exist yet
 
 HTML or ZIP input needs the plan named and has no source.zip. Nothing is uploaded.`,
 
+  breakdown: (lang) =>
+    lang === "zh"
+      ? `
+拆解片：把作品的一个部分单独放在素底上，旁边是真实源码，点亮一个数字，数字一变画面就跟着变。
+每个数值都会用改过的源码重新构建这一部分，所以画面就是游戏真实的结果。成片静音，每个字幕写全的语言各出一条。
+
+game.ts 旁边要有两个文件。试玩包和源码包都不会带上它们：
+  breakdown.ts     export const parts: Parts，类型来自 playx/breakdown。每个部分拿到一块画布，
+                   返回 draw(seconds) 和 marks。三维部分可以用 playx/breakdown/three 的 turntable
+  breakdown.json   镜头表，1 到 12 个镜头
+
+${shots}
+
+  file, code   game.ts 旁的源文件和其中一行或几行原文，缩进不限。写错、改过或出现多次都会
+               报出文件和最接近的一行。行号自动填写
+  number       text 是代码里的原样。一行里有几个相同的数字时，用 after 写出它前面的文字。
+               画面从 from 走到 to，最后总会停在代码里的数字
+  mark         kind 为 arrow（2 个点）、plane（3 个以上）、curve（2 个以上）、slider（1 个）或
+               count（每个东西一个点）。at 是 marks 里的名字
+  reveal       播放 offline.json 中两次截图之间的画面，12 到 600 个 tick。then 是变化后的字幕
+  size         "tall" 1080×1920（默认）或 "wide" 1920×1080。写在 shots 旁边
+  seconds      单个镜头 3 到 12 秒，默认 6 秒
+
+  --quick   不需要 FFmpeg，只出每个镜头的静帧和 sheet.png。先看它，再出成片
+  输出      breakdown-zh.mp4、breakdown-en.mp4、sheet.png 和 manifest.json
+数字变了而画面看不出变化时会停止。不会上传任何内容。`
+      : `
+A film of how the game is made: one part alone on a plain stage, the real lines of code
+beside it, one number lit, and the picture changing as that number moves. For every value
+the part is built again from the source with the number in it, so the picture is what the
+game would do. The film is silent. Each language with complete captions gets its own.
+
+Two files beside game.ts. Neither enters the player, game.zip or source.zip:
+  breakdown.ts     export const parts: Parts, typed by playx/breakdown. A part gets an
+                   empty canvas and returns draw(seconds) and marks. For a 3D part,
+                   turntable from playx/breakdown/three gives the stand, light and camera
+  breakdown.json   the shot list, 1 to 12 shots
+
+${shots}
+
+  file, code   a source file beside game.ts and one or more whole lines of it, without the
+               indentation. A line that is missing, changed or there twice stops with the
+               file and the closest line. Line numbers are filled in
+  number       text as the code has it. after is what stands before it, when the same
+               number is there twice. The picture goes from, to, and always ends at the
+               number in the code
+  mark         kind is arrow (2 places), plane (3 or more), curve (2 or more), slider (1)
+               or count (one place for each thing). at names an entry of marks
+  reveal       plays what happens between two captures of offline.json, 12 to 600 ticks.
+               then is the caption after the change
+  size         "tall" 1080×1920, the default, or "wide" 1920×1080. Goes beside shots
+  seconds      3 to 12 for one shot, 6 unless named
+
+  --quick   stills of every shot and sheet.png, without FFmpeg. Look at it before the film
+  Writes    breakdown-en.mp4, breakdown-zh.mp4, sheet.png and manifest.json
+It stops when the number moves and nothing in the picture does. Nothing is uploaded.`,
+
   assets: () => `
 Lists images, sounds and models under a folder, or what a game uses and leaves
 unused: size, transparency, seconds, duplicates and files without a credit.
@@ -168,6 +232,8 @@ export function help(command: string, lang = "en") {
         .includes(command),
     );
   if (!lines.length) return;
-  return lines.join("\n") + (screens[command] ? "\n" + screens[command]() : "");
+  return (
+    lines.join("\n") + (screens[command] ? "\n" + screens[command](lang) : "")
+  );
 }
 export const documented = Object.keys(screens);
