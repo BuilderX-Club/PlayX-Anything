@@ -1,4 +1,8 @@
 import { spawnSync } from "node:child_process";
+import {
+  pictures,
+  played,
+} from "../skills/playx-anything/scripts/evidence.mjs";
 
 // A checkpoint can only end a clip after a player action and an animation.
 // Use the tested timeline, not elapsed screenshot time, for playback.
@@ -8,7 +12,7 @@ export function edits(steps) {
     start = 0;
   const cuts = [];
   for (const [i, action] of steps.entries()) {
-    if (action.tick) tick += action.tick;
+    if (played(action)) tick += played(action);
     else if (action.expect) {
       if (/\bpause(d)?\b|暂停/i.test(action.expect.text)) start = tick;
       else if (input && tick > start) {
@@ -26,7 +30,7 @@ export function edits(steps) {
         start = tick;
         input = false;
       }
-    } else if (!action.capture && !action.wait) input = true;
+    } else if (!action.capture && !action.view && !action.wait) input = true;
   }
   if (cuts.length <= 3) return cuts;
   // Keep opening, a substantial middle action, and the last tested payoff.
@@ -40,11 +44,12 @@ export function captureCuts(steps, names) {
   let tick = 0,
     prev = 0;
   return steps.flatMap((step, i) => {
-    tick += step.tick ?? 0;
-    if (!names.includes(step.capture)) return [];
+    tick += played(step);
+    const moment = pictures(step).at(-1);
+    if (!names.includes(moment)) return [];
     const from = Math.max(prev, tick - 180);
     prev = tick;
-    return [{ from, to: tick, step: i + 1, moment: step.capture }];
+    return [{ from, to: tick, step: i + 1, moment }];
   });
 }
 export function recorder(plan) {

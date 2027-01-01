@@ -16,12 +16,22 @@
     "hook": "碰一下石头，整片沙漠在夜里开花。",
     "controls": "左手拖动走路，右手拖动环视。走到石拱下，碰一碰种子石。",
     "hero": "bloom",
-    "shots": ["night", "opening", "bloom"]
+    "shots": ["night", "opening-5", "bloom"],
+    "moments": ["opening-5", "bloom"]
   },
   "steps": [
-    { "expect": { "selector": "#state", "text": "night camp" } },
-    { "key": "Space" },
-    { "tick": 2 },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "night camp"
+      }
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "tick": 2
+    },
     {
       "expect": {
         "selector": "#state",
@@ -29,19 +39,45 @@
         "proves": "contrast"
       }
     },
-    { "tick": 150 },
-    { "capture": "night" },
-    { "touchDown": [80, 640] },
-    { "touchMove": [80, 580] },
-    { "tick": 460 },
-    { "touchUp": true },
-    { "tick": 10 },
-    { "expect": { "selector": "#state", "text": "night stone" } },
-    { "touch": [195, 500] },
-    { "tick": 200 },
-    { "expect": { "selector": "#state", "text": "opening stone" } },
-    { "capture": "opening" },
-    { "tick": 420 },
+    {
+      "tick": 150
+    },
+    {
+      "view": {
+        "name": "night",
+        "shows": ["arch", "moon"]
+      }
+    },
+    {
+      "walk": {
+        "to": "stone"
+      }
+    },
+    {
+      "expect": {
+        "selector": "#state",
+        "text": "night stone"
+      }
+    },
+    {
+      "view": {
+        "name": "reach",
+        "shows": ["stone"]
+      }
+    },
+    {
+      "touch": [195, 500]
+    },
+    {
+      "film": {
+        "name": "opening",
+        "ticks": 180,
+        "shots": 5
+      }
+    },
+    {
+      "tick": 660
+    },
     {
       "expect": {
         "selector": "#state",
@@ -49,11 +85,21 @@
         "proves": "success"
       }
     },
-    { "swipe": [330, 420, 60, 430] },
-    { "tick": 2 },
-    { "capture": "bloom" },
-    { "key": "r" },
-    { "tick": 2 },
+    {
+      "swipe": [330, 420, 60, 430]
+    },
+    {
+      "tick": 2
+    },
+    {
+      "capture": "bloom"
+    },
+    {
+      "key": "r"
+    },
+    {
+      "tick": 2
+    },
     {
       "expect": {
         "selector": "#state",

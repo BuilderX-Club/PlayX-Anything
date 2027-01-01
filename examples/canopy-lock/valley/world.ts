@@ -8,6 +8,7 @@ import {
   openView,
   overlay,
   shareWave,
+  showSights,
 } from "../../../runtime/vista";
 import { V, solid, load } from "./mesh";
 import { town } from "./town";
@@ -115,6 +116,26 @@ export async function world(canvas: HTMLCanvasElement, g: Explore) {
   scene.add(marker);
   const pick = (x: number, y: number) =>
     groundUnder(cam, canvas, x, y, (a, b) => Math.max(0.02, ground(a, b)));
+  // For the replay in offline.json.
+  const at = new T.Vector3();
+  const body = new T.Box3();
+  showSights(
+    canvas,
+    cam,
+    g,
+    {
+      ruby: () =>
+        body.setFromCenterAndSize(
+          at.copy(dragon.position).setY(dragon.position.y + 0.16),
+          V(0.5, 0.34, 0.5),
+        ),
+      bridge: new T.Box3(V(3, 1.1, -14.3), V(25, 4.6, -9.7)),
+      // Its two ends. A straight line to the middle would swim under it.
+      landing: new T.Box3(V(1.7, 1.17, -12.8), V(2.9, 2.2, -11.2)),
+      bank: new T.Box3(V(25.2, 1.17, -12.8), V(26.4, 2.2, -11.2)),
+    },
+    ground,
+  );
   function render(time: number, photo: boolean, aerial = false) {
     const aspect = view.fit();
     cam.aspect = aspect;

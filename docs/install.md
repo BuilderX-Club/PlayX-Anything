@@ -188,3 +188,5 @@ node "$S/scripts/tools.mjs" setup "$ARCHIVE" "$SHA256" --offline
 真实空间、可转动的镜头或三维模型，用 `playx create place --template blank-3d` 起步，之后的 build、verify、release 与二维项目相同。入口导入 `three` 即可，版本随 CLI 固定，无需 npm。模型用 `import model from "./hero.glb"` 内嵌。可用的附加模块和体积上限见 `playx build --help`，写法见 [Skill 三维说明](../skills/playx-anything/references/build.md#threejs-production)。一个作品只能选一个引擎。
 
 可以走进去的地方，用 `playx create night --template moonbloom` 起步。这是《月下开花》的完整源码：第一人称走过夜里的沙丘，碰一下种子石，花从手边一路开到远处。规则和地形在 dunes.ts，颜色、形状和疏密在 view.ts，操作和文字在 game.ts。走路、环视、触屏摇杆、碰撞和时钟来自 `playx/walk`，光照、薄雾、成片植物和画面分辨率来自 `playx/vista`。
+
+这类作品的 offline.json 可以写三种步骤：`view` 检查主体是否在画面里，`walk` 用真实的摇杆或按键走到一个地标，`film` 在变化过程中连续截图。`playx verify night/game.ts --full` 会在竖屏和横屏各走一遍，报告走路用时、文件大小和本机显卡的每帧时间，并把所有画面拼成一张 scene.png。新增地标时，在 view.ts 的 `showSights` 里起个名字。帧时间来自这台电脑，不代表手机。

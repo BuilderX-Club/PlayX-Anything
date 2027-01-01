@@ -34,7 +34,7 @@ const b = await chromium.launch({
   chromiumSandbox: true,
   timeout: 18000,
 });
-const timer = setTimeout(() => b.close().catch(() => {}), 125000);
+const timer = setTimeout(() => b.close().catch(() => {}), 240000);
 try {
   const expect = (text) => ({
     expect: { selector: "body[data-loaded=yes] #state", text },
@@ -134,6 +134,43 @@ try {
   console.log({ steps, changed, turned });
   assert(turned > 3500);
   assert(changed > 8000);
+
+  // The scene steps on a second subject: along the quay to the bridge and over the
+  // river. A straight line to its middle swims under it, which only the state tells.
+  const look = (name, ...shows) => ({ view: { name, shows } });
+  const cross = await auditFile(b, entry, [entry], {
+    size: [390, 844],
+    mobile: true,
+    fixedClock: true,
+    reducedMotion: false,
+    steps: [
+      expect("0 0 roam land idle"),
+      { tick: 3 },
+      look("quay", "ruby"),
+      { walk: { to: "landing", within: 1 } },
+      expect("roam land"),
+      { walk: { to: "bank", within: 1 } },
+      expect("roam land"),
+      look("crossed", "ruby"),
+      { tap: "#map" },
+      { tap: "#place1" },
+      { tick: 4 },
+      look("river", "ruby", "bridge"),
+      { tap: "#dye" },
+      { film: { name: "dye", ticks: 60, shots: 2 } },
+      expect("1 1 roam land"),
+      { tap: "#map" },
+      { tap: "#place0" },
+      { tick: 4 },
+      { walk: { to: "bridge" } },
+      expect("roam swim"),
+    ],
+  });
+  for (const [name, data] of Object.entries(cross.screenshots))
+    fs.writeFileSync(dir + name, data);
+  const [landing, bank] = Object.values(cross.scene.walks);
+  console.log(cross.scene);
+  assert(landing.seconds < 20 && bank.seconds < 25);
 } finally {
   clearTimeout(timer);
   await b.close();

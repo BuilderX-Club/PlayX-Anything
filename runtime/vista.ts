@@ -46,6 +46,8 @@ export function openView(
     // A replay runs many frames in one task. Move everything each frame, but let only
     // the last of them reach the graphics card.
     paint(draw: () => void) {
+      // playx verify walks long ways without pictures. Everything still moves.
+      if (document.documentElement.dataset.playxPaint === "hold") return;
       if (!next)
         queueMicrotask(() => {
           const last = next!;
@@ -274,4 +276,80 @@ export function groundUnder(
     ray.ray.at(s, p);
     if (p.y < height(p.x, p.z)) return { x: p.x, z: p.z };
   }
+}
+
+// Tells a replay what the player can see: where each landmark is in the picture and how
+// far it is to walk. offline.json names them in view and walk steps. It only reads, and
+// costs nothing until asked. Boxes are in metres and may move. ground lets a hill hide them.
+export function showSights(
+  canvas: HTMLCanvasElement,
+  camera: THREE.PerspectiveCamera,
+  walker: Point,
+  marks: Record<string, THREE.Box3 | (() => THREE.Box3)>,
+  ground?: (x: number, z: number) => number,
+) {
+  const eye = new THREE.Vector3(),
+    p = new THREE.Vector3(),
+    q = new THREE.Vector3();
+  const look = (box: THREE.Box3) => {
+    const { min, max } = box;
+    const corners = Array.from({ length: 8 }, (_, i) =>
+      new THREE.Vector3(
+        i & 1 ? max.x : min.x,
+        i & 2 ? max.y : min.y,
+        i & 4 ? max.z : min.z,
+      ).applyMatrix4(camera.matrixWorldInverse),
+    );
+    // Cut the edges that pass the lens. A corner behind it has no place on the screen.
+    const lens = -camera.near;
+    const front = corners.filter((c) => c.z <= lens);
+    for (let i = 0; i < 8; i++)
+      for (const bit of [1, 2, 4]) {
+        const a = corners[i],
+          b = corners[i | bit];
+        if (i & bit || a.z <= lens === b.z <= lens) continue;
+        front.push(a.clone().lerp(b, (lens - a.z) / (b.z - a.z)));
+      }
+    for (const c of front) c.applyMatrix4(camera.projectionMatrix);
+    const xs = front.map((c) => (c.x + 1) / 2),
+      ys = front.map((c) => (1 - c.y) / 2);
+    box.getCenter(p).applyMatrix4(camera.matrixWorldInverse);
+    let hidden = 0;
+    if (ground)
+      for (const across of [0.2, 0.5, 0.8])
+        for (const up of [0.25, 0.55, 0.85]) {
+          q.set(across, up, across).multiply(box.getSize(new THREE.Vector3()));
+          q.add(min);
+          for (let s = 0.02; s < 0.97; s += 0.02) {
+            const x = eye.x + (q.x - eye.x) * s,
+              z = eye.z + (q.z - eye.z) * s;
+            if (eye.y + (q.y - eye.y) * s > ground(x, z)) continue;
+            hidden++;
+            break;
+          }
+        }
+    return {
+      box: front.length
+        ? [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+        : undefined,
+      turn: (Math.atan2(p.x, -p.z) * 180) / Math.PI,
+      metres: Math.hypot(
+        Math.max(min.x - walker.x, 0, walker.x - max.x),
+        Math.max(min.z - walker.z, 0, walker.z - max.z),
+      ),
+      clear: 1 - hidden / 9,
+    };
+  };
+  Object.defineProperty(canvas, "sights", {
+    value: () => {
+      camera.updateMatrixWorld();
+      camera.getWorldPosition(eye);
+      return Object.fromEntries(
+        Object.entries(marks).map(([name, box]) => [
+          name,
+          look(typeof box === "function" ? box() : box),
+        ]),
+      );
+    },
+  });
 }

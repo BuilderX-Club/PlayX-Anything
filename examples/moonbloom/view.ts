@@ -12,6 +12,7 @@ import {
   openView,
   overlay,
   shareWave,
+  showSights,
 } from "playx/vista";
 import {
   CELL,
@@ -327,13 +328,14 @@ void main(){
     emissive: "#ffb98a",
   });
   const plinth = new THREE.Mesh(
-    paint(new THREE.CylinderGeometry(0.22, 0.34, 0.74, 9), "#8f86a4"),
+    paint(new THREE.CylinderGeometry(0.21, 0.36, 0.98, 9), "#8f86a4"),
     lit({ flatShading: true }),
   );
   const seed = new THREE.Mesh(new THREE.IcosahedronGeometry(0.21, 4), pearl);
   const base = ground(stone.x, stone.z);
-  plinth.position.set(stone.x, base + 0.33, stone.z);
-  seed.position.set(stone.x, base + 0.9, stone.z);
+  // At hand height, so a short wide screen still shows it from one step away.
+  plinth.position.set(stone.x, base + 0.45, stone.z);
+  seed.position.set(stone.x, base + 1.14, stone.z);
   seed.scale.set(0.85, 1.15, 0.85);
   plinth.castShadow = plinth.receiveShadow = seed.castShadow = true;
   const lamp = new THREE.PointLight("#ffb27a", 3, 11, 1.4);
@@ -467,6 +469,26 @@ gl_FragColor.rgb+=vec3(.95,.62,.42)*.3*waveEdge(world.xz,2.4)*exp(-waveRadius*.0
     new THREE.MeshBasicMaterial({ color: "#ffd9a8" }),
   );
   scene.add(mark);
+
+  // For the replay in offline.json. The moon is painted on the sky, far away.
+  const gate = new THREE.Box3();
+  for (const { mesh } of blocks) gate.expandByObject(mesh);
+  const disc = new THREE.Box3();
+  showSights(
+    canvas,
+    camera,
+    night,
+    {
+      arch: gate,
+      stone: new THREE.Box3().setFromObject(seed),
+      moon: () =>
+        disc.setFromCenterAndSize(
+          moon.clone().multiplyScalar(300).add(camera.position),
+          new THREE.Vector3(71, 71, 0),
+        ),
+    },
+    ground,
+  );
 
   const eye = new THREE.Vector3();
   const cool = new THREE.Color(horizon),

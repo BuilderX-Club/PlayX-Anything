@@ -93,6 +93,16 @@
         text-wrap: balance;
         pointer-events: none;
       }
+      /* A phone on its side has no height to spare. The bar has room in the middle. */
+      @media (max-height: 480px) {
+        #tip {
+          top: max(12px, env(safe-area-inset-top));
+          bottom: auto;
+          max-width: calc(100vw - 390px);
+          padding-block: 7px;
+          line-height: 1.35;
+        }
+      }
       #stick {
         display: none;
         position: fixed;

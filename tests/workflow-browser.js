@@ -400,12 +400,71 @@ try {
   assert.equal(round.rotation, "progress kept");
   assert.equal(round.networkAttempts, 0);
 
-  // 9. A place to walk through. The template's own replay walks up to the stone with a
-  // thumb. Then the shared input owner alone, with two fingers down at once.
+  // 9. A place to walk through. The template's own replay looks, walks up to the stone
+  // with a thumb and films what the touch changes.
   createProject(path.join(dir, "night"), false, "moonbloom");
   const stroll = pass("verify", "night/game.ts", "--full");
   assert.equal(stroll.rotation, "progress kept");
   assert.equal(stroll.networkAttempts, 0);
+  // It is seen, walked and filmed on both screens, and measured on this computer.
+  const both = ["390×844", "844×390"];
+  for (const part of ["views", "walks", "films"])
+    assert.deepEqual(Object.keys(stroll.scene[part]), both, part);
+  for (const size of both) {
+    assert.match(stroll.scene.walks[size][0], /^stone in \d+(\.\d)? s$/);
+    assert.equal(stroll.scene.films[size].opening.length, 5);
+    assert(Object.keys(stroll.scene.frame).some((k) => k.startsWith(size)));
+  }
+  assert(stroll.scene.size.html > stroll.scene.size.zip);
+  for (const name of ["scene", "night-390x844", "night-844x390", "opening-5-844x390"])
+    assert(fs.existsSync(path.join(dir, stroll.screens, name + ".png")), name);
+
+  // 10. The two faults of a place: a subject that only a tall screen loses, and a way
+  // that is blocked. A wall with a way around it is not one of them.
+  const visit = (name, plan) =>
+    withBuild(path.join(dir, name, "game.ts"), "en", ({ visit }) =>
+      visit({ ...phone, ...plan }),
+    );
+  const camp = [{ key: "Space" }, { tick: 2 }, say("far camp")];
+  const night = { view: { name: "night", shows: ["arch", "moon"] } };
+  const stone = [...camp, { walk: { to: "stone" } }, say("stone")];
+  createProject(path.join(dir, "narrow"), false, "moonbloom");
+  const lens = /camera\.fov = Math\.min\([\s\S]*?\n {6}\);/;
+  const narrow = path.join(dir, "narrow/view.ts");
+  const art = fs.readFileSync(narrow, "utf8");
+  assert.match(art, lens);
+  fs.writeFileSync(narrow, art.replace(lens, "camera.fov = 52;"));
+  await visit("narrow", { size: [844, 390], steps: [...camp, night] });
+  await assert.rejects(visit("narrow", { steps: [...camp, night] }), (e) => {
+    assert.match(e.message, /night at 390×844: only \d+% of moon is in the picture, \d+px past the right/);
+    return true;
+  });
+  await assert.rejects(
+    visit("narrow", { steps: [...camp, { view: { name: "far", shows: ["tower"] } }] }),
+    /No landmark called tower\. The game shows arch, stone, moon/,
+  );
+  createProject(path.join(dir, "wall"), false, "moonbloom");
+  edit("wall/dunes.ts", "export const solids: Solid[] = [", `export const solids: Solid[] = [
+  { x: 0, z: 6, r: 0, w: 60, h: 0.4 },`);
+  await assert.rejects(
+    visit("wall", { steps: stone }),
+    /Cannot walk to stone: \d+\.\d m away after \d+\.\d s, something solid is in the way/,
+  );
+  edit("wall/dunes.ts", "w: 60", "w: 4");
+  const around = await visit("wall", { steps: stone });
+  assert(Object.values(around.scene.walks)[0].detours > 0);
+  // Without a touch screen the same walk uses the mouse and the arrow keys.
+  const desk = await visit("night", { size: [1200, 800], mobile: false, steps: stone });
+  assert.equal(Object.values(desk.scene.walks)[0].detours, undefined);
+  // A page that names no landmarks, and a film in which nothing happens.
+  const tap = [{ touch: [195, 422] }, say("count 1")];
+  await assert.rejects(visit("place", { steps: [...tap, night] }), /canvas\.sights\(\)/);
+  await assert.rejects(
+    visit("place", { steps: [...tap, { tick: 60 }, { film: { name: "still", ticks: 60, shots: 2 } }] }),
+    /Nothing visible changes in film still/,
+  );
+
+  // 11. The shared input owner alone, with two fingers down at once.
   const walker = buildSync({
     entryPoints: ["runtime/walk.ts"],
     bundle: true,
@@ -508,7 +567,7 @@ try {
     await fingers.close();
   }
   console.log(
-    "PASS verify quick and full, 30px bar, rotation, plan draft, main picture, one-event feedback, a sharp canvas after turning, Three.js entries and walking with two fingers",
+    "PASS verify quick and full, 30px bar, rotation, plan draft, main picture, one-event feedback, a sharp canvas after turning, Three.js entries, scenes seen and walked on both screens, and two fingers at once",
   );
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });

@@ -22,6 +22,19 @@ export const ensure = (test, reason) => {
 };
 export const label = (name) =>
   typeof name === "string" && /^[a-z0-9][a-z0-9_-]{0,63}$/i.test(name);
+// Pictures a step leaves behind, and the frames it plays by itself.
+export const pictures = (step) =>
+  step?.capture
+    ? [step.capture]
+    : step?.view
+      ? [step.view.name]
+      : step?.film
+        ? Array.from(
+            { length: step.film.shots ?? 5 },
+            (_, i) => step.film.name + "-" + (i + 1),
+          )
+        : [];
+export const played = (step) => step?.tick ?? step?.film?.ticks ?? 0;
 export function releaseEvidence(project, plan, proof) {
   const { report, source, screenshots } = proof;
   const lang = report.playerLanguage ?? plan.promo?.lang ?? null;
@@ -36,17 +49,22 @@ export function releaseEvidence(project, plan, proof) {
   const captures = {};
   const prefix = [];
   let tick = 0;
-  for (const row of plan.steps) {
-    if (row.tick) tick += row.tick;
-    if (row.capture) {
-      const name = row.capture + ".png";
+  for (const [i, row] of plan.steps.entries()) {
+    const names = pictures(row);
+    // A walk takes as long as it takes. The replay counted.
+    if (row.walk) tick += report.scene?.walks?.[i + 1]?.ticks ?? 0;
+    if (!names.length) tick += played(row);
+    for (const id of names) {
+      tick += played(row) / names.length;
+      const name = id + ".png";
       ensure(!Object.hasOwn(captures, name), "Duplicate capture: " + name);
       captures[name] = {
         sha256: digest(screenshots[name]),
         tick,
         inputs: hash(prefix),
       };
-    } else if (!row.expect) prefix.push(row);
+    }
+    if (row.film || !(names.length || row.expect)) prefix.push(row);
   }
   if (project.id && plan.quality?.id)
     ensure(project.id === plan.quality.id, "Plan game id mismatch");

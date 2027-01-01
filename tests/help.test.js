@@ -8,7 +8,7 @@ import { help, documented } from "../dist/help.js";
 import { verifyGame } from "../dist/verify.js";
 import { modules, runtime } from "../src/phaser.js";
 import { usage } from "../src/hosts.js";
-import { inputOps } from "../src/plan.js";
+import { inputOps, sceneOps } from "../src/plan.js";
 import { proofs, reviewPlan } from "../src/offline.js";
 
 const cli = path.resolve("cli.js");
@@ -56,6 +56,7 @@ test("Help covers every replay step, module and starter, and its example is vali
   const plan = help("plan");
   for (const op of [
     ...inputOps,
+    ...Object.keys(sceneOps),
     "tick",
     "wait",
     "expect",
