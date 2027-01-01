@@ -7,9 +7,11 @@ import { quality } from "../dist/quality.js";
 import { reportPage } from "../skills/playx-anything/scripts/quality-report.mjs";
 import { locate } from "../skills/playx-anything/scripts/project.mjs";
 
-const root = process.argv[2];
+const [root, ...ids] = process.argv.slice(2);
 if (!root)
-  throw Error("node evals/overview.mjs <folder-with-release-subfolders>");
+  throw Error(
+    "node evals/overview.mjs <folder-with-release-subfolders> [game-ids...]",
+  );
 const results = measure(),
   games = catalog.filter((c) => c.kind === "game");
 const coverage = games.map((g) => {
@@ -31,8 +33,12 @@ const coverage = games.map((g) => {
     byPlayer: player.status,
   };
 });
+const active = results.targets.filter((t) => t.active);
+for (const id of ids)
+  if (!active.some((t) => t.id === id)) throw Error("Unknown target " + id);
 const items = [];
-for (const target of results.targets.filter((t) => t.active)) {
+for (const target of active) {
+  if (ids.length && !ids.includes(target.id)) continue;
   const g = games.find((g) => g.id === target.id);
   const dir = path.join(root, g.id);
   const proofs = [dir + "-proof"];

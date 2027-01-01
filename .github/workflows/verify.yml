@@ -1,11 +1,78 @@
 name: Verify game and skill tools
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+# A new commit on a pull request stops the run of the one before. main always finishes.
+concurrency:
+  group: verify-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
 jobs:
+  # There is no graphics card here, so 3D frames are slow. The suites share the work by
+  # measured time. Add a new command to the shortest one. FFmpeg comes in only where a
+  # film needs it, so the commands before it show that they work without.
   check:
+    name: check (${{ matrix.suite }})
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: rules and releases
+            run: |
+              npm test
+              npm run budget:check
+              npm run eval:quality
+              npm run eval:skill
+              sudo apt-get update && sudo apt-get install -y ffmpeg
+              games="cloud-post pond-lights nap"
+              for game in $games; do
+                npm run release:example -- "$game" "out/quality/$game"
+              done
+              npm run eval:probes -- out/quality $games
+              npm run eval:journeys -- out/quality out/field-journeys
+              npm run eval:report -- out/quality $games
+              npm run verify:installed
+              node cli.js pack examples/harbor/index.html out/check
+              npm ci --prefix platforms/cloudflare --ignore-scripts
+              npm run release:example -- cable out/city-release
+              test -s out/city-release/promo/share.png
+              test -s out/city-release/promo/story.png
+              node cli.js cloudflare out/city-release playx-cable --dry-run
+              npm pack --dry-run --json > out/package-files.json
+              node -e 'const files = require("./out/package-files.json")[0].files.map(f => f.path)
+              if (files.some(p => p.includes("node_modules/")) || !files.includes("platforms/cloudflare/package-lock.json")) process.exit(1)'
+          - suite: pages and films
+            run: |
+              npm run verify:canopy
+              npm run verify:languages
+              npm run trial:verify
+              npm run verify:pond
+              sudo apt-get update && sudo apt-get install -y ffmpeg
+              npm run verify:production
+              npm run verify:breakdown
+              npm run studio:test
+              npm run dispatch:test
+              npm run smoke
+          - suite: games 1
+            run: npm run verify -- 1/2
+          - suite: games 2
+            run: npm run verify -- 2/2
+          - suite: workflow
+            run: |
+              sudo apt-get update && sudo apt-get install -y ffmpeg
+              npm run verify:workflow
+          - suite: 3D release
+            run: |
+              sudo apt-get update && sudo apt-get install -y ffmpeg
+              npm run release:example -- canopy-lock out/quality/canopy-lock
+              npm run eval:probes -- out/quality canopy-lock
+              npm run eval:contacts -- out/quality/canopy-lock out/quality/contact
+              npm run eval:report -- out/quality canopy-lock
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -13,43 +80,10 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts
       - run: npm run build
-      - run: npm test
-      - run: npm run budget:check
-      - run: npm run verify:canopy
-      - run: npm run eval:quality
-      - run: npm run eval:skill
-      - run: npm run verify:languages
-      - run: npm run trial:verify
-      - run: npm run verify:pond
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: npm run verify:production
-      - run: npm run verify:breakdown
-      - run: npm run verify:workflow
-      - run: |
-          mkdir -p out/quality
-          for game in cloud-post pond-lights nap canopy-lock; do
-            npm run release:example -- "$game" "out/quality/$game"
-          done
-          npm run eval:probes -- out/quality
-          npm run eval:journeys -- out/quality out/field-journeys
-          npm run eval:contacts -- out/quality/canopy-lock out/quality/contact
-          npm run eval:report -- out/quality
-      - run: npm run verify:installed
+      - run: mkdir -p out/quality
+      - run: ${{ matrix.run }}
         env:
           PLAYX_TEST_PARENT: ${{ runner.temp }}
-      - run: node cli.js pack examples/harbor/index.html out/check
-      - run: npm run studio:test
-      - run: npm run dispatch:test
-      - run: npm run smoke
-      - run: npm run verify
-      - run: npm ci --prefix platforms/cloudflare --ignore-scripts
-      - run: npm run release:example -- cable out/city-release
-      - run: test -s out/city-release/promo/share.png && test -s out/city-release/promo/story.png
-      - run: node cli.js cloudflare out/city-release playx-cable --dry-run
-      - run: npm pack --dry-run --json > out/package-files.json
-      - run: |
-          node -e 'const files = require("./out/package-files.json")[0].files.map(f => f.path)
-          if (files.some(p => p.includes("node_modules/")) || !files.includes("platforms/cloudflare/package-lock.json")) process.exit(1)'
   motion:
     runs-on: ubuntu-latest
     timeout-minutes: 6
