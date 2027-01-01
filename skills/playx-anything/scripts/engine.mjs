@@ -129,7 +129,9 @@ export function hint(text) {
       q,
     );
   const depth =
-    /三维|3d|立体模型|空间相机|空间镜头|模型漫游|spatial camera/.test(q);
+    /三维|3d|立体模型|空间相机|空间镜头|模型漫游|第一人称|能走进去|可以走进去|spatial camera|first-person|first person (?:view|camera|game|walk)|walkable place/.test(
+      q,
+    );
   if ((flat && depth) || /2\.5d|不用3d|不要三维|no 3d/.test(q))
     return inspect();
   const toy =

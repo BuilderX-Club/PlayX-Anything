@@ -1,6 +1,6 @@
 # Local production recipes
 
-A new 2D game starts from [start.md](start.md), not here. The agent operates the tools. S is the absolute path of the installed Skill folder containing SKILL.md. Use an isolated working folder in the user's project. Never work in or overwrite the source project. Node 22+ is sufficient for the built-in first-person, procedural model, flight and 2D tools. No npm installation or network is required for these builders. Output paths must be new. Use a trusted source file you author for the JS route. Read only the section needed.
+A new 2D game starts from [start.md](start.md) and a 3D one from [three.md](three.md), not here. The agent operates the tools. S is the absolute path of the installed Skill folder containing SKILL.md. Use an isolated working folder in the user's project. Never work in or overwrite the source project. Node 22+ is sufficient for the built-in first-person, procedural model, flight and 2D tools. No npm installation or network is required for these builders. Output paths must be new. Use a trusted source file you author for the JS route. Read only the section needed.
 
 ## Starter options
 
@@ -11,7 +11,7 @@ Only `playx create story --canvas` uses `playx build story/game.ts compare.html 
 ## Choose a route
 
 - New 2D mechanics, puzzles, platformers, maps and simulation → **Phaser** above. A single gesture without scenes, camera or physics may use **Canvas**.
-- True depth, spatial camera or rigged models → **Three.js production**. For a quick navigation greybox see **Spatial**.
+- True depth, a place to walk through, spatial camera or rigged models → [three.md](three.md), not here. For a quick navigation greybox without the CLI see **Spatial**.
 - A standalone mesh and a look comparison → **Model** below.
 - Pixel frames or turning pixel props → art.md. The pixel renderer needs ply2d.
 - Free flight → visual guide. An existing engine → keep its entry point. For complex requirements the helpers are optional. Do not turn an unrelated game into a shooter for convenience.
@@ -47,26 +47,7 @@ The host calls draw immediately. Draw a meaningful first frame. Time starts on f
 
 ## Three.js production
 
-For actual depth, a spatial camera or 3D rigs. The matching CLI builds it with the same commands as a 2D game. `playx` is explained in [start.md](start.md).
-
-    playx create place --template blank-3d
-    playx build place/game.ts preview.html
-    playx verify place/game.ts --quick
-    playx release place/game.ts release-v1
-
-create writes one lit object to tap. The entry imports `three`, version pinned, and only the addons listed by `playx build --help`. shell.html must keep its own `<canvas>`, passed to WebGLRenderer. No URLs, Workers, Draco, KTX2 or WebGPU.
-
-- **Models and textures.** `import model from "./hero.glb"` gives bytes: `new GLTFLoader().parseAsync(model.buffer, "").then(({ scene }) => …)`. `import bark from "./bark.webp"` works with TextureLoader. There is no top-level await. Show `loading` in #state until the models are in.
-- **One clock.** setAnimationLoop drives rules, animation and camera. Clamp the step after a hidden page. Keep rules in a module without three imports.
-- **Screen.** Keep the starter's fit(): a tall phone needs a different camera distance, not a crop. Draw once after resizing, which clears the canvas and updates the camera used for aiming.
-- **Touch.** Aim at a sphere or box around the object. A ray can slip between two triangles, and fingers are wide.
-- **Size.** Packages stop at 8 MB. A walkable place may declare `<meta name="playx:kind" content="scene">` in shell.html and use up to 24 MB. Re-encode textures, audio and models first, and time the load on a real phone. This is a local rule. An upload target can still refuse the file.
-
-**A place to walk through.** Start from `playx create night --template moonbloom` and replace its rules (dunes.ts) and its look (view.ts). `playx/walk` has the walker, solid things, height on the drawn ground, the clock, keys, drag and thumb stick. `playx/vista` has the canvas, light, haze and plants. One `Wave` carries the change: rules, ground, plants and sky all ask it how long ago it passed. First prove one view that holds on a tall and a wide screen, the walk there, and one answer from the world. Then add detail.
-
-Name the landmarks in `showSights`, then let the plan prove all three: `{"view":{"name":"night","shows":["arch","moon"]}}`, `{"walk":{"to":"stone"}}` with an expect on arrival, and `{"film":{"name":"opening","ticks":180,"shots":5}}`. `verify --full` replays them upright and on its side with real input. Open scene.png: it only knows that the ground, text and buttons hide things, not walls or trees. Its frame time belongs to this computer.
-
-Verify camera occlusion, model contact and the portrait framing on the sealed HTML. Emulated GPUs do not measure a phone's frame rate. If the CLI is unavailable, explain the limit. The JSON recipe below can test navigation only when appropriate. It does not establish model fidelity.
+A walkable place, a spatial camera, a model to turn or 3D rigs start from [three.md](three.md), a short file of its own. It needs the matching CLI. Without the CLI, say so. The JSON recipe below can then test navigation, not model fidelity.
 
 ## Spatial: prove movement and purpose before decoration
 

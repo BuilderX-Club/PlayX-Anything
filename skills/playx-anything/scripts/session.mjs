@@ -215,14 +215,21 @@ function lastRun(entry, base) {
   return { status: "not recorded" };
 }
 function sceneAPI(entry) {
-  // A game that does not exist yet starts from the default Phaser scene.
-  if (
-    fs.existsSync(entry) &&
-    !/from\s*["']phaser["']/.test(fs.readFileSync(entry, "utf8"))
-  )
-    return "See the matching route in references/build.md";
+  // A game that does not exist yet starts from the default Phaser scene. The entry or a
+  // file it imports names the engine.
+  const read = (file) =>
+    fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
+  const code = read(entry);
+  const near = [...code.matchAll(/from\s*["'](\.\/[\w./-]+)["']/g)].map((m) =>
+    read(path.join(path.dirname(entry), m[1].replace(/(\.ts)?$/, ".ts"))),
+  );
+  const engine = [code, ...near]
+    .join("\n")
+    .match(/from\s*["'](phaser|three)["']/)?.[1];
+  if (code && !engine) return "See the matching route in references/build.md";
+  const name = engine === "three" ? "three" : "start";
   const guide = fs.readFileSync(
-    new URL("../references/start.md", import.meta.url),
+    new URL(`../references/${name}.md`, import.meta.url),
     "utf8",
   );
   return guide.match(/^\*\*Scene API\.\*\* (.+)$/m)[1];

@@ -180,6 +180,11 @@ test("Creation hints stay narrow and never reopen a repair or a review", () => {
     ["做一款双客经营游戏，500个精灵", "phaser"],
     ["做一款2D地图探索游戏，镜头跟随", "phaser"],
     ["做一款3D城市漫游游戏", "three"],
+    ["做一个可以走进去的雪夜灯塔游戏", "three"],
+    ["build a first-person game in a drowned library", "three"],
+    ["做一个能走进去的手绘2D小店游戏", null, "inspect"],
+    ["做一款走迷宫的游戏", "phaser"],
+    ["build a game where the first person to ring the bell wins", "phaser"],
     ["做一款单手势玩具游戏", "canvas"],
     ["做一款单手势玩具游戏，需要物理碰撞", "phaser"],
     ["用 Eva.js 做一个2D游戏", "eva", "experiment"],
@@ -212,6 +217,8 @@ test("Creation hints stay narrow and never reopen a repair or a review", () => {
   const plain = route("做一个地铁游戏");
   assert.equal(plain.engine.start, "TypeScript starter");
   assert.deepEqual(plain.references, ["references/start.md"]);
+  assert.deepEqual(route("做一款3D城市漫游游戏").references, ["references/three.md"]);
+  assert.deepEqual(route("做一款单手势玩具游戏").references, ["references/build.md"]);
   assert.equal(decide({ existing: "eva", scene: "2d" }).status, "preserve");
   assert.equal(
     decide({ existing: "three", canvasFallback: true }).status,
@@ -228,4 +235,9 @@ test("Cold-start reading has a small dependency-free byte guard", () => {
   assert.match(recipe, /playx create story/);
   assert(Buffer.byteLength(entry) <= 6100);
   assert(Buffer.byteLength(entry + recipe) <= 7400);
+  // The same for 3D. One short file of its own, and nothing sends a 2D game there.
+  const space = fs.readFileSync(root + "references/three.md", "utf8");
+  assert.match(entry, /Three\.js: read only \[three\.md\]\(references\/three\.md\)/);
+  assert(!recipe.includes("three.md"));
+  assert(Buffer.byteLength(space) <= 5200);
 });

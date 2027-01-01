@@ -19,7 +19,7 @@ Creators direct meaning, play and appearance. Speak their language. Own implemen
 
 Use TypeScript + ESM. General 2D including puzzles, maps and simulation uses **Phaser 4**. For the first slice read only [start.md](references/start.md), then ask a command itself with `--help`. No engine survey, facts file, extra planning step or framework question on this path. Use a single renderer, input owner, simulation state and scene clock including camera shake and hit flashes. Clean up listeners on shutdown. No CDN, network loads, remote fonts or debug setters.
 
-Real depth, a spatial camera or 3D rigs use [Three.js](references/build.md#threejs-production). A one-gesture toy without scene, camera or physics needs may use Canvas Stage. Painted perspective stays 2D. Only open [engine exceptions](references/engines.md) for a required dependency, incompatible constraints, explicit alternative or measured limitation. Reuse decisions until a requirement changes.
+Real depth, 3D rigs or walkable places use Three.js: read only [three.md](references/three.md). A one-gesture toy without scene, camera or physics may use Canvas Stage. Painted perspective stays 2D. Only open [engine exceptions](references/engines.md) for a required dependency, incompatible constraints, explicit alternative or measured limitation. Reuse decisions until a requirement changes.
 
 Test a contrasting choice from the same start and a shortcut. For sandboxes test two intentions and reversal. Inspect actual play before expanding. For final Phaser changes run `playx phaser audit game.ts`. If an API is uncertain, look up one relevant [Phaser section](references/phaser.md) at a time. Keep reports to actionable failures. Never dump full libraries, guides, generated HTML or base64 into chat.
 

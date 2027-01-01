@@ -94,7 +94,7 @@ test("Installed skill runs standalone from a path containing spaces, also via a 
     const hint = JSON.parse(result.stdout);
     assert.equal(hint.engine.choice, choice);
     if (choice === "three")
-      assert.equal(hint.engine.start, "Three.js production");
+      assert.equal(hint.engine.start, "Three.js starter");
     if (hint.engine.start) {
       const guide = fs.readFileSync(
         path.join(location, "..", hint.references[0]),
