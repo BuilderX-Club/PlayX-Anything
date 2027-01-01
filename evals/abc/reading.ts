@@ -81,3 +81,29 @@ export function reading(files: string[]): Reading {
     out[classify(name, input)] += sizes.get(id) ?? 0;
   return out;
 }
+
+// Which files of the Skill, its CLI and its templates were opened, and how many times.
+export function opened(files: string[]) {
+  const seen: Record<string, number> = {};
+  for (const file of files)
+    for (const line of fs.readFileSync(file, "utf8").split("\n")) {
+      if (!line) continue;
+      const content = JSON.parse(line).message?.content as unknown;
+      if (!Array.isArray(content)) continue;
+      for (const b of content as Block[]) {
+        if (b.type !== "tool_use") continue;
+        const input = b.input ?? {};
+        const kind = classify(b.name ?? "", input);
+        if (kind === "other" || kind === "help") continue;
+        const all =
+          b.name === "Bash"
+            ? expand(String(input.command ?? ""))
+            : String(input.file_path ?? input.path ?? "");
+        for (const [name] of all.matchAll(
+          /(?:references|src|runtime|scripts|examples|docs)\/[\w./-]+\.\w+|SKILL\.md/g,
+        ))
+          seen[name] = (seen[name] ?? 0) + 1;
+      }
+    }
+  return seen;
+}

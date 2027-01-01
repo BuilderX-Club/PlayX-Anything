@@ -122,3 +122,13 @@ npm run eval:abc -- report --work <记录目录> --cli <C 版 cli.js>
 ```
 
 记录目录和运行目录（`--runs`，默认系统临时目录下的 `playx-abc`）放在仓库外。`run` 会启动付费会话，加 `--groups C` 只跑一组，此时用新的记录目录。`report` 读取本机 `~/.claude/projects` 下的会话日志，只把数字写进 `results.json`。
+
+### 三维指引实测
+
+第三个需求 `place` 是雪夜山顶的天文台，能走进去，碰响门口的铜铃后由创作方决定回应。它只检查三维起步指引是否够用，没有对照组，不和前两个需求合并统计。
+
+```sh
+npm run eval:abc -- run place:1 place:2 place:3 --needs place --groups C --budget 5 --work <新的记录目录> --tool C=<目录>
+```
+
+`--budget` 是单次会话的美元上限。验收器从开局一直按住 W 走到铜铃，再碰响它，比较碰响前后画面变了多少，然后用触屏重走一遍，并检查重来、静音、四种屏幕和旋转。首图好不好看、回应明不明显仍要人看截图。报告里的 `opened` 列出会话打开过的技能文件。

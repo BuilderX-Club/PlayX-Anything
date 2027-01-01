@@ -1,0 +1,23 @@
+{
+  "mobile": true,
+  "size": [390, 844],
+  "promo": {
+    "lang": "zh",
+    "title": "雪夜天文台",
+    "hook": "走上雪夜的山顶，碰响门口的铜铃。",
+    "controls": "左下拖动走路，别处拖动看四周，点铜铃；或 WASD 与 E。",
+    "shots": ["start", "walk"],
+    "hero": "walk"
+  },
+  "steps": [
+    { "capture": "start" },
+    { "down": "w" },
+    { "wait": 1500 },
+    { "up": "w" },
+    { "expect": { "selector": "#state", "text": "rung=0" } },
+    { "capture": "walk" },
+    { "key": "r" },
+    { "wait": 600 },
+    { "expect": { "selector": "#state", "text": "near=0" } }
+  ]
+}

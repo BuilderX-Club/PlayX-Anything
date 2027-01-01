@@ -12,7 +12,8 @@ import { type Run, type Setup, run, schedule } from "./run.js";
 const usage =
   "npm run eval:abc -- run <need:rep ...> --work <dir> --tool B=<workspace> --tool C=<workspace>\n" +
   "  | judge --work <dir> | report --work <dir> --cli <group C cli.js>\n" +
-  "Options: --runs <dir outside the repository> --model <id> --effort <level> --groups A,B,C";
+  "Options: --runs <dir outside the repository> --model <id> --effort <level> --groups A,B,C\n" +
+  "  --needs tiles,lighthouse,place --budget <US dollars per session>";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -23,6 +24,8 @@ const { values, positionals } = parseArgs({
     model: { type: "string", default: "claude-sonnet-5-6" },
     effort: { type: "string", default: "xhigh" },
     groups: { type: "string", default: "A,B,C" },
+    needs: { type: "string", default: "tiles,lighthouse" },
+    budget: { type: "string", default: "20" },
     cli: { type: "string" },
   },
 });
@@ -36,6 +39,7 @@ const setup = (): Setup => {
       : path.join(fs.realpathSync(os.tmpdir()), "playx-abc"),
     model: values.model,
     effort: values.effort,
+    budget: values.budget,
     tools: Object.fromEntries(
       (values.tool ?? []).map((t) => t.split("=", 2)),
     ) as Setup["tools"],
@@ -96,7 +100,12 @@ async function queue(s: Setup) {
 }
 
 if (op === "run" && rest.length)
-  await run(setup(), rest, values.groups.split(",") as Group[]);
+  await run(
+    setup(),
+    rest,
+    values.groups.split(",") as Group[],
+    values.needs.split(",") as Need[],
+  );
 else if (op === "judge") await queue(setup());
 else if (op === "judge-one" && rest.length === 3)
   await judge(rest[0] as Need, rest[1]!, rest[2]!);
