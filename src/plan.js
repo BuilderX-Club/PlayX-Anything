@@ -19,7 +19,7 @@ export const inputOps = [
   ...gestureOps,
 ];
 
-const frameName = z.string().regex(/^[a-z0-9_-]{1,36}$/i);
+export const frameName = z.string().regex(/^[a-z0-9_-]{1,36}$/i);
 const mark = z.string().trim().min(1).max(40);
 // Steps for a place to walk through. src/scene.ts performs them.
 export const sceneOps = {

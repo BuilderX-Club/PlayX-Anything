@@ -34,6 +34,15 @@ export const attribution = [
   "vendor/LICENSE-Forge.txt",
   "vendor/NOTICE-GameFactory-3A.md",
 ];
+// Imported files become part of the script. Models arrive as bytes.
+export const loaders = {
+  ".png": "dataurl",
+  ".jpg": "dataurl",
+  ".webp": "dataurl",
+  ".svg": "dataurl",
+  ".wav": "dataurl",
+  ".glb": "binary",
+};
 // engine names what the entry must use: "phaser", "three" or false for neither.
 export async function bundleScene(entry, engine = "phaser") {
   const dir = path.dirname(entry);
@@ -80,14 +89,7 @@ export async function bundleScene(entry, engine = "phaser") {
         },
       },
     ],
-    loader: {
-      ".png": "dataurl",
-      ".jpg": "dataurl",
-      ".webp": "dataurl",
-      ".svg": "dataurl",
-      ".wav": "dataurl",
-      ".glb": "binary",
-    },
+    loader: loaders,
   });
   if (b.outputFiles.length !== 1)
     throw Error("The offline scene must have one script");

@@ -414,6 +414,7 @@ export async function pace(browser: Browser, url: string, touch: boolean) {
 export async function sheet(
   browser: Browser,
   rows: { size: string; pictures: [string, Uint8Array][] }[],
+  { most = 320, type = "png" } = {},
 ) {
   const ctx = await browser.newContext({ offline: true });
   try {
@@ -425,7 +426,7 @@ export async function sheet(
           pictures
             .map(
               ([name, png]) =>
-                `<figure><img src="data:image/png;base64,${Buffer.from(png).toString("base64")}"><figcaption>${name}</figcaption></figure>`,
+                `<figure><img src="data:image/${type};base64,${Buffer.from(png).toString("base64")}"><figcaption>${name}</figcaption></figure>`,
             )
             .join("") +
           "</div>",
@@ -433,7 +434,7 @@ export async function sheet(
       .join("");
     await page.setContent(
       `<!doctype html><style>body{margin:0;padding:12px;width:max-content;background:#17181c;color:#eee;font:14px system-ui}
-      h2{font-size:15px;margin:6px 0}div{display:flex;gap:10px;align-items:end}figure{margin:0}img{max-width:320px;max-height:320px;display:block}figcaption{padding:4px 0 8px}</style>${html}`,
+      h2{font-size:15px;margin:6px 0}div{display:flex;gap:10px;align-items:end}figure{margin:0}img{max-width:${most}px;max-height:${most}px;display:block}figcaption{padding:4px 0 8px}</style>${html}`,
       { waitUntil: "load" },
     );
     return await page.locator("body").screenshot();

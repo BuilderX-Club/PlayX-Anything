@@ -1,0 +1,30 @@
+{
+  "shots": [
+    {
+      "part": "reach",
+      "file": "rules.ts",
+      "code": ["Math.abs(Math.floor(a / 4) - Math.floor(b / 4)) ===", "1"],
+      "number": { "text": "1", "from": 3, "to": 1 },
+      "mark": { "kind": "count", "at": "reach" },
+      "caption": {
+        "en": "One tap reaches the pads next to you",
+        "zh": "点一下，只能跳到相邻的荷叶"
+      }
+    },
+    {
+      "part": "lotus",
+      "file": "paint.ts",
+      "code": ["lotus(c, x, y + 9, 43, complete ? 1 : 0.39);"],
+      "number": { "text": "0.39", "from": 1, "to": 0.05 },
+      "mark": { "kind": "slider", "at": "lotus" },
+      "caption": {
+        "en": "Half shut until every firefly is found",
+        "zh": "萤火没收齐，莲花半开"
+      }
+    },
+    {
+      "reveal": { "from": "bridge", "to": "win" },
+      "caption": { "en": "In the game", "zh": "放进游戏里" }
+    }
+  ]
+}
