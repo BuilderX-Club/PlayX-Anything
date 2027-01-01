@@ -465,13 +465,14 @@ try {
   );
 
   // 11. The shared input owner alone, with two fingers down at once.
-  const walker = buildSync({
-    entryPoints: ["runtime/walk.ts"],
-    bundle: true,
-    write: false,
-    format: "iife",
-    globalName: "walk",
-  }).outputFiles[0].text;
+  const module = (name, globalName) =>
+    buildSync({
+      entryPoints: [`runtime/${name}.ts`],
+      bundle: true,
+      write: false,
+      format: "iife",
+      globalName,
+    }).outputFiles[0].text;
   const fingers = await chromium.launch({ channel: "chrome", headless: true, chromiumSandbox: true });
   try {
     const context = await fingers.newContext({
@@ -484,14 +485,15 @@ try {
       <button style="position:fixed;top:0;left:0" onclick="log.clicks++">Sound</button>
       <div id="pad" style="position:fixed;width:100px;height:100px;display:none"><i></i></div></body>`,
     );
-    await page.addScriptTag({ content: walker });
+    await page.addScriptTag({ content: module("walk", "walk") });
     await page.evaluate(() => {
-      const log = (window.log = { turn: 0, taps: [], pauses: [], keys: [], clicks: 0 });
+      const log = (window.log = { turn: 0, taps: [], pauses: [], keys: [], clicks: 0, lifts: 0 });
       window.input = new walk.WalkInput(
         document.querySelector("canvas"),
         {
           look: (dx) => (log.turn += dx),
           tap: (x, y) => log.taps.push([x, y]),
+          lift: () => log.lifts++,
           pause: (on) => log.pauses.push(on),
           key: (code) => void log.keys.push(code),
         },
@@ -532,6 +534,22 @@ try {
     assert.deepEqual((await read()).taps, []);
     await page.touchscreen.tap(320, 200);
     assert.deepEqual((await read()).taps, [[320, 200]]);
+    // A short tap counts where the stick is too, and a finger may tremble. One that wanders
+    // off and comes back was a drag, and one that rests on the stick is no tap.
+    await touch("touchStart", [4, 90, 620]);
+    await touch("touchMove", [4, 96, 625]);
+    await touch("touchEnd");
+    now = await read();
+    assert.deepEqual([now.taps.length, now.aside, now.pad], [2, 0, ""]);
+    await touch("touchStart", [5, 300, 300]);
+    await touch("touchMove", [5, 340, 300]);
+    await touch("touchMove", [5, 300, 300]);
+    await touch("touchEnd");
+    await touch("touchStart", [6, 90, 620]);
+    await page.waitForTimeout(450);
+    await touch("touchEnd");
+    now = await read();
+    assert.deepEqual([now.taps.length, now.lifts], [2, 6]);
     // The system takes the touch away, as an incoming call does.
     await touch("touchStart", [3, 80, 600]);
     await touch("touchMove", [3, 116, 600]);
@@ -563,11 +581,38 @@ try {
     await page.keyboard.down("Control");
     await page.keyboard.down("KeyD");
     assert.equal((await read()).aside, 0);
+
+    // 12. A restart ends what rings and what still waits. The next voice sounds again.
+    await page.addScriptTag({ content: module("soundscape", "sound") });
+    await page.mouse.click(200, 400);
+    const heard = await page.evaluate(async () => {
+      const tone = { hz: 440, end: 440, ms: 900, gain: 0.3 };
+      const s = new sound.Soundscape({ long: [tone, { ...tone, delay: 500 }] }, 0);
+      // The meter falls a little with each reading, so read it all the while.
+      const wait = async (ms) => {
+        for (const end = performance.now() + ms; performance.now() < end; s.level())
+          await new Promise((r) => setTimeout(r, 15));
+      };
+      s.unlock();
+      s.play("long");
+      await wait(250);
+      const rings = s.level();
+      s.hush();
+      await wait(600);
+      const hushed = s.level();
+      s.play("long");
+      await wait(250);
+      const again = s.level();
+      s.dispose();
+      return { rings, hushed, again };
+    });
+    assert(heard.rings > 60 && heard.again > 60, JSON.stringify(heard));
+    assert(heard.hushed < heard.rings / 3, JSON.stringify(heard));
   } finally {
     await fingers.close();
   }
   console.log(
-    "PASS verify quick and full, 30px bar, rotation, plan draft, main picture, one-event feedback, a sharp canvas after turning, Three.js entries, scenes seen and walked on both screens, and two fingers at once",
+    "PASS verify quick and full, 30px bar, rotation, plan draft, main picture, one-event feedback, a sharp canvas after turning, Three.js entries, scenes seen and walked on both screens, two fingers at once, and a hush",
   );
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });

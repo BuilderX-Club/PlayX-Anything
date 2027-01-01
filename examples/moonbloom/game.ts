@@ -62,6 +62,7 @@ function touch() {
 }
 function reset() {
   night.reset();
+  sound.hush();
   show();
 }
 // Short text for offline.json and screen readers.
@@ -103,6 +104,7 @@ function begin() {
     canvas,
     {
       press: () => sound.unlock(),
+      lift: () => sound.unlock(),
       // The hand holds the scene: drag it right and the view turns left.
       look(dx, dy) {
         const turn = 2.2 / Math.min(innerWidth, innerHeight);

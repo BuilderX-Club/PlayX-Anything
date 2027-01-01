@@ -252,6 +252,7 @@ async function init() {
         }
         fx.unlock();
       },
+      lift: () => fx.unlock(),
       look(dx, dy) {
         if (photo) g.facing += dx * 0.012;
         else g.yaw -= dx * 0.0065;

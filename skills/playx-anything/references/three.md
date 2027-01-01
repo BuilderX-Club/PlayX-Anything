@@ -40,7 +40,7 @@ The template's desert, arch, moon and flowers are one study. Read its game.ts an
 |`onMesh(height,cell)`|Height of the drawn ground. Same `cell` as its PlaneGeometry|
 |`Wave(metres,seconds)`|`start(at) step() reset() age(at) progress`. `age` is negative before it passes|
 |`Clock` `STEP`|`run(now,step)` in fixed steps, `pause()`|
-|`WalkInput(canvas,hooks,pad)`|`aside ahead run`. Hooks: `look tap key press zoom pause`|
+|`WalkInput(canvas,hooks,pad)`|`aside ahead run`. Hooks: `look tap key press lift zoom pause`|
 |`noise(x,z)` `random(a,b)`|Repeatable. `random` returns a function. Also `dist clamp smooth`|
 
 |playx/vista|Three.js|

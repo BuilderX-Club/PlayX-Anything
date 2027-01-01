@@ -182,6 +182,8 @@ export class Wave {
 type Hooks = {
   // Any first contact, such as to unlock sound. Return false to ignore this one.
   press?(): boolean | void;
+  // A finger or button came up. Phones may let sound begin only here, so unlock it again.
+  lift?(): void;
   // A drag, in page pixels.
   look(dx: number, dy: number): void;
   tap?(x: number, y: number): void;
@@ -197,7 +199,13 @@ export class WalkInput {
   walking = true;
   private keys = new Set<string>();
   private stick = { id: -1, x: 0, y: 0, aside: 0, ahead: 0 };
-  private drag = { id: -1, x: 0, y: 0, far: 0 };
+  private drag = { id: -1, x: 0, y: 0 };
+  // Where and when each finger landed, and how far it got. A short one that stays put is a
+  // tap, also where the stick is: the thing to touch may stand there.
+  private down = new Map<
+    number,
+    { x: number; y: number; at: number; far: number }
+  >();
   // pad is a round element with position: fixed whose first child is the knob. Without one
   // the stick is unseen.
   constructor(
@@ -209,6 +217,8 @@ export class WalkInput {
     canvas.addEventListener("pointerdown", (e) => {
       if (hooks.press?.() === false) return;
       canvas.setPointerCapture(e.pointerId);
+      const { clientX: x, clientY: y } = e;
+      this.down.set(e.pointerId, { x, y, at: e.timeStamp, far: 0 });
       const box = canvas.getBoundingClientRect();
       if (
         e.pointerType === "touch" &&
@@ -228,10 +238,15 @@ export class WalkInput {
           id: e.pointerId,
           x: e.clientX,
           y: e.clientY,
-          far: 0,
         });
     });
     canvas.addEventListener("pointermove", (e) => {
+      const from = this.down.get(e.pointerId);
+      if (from)
+        from.far = Math.max(
+          from.far,
+          Math.hypot(e.clientX - from.x, e.clientY - from.y),
+        );
       if (stick.id === e.pointerId) {
         const x = e.clientX - stick.x,
           y = e.clientY - stick.y,
@@ -242,16 +257,22 @@ export class WalkInput {
       } else if (drag.id === e.pointerId) {
         const dx = e.clientX - drag.x,
           dy = e.clientY - drag.y;
-        drag.far += Math.abs(dx) + Math.abs(dy);
         Object.assign(drag, { x: e.clientX, y: e.clientY });
         hooks.look(dx, dy);
       }
     });
     const up = (e: PointerEvent) => {
-      if (stick.id === e.pointerId) this.dropStick();
-      if (drag.id !== e.pointerId) return;
-      drag.id = -1;
-      if (drag.far < 6 && e.type === "pointerup")
+      const from = this.down.get(e.pointerId);
+      this.down.delete(e.pointerId);
+      const walked = stick.id === e.pointerId;
+      if (walked) this.dropStick();
+      else if (drag.id === e.pointerId) drag.id = -1;
+      else return;
+      if (!from || e.type !== "pointerup") return;
+      hooks.lift?.();
+      // A finger trembles more than a mouse. A thumb that rests on the stick is no tap.
+      const still = e.pointerType === "touch" ? 12 : 6;
+      if (from.far < still && !(walked && e.timeStamp - from.at > 350))
         hooks.tap?.(e.clientX, e.clientY);
     };
     for (const end of ["pointerup", "pointercancel", "lostpointercapture"])
@@ -306,6 +327,7 @@ export class WalkInput {
   release() {
     this.dropStick();
     this.drag.id = -1;
+    this.down.clear();
     this.keys.clear();
   }
   private dropStick() {
