@@ -29,7 +29,8 @@ machine had roughly 50% external load, so absolute numbers drift, ratios hold):
 - Runtime `player/enemies/missions` hoist per-tick values, skip idle work, and
   avoid per-tick temporary arrays; deterministic replay traces stay identical.
 - Generated game HTML grows by about 8% (`compile(field)`: 117,624 → 126,868
-  bytes) because the validation helpers live in the same source modules.
+  bytes) because the validation helpers live in the same source modules. The
+  arcade page embeds those games and grows from 7,868,703 to 7,923,647 bytes.
 
 ## Remaining limits
 

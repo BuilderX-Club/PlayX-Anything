@@ -263,7 +263,8 @@ function safeShift(entry, at) {
   }
   return true;
 }
-// Validate the scene build without allocating any vertex buffers.
+// Validate the scene build without allocating any vertex buffers. It repeats the floor,
+// the size limit and the effect dots of buildScene in display.js. Change both together.
 function validateScene(spec, look, ctx) {
   const { scene, models } = spec;
   const { sigs, geomCache, objectCache, validatedMats } = ctx;
