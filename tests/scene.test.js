@@ -2,6 +2,8 @@
 // and where showSights says a landmark is. tests/workflow-browser.js walks for real.
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import { spawnSync } from "node:child_process";
 import { buildSync } from "esbuild";
 import * as THREE from "three";
 import { framing, views } from "../dist/scene.js";
@@ -121,6 +123,40 @@ test("A picture is at fault when its subject is cut off, tiny, hidden or covered
   // A landmark that surrounds the camera fills the picture. That is no fault.
   const huge = framing("hall", { box: [-9, -9, 9, 9], turn: 0, metres: 0 }, phone, 0);
   assert.deepEqual(huge, { faults: [], seen: "larger than the picture, 100% inside" });
+});
+test("The 3D guide names every shared call as it is, and its plan steps are valid", () => {
+  const guide = fs.readFileSync("skills/playx-anything/references/three.md", "utf8");
+  for (const name of ["walk", "vista"]) {
+    const source = fs.readFileSync(`runtime/${name}.ts`, "utf8");
+    const calls = [...source.matchAll(/^export (?:const|function|class) (\w+)/gm)].map((m) => m[1]);
+    const table = guide.split(`|playx/${name}|`)[1].split("\n\n")[0];
+    for (const call of calls) assert.match(table, new RegExp("\\b" + call + "\\b"), call);
+    // A name in the first column exists, with at most the arguments it takes.
+    for (const [, row] of table.matchAll(/^\|(`[^|]+)\|/gm))
+      for (const [, call, args = ""] of row.matchAll(/`(\w+)(?:\((.*?)\))?`/g)) {
+        assert(calls.includes(call) || source.includes(`export type ${call} `), call);
+        for (const key of args.match(/\{(.*)\}/)?.[1].split(",") ?? [])
+          assert.match(source, new RegExp(`\\b${key}\\??:`), call + "." + key);
+      }
+  }
+  for (const word of ["steer", "advance", "fit", "paint", "follow", "sync", "waveAge", "waveEdge"])
+    assert(guide.includes(word), word);
+  const steps = [...guide.matchAll(/^ {4}(\{".*\})$/gm)].map((m) => JSON.parse(m[1]));
+  assert.deepEqual(steps.map((s) => Object.keys(s)[0]), ["view", "walk", "expect", "film"]);
+  reviewPlan({ ...base, steps });
+  for (const [, id] of guide.matchAll(/--template (\S+)/g))
+    assert(fs.existsSync(`examples/${id}/game.ts`), id);
+});
+test("A handoff carries the rules of the engine a game really uses", () => {
+  const api = (id) =>
+    spawnSync(
+      process.execPath,
+      ["skills/playx-anything/scripts/session.mjs", "handoff", `examples/${id}/game.ts`, "--brief", "--goal", "x"],
+      { encoding: "utf8" },
+    ).stdout.match(/^API: (.*)$/m)[1];
+  // Moonbloom's entry imports three only through its view.
+  for (const id of ["moonbloom", "blank-3d"]) assert.match(api(id), /<canvas>/, id);
+  for (const id of ["blank", "pond-lights"]) assert.match(api(id), /Phaser/, id);
 });
 test("showSights says where a landmark is, on the picture and on the ground", async () => {
   const { text } = buildSync({

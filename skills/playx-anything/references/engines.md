@@ -20,4 +20,4 @@ For conflicts only, optionally run `node "$S/scripts/quality.mjs" engine facts.j
 - scene is 2d, toy, spatial or unknown. existing and requested may be phaser, canvas, three, pixi, eva, melonjs or other.
 - Optional booleans are needsPixi (required dependency, not aesthetic preference), rotatedBodies (requires physical rotation), requiresGPU, canvasFallback (must play without WebGL), hybrid and delegated.
 - preserve keeps the existing project. production names a default path, not a certification. experiment requires a trial. inspect needs more facts. tradeoff flags a conflict and keeps the baseline visible. In a conflict, choice is the baseline, not approval.
-- For Phaser work read the [profile](phaser.md) and only relevant topics. For continuation use [edition handoff](iteration.md). For spatial work see [3D production](blender.md).
+- For Phaser work read the [profile](phaser.md) and only relevant topics. For continuation use [edition handoff](iteration.md). For spatial work see [three.md](three.md), and [Blender](blender.md) for models.

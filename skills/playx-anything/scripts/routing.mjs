@@ -143,7 +143,7 @@ export function route(text) {
   const read = decision
     ? profile
       ? [
-          profile === "phaser" ? "start" : "build",
+          { phaser: "start", three: "three" }[profile] ?? "build",
           ...(guidance?.topics.length > 1 ? ["phaser"] : []),
         ]
       : ["engines"]
@@ -164,7 +164,7 @@ export function route(text) {
               ? {
                   start:
                     profile === "three"
-                      ? "Three.js production"
+                      ? "Three.js starter"
                       : "TypeScript starter",
                 }
               : {}),

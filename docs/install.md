@@ -185,7 +185,7 @@ node "$S/scripts/tools.mjs" setup "$ARCHIVE" "$SHA256" --offline
 
 ## Three.js 离线创作
 
-真实空间、可转动的镜头或三维模型，用 `playx create place --template blank-3d` 起步，之后的 build、verify、release 与二维项目相同。入口导入 `three` 即可，版本随 CLI 固定，无需 npm。模型用 `import model from "./hero.glb"` 内嵌。可用的附加模块和体积上限见 `playx build --help`，写法见 [Skill 三维说明](../skills/playx-anything/references/build.md#threejs-production)。一个作品只能选一个引擎。
+真实空间、可转动的镜头或三维模型，用 `playx create place --template blank-3d` 起步，之后的 build、verify、release 与二维项目相同。入口导入 `three` 即可，版本随 CLI 固定，无需 npm。模型用 `import model from "./hero.glb"` 内嵌。可用的附加模块和体积上限见 `playx build --help`，写法见 [Skill 三维起步](../skills/playx-anything/references/three.md)。一个作品只能选一个引擎。
 
 可以走进去的地方，用 `playx create night --template moonbloom` 起步。这是《月下开花》的完整源码：第一人称走过夜里的沙丘，碰一下种子石，花从手边一路开到远处。规则和地形在 dunes.ts，颜色、形状和疏密在 view.ts，操作和文字在 game.ts。走路、环视、触屏摇杆、碰撞和时钟来自 `playx/walk`，光照、薄雾、成片植物和画面分辨率来自 `playx/vista`。
 

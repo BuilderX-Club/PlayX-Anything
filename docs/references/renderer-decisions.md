@@ -8,7 +8,7 @@
 
 [第一轮通用样例](engine-field-trials.md)和[第二轮经营与探索](engine-round2.md)支持把 Eva.js 与 melonJS 保留为隔离候选。前者仅在有明确 Pixi 组件复用收益时试验，后者优先验证实际地图编辑与碰撞需求。PixiJS 原生长期跟踪。场景出现粒子、地图或大量角色，本身不足以重新选型。先复现默认实现的具体限制。创作者明确指定其他引擎时保留其意图并说明适配范围。升级为主路径需有不同题材的增益证据、可维护适配、安装、编辑、实机和统一交付验证。单个样例启动更快不够。
 
-普通新建二维的首次阅读仅需 SKILL.md 与 references/start.md。此前起步内容是 references/build.md 中的 TypeScript starter 小节。以 o200k_base 对 UTF-8 文本分段计数，入口从 2,824 降到 1,159 tokens，启动小节 512，合计 1,671。[#2](https://github.com/BuilderX-Club/PlayX-Anything/issues/2) 首批改动把示例说明移出启动小节，入口为 1,185，启动小节 307，合计 1,492，目标不超过 1,500。[干净会话对照](../../evals/abc/results.md)显示会话会整篇读 build.md，按小节计数低估了实际阅读量，所以起步内容现为独立的 references/start.md，命令细节移到 `playx <command> --help`。Node 测试以入口 6,100 字节和两个文件合计 7,400 字节作体积预警门禁，字节不能精确换算 token。改动文档后用同一编码器复测。已有 Phaser 专题库保留在本地，仅在遇到具体 API 问题时读匹配段落。宣发与验收在交付阶段按需读取。
+普通新建二维的首次阅读仅需 SKILL.md 与 references/start.md。此前起步内容是 references/build.md 中的 TypeScript starter 小节。以 o200k_base 对 UTF-8 文本分段计数，入口从 2,824 降到 1,159 tokens，启动小节 512，合计 1,671。[#2](https://github.com/BuilderX-Club/PlayX-Anything/issues/2) 首批改动把示例说明移出启动小节，入口为 1,185，启动小节 307，合计 1,492，目标不超过 1,500。[干净会话对照](../../evals/abc/results.md)显示会话会整篇读 build.md，按小节计数低估了实际阅读量，所以起步内容现为独立的 references/start.md，命令细节移到 `playx <command> --help`。Node 测试以入口 6,100 字节和两个文件合计 7,400 字节作体积预警门禁，字节不能精确换算 token。改动文档后用同一编码器复测。2026-12-31 三维路线也照此拆出 references/three.md，不再指向 build.md：二维入口仍为 1,500，三维首次阅读从 6,185 降到 2,533 tokens，由 5,200 字节的同类门禁看守。已有 Phaser 专题库保留在本地，仅在遇到具体 API 问题时读匹配段落。宣发与验收在交付阶段按需读取。
 
 这组数据仅衡量指引文本。若要衡量整局成本，在同一模型、同一任务和同一验收条件下，另记首次可玩与最终交付的未缓存输入、缓存输入、输出、工具返回、图像用量、返工次数和通过情况。避免将已计入输入的工具返回重复相加。无宿主计量时标为未测。用 [eval:cost](../../evals/README.md#creation-cost--创作成本) 分阶段汇总。不得为省上下文跳过真实输入、对照结果、重置和离线交付验证。
 
