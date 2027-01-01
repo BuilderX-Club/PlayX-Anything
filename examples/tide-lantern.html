@@ -34,7 +34,7 @@ footer{margin-top:17px}footer>div{display:flex;flex-wrap:wrap;gap:6px}#save{back
 </main>
 <script>
 const playxZh=location.hash==='#zh'||(location.hash!=='#en'&&navigator.language.toLowerCase().startsWith('zh'));document.documentElement.lang=playxZh?'zh-CN':'en';
-const {V,basis,compose,point,rgb,bounds,material,makeForm}=(()=>{
+const {V,basis,compose,point,rgb,bounds,material,makeForm,validateForm}=(()=>{
 // Solids in metres. +Y up, camera looks down -Z. A local transform uses scale, XYZ degrees, translation.
 const V = {
   add: (a, b) => a.map((x, i) => x + b[i]),
@@ -49,13 +49,23 @@ const V = {
   unit: (a) => V.mul(a, 1 / (Math.hypot(...a) || 1)),
   bound: (a, min, max) => Math.max(min, Math.min(max, a)),
 };
+const ZERO3 = [0, 0, 0];
 function basis(p = {}) {
-  const [a, b, c] = (p.rot || [0, 0, 0]).map((x) => (x * Math.PI) / 180);
-  const [u, v, w] = [Math.sin(a), Math.sin(b), Math.sin(c)],
-    [i, j, k] = [Math.cos(a), Math.cos(b), Math.cos(c)];
+  const rot = p.rot || ZERO3,
+    a = (rot[0] * Math.PI) / 180,
+    b = (rot[1] * Math.PI) / 180,
+    c = (rot[2] * Math.PI) / 180;
+  const u = Math.sin(a),
+    v = Math.sin(b),
+    w = Math.sin(c),
+    i = Math.cos(a),
+    j = Math.cos(b),
+    k = Math.cos(c);
   const scale = p.scale ?? 1,
-    [x, y, z] = typeof scale === "number" ? [scale, scale, scale] : scale;
-  const t = p.at || [0, 0, 0];
+    x = typeof scale === "number" ? scale : scale[0],
+    y = typeof scale === "number" ? scale : scale[1],
+    z = typeof scale === "number" ? scale : scale[2];
+  const t = p.at || ZERO3;
   return [
     j * k * x,
     j * w * x,
@@ -139,26 +149,47 @@ function material(palette, id) {
   return [...rgb(color), rough, metal, glow, pattern];
 }
 // Returns a reusable triangle buffer and named part ranges. No model-specific identifiers.
-function makeForm(models, name, look, transform = {}, onPart) {
-  const data = [],
+function makeForm(
+  models,
+  name,
+  look,
+  transform = {},
+  onPart,
+  validateOnly = false,
+  collect = null,
+) {
+  const data = validateOnly ? null : [],
     groups = [],
     sockets = {};
   const palette = look.materials;
   const variants = look.variants || {};
-  let instances = 0;
+  let instances = 0,
+    vertexCount = 0,
+    invalid = false,
+    nearDegenerate = false,
+    minX = Infinity,
+    minY = Infinity,
+    minZ = Infinity,
+    maxX = -Infinity,
+    maxY = -Infinity,
+    maxZ = -Infinity;
+  const unitSize = [1, 1, 1];
   function expand(p, parent, stack, path) {
     check(
       ++instances <= 4096 && stack.length < 28,
       "Model is too large or recursive: " + path,
     );
-    for (const k of ["at", "rot", "step"])
-      if (p[k] != null)
-        check(triple(p[k]), "Expected XYZ " + k + " at " + path);
+    if (p.at != null) check(triple(p.at), "Expected XYZ at at " + path);
+    if (p.rot != null) check(triple(p.rot), "Expected XYZ rot at " + path);
+    if (p.step != null) check(triple(p.step), "Expected XYZ step at " + path);
     if (p.scale != null)
       check(
         typeof p.scale === "number"
           ? p.scale > 0
-          : triple(p.scale) && p.scale.every((x) => x > 0),
+          : triple(p.scale) &&
+              p.scale[0] > 0 &&
+              p.scale[1] > 0 &&
+              p.scale[2] > 0,
         "Invalid scale " + path,
       );
     const count = p.repeat ?? 1;
@@ -212,19 +243,84 @@ function makeForm(models, name, look, transform = {}, onPart) {
       );
       return;
     }
-    const [sx, sy, sz] = p.size || [1, 1, 1];
+    const [sx, sy, sz] = p.size || unitSize;
     check(
-      triple([sx, sy, sz]) && Math.min(sx, sy, sz) > 0,
+      Number.isFinite(sx) &&
+        Number.isFinite(sy) &&
+        Number.isFinite(sz) &&
+        Math.min(sx, sy, sz) > 0,
       "Invalid size " + path,
     );
     const style = material(palette, p.mat),
-      start = data.length / 13;
-    const tr = ([x, y, z]) => point(mat, [x * sx, y * sy, z * sz]);
+      start = vertexCount,
+      s0 = style[0],
+      s1 = style[1],
+      s2 = style[2],
+      s3 = style[3],
+      s4 = style[4],
+      s5 = style[5],
+      s6 = style[6];
+    if (collect) collect.push(p.mat);
+    const tr3 = (x, y, z) => {
+      const px = x * sx,
+        py = y * sy,
+        pz = z * sz;
+      const out = [
+        mat[0] * px + mat[4] * py + mat[8] * pz + mat[12],
+        mat[1] * px + mat[5] * py + mat[9] * pz + mat[13],
+        mat[2] * px + mat[6] * py + mat[10] * pz + mat[14],
+      ];
+      if (validateOnly) {
+        if (out[0] < minX) minX = out[0];
+        if (out[0] > maxX) maxX = out[0];
+        if (out[1] < minY) minY = out[1];
+        if (out[1] > maxY) maxY = out[1];
+        if (out[2] < minZ) minZ = out[2];
+        if (out[2] > maxZ) maxZ = out[2];
+        if (
+          !(
+            Number.isFinite(Math.fround(out[0])) &&
+            Number.isFinite(Math.fround(out[1])) &&
+            Number.isFinite(Math.fround(out[2]))
+          )
+        )
+          out.bad = true;
+      }
+      return out;
+    };
+    const tr = ([x, y, z]) => tr3(x, y, z);
     function tri(a, b, c) {
-      const normal = V.cross(V.sub(b, a), V.sub(c, a));
-      if (Math.hypot(...normal) < 1e-10) return;
-      const n = V.unit(normal);
-      for (const v of [a, b, c]) data.push(...v, ...n, ...style);
+      const ux = b[0] - a[0],
+        uy = b[1] - a[1],
+        uz = b[2] - a[2],
+        vx = c[0] - a[0],
+        vy = c[1] - a[1],
+        vz = c[2] - a[2];
+      const nx = uy * vz - uz * vy,
+        ny = uz * vx - ux * vz,
+        nz = ux * vy - uy * vx;
+      if (validateOnly) {
+        const s = nx * nx + ny * ny + nz * nz;
+        if (s < 1e-22) return;
+        if (s < 1e-18 && Math.hypot(nx, ny, nz) < 1e-10) return;
+        if (s < 1e-10) nearDegenerate = true;
+        if (a.bad || b.bad || c.bad) invalid = true;
+        vertexCount += 3;
+        check(vertexCount <= 3 * 180000, "Model exceeds 180k triangles");
+        return;
+      }
+      const len = Math.hypot(nx, ny, nz);
+      if (len < 1e-10) return;
+      vertexCount += 3;
+      const inv = 1 / (len || 1),
+        n0 = nx * inv,
+        n1 = ny * inv,
+        n2 = nz * inv;
+      data.push(
+        a[0], a[1], a[2], n0, n1, n2, s0, s1, s2, s3, s4, s5, s6,
+        b[0], b[1], b[2], n0, n1, n2, s0, s1, s2, s3, s4, s5, s6,
+        c[0], c[1], c[2], n0, n1, n2, s0, s1, s2, s3, s4, s5, s6,
+      );
       check(data.length <= 13 * 3 * 180000, "Model exceeds 180k triangles");
     }
     function bridge(lo, hi) {
@@ -240,18 +336,23 @@ function makeForm(models, name, look, transform = {}, onPart) {
       "Invalid sides",
     );
     const shape = p.shape || "box";
-    const radial = (a, r, y) => tr([Math.cos(a) * r, y, Math.sin(a) * r]);
     if (shape === "ring") {
       const tube = p.tube ?? 0.09;
       check(tube > 0 && tube < 0.25, "Ring tube must be in (0, .25)");
-      const hoop = (t) =>
-        Array.from({ length: sides }, (_, j) =>
-          radial(
-            (j * Math.PI * 2) / sides,
-            0.5 - tube + tube * Math.cos(t),
-            tube * Math.sin(t),
-          ),
-        );
+      const cosA = [],
+        sinA = [];
+      for (let j = 0; j < sides; j++) {
+        const a = (j * Math.PI * 2) / sides;
+        cosA.push(Math.cos(a));
+        sinA.push(Math.sin(a));
+      }
+      const hoop = (t) => {
+        const r = 0.5 - tube + tube * Math.cos(t),
+          y = tube * Math.sin(t),
+          out = [];
+        for (let j = 0; j < sides; j++) out.push(tr3(cosA[j] * r, y, sinA[j] * r));
+        return out;
+      };
       for (let k = 0; k < 8; k++)
         bridge(hoop((k * Math.PI) / 4), hoop(((k + 1) * Math.PI) / 4));
     } else {
@@ -282,7 +383,7 @@ function makeForm(models, name, look, transform = {}, onPart) {
                   [-s, s],
                   [-s, -s],
                 ]
-          ).map(([x, z]) => tr([x, y, z]));
+          ).map(([x, z]) => tr3(x, y, z));
         }
         loops = b
           ? [
@@ -316,7 +417,7 @@ function makeForm(models, name, look, transform = {}, onPart) {
             turns.every((v) => v > 0),
             "Use a convex ordered outline",
           );
-        loops = [-0.5, 0.5].map((y) => outline.map(([x, z]) => tr([x, y, z])));
+        loops = [-0.5, 0.5].map((y) => outline.map(([x, z]) => tr3(x, y, z)));
       } else {
         let rows;
         if (shape === "ball") {
@@ -346,10 +447,15 @@ function makeForm(models, name, look, transform = {}, onPart) {
             ),
           "Invalid lathe profile",
         );
+        const cosA = [],
+          sinA = [];
+        for (let i = 0; i < sides; i++) {
+          const a = (2 * Math.PI * i) / sides;
+          cosA.push(Math.cos(a));
+          sinA.push(Math.sin(a));
+        }
         loops = rows.map(([y, r]) =>
-          Array.from({ length: sides }, (_, i) =>
-            radial((2 * Math.PI * i) / sides, r, y),
-          ),
+          cosA.map((c, i) => tr3(c * r, y, sinA[i] * r)),
         );
       }
       for (let j = 1; j < loops.length; j++) bridge(loops[j - 1], loops[j]);
@@ -360,16 +466,31 @@ function makeForm(models, name, look, transform = {}, onPart) {
         tri(top[0], top[j + 1], top[j]);
       }
     }
-    check(data.length / 13 > start, "Empty part " + path);
-    onPart?.(p, mat);
-    groups.push({
-      name: path,
-      mat: p.mat,
-      start,
-      count: data.length / 13 - start,
-    });
+    check(vertexCount > start, "Empty part " + path);
+    if (!validateOnly) {
+      onPart?.(p, mat);
+      groups.push({
+        name: path,
+        mat: p.mat,
+        start,
+        count: vertexCount - start,
+      });
+    }
   }
   expand({ ...transform, ref: name }, basis(), [], name);
+  if (validateOnly) {
+    check(vertexCount > 0 && !invalid, "Empty or invalid geometry " + name);
+    return {
+      vertices: null,
+      groups,
+      sockets,
+      box: null,
+      count: vertexCount,
+      min: [minX, minY, minZ],
+      max: [maxX, maxY, maxZ],
+      nearDegenerate,
+    };
+  }
   const vertices = new Float32Array(data);
   check(
     vertices.length > 0 && vertices.every(Number.isFinite),
@@ -377,8 +498,12 @@ function makeForm(models, name, look, transform = {}, onPart) {
   );
   return { vertices, groups, sockets, box: bounds(vertices) };
 }
+// Validate a model without allocating its vertex buffer.
+function validateForm(models, name, look, transform = {}, collect = null) {
+  return makeForm(models, name, look, transform, undefined, true, collect);
+}
 
-return {V,basis,compose,point,rgb,bounds,material,makeForm};})();
+return {V,basis,compose,point,rgb,bounds,material,makeForm,validateForm};})();
 const {createRenderer}=(()=>{
 const identity = basis();
 function view(eye, dir) {

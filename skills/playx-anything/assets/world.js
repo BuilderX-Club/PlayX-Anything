@@ -36,12 +36,6 @@ function castSphere(origin, dir, center, r) {
 }
 const flatDistance = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
 const xyz = ([x, z], y = 0) => [x, y, z];
-const body = (point, r, h) => ({
-  min: [point[0] - r, point[1], point[2] - r],
-  max: [point[0] + r, point[1] + h, point[2] + r],
-});
-const overlap = (a, b) =>
-  a.min.every((v, i) => v < b.max[i] - 1e-6 && a.max[i] > b.min[i] + 1e-6);
 const ensure = (ok, msg) => {
   if (!ok) throw Error(msg);
 };
@@ -94,11 +88,54 @@ export function layout(scene) {
       },
     ];
   });
+  // Uniform buckets let collision checks touch only nearby boxes.
+  const bucketSize = 2,
+    bucketW = Math.max(1, Math.ceil(w / bucketSize)),
+    bucketD = Math.max(1, Math.ceil(d / bucketSize)),
+    buckets = Array.from({ length: bucketW * bucketD }, () => []);
+  for (const b of boxes) {
+    const x0 = Math.max(
+        0,
+        Math.floor((b.min[0] - 0.35 + w / 2) / bucketSize),
+      ),
+      x1 = Math.min(
+        bucketW - 1,
+        Math.floor((b.max[0] + 0.35 + w / 2) / bucketSize),
+      ),
+      z0 = Math.max(
+        0,
+        Math.floor((b.min[2] - 0.35 + d / 2) / bucketSize),
+      ),
+      z1 = Math.min(
+        bucketD - 1,
+        Math.floor((b.max[2] + 0.35 + d / 2) / bucketSize),
+      );
+    for (let z = z0; z <= z1; z++)
+      for (let x = x0; x <= x1; x++) buckets[z * bucketW + x].push(b);
+  }
   const inside = ([x, z]) => Math.abs(x) < w / 2 && Math.abs(z) < d / 2;
+  const freeAt = (x, y, z, r = 0.32, h = 1.75) => {
+    if (Math.abs(x) + r > w / 2 || Math.abs(z) + r > d / 2) return false;
+    const bx = Math.floor((x + w / 2) / bucketSize),
+      bz = Math.floor((z + d / 2) / bucketSize);
+    const list =
+      r > 0.35 || bx < 0 || bx >= bucketW || bz < 0 || bz >= bucketD
+        ? boxes
+        : buckets[bz * bucketW + bx];
+    for (const b of list)
+      if (
+        x - r < b.max[0] - 1e-6 &&
+        x + r > b.min[0] + 1e-6 &&
+        y < b.max[1] - 1e-6 &&
+        y + h > b.min[1] + 1e-6 &&
+        z - r < b.max[2] - 1e-6 &&
+        z + r > b.min[2] + 1e-6
+      )
+        return false;
+    return true;
+  };
   const free = (pos, r = 0.32, h = 1.75) =>
-    Math.abs(pos[0]) + r <= w / 2 &&
-    Math.abs(pos[2]) + r <= d / 2 &&
-    !boxes.some((b) => overlap(body(pos, r, h), b));
+    freeAt(pos[0], pos[1], pos[2], r, h);
   const wall = (o, v, max = Infinity) => {
     let best = Infinity;
     for (const b of boxes)
@@ -113,53 +150,130 @@ export function layout(scene) {
     const v = sub(b, a);
     return wall(a, unit(v), Math.hypot(...v) - 0.001) === Infinity;
   };
-  const pos = (i) => [
-    ((i % nx) + 0.5) * step - w / 2,
-    0,
-    (Math.floor(i / nx) + 0.5) * step - d / 2,
-  ];
+  const cellX = (i) => ((i % nx) + 0.5) * step - w / 2;
+  const cellZ = (i) => (Math.floor(i / nx) + 0.5) * step - d / 2;
+  const pos = (i) => [cellX(i), 0, cellZ(i)];
   const index = ([x, , z]) =>
     bound(Math.floor((z + d / 2) / step), 0, nz - 1) * nx +
     bound(Math.floor((x + w / 2) / step), 0, nx - 1);
-  const walk = Uint8Array.from({ length: nx * nz }, (_, i) =>
-    Number(free(pos(i), 0.34)),
-  );
+  const walk = new Uint8Array(nx * nz);
+  {
+    let i = 0;
+    for (let r = 0; r < nz; r++) {
+      const z = (r + 0.5) * step - d / 2;
+      for (let c = 0; c < nx; c++, i++) {
+        const x = (c + 0.5) * step - w / 2;
+        if (freeAt(x, 0, z, 0.34)) walk[i] = 1;
+      }
+    }
+  }
   const closest = (p) => {
     const cell = index(p);
     if (walk[cell]) return cell;
+    // Expand grid rings outward. Ring k cells are at least (k - 0.5)*step away,
+    // so once the best distance is below (k + 0.5)*step no later ring can match it.
+    const col0 = cell % nx,
+      row0 = Math.floor(cell / nx),
+      px = p[0],
+      pz = p[2],
+      maxRing = Math.max(nx, nz);
     let best = -1,
-      dist = Infinity;
-    for (let i = 0; i < walk.length; i++)
-      if (walk[i]) {
-        const ds = flatDistance(pos(i), p);
-        if (ds < dist) {
-          dist = ds;
+      bestDist = Infinity;
+    for (let k = 1; k < maxRing; k++) {
+      const rMin = Math.max(0, row0 - k),
+        rMax = Math.min(nz - 1, row0 + k),
+        cMin = Math.max(0, col0 - k),
+        cMax = Math.min(nx - 1, col0 + k);
+      const check = (r, c) => {
+        const i = r * nx + c;
+        if (!walk[i]) return;
+        const ds = Math.hypot(
+          (c + 0.5) * step - w / 2 - px,
+          (r + 0.5) * step - d / 2 - pz,
+        );
+        if (ds < bestDist || (ds === bestDist && i < best)) {
+          bestDist = ds;
           best = i;
         }
+      };
+      for (let c = cMin; c <= cMax; c++) {
+        check(rMin, c);
+        if (rMax !== rMin) check(rMax, c);
       }
+      for (let r = rMin + 1; r < rMax; r++) {
+        check(r, cMin);
+        if (cMax !== cMin) check(r, cMax);
+      }
+      if (best >= 0 && bestDist < (k + 0.5) * step) break;
+    }
     return best;
   };
-  const links = Array.from(walk, (pass, i) => {
-    if (!pass) return [];
-    return [i - nx, i + nx, i - 1, i + 1].filter(
-      (j) =>
-        walk[j] &&
-        flatDistance(pos(i), pos(j)) < 0.51 &&
-        free(mul(add(pos(i), pos(j)), 0.5), 0.34),
-    );
-  });
-  function flow(target) {
-    const goal = closest(target),
-      queue = [goal],
-      next = new Int32Array(walk.length).fill(-1);
-    if (goal < 0) return next;
-    next[goal] = goal;
-    for (let i = 0; i < queue.length; i++)
-      for (const j of links[queue[i]])
-        if (next[j] === -1) {
-          next[j] = queue[i];
-          queue.push(j);
+  // Flat adjacency lists (CSR). Neighbor order stays up, down, left, right.
+  const linkStart = new Int32Array(walk.length + 1),
+    linkTo = new Int32Array(walk.length * 4);
+  {
+    let count = 0,
+      i = 0;
+    for (let r = 0; r < nz; r++) {
+      for (let c = 0; c < nx; c++, i++) {
+        linkStart[i] = count;
+        if (!walk[i]) continue;
+        const xi = (c + 0.5) * step - w / 2,
+          zi = (r + 0.5) * step - d / 2;
+        if (r > 0 && walk[i - nx]) {
+          const j = i - nx,
+            zj = (r - 1 + 0.5) * step - d / 2;
+          if (freeAt((xi + xi) * 0.5, 0, (zi + zj) * 0.5, 0.34))
+            linkTo[count++] = j;
         }
+        if (r < nz - 1 && walk[i + nx]) {
+          const j = i + nx,
+            zj = (r + 1 + 0.5) * step - d / 2;
+          if (freeAt((xi + xi) * 0.5, 0, (zi + zj) * 0.5, 0.34))
+            linkTo[count++] = j;
+        }
+        if (c > 0 && walk[i - 1]) {
+          const j = i - 1,
+            xj = (c - 1 + 0.5) * step - w / 2;
+          if (freeAt((xi + xj) * 0.5, 0, (zi + zi) * 0.5, 0.34))
+            linkTo[count++] = j;
+        }
+        if (c < nx - 1 && walk[i + 1]) {
+          const j = i + 1,
+            xj = (c + 1 + 0.5) * step - w / 2;
+          if (freeAt((xi + xj) * 0.5, 0, (zi + zi) * 0.5, 0.34))
+            linkTo[count++] = j;
+        }
+      }
+    }
+    linkStart[walk.length] = count;
+  }
+  const flowCache = new Map();
+  function flow(target) {
+    const goal = closest(target);
+    if (goal >= 0) {
+      const cached = flowCache.get(goal);
+      if (cached) return cached;
+    }
+    const next = new Int32Array(walk.length).fill(-1);
+    if (goal < 0) return next;
+    const queue = new Int32Array(walk.length);
+    let head = 0,
+      tail = 0;
+    queue[tail++] = goal;
+    next[goal] = goal;
+    while (head < tail) {
+      const cur = queue[head++];
+      for (let k = linkStart[cur], end = linkStart[cur + 1]; k < end; k++) {
+        const j = linkTo[k];
+        if (next[j] === -1) {
+          next[j] = cur;
+          queue[tail++] = j;
+        }
+      }
+    }
+    if (flowCache.size >= 16) flowCache.delete(flowCache.keys().next().value);
+    flowCache.set(goal, next);
     return next;
   }
   ensure(validXZ(start) && free(xyz(start)), "Start is blocked");
@@ -169,6 +283,8 @@ export function layout(scene) {
   );
   const reach = flow(xyz(start));
   ensure(reach[index(xyz(start))] !== -1, "Start needs room for navigation");
+  const reachCells = [];
+  for (let i = 0; i < walk.length; i++) if (reach[i] >= 0) reachCells.push(i);
   const seen = new Set(),
     kinds = ["hold", "reach", "scan", "score", "defend"];
   for (const o of objectives) {
@@ -194,12 +310,14 @@ export function layout(scene) {
     const target = xyz(o.at, o.height ?? 1.2),
       radius = o.radius ?? (o.kind === "scan" ? 14 : 2);
     ensure(
-      reach.some(
-        (id, i) =>
-          id >= 0 &&
-          flatDistance(pos(i), target) <= radius &&
-          visible(add(pos(i), [0, 1.5, 0]), target),
-      ),
+      reachCells.some((i) => {
+        const x = cellX(i),
+          z = cellZ(i);
+        return (
+          Math.hypot(x - target[0], z - target[2]) <= radius &&
+          visible([x, 1.5, z], target)
+        );
+      }),
       "Unreachable objective " + o.id,
     );
     ensure((o.seconds ?? 1) > 0, "Invalid objective duration");
@@ -236,10 +354,7 @@ export function layout(scene) {
     reachable: reach.filter((x) => x >= 0).length,
   };
 }
-export function createWorld(scene) {
-  const grid = layout(scene);
-  const events = [];
-  const emit = (type, data = {}) => events.push({ type, ...data });
+function checkKit(scene) {
   const kit = {
     mode: "pulse",
     capacity: 12,
@@ -253,7 +368,6 @@ export function createWorld(scene) {
     ...scene.tool,
   };
   const health = scene.health ?? 100;
-  const s = { kit, grid, scene };
   ensure(
     Number.isInteger(kit.capacity) &&
       kit.capacity >= 1 &&
@@ -263,6 +377,18 @@ export function createWorld(scene) {
       kit.reserve >= 0,
     "Check capacity, interval and health",
   );
+  return { kit, health };
+}
+export function validateWorld(scene) {
+  layout(scene);
+  checkKit(scene);
+}
+export function createWorld(scene) {
+  const grid = layout(scene);
+  const events = [];
+  const emit = (type, data = {}) => events.push({ type, ...data });
+  const { kit, health } = checkKit(scene);
+  const s = { kit, grid, scene };
   let rng, seq;
   function rand() {
     rng = (Math.imul(1664525, rng) + 1013904223) >>> 0;
@@ -290,9 +416,19 @@ export function createWorld(scene) {
           s.actors.every((e) => flatDistance(e.p, p) > 1),
       );
     if (!spots.length) return;
-    const rating = (p) =>
-      flatDistance(s.p, p) + (grid.visible(eye(), add(p, [0, 0.7, 0])) ? 0 : 7);
-    const p = first ? spots[0] : spots.sort((a, b) => rating(b) - rating(a))[0];
+    let p = spots[0];
+    if (!first) {
+      let best = -Infinity;
+      for (const spot of spots) {
+        const score =
+          flatDistance(s.p, spot) +
+          (grid.visible(eye(), add(spot, [0, 0.7, 0])) ? 0 : 7);
+        if (score > best) {
+          best = score;
+          p = spot;
+        }
+      }
+    }
     s.queue.shift();
     s.actors.push({
       id: ++seq,
@@ -367,11 +503,20 @@ export function createWorld(scene) {
   function gaze() {
     return facing(s.yaw, s.pitch + s.kick);
   }
-  const active = (o) =>
-    !o.done &&
-    (o.requires || []).every((id) =>
-      s.objectives.some((a) => a.id === id && a.done),
-    );
+  const active = (o) => {
+    if (o.done) return false;
+    if (!o.requires || !o.requires.length) return true;
+    for (const id of o.requires) {
+      let ok = false;
+      for (const a of s.objectives)
+        if (a.id === id && a.done) {
+          ok = true;
+          break;
+        }
+      if (!ok) return false;
+    }
+    return true;
+  };
   function hitPlayer(amount, source) {
     if (s.hp <= 0) return;
     s.hp = Math.max(0, s.hp - amount);
@@ -483,45 +628,51 @@ export function createWorld(scene) {
       }
     }
     if (a.reload) startReload();
-    s.low = !!a.crouch || !grid.free(s.p);
+    if (a.crouch) s.low = true;
+    else if (s.low) s.low = !grid.free(s.p);
     const h = s.low ? 1.15 : 1.75;
-    const speed =
-      (scene.speed ?? 4.7) * (s.low ? 0.47 : a.aim ? 0.6 : a.sprint ? 1.55 : 1);
-    const wish = [a.right || 0, 0, a.forward || 0],
-      len = Math.max(1, Math.hypot(...wish));
-    const step = mul(
-      add(
-        mul(facing(s.yaw), wish[2]),
-        mul(facing(s.yaw + Math.PI / 2), wish[0]),
-      ),
-      (dt * speed) / len,
-    );
-    const before = [...s.p];
-    for (const i of [0, 2]) {
-      const q = [...s.p];
-      q[i] += step[i];
-      if (grid.free(q, 0.32, h)) s.p = q;
-    }
-    s.move = flatDistance(before, s.p) / (speed * dt);
-    s.step += flatDistance(before, s.p) * 2.75;
+    if (a.right || a.forward) {
+      const speed =
+        (scene.speed ?? 4.7) *
+        (s.low ? 0.47 : a.aim ? 0.6 : a.sprint ? 1.55 : 1);
+      const wish = [a.right || 0, 0, a.forward || 0],
+        len = Math.max(1, Math.hypot(...wish));
+      const step = mul(
+        add(
+          mul(facing(s.yaw), wish[2]),
+          mul(facing(s.yaw + Math.PI / 2), wish[0]),
+        ),
+        (dt * speed) / len,
+      );
+      const before = [...s.p];
+      for (const i of [0, 2]) {
+        const q = [...s.p];
+        q[i] += step[i];
+        if (grid.free(q, 0.32, h)) s.p = q;
+      }
+      s.move = flatDistance(before, s.p) / (speed * dt);
+      s.step += flatDistance(before, s.p) * 2.75;
+    } else s.move = 0;
     if (a.jump && s.ground && !s.low) {
       s.v = 6.1;
       s.ground = false;
       emit("jump");
     }
-    s.v -= 18 * dt;
-    const q = add(s.p, [0, s.v * dt, 0]);
-    if (q[1] <= 0) {
-      q[1] = 0;
-      s.v = 0;
-      s.ground = true;
-    }
-    if (!grid.free(q, 0.32, h)) {
-      if (s.v < 0) s.ground = true;
-      s.v = 0;
-    } else {
-      s.p = q;
-      if (q[1] > 0.001) s.ground = false;
+    if (!s.ground || s.p[1] !== 0) {
+      s.v -= 18 * dt;
+      const q = add(s.p, [0, s.v * dt, 0]);
+      if (q[1] <= 0) {
+        q[1] = 0;
+        s.v = 0;
+        s.ground = true;
+      }
+      if (!grid.free(q, 0.32, h)) {
+        if (s.v < 0) s.ground = true;
+        s.v = 0;
+      } else {
+        s.p = q;
+        if (q[1] > 0.001) s.ground = false;
+      }
     }
     if (kit.mode !== "observe") {
       if (a.melee) fire(true);
@@ -530,7 +681,9 @@ export function createWorld(scene) {
     }
   }
   function enemies(dt) {
-    let attacks = s.actors.filter((e) => e.wind > 0).length;
+    const eyePos = eye();
+    let attacks = 0;
+    for (const e of s.actors) if (e.wind > 0) attacks++;
     for (const e of s.actors) {
       const def = e.def;
       e.hit = Math.max(0, e.hit - dt);
@@ -539,7 +692,10 @@ export function createWorld(scene) {
       if (def.passive) continue;
       const center = add(e.p, [0, def.center ?? 0.72, 0]);
       const dist = flatDistance(center, s.p);
-      const cone = Math.cos(((def.fieldOfView ?? 360) * Math.PI) / 360);
+      const cone =
+        def.fieldOfView == null
+          ? -1
+          : Math.cos((def.fieldOfView * Math.PI) / 360);
       const inSight =
         (Math.sin(e.turn) * (s.p[0] - e.p[0]) +
           Math.cos(e.turn) * (s.p[2] - e.p[2])) /
@@ -548,14 +704,27 @@ export function createWorld(scene) {
       const sees =
         (inSight || dist < 1.5) &&
         dist < (def.sight ?? 15) &&
-        grid.visible(center, eye());
+        grid.visible(center, eyePos);
       if (sees) {
-        e.last = [...s.p];
+        if (e.last) {
+          e.last[0] = s.p[0];
+          e.last[1] = s.p[1];
+          e.last[2] = s.p[2];
+        } else e.last = [...s.p];
         e.memory = 4;
+        const ex = e.p[0],
+          ez = e.p[2];
         for (const ally of s.actors)
-          if (ally.memory <= 0 && flatDistance(e.p, ally.p) < 6) {
+          if (
+            ally.memory <= 0 &&
+            Math.hypot(ex - ally.p[0], ez - ally.p[2]) < 6
+          ) {
             ally.memory = 2;
-            ally.last = [...s.p];
+            if (ally.last) {
+              ally.last[0] = s.p[0];
+              ally.last[1] = s.p[1];
+              ally.last[2] = s.p[2];
+            } else ally.last = [...s.p];
           }
       }
       const range = def.range ?? 7;
@@ -583,7 +752,7 @@ export function createWorld(scene) {
         e.turn = Math.atan2(s.p[0] - e.p[0], s.p[2] - e.p[2]);
         if (e.wait <= 0 && attacks < (scene.attackers ?? 2)) {
           e.wind = def.tell ?? 0.62;
-          e.shotDir = unit(sub(eye(), center));
+          e.shotDir = unit(sub(eyePos, center));
           attacks++;
           emit("warning", { p: center });
         }
@@ -604,7 +773,7 @@ export function createWorld(scene) {
       }
       if (
         e.path &&
-        (!grid.visible(center, add(dest, [0, 0.72, 0])) || !def.fly) &&
+        (!def.fly || !grid.visible(center, add(dest, [0, 0.72, 0]))) &&
         flatDistance(e.p, dest) > 0.75
       )
         dest = e.path;
@@ -620,44 +789,57 @@ export function createWorld(scene) {
       );
       if (
         grid.free(next, 0.29, def.fly ? 0.7 : 1.3) &&
-        flatDistance(next, s.p) > 0.77 &&
-        s.actors.every((o) => o === e || flatDistance(next, o.p) > 0.77)
+        flatDistance(next, s.p) > 0.77
       ) {
-        e.p = next;
-        e.turn = Math.atan2(delta[0], delta[2]);
+        let clear = true;
+        for (const o of s.actors)
+          if (o !== e && flatDistance(next, o.p) <= 0.77) {
+            clear = false;
+            break;
+          }
+        if (clear) {
+          e.p = next;
+          e.turn = Math.atan2(delta[0], delta[2]);
+        }
       }
     }
-    s.orbs = s.orbs.filter((o) => {
-      o.ttl -= dt;
-      const travel = o.speed * dt;
-      const hit = castSphere(o.p, o.dir, add(eye(), [0, -0.22, 0]), 0.48),
-        block = grid.wall(o.p, o.dir, travel);
-      if (hit <= travel && hit < block) {
-        hitPlayer(o.power, o.p);
-        return false;
-      }
-      if (block <= travel || o.ttl <= 0) return false;
-      o.p = add(o.p, mul(o.dir, travel));
-      return true;
-    });
+    if (s.orbs.length) {
+      const hitCenter = add(eyePos, [0, -0.22, 0]);
+      s.orbs = s.orbs.filter((o) => {
+        o.ttl -= dt;
+        const travel = o.speed * dt;
+        const hit = castSphere(o.p, o.dir, hitCenter, 0.48),
+          block = grid.wall(o.p, o.dir, travel);
+        if (hit <= travel && hit < block) {
+          hitPlayer(o.power, o.p);
+          return false;
+        }
+        if (block <= travel || o.ttl <= 0) return false;
+        o.p = add(o.p, mul(o.dir, travel));
+        return true;
+      });
+    }
   }
   function missions(a, dt) {
     s.focus = null;
     let best = -2;
+    const eyePos = eye(),
+      gazeDir = gaze();
     for (const o of s.objectives) {
       if (!active(o) || o.kind === "score") continue;
       const point = xyz(o.at, o.height ?? 1.2),
-        v = sub(point, eye());
-      const aim = dot(unit(v), gaze()),
-        r = flatDistance(s.p, point);
+        r = flatDistance(s.p, point),
+        focusKind = o.kind === "scan" || o.kind === "hold";
       o.near =
         r <= (o.radius ?? (o.kind === "scan" ? 14 : 2)) &&
-        grid.visible(eye(), point);
+        grid.visible(eyePos, point);
+      if (!focusKind) continue;
+      const v = sub(point, eyePos),
+        aim = dot(unit(v), gazeDir);
       if (
         o.near &&
         aim > (o.kind === "scan" ? (o.accuracy ?? 0.96) : 0.38) &&
-        aim > best &&
-        ["scan", "hold"].includes(o.kind)
+        aim > best
       ) {
         s.focus = o;
         best = aim;
@@ -669,13 +851,14 @@ export function createWorld(scene) {
       if (o.kind === "score") o.progress = Math.min(1, s.score / o.count);
       else if (o.kind === "reach") o.progress = o.near ? 1 : 0;
       else {
-        if (o.kind === "defend")
+        if (o.kind === "defend") {
+          const at = xyz(o.at);
           ok =
             o.near &&
             !s.actors.some(
-              (e) => flatDistance(e.p, xyz(o.at)) < (o.clearRadius ?? 1.4),
+              (e) => flatDistance(e.p, at) < (o.clearRadius ?? 1.4),
             );
-        else
+        } else
           ok = s.focus === o && (o.kind === "scan" ? a.fire || a.use : a.use);
         o.progress = bound(
           o.progress + ((ok ? 1 : -(o.decay ?? 0.45)) * dt) / (o.seconds ?? 1),
@@ -700,10 +883,20 @@ export function createWorld(scene) {
     player(a, STEP);
     enemies(STEP);
     missions(a, STEP);
-    for (const d of s.decals) d.time -= STEP;
-    s.decals = s.decals.filter((d) => d.time > 0);
+    if (s.decals.length) {
+      for (const d of s.decals) d.time -= STEP;
+      s.decals = s.decals.filter((d) => d.time > 0);
+    }
     if (s.hp <= 0 || s.timeLeft <= 0) s.status = "lost";
-    else if (s.objectives.every((o) => o.done)) s.status = "won";
+    else {
+      let allDone = true;
+      for (const o of s.objectives)
+        if (!o.done) {
+          allDone = false;
+          break;
+        }
+      if (allDone) s.status = "won";
+    }
     if (s.status !== "playing") emit(s.status);
   }
   reset();

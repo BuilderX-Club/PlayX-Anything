@@ -23,6 +23,7 @@
     "acting": "node tests/acting.js",
     "dispatch:test": "node tests/dispatch.js",
     "studio:test": "node tests/studio.js",
+    "perf": "node evals/perf.mjs",
     "phaser:sync": "node scripts/phaser-guides.mjs --write",
     "phaser:check": "node scripts/phaser-guides.mjs",
     "typecheck": "tsc -p tsconfig.json",
