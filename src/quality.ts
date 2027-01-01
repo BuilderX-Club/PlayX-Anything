@@ -2,11 +2,11 @@
 // author metadata. Each policy starts in a fresh context with the same prefix.
 import fs from "node:fs";
 import path from "node:path";
-import { chromium } from "playwright-core";
 import { z } from "zod";
 import { compileGame, sourceArchive } from "./author.js";
+import type { Opened } from "./verify.js";
 import { readInput, inspect } from "../src/core.js";
-import { auditFile, seal, reviewPlan } from "../src/offline.js";
+import { auditFile, openArchive, reviewPlan, seal } from "../src/offline.js";
 import {
   readRelease,
   summary,
@@ -16,6 +16,10 @@ import {
 } from "../skills/playx-anything/scripts/evidence.mjs";
 import { digest, locate } from "../skills/playx-anything/scripts/project.mjs";
 
+// Steps that play nothing themselves.
+const watching = ["tick", "expect", "layout", "capture", "resize"];
+const inputsOf = (s: object) =>
+  Object.keys(s).filter((k) => !watching.includes(k));
 const step = z.record(z.string(), z.unknown());
 const id = z.string().regex(/^[a-z][a-z0-9_-]{0,32}$/i);
 const suite = z.strictObject({
@@ -164,13 +168,7 @@ export function journeyPlan(spec: unknown) {
             throw Error("Invalid or duplicate journey frame");
           shots.set(key, { tick, inputs });
         }
-        if (
-          Object.keys(s).some(
-            (k) =>
-              !["tick", "expect", "resize", "layout", "capture"].includes(k),
-          )
-        )
-          inputs++;
+        if (inputsOf(s).length) inputs++;
       }
       if (!inputs) throw Error("Journey requires player input");
       if (needsLayout) throw Error("Recheck layout after resizing");
@@ -194,6 +192,33 @@ export function journeyPlan(spec: unknown) {
     }),
   };
 }
+type Action = {
+  subject: string;
+  trigger: string;
+  cue: string;
+  status: string;
+  frames: string[];
+};
+// The pictures of each declared action side by side, for a person to judge.
+function actionSheet(
+  rows: { id: string; action?: Action }[],
+  images: Record<string, Uint8Array>,
+  lang: string,
+) {
+  const esc = (s: string) =>
+    s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  const figure = (name: string) =>
+    `<figure><img alt="frame" src="data:image/png;base64,${Buffer.from(images[name]).toString("base64")}"><figcaption>${esc(name)}</figcaption></figure>`;
+  const strips = rows.flatMap(({ id, action: a }) =>
+    a
+      ? `<section><h2>${esc(id + " · " + a.subject)}</h2><p>${esc(a.trigger + " → " + a.cue)}</p><div>${a.frames.map(figure).join("")}</div></section>`
+      : [],
+  );
+  if (!strips.length) return;
+  return Buffer.from(
+    `<!doctype html><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PlayX · Action review</title><style>body{font:16px system-ui;color:#eee;background:#121728;padding:2%}div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}figure{margin:0}img{width:100%}figcaption{font-size:13px;color:#9cdfd0}</style><h1>PlayX · ${lang === "zh" ? "动作分解 · 待人工评审" : "Action sequence · review required"}</h1>${strips.join("")}`,
+  );
+}
 async function probe(
   dir: string,
   specFile: string,
@@ -206,16 +231,15 @@ async function probe(
     spec = json(specFile),
     s = journey ? journeyPlan(spec) : expand(spec);
   if (s.key !== release.key) throw Error("Probe must target this release key");
-  const settings = release.settings;
+  const { settings } = release;
   const plans = s.cases.map((c) => {
+    // A journey names its own screen. A probe uses that of the release.
+    const own = "mobile" in c ? c : settings;
     const plan = {
       fixedClock: true,
-      mobile: "mobile" in c ? c.mobile : settings.mobile,
-      reducedMotion:
-        "mobile" in c
-          ? (c.reducedMotion ?? settings.reducedMotion)
-          : settings.reducedMotion,
-      size: "size" in c ? c.size : settings.size,
+      mobile: own.mobile,
+      reducedMotion: own.reducedMotion ?? settings.reducedMotion,
+      size: own.size,
       steps: c.steps,
     };
     if (!journey && c.steps.some((s) => "resize" in s || "layout" in s))
@@ -225,48 +249,26 @@ async function probe(
   });
   const bytes = fs.readFileSync(path.join(dir, "game.zip"));
   if (digest(bytes) !== release.archive) throw Error("Archive changed");
-  const entries = readInput("game.zip", bytes, lang);
-  const stage = fs.mkdtempSync(
-    path.join(path.dirname(path.resolve(dest)), ".playx-check-"),
-  );
-  let browser, timeout;
-  try {
-    const files = entries.map(([name, data]) => {
-      const f = path.join(stage, name);
-      fs.mkdirSync(path.dirname(f), { recursive: true });
-      fs.writeFileSync(f, data, { flag: "wx" });
-      return f;
-    });
-    browser = await chromium.launch({
-      channel: "chrome",
-      headless: true,
-      chromiumSandbox: true,
-      timeout: 18000,
-    });
-    const owned = browser;
-    timeout = setTimeout(() => owned.close().catch(() => {}), 180000);
+  const observation = {
+    selector: s.selector,
+    locale: settings.lang || undefined,
+    hash: settings.lang?.split("-")[0],
+  };
+  const prefix = path.join(path.dirname(path.resolve(dest)), ".playx-check-");
+  return openArchive(bytes, prefix, lang, async (opened: Opened) => {
+    const { browser, entry, files } = opened;
+    setTimeout(() => browser.close().catch(() => {}), 180000).unref();
     const images: Record<string, Uint8Array> = {};
     const results = [];
     for (const [i, c] of s.cases.entries()) {
-      const opts = {
-        selector: s.selector,
-        locale: settings.lang || undefined,
-        hash: settings.lang?.split("-")[0],
-      };
-      const res = await auditFile(
-        browser,
-        path.join(stage, "index.html"),
-        files,
-        plans[i],
+      const res = await auditFile(browser, entry, files, plans[i], {
         lang,
-        false,
-        opts,
-      );
+        observation,
+      });
       if (!("observed" in res) || !res.observed || !res.image)
         throw Error("Missing player observation");
-      const faults = res.layouts.flatMap((l: { faults: string[] }) => l.faults);
       const pass =
-        !faults.length &&
+        !res.layouts.some((l: { faults: string[] }) => l.faults.length) &&
         (!c.contains || res.observed.includes(c.contains)) &&
         (!c.forbid || !res.observed.includes(c.forbid));
       const name = journey ? "case-" + i : c.id;
@@ -279,94 +281,36 @@ async function probe(
         kind: c.kind,
         steps: res.steps,
         observed: res.observed,
-        ...("mobile" in c
-          ? {
-              size: c.size,
-              mobile: c.mobile,
-              reducedMotion: plans[i].reducedMotion,
-              checkpoints: c.steps.flatMap((s, i) =>
-                s.expect
-                  ? [
-                      {
-                        step: i + 1,
-                        ...(s.expect as { selector: string; text: string }),
-                      },
-                    ]
-                  : [],
-              ),
-              inputs: [
-                ...new Set(
-                  c.steps.flatMap((s) =>
-                    Object.keys(s).filter(
-                      (k) =>
-                        ![
-                          "tick",
-                          "expect",
-                          "layout",
-                          "capture",
-                          "resize",
-                        ].includes(k),
-                    ),
-                  ),
-                ),
-              ],
-              layouts: res.layouts,
-              frameTicks: c.frameTicks,
-              action: c.action
-                ? {
-                    ...c.action,
-                    status: "review-required",
-                    frames: c.action.frames.map((f) => name + "-" + f + ".png"),
-                  }
-                : undefined,
-            }
-          : {}),
+        ...("mobile" in c && {
+          size: c.size,
+          mobile: c.mobile,
+          reducedMotion: plans[i].reducedMotion,
+          checkpoints: c.steps.flatMap((s, i) =>
+            s.expect ? [{ step: i + 1, ...(s.expect as object) }] : [],
+          ),
+          inputs: [...new Set(c.steps.flatMap(inputsOf))],
+          layouts: res.layouts,
+          frameTicks: c.frameTicks,
+          action: c.action && {
+            ...c.action,
+            status: "review-required",
+            frames: c.action.frames.map((f) => `${name}-${f}.png`),
+          },
+        }),
         status: pass ? "supported" : "counterexample",
       });
     }
-    const status = results.some((x) => x.status === "counterexample")
-      ? "counterexample"
-      : "supported";
-    if (journey) {
-      const esc = (s: string) =>
-        s
-          .replaceAll("&", "&amp;")
-          .replaceAll("<", "&lt;")
-          .replaceAll(">", "&gt;");
-      const strips = results
-        .map((row) =>
-          row.action
-            ? "<section><h2>" +
-              esc(row.id + " · " + row.action.subject) +
-              "</h2><p>" +
-              esc(row.action.trigger + " → " + row.action.cue) +
-              "</p><div>" +
-              row.action.frames
-                .map(
-                  (name: string) =>
-                    '<figure><img alt="frame" src="data:image/png;base64,' +
-                    Buffer.from(images[name]).toString("base64") +
-                    '"><figcaption>' +
-                    esc(name) +
-                    "</figcaption></figure>",
-                )
-                .join("") +
-              "</div></section>"
-            : "",
-        )
-        .join("");
-      if (strips)
-        images["actions.html"] = Buffer.from(
-          `<!doctype html><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PlayX · Action review</title><style>body{font:16px system-ui;color:#eee;background:#121728;padding:2%}div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}figure{margin:0}img{width:100%}figcaption{font-size:13px;color:#9cdfd0}</style><h1>PlayX · ${lang === "zh" ? "动作分解 · 待人工评审" : "Action sequence · review required"}</h1>${strips}`,
-        );
-    }
+    const actions = journey && actionSheet(results, images, lang);
+    if (actions) images["actions.html"] = actions;
     return writeProof(
       dest,
       release,
       journey ? "journey" : "gameplay",
       spec,
       {
-        status,
+        status: results.some((x) => x.status === "counterexample")
+          ? "counterexample"
+          : "supported",
         source: "browser",
         browser: browser.version(),
         category: s.category,
@@ -375,14 +319,7 @@ async function probe(
       },
       images,
     );
-  } finally {
-    clearTimeout(timeout);
-    try {
-      await browser?.close();
-    } finally {
-      fs.rmSync(stage, { recursive: true, force: true });
-    }
-  }
+  });
 }
 export async function quality([op, dir, ...args]: string[], lang: string) {
   if (op === "journey" && args.length === 2)

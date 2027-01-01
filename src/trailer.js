@@ -4,6 +4,10 @@ import {
   played,
 } from "../skills/playx-anything/scripts/evidence.mjs";
 
+export const hasFfmpeg = () =>
+  spawnSync("ffmpeg", ["-version"], { stdio: "ignore", timeout: 3000 })
+    .status === 0;
+
 // A checkpoint can only end a clip after a player action and an animation.
 // Use the tested timeline, not elapsed screenshot time, for playback.
 export function edits(steps) {
@@ -71,12 +75,7 @@ export function recorder(
     cuts = plan.promo?.moments
       ? captureCuts(plan.steps, plan.promo.moments)
       : edits(plan.steps);
-    if (
-      !cuts.length ||
-      spawnSync("ffmpeg", ["-version"], { stdio: "ignore", timeout: 3000 })
-        .status !== 0
-    )
-      return;
+    if (!cuts.length || !hasFfmpeg()) return;
   }
   const samples = new Map();
   for (const cut of cuts) {

@@ -3,7 +3,7 @@
 // that number in it, so the picture is what the game would do. The player never changes.
 import fs from "node:fs";
 import path from "node:path";
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { once } from "node:events";
 import type { Browser, Page } from "playwright-core";
 import { checkParts } from "./author.js";
@@ -29,9 +29,9 @@ import {
 } from "./breakdown/shots.js";
 import type { Film } from "../src/breakdown/page.js";
 import { auditFile } from "../src/offline.js";
-import { selectPromoLanguage } from "../src/plan.js";
+import { selectPromoLanguage, usual } from "../src/plan.js";
 import { differences, encoder } from "../src/promo.js";
-import { recorder } from "../src/trailer.js";
+import { hasFfmpeg, recorder } from "../src/trailer.js";
 
 // Ticks of the 60 Hz replay clock in one frame.
 const ticks = 60 / fps;
@@ -111,9 +111,9 @@ async function playReveal(
       hold: 1,
       budget: 160 * 1024 * 1024,
     })!;
-    await auditFile(browser, player, files, own, "en", false, null, {
+    await auditFile(browser, player, files, own, {
       reel,
-      scale: wide / (own.size?.[0] ?? 896) > 1.2 ? 2 : 1,
+      scale: wide / (own.size ?? usual)[0] > 1.2 ? 2 : 1,
     });
     if (!reel.frames.length)
       throw Error(
@@ -148,10 +148,7 @@ export async function breakdown(
         `Missing ${what}: ${path.relative(".", file)}. See playx breakdown --help`,
       );
   if (fs.existsSync(dest)) throw Error("Choose a new output folder: " + dest);
-  if (
-    !quick &&
-    spawnSync("ffmpeg", ["-version"], { stdio: "ignore" }).status !== 0
-  )
+  if (!quick && !hasFfmpeg())
     throw Error("A film needs FFmpeg. --quick makes stills without it");
   const list = readShots(JSON.parse(fs.readFileSync(listFile, "utf8")));
   const asked = process.env.PLAYX_PLAYER_LANG?.slice(0, 2).toLowerCase();
@@ -354,9 +351,8 @@ export async function breakdown(
 
   try {
     const result = await withBuild(input, lang, async (built) => {
-      const { sha256, work, browser, entry: player } = built;
-      const files = fs.readdirSync(work).map((f) => path.join(work, f)),
-        room = path.join(work, "breakdown");
+      const { sha256, work, files, browser, entry: player } = built;
+      const room = path.join(work, "breakdown");
       fs.mkdirSync(room);
       const used = new Set<string>();
       const jobs = new Map<CodeShot, Awaited<ReturnType<typeof partBuilder>>>();
@@ -410,10 +406,7 @@ export async function breakdown(
           own[0],
           own,
           { size: page, fixedClock: true, reducedMotion: false, steps: [] },
-          lang,
-          false,
-          null,
-          { explore },
+          { lang, explore },
         ).catch((e: Error & { failure?: { log?: string; actual: string } }) => {
           throw Error(e.failure?.log ?? e.failure?.actual ?? e.message);
         });

@@ -2,6 +2,7 @@
 // canvas.sights(): where is each landmark in the picture, and how far is it. Everything
 // else is real input and real pictures. Nothing here can move the player.
 import type { Browser, CDPSession, Page } from "playwright-core";
+import { differs, touch as send } from "../src/plan.js";
 
 export type Sight = {
   // Left, top, right and bottom as shares of the canvas. Missing when it is behind.
@@ -20,8 +21,6 @@ type Frames = (n: number, draw?: boolean) => Promise<unknown>;
 export const upright: [number, number] = [390, 844];
 export const views: [number, number][] = [upright, [844, 390]];
 
-const differs = (expected: string, actual: string, message: string) =>
-  Object.assign(Error(message), { expected, actual });
 async function sights(page: Page, names: string[]) {
   const all = await page.evaluate(() => {
     for (const c of document.querySelectorAll("canvas")) {
@@ -179,10 +178,7 @@ export async function walk(
     await frames(n, false);
   };
   const touch = (type: string, x?: number, y?: number) =>
-    client!.send("Input.dispatchTouchEvent", {
-      type: type as "touchStart",
-      touchPoints: x === undefined ? [] : [{ x, y: y!, id: 1 }],
-    });
+    send(client, type, x, y);
   const release = async () => {
     if (down) await touch("touchEnd");
     down = false;

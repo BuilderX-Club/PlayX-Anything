@@ -19,6 +19,12 @@ export const inputOps = [
   ...gestureOps,
 ];
 
+// The page size of a plan that names none.
+export const usual = /** @type {[number, number]} */ ([896, 540]);
+// A failed check that also says what was expected and what was there.
+export const differs = (expected, actual, message) =>
+  Object.assign(Error(message), { expected, actual });
+
 export const frameName = z.string().regex(/^[a-z0-9_-]{1,36}$/i);
 const mark = z.string().trim().min(1).max(40);
 // Steps for a place to walk through. src/scene.ts performs them.
@@ -218,6 +224,17 @@ export function validateGestures(steps, mobile) {
   if (active) throw Error("Unclosed touch gesture");
 }
 
+// The one finger of a replay. It lifts when no place is given.
+export const touch = (
+  client,
+  type,
+  x = /** @type {number|undefined} */ (undefined),
+  y = /** @type {number|undefined} */ (undefined),
+) =>
+  client.send("Input.dispatchTouchEvent", {
+    type,
+    touchPoints: x === undefined ? [] : [{ x, y, id: 1 }],
+  });
 export async function gesture(page, client, op, target) {
   const type = {
     touchDown: "touchStart",
@@ -225,16 +242,27 @@ export async function gesture(page, client, op, target) {
     touchUp: "touchEnd",
     touchCancel: "touchCancel",
   }[op];
-  const touchPoints = [];
-  if (target !== true) {
-    if (typeof target === "string") {
-      const el = page.locator(target);
-      await el.waitFor({ state: "visible" });
-      const box = await el.boundingBox();
-      if (!box) throw Error("Touch target is not visible: " + target);
-      target = [box.x + box.width / 2, box.y + box.height / 2];
-    }
-    touchPoints.push({ x: target[0], y: target[1], id: 1 });
+  if (target === true) return touch(client, type);
+  if (typeof target === "string") {
+    const el = page.locator(target);
+    await el.waitFor({ state: "visible" });
+    const box = await el.boundingBox();
+    if (!box) throw Error("Touch target is not visible: " + target);
+    target = [box.x + box.width / 2, box.y + box.height / 2];
   }
-  await client.send("Input.dispatchTouchEvent", { type, touchPoints });
+  await touch(client, type, ...target);
+}
+// Through all points in turn, six moves for each stretch.
+export async function stroke(client, [from, ...rest]) {
+  await touch(client, "touchStart", ...from);
+  for (const to of rest) {
+    for (let i = 1; i <= 6; i++)
+      await touch(
+        client,
+        "touchMove",
+        ...from.map((n, k) => n + ((to[k] - n) * i) / 6),
+      );
+    from = to;
+  }
+  await touch(client, "touchEnd");
 }

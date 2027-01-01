@@ -50,6 +50,7 @@ function load(file, readInput, lang) {
   visit(file);
   return entries;
 }
+const pretty = (value) => JSON.stringify(value, null, 2);
 // One line per field. Nested coordinates would otherwise take a line each.
 const rows = (o) =>
   "{\n" +
@@ -63,7 +64,10 @@ const failed = (brief, input, plan) => (e) => {
   if (brief && e.failure)
     e.evidence = brief.failureLine(
       e.failure,
-      brief.record({ status: "failed", input, plan, ...e.failure }, e.screenshot),
+      brief.record(
+        { status: "failed", input, plan, ...e.failure },
+        e.screenshot,
+      ),
     );
   throw e;
 };
@@ -92,7 +96,7 @@ async function verifyCommand(args, lang) {
   );
   if (result.blocked) {
     process.exitCode = 1;
-    return console.log(JSON.stringify(brief.summary(result.blocked), null, 2));
+    return console.log(pretty(brief.summary(result.blocked)));
   }
   const status = result.missing.length ? "incomplete" : "passed";
   const { file, folder } = brief.record(
@@ -114,7 +118,9 @@ async function verifyCommand(args, lang) {
               (result.missing.some((k) => k !== "touch")
                 ? 'Add "proves" to the matching expect. '
                 : "") +
-              (result.missing.includes("touch") ? "Replay one touch action. " : "") +
+              (result.missing.includes("touch")
+                ? "Replay one touch action. "
+                : "") +
               'Or explain a missing one in "without"',
           }
         : {}),
@@ -145,7 +151,7 @@ async function breakdownCommand(args, lang) {
   if (result.blocked) {
     process.exitCode = 1;
     const { summary } = await import("./dist/report.js");
-    return console.log(JSON.stringify(summary(result.blocked), null, 2));
+    return console.log(pretty(summary(result.blocked)));
   }
   const { films, shots: made } = result;
   console.log(
@@ -161,179 +167,93 @@ async function breakdownCommand(args, lang) {
     }),
   );
 }
-async function run({ lang, args: [command, ...args] }) {
-  if (command === "help" && args.length) [command, args] = [args[0], ["-h"]];
-  if (command && args.some((arg) => arg === "--help" || arg === "-h")) {
-    // Asking for help never runs the command or creates its output.
-    const built = fs.existsSync(new URL("./dist/help.js", import.meta.url));
-    const text = built && (await import("./dist/help.js")).help(command, lang);
-    return console.log(text || usage(lang));
-  }
-  if (command === "verify") return verifyCommand(args, lang);
-  if (command === "breakdown") return breakdownCommand(args, lang);
-  if (command === "assets") {
-    if (args.length !== 1) throw Error("playx assets <game.ts|folder>");
-    const { listAssets } = await import("./dist/assets.js");
-    const list = await listAssets(args[0]);
-    // One line per file. A long library shows its first forty and a count.
-    const show = (rows) =>
-      rows && {
-        files: rows
-          .slice(0, 40)
-          .map(({ file, bytes, size, alpha, seconds, same }) =>
-            [
-              file,
-              size?.join("×"),
-              alpha ? "alpha" : undefined,
-              seconds !== undefined ? seconds + "s" : undefined,
-              bytes + "B",
-              same ? "same as " + same : undefined,
-            ]
-              .filter(Boolean)
-              .join(" "),
-          ),
-        more: rows.length > 40 ? rows.length - 40 : undefined,
-      };
-    return console.log(
-      rows({
-        found: list.found,
-        bytes: list.bytes,
-        used: show(list.used),
-        unused: show(list.unused),
-        assets: show(list.assets),
-        uncredited: list.uncredited.slice(0, 40),
-        next: list.uncredited.length
-          ? "Name each file or folder/ with its source and license in CREDITS.md"
-          : undefined,
-      }),
-    );
-  }
-  if (command === "plan") {
-    if (args.length !== 2)
-      throw Error("playx plan <game.ts|html|zip> <new-plan.json>");
-    const { draftPlan } = await import("./dist/draft.js");
-    const { report, blocked } = await draftPlan(args[0], args[1], lang);
-    if (blocked) process.exitCode = 1;
-    return console.log(report ? rows(report) : JSON.stringify(blocked, null, 2));
-  }
-  const full =
-    ["check", "pack", "release"].includes(command) && args.includes("--full");
-  if (full) args = args.filter((arg) => arg !== "--full");
-  const [input, dest, requestedPlan] = args;
-  const typed = command === "release" && input?.endsWith(".ts");
-  const project =
-    command === "release" && input
-      ? locate(input, { plan: requestedPlan })
-      : null;
+// One line per file. A long library shows its first forty and a count.
+const show = (files) =>
+  files && {
+    files: files
+      .slice(0, 40)
+      .map(({ file, bytes, size, alpha, seconds, same }) =>
+        [
+          file,
+          size?.join("×"),
+          alpha && "alpha",
+          seconds !== undefined && seconds + "s",
+          bytes + "B",
+          same && "same as " + same,
+        ]
+          .filter(Boolean)
+          .join(" "),
+      ),
+    more: files.length > 40 ? files.length - 40 : undefined,
+  };
+async function assetsCommand(args) {
+  if (args.length !== 1) throw Error("playx assets <game.ts|folder>");
+  const { listAssets } = await import("./dist/assets.js");
+  const list = await listAssets(args[0]);
+  console.log(
+    rows({
+      found: list.found,
+      bytes: list.bytes,
+      used: show(list.used),
+      unused: show(list.unused),
+      assets: show(list.assets),
+      uncredited: list.uncredited.slice(0, 40),
+      next: list.uncredited.length
+        ? "Name each file or folder/ with its source and license in CREDITS.md"
+        : undefined,
+    }),
+  );
+}
+async function planCommand(args, lang) {
+  if (args.length !== 2)
+    throw Error("playx plan <game.ts|html|zip> <new-plan.json>");
+  const { draftPlan } = await import("./dist/draft.js");
+  const { report, blocked } = await draftPlan(args[0], args[1], lang);
+  if (blocked) process.exitCode = 1;
+  console.log(report ? rows(report) : pretty(blocked));
+}
+async function createCommand([folder, flag, template, ...rest]) {
+  const fits = flag === "--template" ? template : !flag || flag === "--canvas";
+  if (!folder || !fits || rest.length || (template && flag !== "--template"))
+    throw Error("playx create <new-folder> [--canvas | --template id]");
+  const { createProject } = await import("./dist/author.js");
+  createProject(folder, flag === "--canvas", template);
+}
+async function phaserCommand(args, lang, command) {
+  if (args[0] !== "audit") return runStudio(command, args, lang);
+  if (args.length !== 2) throw Error("phaser audit <game.ts>");
+  const { auditPhaser } = await import("./dist/author.js");
+  const result = auditPhaser(args[1]);
+  console.log(pretty(result));
+  if (
+    result.errors.length ||
+    result.findings.some((f) => f.level === "excluded")
+  )
+    process.exitCode = 1;
+}
+async function qualityCommand(args, lang, command) {
+  const built =
+    ["probe", "journey"].includes(args[0]) ||
+    (args[0] === "check" && args.includes("--entry"));
+  if (!built) return runStudio(command, args, lang);
+  const { quality } = await import("./dist/quality.js");
+  console.log(pretty(await quality(args, lang)));
+}
+// check reads, pack seals and release also plays the sealed file.
+async function deliver(args, lang, command) {
+  const t = translator(lang);
+  const full = args.includes("--full");
+  const [input, dest, requested] = args.filter((arg) => arg !== "--full");
+  const playing = command === "release";
+  const typed = playing && input?.endsWith(".ts");
+  const project = playing && input ? locate(input, { plan: requested }) : null;
   if (project?.status === "ambiguous")
     throw Error(
       "Ambiguous game or plan. Choose a unique build entry and specify the plan.",
     );
   const planFile = project?.plan;
-  if (command === "phaser") {
-    if (input !== "audit") return runStudio(command, args, lang);
-    if (!dest || args.length !== 2) throw Error("phaser audit <game.ts>");
-    const { auditPhaser } = await import("./dist/author.js");
-    const result = auditPhaser(dest);
-    console.log(JSON.stringify(result, null, 2));
-    if (
-      result.errors.length ||
-      result.findings.some((f) => f.level === "excluded")
-    )
-      process.exitCode = 1;
-    return;
-  }
-  if (command === "project") {
-    const { workspace } = await import("./dist/workspace.js");
-    return console.log(JSON.stringify(workspace(args), null, 2));
-  }
-  if (command === "atlas") {
-    const { atlas } = await import("./dist/atlas.js");
-    return console.log(JSON.stringify(atlas(args)));
-  }
-  if (command === "quality") {
-    if (
-      ["probe", "journey"].includes(input) ||
-      (input === "check" && args.includes("--entry"))
-    ) {
-      const { quality } = await import("./dist/quality.js");
-      return console.log(JSON.stringify(await quality(args, lang), null, 2));
-    }
-    return runStudio(command, args, lang);
-  }
-  const t = translator(lang);
-  if (
-    ["styles", "stylebook", "editor", "listen", "mcp-config"].includes(command)
-  ) {
-    const { studioTool } = await import("./studio/tools.js");
-    return studioTool(command, args, lang);
-  }
-  if (["-v", "--version"].includes(command))
-    return console.log(usage(lang).split(" · ")[0]);
-  if (["sound", "bind", "perform"].includes(command)) {
-    const { author } = await import("./studio/author.js");
-    return author(command, args, lang);
-  }
-  if (["studio", "starter", "remix"].includes(command)) {
-    const { studioCommand } = await import("./studio/build.js");
-    return studioCommand(command, input, dest, lang);
-  }
-  if (command === "create" || command === "build") {
-    const { createProject, author } = await import("./dist/author.js");
-    if (
-      command === "create" &&
-      !(
-        args.length === 1 ||
-        (args.length === 2 && args[1] === "--canvas") ||
-        (args.length === 3 && args[1] === "--template")
-      )
-    )
-      throw Error("playx create <new-folder> [--canvas | --template id]");
-    return command === "create"
-      ? createProject(input, args[1] === "--canvas", args[2])
-      : author(args);
-  }
-  if (command === "cloudflare") {
-    const { cloudflare } = await import("./src/cloudflare.js");
-    return console.log(JSON.stringify(await cloudflare(args, lang), null, 2));
-  }
-  if (command === "demo") return demo(input, lang);
-  if (
-    !command ||
-    command === "--help" ||
-    command === "help" ||
-    command === "-h"
-  )
-    return console.log(usage(lang));
-  if (["init", "update", "remove", "doctor"].includes(command))
-    return await manage(command, args, lang);
-  if (
-    [
-      "play",
-      "review",
-      "model",
-      "blender",
-      "compare",
-      "motion",
-      "flight",
-      "session",
-      "canvas",
-      "art",
-    ].includes(command)
-  )
-    return runStudio(command, args, lang);
-  if (
-    !["check", "pack", "release"].includes(command) ||
-    !input ||
-    (command !== "check" && !dest) ||
-    (command === "release" && !planFile)
-  )
-    throw Error(
-      t(
-        "Use playx check <file>, pack <file> <new-dir> or release <trusted-file> <new-dir> <plan.json>. See playx --help.",
-        "使用 playx check <文件>、pack <文件> <新目录> 或 release <可信文件> <新目录> <计划.json>。详见 playx --help。",
-      ),
-    );
+  if (!input || (command !== "check" && !dest) || (playing && !planFile))
+    throw unknown(t);
   const { inspect, readInput } = await import("./src/core.js");
   // An unbuilt checkout still checks and packs. It prints the complete report.
   const brief = fs.existsSync(new URL("./dist/report.js", import.meta.url))
@@ -341,10 +261,7 @@ async function run({ lang, args: [command, ...args] }) {
     : null;
   const author = typed ? await import("./dist/author.js") : null;
   const compiled = typed ? await author.compileGame(input) : null;
-  const plan =
-    command === "release"
-      ? JSON.parse(fs.readFileSync(planFile, "utf8"))
-      : null;
+  const plan = playing ? JSON.parse(fs.readFileSync(planFile, "utf8")) : null;
   const source = typed ? author.sourceArchive(compiled, plan) : null;
   let r = inspect(
     typed
@@ -358,12 +275,11 @@ async function run({ lang, args: [command, ...args] }) {
     const { seal, verify } = await import("./src/offline.js");
     r = seal(r, lang);
     if (r.archive) {
-      const proof =
-        command === "release"
-          ? await verify(r, plan, path.dirname(path.resolve(dest)), lang).catch(
-              failed(brief, input, planFile),
-            )
-          : { report: { offline: "not-tested" }, screenshots: {} };
+      const proof = playing
+        ? await verify(r, plan, path.dirname(path.resolve(dest)), lang).catch(
+            failed(brief, input, planFile),
+          )
+        : { report: { offline: "not-tested" }, screenshots: {} };
       if (source) {
         proof.source = source;
         proof.report.editable = "source.zip";
@@ -373,7 +289,7 @@ async function run({ lang, args: [command, ...args] }) {
       const draft = prepare(r, path.parse(input).name);
       const { writeRelease } = await import("./src/release.js");
       writeRelease(dest, draft, r.report, proof);
-      if (command === "release")
+      if (playing)
         brief?.record({ status: "passed", input, plan: planFile, dest });
     }
   }
@@ -382,13 +298,78 @@ async function run({ lang, args: [command, ...args] }) {
       ? path.join(dest, "report.json")
       : undefined;
   console.log(
-    JSON.stringify(
-      full || !brief ? r.report : brief.summary(r.report, saved),
-      null,
-      2,
-    ),
+    pretty(full || !brief ? r.report : brief.summary(r.report, saved)),
   );
   if (!r.archive) process.exitCode = 1;
+}
+const unknown = (t) =>
+  Error(
+    t(
+      "Use playx check <file>, pack <file> <new-dir> or release <trusted-file> <new-dir> <plan.json>. See playx --help.",
+      "使用 playx check <文件>、pack <文件> <新目录> 或 release <可信文件> <新目录> <计划.json>。详见 playx --help。",
+    ),
+  );
+const skillTool = (args, lang, command) => runStudio(command, args, lang);
+const studioTools = async (args, lang, command) =>
+  (await import("./studio/tools.js")).studioTool(command, args, lang);
+const studioAuthor = async (args, lang, command) =>
+  (await import("./studio/author.js")).author(command, args, lang);
+const studioBuild = async ([input, dest], lang, command) =>
+  (await import("./studio/build.js")).studioCommand(command, input, dest, lang);
+const install = (args, lang, command) => manage(command, args, lang);
+const printUsage = (args, lang) => console.log(usage(lang));
+const printVersion = (args, lang) => console.log(usage(lang).split(" · ")[0]);
+// Every command gets its arguments, the language and its own name. What it says about
+// itself stands in usage() and src/help.ts.
+const commands = {
+  verify: verifyCommand,
+  breakdown: breakdownCommand,
+  assets: assetsCommand,
+  plan: planCommand,
+  create: createCommand,
+  build: async (args) => (await import("./dist/author.js")).author(args),
+  check: deliver,
+  pack: deliver,
+  release: deliver,
+  phaser: phaserCommand,
+  quality: qualityCommand,
+  project: async (args) =>
+    console.log(pretty((await import("./dist/workspace.js")).workspace(args))),
+  atlas: async (args) =>
+    console.log(JSON.stringify((await import("./dist/atlas.js")).atlas(args))),
+  cloudflare: async (args, lang) => {
+    const { cloudflare } = await import("./src/cloudflare.js");
+    console.log(pretty(await cloudflare(args, lang)));
+  },
+  demo: ([dest], lang) => demo(dest, lang),
+  help: printUsage,
+  "--help": printUsage,
+  "-h": printUsage,
+  "--version": printVersion,
+  "-v": printVersion,
+};
+for (const [names, use] of [
+  ["styles stylebook editor listen mcp-config", studioTools],
+  ["sound bind perform", studioAuthor],
+  ["studio starter remix", studioBuild],
+  ["init update remove doctor", install],
+  [
+    "play review model blender compare motion flight session canvas art",
+    skillTool,
+  ],
+])
+  for (const name of names.split(" ")) commands[name] = use;
+
+async function run({ lang, args: [command = "help", ...args] }) {
+  if (command === "help" && args.length) [command, args] = [args[0], ["-h"]];
+  if (args.some((arg) => arg === "--help" || arg === "-h")) {
+    // Asking for help never runs the command or creates its output.
+    const built = fs.existsSync(new URL("./dist/help.js", import.meta.url));
+    const text = built && (await import("./dist/help.js")).help(command, lang);
+    return console.log(text || usage(lang));
+  }
+  if (!Object.hasOwn(commands, command)) throw unknown(translator(lang));
+  return commands[command](args, lang, command);
 }
 let options, finish;
 try {

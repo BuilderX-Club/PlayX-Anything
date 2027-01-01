@@ -4,11 +4,12 @@ import {
   attribution,
   shared,
   kits,
+  loaders,
 } from "../src/phaser.js";
 import { isThree, three, threeFile } from "../src/three.js";
 import ts from "typescript";
 import { zipSync } from "fflate";
-import { build } from "esbuild";
+import { build, type BuildOptions } from "esbuild";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -61,6 +62,22 @@ type Finding = {
   line: number;
   column: number;
   detail: string;
+};
+// Calls that work in Phaser 4 only with care: the guide to read, and what to check.
+const advice: Record<string, [topic: string, detail: string]> = {
+  setTintFill: [
+    "game-object-components",
+    "The v3 method logs an error. Use setTint and setTintMode with a fallback.",
+  ],
+  enableFilters: [
+    "filters-and-postfx",
+    "Check the WebGL guard and Canvas fallback.",
+  ],
+  setLighting: ["lighting", "Verify WebGL lighting and fallback readability."],
+  setMask: [
+    "masks-and-stencils",
+    "Check whether this is the Canvas path. WebGL uses filters.",
+  ],
 };
 function phaserFindings(program: ts.Program, guard: string) {
   const checker = program.getTypeChecker();
@@ -145,30 +162,7 @@ function phaserFindings(program: ts.Program, guard: string) {
                 "World3D is absent. Use the Three.js path for spatial work.",
                 "excluded",
               );
-            if (key === "setTintFill")
-              add(
-                n,
-                "game-object-components",
-                "The v3 method logs an error. Use setTint and setTintMode with a fallback.",
-              );
-            if (key === "enableFilters")
-              add(
-                n,
-                "filters-and-postfx",
-                "Check the WebGL guard and Canvas fallback.",
-              );
-            if (key === "setLighting")
-              add(
-                n,
-                "lighting",
-                "Verify WebGL lighting and fallback readability.",
-              );
-            if (key === "setMask")
-              add(
-                n,
-                "masks-and-stencils",
-                "Check whether this is the Canvas path. WebGL uses filters.",
-              );
+            if (Object.hasOwn(advice, key)) add(n, ...advice[key]);
             if (key === "add" && parent === "TweenManager")
               add(
                 n,
@@ -234,7 +228,6 @@ export function checkParts(file: string) {
 }
 const film = fileURLToPath(new URL("../src/breakdown/", import.meta.url));
 function check(entry: string, proofs: boolean, audit = false, parts = false) {
-  const aliases = kits(path.dirname(entry));
   const opt: ts.CompilerOptions = {
     noEmit: true,
     strict: true,
@@ -249,15 +242,12 @@ function check(entry: string, proofs: boolean, audit = false, parts = false) {
       phaser: [path.join(runtime, "phaser.d.ts")],
       three: typings.three,
       "three/*": typings.three,
-      "playx/forge": [aliases["playx/forge"].replace(/\.mjs$/, ".d.mts")],
-      "playx/feel": [aliases["playx/feel"]],
-      "playx/stagecraft": [aliases["playx/stagecraft"]],
-      "playx/soundscape": [aliases["playx/soundscape"]],
-      "playx/coach": [aliases["playx/coach"]],
-      "playx/effects": [aliases["playx/effects"]],
-      "playx/language": [aliases["playx/language"]],
-      "playx/walk": [aliases["playx/walk"]],
-      "playx/vista": [aliases["playx/vista"]],
+      ...Object.fromEntries(
+        Object.entries(kits(path.dirname(entry))).map(([name, file]) => [
+          name,
+          [file.replace(/\.mjs$/, ".d.mts")],
+        ]),
+      ),
       playx: [path.join(starter, "playx.d.ts")],
       ...(parts
         ? {
@@ -289,18 +279,21 @@ function check(entry: string, proofs: boolean, audit = false, parts = false) {
   );
   // Follow TS imports through nested scenes. The Canvas guard never runs in the player.
   const imported = new Set(
-    program.getSourceFiles().flatMap((file) =>
-      file.isDeclarationFile
-        ? []
-        : file.statements.flatMap((node) =>
-            ((ts.isImportDeclaration(node) && !node.importClause?.isTypeOnly) ||
-              (ts.isExportDeclaration(node) && !node.isTypeOnly)) &&
-            node.moduleSpecifier &&
-            ts.isStringLiteral(node.moduleSpecifier)
-              ? [node.moduleSpecifier.text]
-              : [],
-          ),
-    ),
+    program
+      .getSourceFiles()
+      .flatMap((file) =>
+        file.isDeclarationFile
+          ? []
+          : file.statements.flatMap((node) =>
+              ((ts.isImportDeclaration(node) &&
+                !node.importClause?.isTypeOnly) ||
+                (ts.isExportDeclaration(node) && !node.isTypeOnly)) &&
+              node.moduleSpecifier &&
+              ts.isStringLiteral(node.moduleSpecifier)
+                ? [node.moduleSpecifier.text]
+                : [],
+            ),
+      ),
   );
   // Name a missing addon before the type checker reports it as a broken file.
   const spatial = [...imported].filter(isThree);
@@ -397,13 +390,7 @@ async function compileEntry(file: string, variant: string) {
     minify: true,
     legalComments: "inline",
     alias: { "playx:stage": path.join(skill, "assets/stage.js") },
-    loader: {
-      ".png": "dataurl",
-      ".jpg": "dataurl",
-      ".webp": "dataurl",
-      ".svg": "dataurl",
-      ".wav": "dataurl",
-    },
+    loader: loaders as BuildOptions["loader"],
   });
   const html = stageShell(result.outputFiles[0].text);
   const files = new Set(

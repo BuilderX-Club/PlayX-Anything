@@ -2,7 +2,7 @@
 // source paths or exception messages. A log does not establish host invocation.
 import fs from "node:fs";
 import path from "node:path";
-import { createHash } from "node:crypto";
+import { digest } from "../skills/playx-anything/scripts/project.mjs";
 
 const tracked = new Set([
   "create",
@@ -29,8 +29,6 @@ const tracked = new Set([
   "quality.motion",
   "quality.report",
 ]);
-const digest = (data: Buffer | string) =>
-  createHash("sha256").update(data).digest("hex");
 const read = (file: string) =>
   fs.readFileSync(new URL("../" + file, import.meta.url));
 function readStage(file: string) {

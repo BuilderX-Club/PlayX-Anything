@@ -34,6 +34,8 @@ export const attribution = [
   "vendor/LICENSE-Forge.txt",
   "vendor/NOTICE-GameFactory-3A.md",
 ];
+const port =
+  "\nModified 2D port of OpenGame OneHandInput, SafeAudioKit and GameFeel. Apache-2.0.\n";
 // Imported files become part of the script. Models arrive as bytes.
 export const loaders = {
   ".png": "dataurl",
@@ -43,6 +45,13 @@ export const loaders = {
   ".wav": "dataurl",
   ".glb": "binary",
 };
+// The pinned build behind an import of phaser or three. Nothing for another package.
+export const engineFile = (name) =>
+  isThree(name)
+    ? path.join(three, threeFile(name))
+    : name === "phaser"
+      ? path.join(runtime, "engine.js")
+      : undefined;
 // engine names what the entry must use: "phaser", "three" or false for neither.
 export async function bundleScene(entry, engine = "phaser") {
   const dir = path.dirname(entry);
@@ -69,10 +78,8 @@ export async function bundleScene(entry, engine = "phaser") {
         name: "playx-offline-engine",
         setup(b) {
           b.onResolve({ filter: /^(phaser|three)(\/|$)/ }, ({ path: name }) => {
-            if (!isThree(name) && name !== "phaser") return;
-            const file = isThree(name)
-              ? path.join(three, threeFile(name))
-              : path.join(runtime, "engine.js");
+            const file = engineFile(name);
+            if (!file) return;
             used.add(isThree(name) ? "three" : "phaser");
             // A stable virtual path. The output never depends on where PlayX is installed.
             return {
@@ -99,42 +106,31 @@ export async function bundleScene(entry, engine = "phaser") {
       .map((f) => fs.realpathSync(path.resolve(dir, f))),
   );
   if (used.size > 1)
-    throw Error("Use Phaser or Three.js in one game. Two engines mean two clocks");
+    throw Error(
+      "Use Phaser or Three.js in one game. Two engines mean two clocks",
+    );
   if ([...used][0] !== (engine || undefined))
     throw Error(
       engine ? `The entry must import and use ${engine}` : "Unexpected engine",
     );
   const notices = new Set();
+  const beside = (kit, file) => path.join(path.dirname(aliases[kit]), file);
   if (files.has(aliases["playx/forge"])) {
-    notices.add(
-      path.join(path.dirname(aliases["playx/forge"]), "LICENSE-Forge.txt"),
-    );
-    files.add(
-      path.join(path.dirname(aliases["playx/forge"]), "forge-runtime.d.mts"),
-    );
+    notices.add(beside("playx/forge", "LICENSE-Forge.txt"));
+    files.add(beside("playx/forge", "forge-runtime.d.mts"));
   }
   // vista only borrows types from walk, which leaves no trace in the bundle.
   if (files.has(aliases["playx/vista"])) files.add(aliases["playx/walk"]);
   if (files.has(aliases["playx/effects"]))
-    notices.add(
-      path.join(
-        path.dirname(aliases["playx/effects"]),
-        "NOTICE-GameFactory-3A.md",
-      ),
-    );
+    notices.add(beside("playx/effects", "NOTICE-GameFactory-3A.md"));
   const forge = files.has(path.join(dir, "vendor", "forge-runtime.mjs"));
   let notice = "";
   if (forge) {
-    notice =
-      read(attribution[0]) +
-      "\nModified 2D port of OpenGame OneHandInput, SafeAudioKit and GameFeel. Apache-2.0.\n" +
-      read(attribution[1]);
+    notice = read(attribution[0]) + port + read(attribution[1]);
     for (const file of attribution) files.add(path.join(dir, file));
   }
   for (const f of notices) {
-    if (path.basename(f) === "NOTICE-GameFactory-3A.md")
-      notice +=
-        "\nModified 2D port of OpenGame OneHandInput, SafeAudioKit and GameFeel. Apache-2.0.\n";
+    if (path.basename(f) === "NOTICE-GameFactory-3A.md") notice += port;
     notice += fs.readFileSync(f, "utf8");
     files.add(f);
   }

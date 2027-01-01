@@ -2,8 +2,8 @@
 // generates another. Reads headers only and never changes a file.
 import fs from "node:fs";
 import path from "node:path";
-import { createHash } from "node:crypto";
 import { compileGame } from "./author.js";
+import { digest } from "../skills/playx-anything/scripts/project.mjs";
 
 const kinds: Record<string, string> = {
   png: "image",
@@ -104,7 +104,9 @@ export async function listAssets(target: string) {
   const root = typed ? path.dirname(target) : target;
   const files = walk(root).sort();
   const credits = files
-    .filter((f) => /^(credits|notice|license|attribution)/i.test(path.basename(f)))
+    .filter((f) =>
+      /^(credits|notice|license|attribution)/i.test(path.basename(f)),
+    )
     .filter((f) => fs.statSync(f).size < 1e6)
     .map((f) => fs.readFileSync(f, "utf8"))
     .join("\n");
@@ -115,7 +117,7 @@ export async function listAssets(target: string) {
     if (!kind) continue;
     const data = fs.readFileSync(f),
       file = path.relative(root, f).split(path.sep).join("/"),
-      hash = createHash("sha256").update(data).digest("hex");
+      hash = digest(data);
     assets.push({
       file,
       kind,
@@ -128,10 +130,7 @@ export async function listAssets(target: string) {
   const used = typed
     ? new Set(
         [...(await compileGame(target)).files].map((f) =>
-          path
-            .relative(fs.realpathSync(root), f)
-            .split(path.sep)
-            .join("/"),
+          path.relative(fs.realpathSync(root), f).split(path.sep).join("/"),
         ),
       )
     : undefined;
@@ -139,9 +138,7 @@ export async function listAssets(target: string) {
   const credited = (file: string) =>
     credits.includes(path.posix.basename(file)) ||
     (file.includes("/") && credits.includes(path.posix.dirname(file) + "/"));
-  const uncredited = assets
-    .filter((a) => !credited(a.file))
-    .map((a) => a.file);
+  const uncredited = assets.filter((a) => !credited(a.file)).map((a) => a.file);
   return {
     found: assets.length,
     bytes: assets.reduce((n, a) => n + a.bytes, 0),

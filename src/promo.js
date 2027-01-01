@@ -1,4 +1,4 @@
-import { inputOps } from "./plan.js";
+import { inputOps, usual } from "./plan.js";
 import { pictures } from "../skills/playx-anything/scripts/evidence.mjs";
 import { spawnSync } from "node:child_process";
 
@@ -73,47 +73,42 @@ export function heroFor(keys, plan) {
   );
 }
 
+const dataUrl = (b) =>
+  `data:image/${b[0] === 0x89 ? "png" : "jpeg"};base64,` + b.toString("base64");
 // Share of pixels that visibly differ from the first picture, and whether each
 // picture is one flat colour. A name such as "start" proves nothing by itself.
 export async function differences(page, shots) {
-  return page.evaluate(
-    async (list) => {
-      const c = document.createElement("canvas"),
-        g = c.getContext("2d", { willReadFrequently: true });
-      let base;
-      const out = [];
-      for (const src of list) {
-        const img = new Image();
-        img.src = src;
-        await img.decode();
-        c.width = img.width;
-        c.height = img.height;
-        g.drawImage(img, 0, 0);
-        const { data } = g.getImageData(0, 0, c.width, c.height);
-        base ??= data;
-        let moved = 0,
-          varied = 0;
-        const total = data.length / 4;
-        for (let i = 0; i < data.length; i += 4) {
-          const far = (a, j) =>
-            Math.max(
-              Math.abs(data[i] - a[j]),
-              Math.abs(data[i + 1] - a[j + 1]),
-              Math.abs(data[i + 2] - a[j + 2]),
-            ) > 24;
-          if (base.length !== data.length || far(base, i)) moved++;
-          if (far(data, 0)) varied++;
-        }
-        out.push({ change: moved / total, blank: varied / total < 0.001 });
+  return page.evaluate(async (list) => {
+    const c = document.createElement("canvas"),
+      g = c.getContext("2d", { willReadFrequently: true });
+    let base;
+    const out = [];
+    for (const src of list) {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      c.width = img.width;
+      c.height = img.height;
+      g.drawImage(img, 0, 0);
+      const { data } = g.getImageData(0, 0, c.width, c.height);
+      base ??= data;
+      let moved = 0,
+        varied = 0;
+      const total = data.length / 4;
+      for (let i = 0; i < data.length; i += 4) {
+        const far = (a, j) =>
+          Math.max(
+            Math.abs(data[i] - a[j]),
+            Math.abs(data[i + 1] - a[j + 1]),
+            Math.abs(data[i + 2] - a[j + 2]),
+          ) > 24;
+        if (base.length !== data.length || far(base, i)) moved++;
+        if (far(data, 0)) varied++;
       }
-      return out;
-    },
-    shots.map(
-      (b) =>
-        `data:image/${b[0] === 0x89 ? "png" : "jpeg"};base64,` +
-        b.toString("base64"),
-    ),
-  );
+      out.push({ change: moved / total, blank: varied / total < 0.001 });
+    }
+    return out;
+  }, shots.map(dataUrl));
 }
 
 export async function promoKit(
@@ -193,8 +188,7 @@ export async function promoKit(
         words,
         theme,
         artwork,
-        width,
-        height,
+        size,
       }) => {
         const images = await Promise.all(
           shots.map(async (src) => {
@@ -206,6 +200,16 @@ export async function promoKit(
         );
         const c = document.createElement("canvas"),
           g = c.getContext("2d");
+        const png = () => c.toDataURL().split(",")[1];
+        // The whole picture, as large as the box allows and in the middle of it.
+        const fit = (pic, x, y, w, h) => {
+          const s = Math.min(w / pic.width, h / pic.height),
+            dw = pic.width * s,
+            dh = pic.height * s;
+          const box = [x + (w - dw) / 2, y + (h - dh) / 2, dw, dh];
+          g.drawImage(pic, ...box);
+          return box;
+        };
         if (theme) {
           let art = images[0];
           if (theme.artwork) {
@@ -294,7 +298,7 @@ export async function promoKit(
           }
           const share = wide(1200, 630);
           const cover = wide(1600, 900, true);
-          const intro = wide(width, height, true);
+          const intro = wide(...size, true);
           canvas(1080, 1920);
           paint(art, 0, 0, 1080, 985);
           const wash = g.createLinearGradient(0, 660, 0, 986);
@@ -305,23 +309,10 @@ export async function promoKit(
           g.textAlign = "center";
           type(label, 540, 934, 128, 940, gold, true);
           type(hook, 540, 1024, 49, 940, "#fff7df");
-          const a = images[0],
-            s = Math.min(954 / a.width, 577 / a.height);
-          g.drawImage(
-            a,
-            540 - (a.width * s) / 2,
-            1392 - (a.height * s) / 2,
-            a.width * s,
-            a.height * s,
-          );
+          const box = fit(images[0], 63, 1103.5, 954, 577);
           g.strokeStyle = gold;
           g.lineWidth = 3;
-          g.strokeRect(
-            540 - (a.width * s) / 2,
-            1392 - (a.height * s) / 2,
-            a.width * s,
-            a.height * s,
-          );
+          g.strokeRect(...box);
           g.strokeRect(21, 21, 1038, 1878);
           type(
             "✦   " + (zh ? "实机画面" : "GAMEPLAY") + "   ✦",
@@ -333,7 +324,7 @@ export async function promoKit(
           type(controls || hook, 540, 1830, 38, 953, "#fff7df");
           return {
             "share.png": share,
-            "story.png": c.toDataURL().split(",")[1],
+            "story.png": png(),
             "cover.jpg": cover,
             intro,
           };
@@ -388,46 +379,24 @@ export async function promoKit(
             lines(controls, tall ? 1710 : 455, tall ? 32 : 21, max, 2);
           const box = tall ? [60, 445, 960, 1170] : [535, 42, 623, 546];
           if (tall && img.width > img.height && images.length > 1) {
-            for (let i = 0; i < 2; i++) {
-              const p = images[i],
-                s = Math.min(960 / p.width, 565 / p.height);
-              g.drawImage(
-                p,
-                (w - p.width * s) / 2,
-                box[1] + i * 590 + (565 - p.height * s) / 2,
-                p.width * s,
-                p.height * s,
-              );
-            }
-            return c.toDataURL().split(",")[1];
+            for (let i = 0; i < 2; i++)
+              fit(images[i], 60, box[1] + i * 590, 960, 565);
+            return png();
           }
           const list =
             img.width / img.height < 0.65 && !tall && images.length > 1
               ? [img, images[(images.indexOf(img) + 1) % images.length]]
               : [img];
           const cell = box[2] / list.length;
-          list.forEach((pic, i) => {
-            const scale = Math.min(
-              (cell - 18) / pic.width,
-              box[3] / pic.height,
-            );
-            const dw = pic.width * scale,
-              dh = pic.height * scale;
-            g.drawImage(
-              pic,
-              box[0] + cell * i + (cell - dw) / 2,
-              box[1] + (box[3] - dh) / 2,
-              dw,
-              dh,
-            );
-          });
-          return c.toDataURL().split(",")[1];
+          list.forEach((pic, i) =>
+            fit(pic, box[0] + cell * i + 9, box[1], cell - 18, box[3]),
+          );
+          return png();
         }
-        const output = {
+        return {
           "share.png": card(1200, 630, images[0]),
           "story.png": card(1080, 1920, images[0]),
         };
-        return output;
       },
       {
         label,
@@ -435,13 +404,10 @@ export async function promoKit(
         zh,
         theme,
         artwork,
-        width: plan.size?.[0] ?? 896,
-        height: plan.size?.[1] ?? 540,
+        size: plan.size ?? usual,
         words: !!meta.translations && !zh,
         controls: meta.controls,
-        shots: featured.map(
-          (b) => "data:image/png;base64," + b.toString("base64"),
-        ),
+        shots: featured.map(dataUrl),
       },
     );
     for (const [k, v] of Object.entries(result))

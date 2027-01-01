@@ -50,7 +50,9 @@ try {
       fs.writeFileSync(folder + "/game.zip", result.archive);
       const route = JSON.parse(fs.readFileSync(plan));
       route.promo.trailer = false;
-      const proof = await auditFile(browser, file, [file], route, "en", true);
+      const proof = await auditFile(browser, file, [file], route, {
+        collect: true,
+      });
       fs.mkdirSync(folder + "/captures", { recursive: true });
       for (const [name, data] of Object.entries(proof.screenshots))
         fs.writeFileSync(folder + "/captures/" + name, data);

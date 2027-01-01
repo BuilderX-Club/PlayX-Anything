@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { createHash } from "node:crypto";
 import { parseArgs } from "node:util";
 import { setupCF } from "../platforms/cloudflare/tools.js";
 import { client } from "../platforms/cloudflare/client.js";
@@ -8,6 +7,7 @@ import { activate } from "../platforms/cloudflare/activate.js";
 import { inspect, readInput } from "./core.js";
 import { profile } from "./profile.js";
 import { translator } from "./locale.js";
+import { digest } from "../skills/playx-anything/scripts/project.mjs";
 
 // Release directories are immutable. Updates share the stable author root.
 export function releaseProject(folder, explicit) {
@@ -100,7 +100,7 @@ export async function cloudflare(args, lang = "en", makeClient = client) {
     fs.readFileSync(path.join(dir, "report.json"), "utf8"),
   );
   const archive = fs.readFileSync(path.join(dir, "game.zip"));
-  const sha256 = createHash("sha256").update(archive).digest("hex");
+  const sha256 = digest(archive);
   if (
     ![profile.id, profile.scene.id].includes(report.profile) ||
     report.offline !== "passed-for-tested-path" ||
