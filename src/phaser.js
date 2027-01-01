@@ -43,6 +43,8 @@ export const loaders = {
   ".webp": "dataurl",
   ".svg": "dataurl",
   ".wav": "dataurl",
+  ".mp3": "dataurl",
+  ".woff2": "dataurl",
   ".glb": "binary",
 };
 // The pinned build behind an import of phaser or three. Nothing for another package.

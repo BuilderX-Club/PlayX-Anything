@@ -56,6 +56,22 @@ export function captureCuts(steps, names) {
     return [{ from, to: tick, step: i + 1, moment }];
   });
 }
+export const frozen = ({ moves, still }) => !moves && still >= 30;
+// A cut ends at a checkpoint, and the screen may have come to rest long before. Such a shot
+// shows nothing. Leave it out as long as another one moves.
+export function lively({ cuts, frames, shots }) {
+  const keep = shots.map((shot) => !frozen(shot));
+  if (!frames.length || !keep.includes(true)) return { cuts, frames, shots };
+  let end = 0;
+  return {
+    cuts: cuts.filter((_, i) => keep[i]),
+    shots: shots.filter((_, i) => keep[i]),
+    frames: shots.flatMap(({ frames: count }, i) => {
+      end += count;
+      return keep[i] ? frames.slice(end - count, end) : [];
+    }),
+  };
+}
 // Takes a picture every few ticks of each cut and rests on the last one. Without cuts of
 // its own it makes the trailer of the promo plan, which needs FFmpeg.
 export function recorder(
@@ -83,6 +99,22 @@ export function recorder(
       samples.set(i, i === cut.to ? hold : 1);
   }
   const frames = [];
+  // Under the controlled clock a still screen gives the same bytes twice. So a shot with no
+  // moves is frozen, and a still stretch in a shot that moves later is a pause.
+  const shots = cuts.map(() => ({ moves: 0, still: 0, frames: 0 }));
+  let last, run, shot;
+  function compare(img, tick) {
+    const now = shots[cuts.findIndex((c) => tick > c.from && tick <= c.to)];
+    if (now !== shot) run = 0;
+    else if (last && img.equals(last))
+      now.still = Math.max(now.still, (run += every));
+    else {
+      run = 0;
+      if (last) now.moves++;
+    }
+    shot = now;
+    last = img;
+  }
   // A grainy landscape compresses very differently from a flat sprite.
   // Adapt JPEG quality while retaining the original capture dimensions.
   let quality = 90;
@@ -92,6 +124,7 @@ export function recorder(
   return {
     cuts,
     frames,
+    shots,
     async advance(n, run, page) {
       const end = tick + n;
       while (tick < end) {
@@ -103,8 +136,10 @@ export function recorder(
         let img = await page.screenshot({ type: "jpeg", quality });
         while (img.length > perFrame && quality > 65) {
           quality = Math.max(65, quality - 8);
+          last = undefined;
           img = await page.screenshot({ type: "jpeg", quality });
         }
+        compare(img, tick);
         const count = samples.get(tick);
         bytes += img.length * count;
         if (bytes > budget) {
@@ -113,6 +148,7 @@ export function recorder(
           continue;
         }
         for (let i = 0; i < count; i++) frames.push(img);
+        shot.frames += count;
       }
     },
   };

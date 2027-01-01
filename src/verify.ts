@@ -185,6 +185,13 @@ export function promoFaults(
   if (clip) {
     if (clip.blankStart) faults.push("The clip starts on a blank frame");
     if (clip.blankEnd) faults.push("The clip ends on a blank frame");
+    if (clip.blankWithin)
+      faults.push("The clip goes blank for half a second or longer");
+    for (const [i, shot] of (clip.shots ?? []).entries())
+      if (shot.frozen)
+        faults.push(
+          `Shot ${i + 1} of the clip is frozen for ${shot.still} s, while the rules moved on. Choose another of promo.moments`,
+        );
     if (!(clip.turn >= 0.002))
       faults.push(
         "Nothing visibly changes in the clip. Record a longer action, or set reducedMotion:false if the game skips movement",

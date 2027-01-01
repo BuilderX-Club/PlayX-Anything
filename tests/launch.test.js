@@ -312,3 +312,27 @@ test("The canvas builder ships just the requested environment once, independentl
     /ENOENT/,
   );
 });
+test("A recorded shot that never changes is told apart from a pause", async () => {
+  const { lively, recorder } = await import("../src/trailer.js");
+  // The screen moves until tick 30, rests to 90, moves once more, then stays still.
+  const screen = (tick) => (tick <= 30 ? tick : tick <= 90 ? 30 : 91);
+  let tick = 0;
+  const page = { screenshot: async () => Buffer.from([screen(tick)]) };
+  const cuts = [
+    { from: 0, to: 120, step: 1 },
+    { from: 120, to: 180, step: 2 },
+  ];
+  const reel = recorder({ fixedClock: true, steps: [] }, { cuts });
+  for (const n of [100, 80])
+    await reel.advance(n, async (more) => void (tick += more), page);
+  assert.deepEqual(reel.shots, [
+    { moves: 10, still: 60, frames: 48 },
+    { moves: 0, still: 57, frames: 28 },
+  ]);
+  const film = lively(reel);
+  assert.deepEqual(film.cuts, [cuts[0]]);
+  assert.deepEqual(film.frames, reel.frames.slice(0, 48));
+  // With nothing better the film stays, and playx verify reports it.
+  const still = { cuts: [cuts[1]], shots: [reel.shots[1]], frames: [1] };
+  assert.deepEqual(lively(still), still);
+});

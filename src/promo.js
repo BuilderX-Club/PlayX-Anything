@@ -1,4 +1,5 @@
 import { inputOps, usual } from "./plan.js";
+import { frozen, lively } from "./trailer.js";
 import { pictures } from "../skills/playx-anything/scripts/evidence.mjs";
 import { spawnSync } from "node:child_process";
 
@@ -118,6 +119,8 @@ export async function promoKit(
   sha256,
 ) {
   const meta = plan.promo ?? {};
+  // The creator's own choice of moments stays, and playx verify says if one is frozen.
+  if (reel && !meta.moments) reel = lively(reel);
   const zh = (meta.lang || language || "").startsWith("zh");
   const label = String(meta.title || title || "PlayX")
     .trim()
@@ -164,8 +167,10 @@ export async function promoKit(
     }
     const clip = reel?.frames;
     if (clip?.length > 1) {
-      const at = [...Array(8)].map((_, i) =>
-        Math.round((i / 7) * (clip.length - 1)),
+      // Four pictures a second find anything that stays flat for half a second.
+      const count = Math.max(8, Math.ceil(clip.length / 5) + 1);
+      const at = [...Array(count)].map((_, i) =>
+        Math.round((i / (count - 1)) * (clip.length - 1)),
       );
       const seen = await differences(
         page,
@@ -175,6 +180,12 @@ export async function promoKit(
         turn: Number(Math.max(...seen.map((s) => s.change)).toFixed(4)),
         blankStart: seen[0].blank,
         blankEnd: seen.at(-1).blank,
+        blankWithin: seen.some((s, i) => i && s.blank && seen[i - 1].blank),
+        // Seconds without any change in each shot. A frozen one never changes.
+        shots: reel.shots.map((shot) => ({
+          still: Number((shot.still / 60).toFixed(2)),
+          frozen: frozen(shot),
+        })),
       };
     }
     const featured = [frames[hero], ...shots.slice(names.indexOf(hero) + 1)];
@@ -442,6 +453,7 @@ export async function promoKit(
             fps: 20,
             clockHz: 60,
             holdFrames: 8,
+            sound: "none, by design",
             cuts: reel.cuts,
             ...(intro ? { introFrames: 23, endFrames: 30 } : {}),
           }

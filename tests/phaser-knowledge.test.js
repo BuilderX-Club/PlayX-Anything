@@ -233,8 +233,8 @@ test("Cold-start reading has a small dependency-free byte guard", () => {
   const recipe = fs.readFileSync(root + "references/start.md", "utf8");
   assert.match(entry, /read only \[start\.md\]\(references\/start\.md\)/);
   assert.match(recipe, /playx create story/);
-  assert(Buffer.byteLength(entry) <= 6100);
-  assert(Buffer.byteLength(entry + recipe) <= 7400);
+  assert(Buffer.byteLength(entry) <= 5800);
+  assert(Buffer.byteLength(entry + recipe) <= 7100);
   // The same for 3D. One short file of its own, and nothing sends a 2D game there.
   const space = fs.readFileSync(root + "references/three.md", "utf8");
   assert.match(entry, /Three\.js: read only \[three\.md\]\(references\/three\.md\)/);
