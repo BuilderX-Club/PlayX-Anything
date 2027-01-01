@@ -3,7 +3,6 @@ import { zipSync, unzipSync, strToU8 as bytes } from "fflate";
 import { parse as html } from "parse5";
 import { parse } from "acorn";
 import { simple } from "acorn-walk";
-import { Script } from "node:vm";
 import { profile as cfg } from "./profile.js";
 import { translator } from "./locale.js";
 const decoder = new TextDecoder("utf-8", { fatal: true });
@@ -35,9 +34,6 @@ const LOCATION_OWNERS = new Set([
   "frames",
   "document",
 ]);
-// Any script without these words cannot trigger an AST rule or a canvas flag.
-const CHECKED_WORDS =
-  /\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|WebTransport|RTCPeerConnection|Worker|SharedWorker|open|location|createElement|import|export)\b/;
 function valid(p, t) {
   if (
     !p ||
@@ -196,20 +192,8 @@ export function inspect(entries, lang = "en") {
       for (const m of s.matchAll(/url\(\s*["']?([^)'"]+)/gi)) ref(m[1]);
       for (const m of s.matchAll(/@import\s+["']([^'"]+)/gi)) ref(m[1]);
     }
-    function js(src) {
+    function js(src, module = false) {
       try {
-        // Clean scripts only need a syntax check; V8 parses far faster than acorn.
-        // A backslash can hide an escaped name such as "\x66etch", so those use acorn.
-        if (
-          !CHECKED_WORDS.test(src) &&
-          !src.includes("\\") &&
-          !src.startsWith("#!")
-        ) {
-          try {
-            new Script(src);
-            return;
-          } catch {}
-        }
         let ast;
         try {
           ast = parse(src, {
@@ -217,7 +201,8 @@ export function inspect(entries, lang = "en") {
             sourceType: "module",
           });
         } catch (moduleError) {
-          // Classic scripts are valid input too; only flag syntax that fails both modes.
+          if (module) throw moduleError;
+          // A classic script, or a file whose tag is not known here.
           try {
             ast = parse(src, {
               ecmaVersion: "latest",
@@ -249,19 +234,11 @@ export function inspect(entries, lang = "en") {
           }
           return lo + 1;
         };
-        const isLocation = (node) => {
-          if (!node) return false;
-          if (node.type === "Identifier") return node.name === "location";
-          if (node.type !== "MemberExpression") return false;
-          const prop = node.property?.name ?? node.property?.value;
-          if (prop !== "location") return isLocation(node.object);
-          return (
-            (node.object?.type === "Identifier" &&
-              LOCATION_OWNERS.has(node.object.name)) ||
-            node.object?.type === "ThisExpression" ||
-            isLocation(node.object)
-          );
-        };
+        const last = (n) => n?.name ?? n?.property?.name ?? n?.property?.value;
+        // location itself, or that of a window. A game may have a hero.location.replace().
+        const isLocation = (n) =>
+          last(n) === "location" &&
+          (n.type === "Identifier" || LOCATION_OWNERS.has(last(n.object)));
         const check = (n) => {
           const cal = n.callee,
             name = cal?.name ?? cal?.property?.name ?? cal?.property?.value;
@@ -321,8 +298,16 @@ export function inspect(entries, lang = "en") {
                     "动态模块需人工适配",
                   ),
                 ),
+          // Any owner, because const w = window; w.location = … hides the window.
           AssignmentExpression: (n) => {
-            if (isLocation(n.left))
+            if (
+              [
+                n.left.name,
+                n.left.property?.name,
+                n.left.object?.name,
+                n.left.object?.property?.name,
+              ].includes("location")
+            )
               bad(
                 "navigation",
                 t("Remove location redirects", "请移除 location 跳转"),
@@ -380,7 +365,7 @@ export function inspect(entries, lang = "en") {
         (!a.type ||
           /module|javascript|ecmascript|jscript|livescript/i.test(a.type))
       )
-        js(n.childNodes[0]?.value || "");
+        js(n.childNodes[0]?.value || "", /^module$/i.test(a.type));
       if (tag === "style") css(n.childNodes[0]?.value || "");
       for (const child of n.childNodes || []) walk(child);
     }

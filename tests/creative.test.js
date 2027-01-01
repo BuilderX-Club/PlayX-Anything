@@ -1,3 +1,4 @@
+import { parse } from "parse5";
 import { test } from "node:test";
 import fs from "node:fs";
 import vm from "node:vm";
@@ -126,6 +127,35 @@ test("Sealing keeps document prologues valid with comments and quoted attributes
     bang.indexOf('<meta http-equiv="Content-Security-Policy"') >
       bang.indexOf("<head>"),
   );
+});
+
+test("The policy opens the head a browser builds, before any script", () => {
+  const run = "<script>var x = 1</script>",
+    rest = "<title>x</title></head><body><canvas></canvas></body></html>";
+  for (const html of [
+    `<!doctype html><html><head>${run}${rest}`,
+    `${run}<canvas></canvas>`,
+    `<!-->${run}<!-- x --><!doctype html><html><head>${rest}`,
+    `<!-- a --!>${run}<!-- x --><!doctype html><html><head>${rest}`,
+    `<!doctype html><html data-x=">">${run}<head>${rest}`,
+    // A quote inside a name or a bare value does not open a string.
+    `<!doctype html><html a">${run}<i title=">"></i>${rest}`,
+    `<!doctype html><html a=b">${run}<i title=">"></i>${rest}`,
+    `<!doctype html><html><head a'>${run}<i title='>'></i>${rest}`,
+    // These are text to a browser, and text opens the body.
+    `\u00a0<!doctype html><html><head>${run}${rest}`,
+    `<!doctype html><html>\u00a0<head>${run}${rest}`,
+    `<!-- a -->\u000b<html><head>${run}${rest}`,
+  ]) {
+    const sealed = seal(inspect([["index.html", bytes(html)]]));
+    const page = parse(text(sealed.files.get("index.html")));
+    const head = page.childNodes
+      .find((n) => n.nodeName === "html")
+      .childNodes.find((n) => n.nodeName === "head");
+    const first = head.childNodes.find((n) => n.tagName);
+    assert.equal(first?.tagName, "meta", html);
+    assert.equal(first.attrs[0].value, "Content-Security-Policy", html);
+  }
 });
 
 test("Crowd shifts: enumerate every strategy and rewind to the latest decision that can still win", () => {

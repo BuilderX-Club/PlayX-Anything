@@ -136,6 +136,32 @@ test("CSS url endings, global location calls, legacy MIME types and path conflic
     ],
   ]);
   assert.equal(own.report.status, "checked");
+  const check = (source, type = "") =>
+    inspect([
+      [
+        "index.html",
+        bytes(`<canvas></canvas><script${type}>${source}</script>`),
+      ],
+    ]).report;
+  // A policy cannot stop a page from leaving, so every way to name the window counts.
+  for (const source of [
+    'window.top.location.href="https://example.org"',
+    'window.parent.location="https://example.org"',
+    'window.top.location.assign("https://example.org")',
+    'document.defaultView.location="https://example.org"',
+    'const w=window;w.location="https://example.org"',
+    'onclick=(e)=>{e.view.location="https://example.org"}',
+  ])
+    assert(
+      check(source).issues.some((q) => q.code === "navigation"),
+      source,
+    );
+  const walk = 'class Hero{go(){this.location.replace("cave","inn")}}';
+  assert.equal(check(walk).status, "checked");
+  // A module is strict. What only an old script may say does not run there.
+  const old = "with(Math){round(1)}";
+  assert.equal(check(old).status, "checked");
+  assert.equal(check(old, ' type="module"').issues[0].code, "syntax");
   const mime = inspect([
     [
       "index.html",
