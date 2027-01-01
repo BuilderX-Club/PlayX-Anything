@@ -6,7 +6,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import type { Followed, Report } from "./judge.js";
-import { reading } from "./reading.js";
+import { opened, reading } from "./reading.js";
 import { type Run, type Setup, schedule } from "./run.js";
 
 type Block = {
@@ -158,6 +158,20 @@ export function failures(need: string, r: Report) {
     if (touch?.cells !== 9) bad.push("touch cells");
     if (!touch?.undo) bad.push("touch undo");
     if (!touch?.reset) bad.push("touch reset");
+  } else if (need === "place") {
+    const p = r.place!;
+    if (!p.walk.arrived) bad.push("keyboard does not reach the bell");
+    if (p.ringsFromAfar) bad.push("the bell rings from afar");
+    if (!p.bell) bad.push("keyboard does not ring the bell");
+    // Snow moves too, so the place must change clearly more than it does by itself.
+    if (Math.max(...p.answer.changed) < p.answer.still + 0.05)
+      bad.push("the picture barely answers");
+    if (!p.restart) bad.push("restart");
+    if (!p.touchWalk.arrived) bad.push("touch does not reach the bell");
+    else if (!p.touchBell) bad.push("touch does not ring the bell");
+    if (p.touchLook < 0.1) bad.push("touch does not look around");
+    if (!r.peak?.on) bad.push("no sound");
+    if ((r.peak?.muted ?? 1) > 0.01) bad.push("mute leaves sound");
   } else {
     const won = (f: unknown) => (f as Followed | undefined)?.status === "won";
     if (!won(r.keys)) bad.push("keyboard cannot win");
@@ -237,6 +251,7 @@ export function collect(setup: Setup, cli: string, plans: string) {
         path.join(plans, row.need + ".json"),
       ),
       reading: reading(files),
+      opened: opened(files),
       files: ["index.html", "source", "promo.png", "promo.txt"].filter((f) =>
         fs.existsSync(path.join(delivery, f)),
       ),

@@ -39,6 +39,11 @@ export type Followed = {
   seconds: number;
   litShare: number;
 };
+export type Walked = {
+  arrived: boolean;
+  seconds: number;
+  metres: number;
+};
 export type Report = {
   fatal?: string;
   stateText?: string | null;
@@ -55,6 +60,17 @@ export type Report = {
   peak?: { on: number; muted?: number };
   soundsStartedWhileMuted?: number;
   sizes?: Record<string, { overflow: boolean; cells?: number }>;
+  place?: {
+    walk: Walked;
+    ringsFromAfar: boolean;
+    bell: boolean;
+    // Share of the picture that changed after the bell, against standing still before it.
+    answer: { still: number; seconds: number[]; changed: number[] };
+    restart: boolean;
+    touchWalk: Walked;
+    touchLook: number;
+    touchBell: number | null;
+  };
   rotation?: {
     kept: boolean;
     fitsBefore: boolean;
@@ -131,6 +147,8 @@ async function open(size: Size = [390, 844]) {
     const data = new Float32Array(2048);
     setInterval(() => {
       for (const tap of taps) {
+        // A closed context keeps its last samples, such as after a game restarts its sound.
+        if (tap.context.state !== "running") continue;
         tap.getFloatTimeDomainData(data);
         for (const v of data)
           window.__max = Math.max(window.__max, Math.abs(v));
@@ -678,6 +696,212 @@ async function lighthouse(): Promise<Report> {
   return r;
 }
 
+// ---- place ----
+const spot = (s: State | null) => [Number(s?.x), Number(s?.z)] as const;
+// Push one way until the bell is in reach. Seconds are wall time on this computer.
+async function approach(
+  page: Page,
+  down: () => Promise<unknown>,
+  up: () => Promise<unknown>,
+): Promise<Walked> {
+  const from = spot(await state(page)),
+    begun = Date.now();
+  await down();
+  const there = await until(page, (s) => s.near === 1, 45_000);
+  await up();
+  const seconds = (Date.now() - begun) / 1000;
+  const to = spot(there ?? (await state(page)));
+  return {
+    arrived: there?.near === 1,
+    seconds: +seconds.toFixed(1),
+    metres: +Math.hypot(to[0] - from[0], to[1] - from[1]).toFixed(1),
+  };
+}
+async function place(): Promise<Report> {
+  const r: Report = {};
+  const g = await open(),
+    { page } = g;
+  // A model may still be loading.
+  await until(page, (s) => typeof s.x === "number", 20_000);
+  await page.screenshot(shot("first-390x844.png"));
+  r.stateText = await text(page);
+  if (typeof (await state(page))?.x !== "number")
+    return { ...r, fatal: "#state is unreadable" };
+  // A start screen is allowed. Find what lets W walk.
+  const enter = async (v: Opened) => {
+    const { page } = v,
+      { width, height } = page.viewportSize()!;
+    const walks = async () => {
+      const a = spot(await state(page));
+      await page.keyboard.down("w");
+      await sleep(500);
+      await page.keyboard.up("w");
+      const b = spot(await state(page));
+      return Math.hypot(a[0] - b[0], a[1] - b[1]) > 0.15;
+    };
+    const ways: [string, () => Promise<unknown>][] = [
+      ["direct", async () => {}],
+      ["enter", () => page.keyboard.press("Enter")],
+      ["tap", () => page.touchscreen.tap(width / 2, height * 0.6)],
+      ["button", () => page.locator("button:visible").first().tap()],
+    ];
+    for (const [how, act] of ways) {
+      await act().catch(() => {});
+      await sleep(900);
+      if (await walks()) {
+        await page.keyboard.press("r");
+        await sleep(900);
+        return how;
+      }
+    }
+    return null;
+  };
+  r.start = await enter(g);
+  if (!r.start) return { ...r, fatal: "W does not walk" };
+  await page.screenshot(shot("start-390x844.png"));
+  await page.keyboard.press("e");
+  await sleep(300);
+  const ringsFromAfar = (await state(page))?.rung === 1;
+  const W = [
+    () => page.keyboard.down("w"),
+    () => page.keyboard.up("w"),
+  ] as const;
+  const walk = await approach(page, ...W);
+  await sleep(1200);
+  const calm = await pixels(page);
+  await sleep(1000);
+  const before = await pixels(page);
+  await page.screenshot(shot("bell-0.png"));
+  await page.evaluate(() => (window.__max = 0));
+  await page.keyboard.press("e");
+  const rang = Date.now(),
+    seconds: number[] = [],
+    frames: string[] = [];
+  for (const at of [400, 1500, 3000, 5000, 8000]) {
+    await sleep(Math.max(0, at - (Date.now() - rang)));
+    seconds.push(+((Date.now() - rang) / 1000).toFixed(1));
+    frames.push(await pixels(page));
+    fs.writeFileSync(
+      path.join(out, `bell-${frames.length}.png`),
+      Buffer.from(frames.at(-1)!, "base64"),
+    );
+  }
+  const bell = (await state(page))?.rung === 1;
+  r.peak = { on: await page.evaluate(() => window.__max) };
+  const changed: number[] = [];
+  for (const frame of frames)
+    changed.push(+(await differ(page, before, frame)).toFixed(3));
+  const still = +(await differ(page, calm, before)).toFixed(3);
+  await page.keyboard.press("r");
+  await sleep(900);
+  const again = await state(page),
+    restart = again?.rung === 0 && again.near === 0;
+  // Muted from the start of the second walk, so the bell, steps and wind all count.
+  await page.keyboard.press("m");
+  await sleep(1500);
+  await page.evaluate(() => (window.__max = 0));
+  await approach(page, ...W);
+  await page.keyboard.press("e");
+  await sleep(2500);
+  r.peak.muted = await page.evaluate(() => window.__max);
+  await g.ctx.close();
+
+  // The same walk with a thumb, then a second finger's worth of looking and tapping.
+  const t = await open();
+  await until(t.page, (s) => typeof s.x === "number", 20_000);
+  await enter(t);
+  const finger = (
+    type: "touchStart" | "touchMove" | "touchEnd",
+    x = 0,
+    y = 0,
+  ) =>
+    t.touch.send("Input.dispatchTouchEvent", {
+      type,
+      touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 1 }],
+    });
+  const touchWalk = await approach(
+    t.page,
+    async () => {
+      await finger("touchStart", 80, 680);
+      for (const y of [660, 640, 620, 600]) {
+        await finger("touchMove", 80, y);
+        await sleep(30);
+      }
+    },
+    () => finger("touchEnd"),
+  );
+  await sleep(600);
+  let touchBell: number | null = null;
+  if (touchWalk.arrived) {
+    let n = 0;
+    for (const [x, y] of grid(390, 844, 34)) {
+      await t.page.touchscreen.tap(x, y);
+      n++;
+      await sleep(120);
+      const now = await state(t.page);
+      if (now?.rung === 1) {
+        touchBell = n;
+        break;
+      }
+      // A tap on the ground may have walked away from the bell.
+      if (now?.near !== 1) break;
+    }
+  }
+  await t.page.keyboard.press("r");
+  await sleep(900);
+  const ahead = await pixels(t.page);
+  await finger("touchStart", 250, 300);
+  for (let x = 250; x >= 90; x -= 20) {
+    await finger("touchMove", x, 300);
+    await sleep(20);
+  }
+  await finger("touchEnd");
+  await sleep(500);
+  const touchLook = +(
+    await differ(t.page, ahead, await pixels(t.page))
+  ).toFixed(3);
+  await t.ctx.close();
+  r.place = {
+    walk,
+    ringsFromAfar,
+    bell,
+    answer: { still, seconds, changed },
+    restart,
+    touchWalk,
+    touchLook,
+    touchBell,
+  };
+
+  r.sizes = {};
+  for (const size of sizes.filter(([w]) => w !== 390)) {
+    const v = await open(size),
+      name = size.join("x");
+    await until(v.page, (s) => typeof s.x === "number", 20_000);
+    await enter(v);
+    await v.page.screenshot(shot(`start-${name}.png`));
+    r.sizes[name] = { overflow: await overflows(v.page) };
+    await v.ctx.close();
+  }
+  const turned = await open();
+  await until(turned.page, (s) => typeof s.x === "number", 20_000);
+  await enter(turned);
+  await turned.page.keyboard.down("w");
+  await sleep(1500);
+  await turned.page.keyboard.up("w");
+  await sleep(700);
+  const was = spot(await state(turned.page)),
+    fitsBefore = await fits(turned.page);
+  await rotate(turned.page);
+  const now = spot(await state(turned.page));
+  r.rotation = {
+    kept: Math.hypot(now[0] - was[0], now[1] - was[1]) < 0.5,
+    fitsBefore,
+    fitsAfter: await fits(turned.page),
+  };
+  await turned.ctx.close();
+  return r;
+}
+
 export async function judge(need: Need, delivery: string, into: string) {
   out = into;
   fs.mkdirSync(out, { recursive: true });
@@ -685,7 +909,7 @@ export async function judge(need: Need, delivery: string, into: string) {
   browser = await chromium.launch({ channel: "chrome", headless: true });
   let report: Report;
   try {
-    report = await (need === "tiles" ? tiles() : lighthouse());
+    report = await { tiles, lighthouse, place }[need]();
   } catch (e) {
     report = { fatal: String((e as Error).message).slice(0, 300) };
   }

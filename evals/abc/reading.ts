@@ -35,16 +35,17 @@ function expand(command: string) {
       );
   return command.replace(/["']/g, "");
 }
+// The separate commands of one tool call, without leading variables and cd.
+const split = (name: string, input: Record<string, unknown>) =>
+  name === "Bash"
+    ? expand(String(input.command ?? ""))
+        .split(/\n|;|&&|\|\|/)
+        .map((s) =>
+          s.trim().replace(/^(?:(?:\w+=\S*|cd \S+|do|then|\{|\()\s+)*/, ""),
+        )
+    : ["cat " + String(input.file_path ?? input.path ?? "")];
 export function classify(name: string, input: Record<string, unknown>) {
-  const file = String(input.file_path ?? input.path ?? "");
-  const parts =
-    name === "Bash"
-      ? expand(String(input.command ?? ""))
-          .split(/\n|;|&&|\|\|/)
-          .map((s) =>
-            s.trim().replace(/^(?:(?:\w+=\S*|cd \S+|do|then|\{|\()\s+)*/, ""),
-          )
-      : ["cat " + file];
+  const parts = split(name, input);
   // Files under the installed CLI contain a second copy of the Skill.
   const read = parts.filter((s) => verbs.test(s) && !/^sed -i/.test(s));
   const has = (test: RegExp) => read.some((s) => test.test(s));
@@ -80,4 +81,27 @@ export function reading(files: string[]): Reading {
   for (const [id, { name = "", input = {} }] of calls)
     out[classify(name, input)] += sizes.get(id) ?? 0;
   return out;
+}
+
+// Which files of the Skill and its modules were printed, and in how many tool calls.
+// Listing or measuring a file does not count. SKILL.md loads through the Skill tool.
+export function opened(files: string[]) {
+  const seen = new Map<string, Set<string>>();
+  for (const file of files)
+    for (const line of fs.readFileSync(file, "utf8").split("\n")) {
+      if (!line) continue;
+      const content = JSON.parse(line).message?.content as unknown;
+      if (!Array.isArray(content)) continue;
+      for (const b of content as Block[]) {
+        if (b.type !== "tool_use" || !/^(Bash|Read)$/.test(b.name ?? ""))
+          continue;
+        for (const part of split(b.name!, b.input ?? {}))
+          if (/^(cat|sed -n|head|tail|awk|less)\b/.test(part))
+            for (const [name] of part.matchAll(
+              /(?:references|runtime|vendor\/playx)\/[\w-]+\.\w+/g,
+            ))
+              seen.set(name, (seen.get(name) ?? new Set()).add(b.id!));
+      }
+    }
+  return Object.fromEntries([...seen].map(([name, ids]) => [name, ids.size]));
 }

@@ -1,0 +1,431 @@
+[
+ {
+  "need": "place",
+  "rep": 1,
+  "group": "C",
+  "run": "w71e8b335",
+  "models": [
+   "claude-sonnet-5-6/xhigh"
+  ],
+  "outsideWorkspace": 0,
+  "denials": 0,
+  "ended": "success",
+  "firstPlayableSeconds": 434,
+  "totalSeconds": 1699,
+  "calls": 43,
+  "firstPlayableCalls": 13,
+  "uncachedPlusOutput": 300835,
+  "firstPlayableUncachedPlusOutput": 171913,
+  "cachedInput": 4632252,
+  "usd": 2.3924052000000007,
+  "failures": [],
+  "playx": "passed",
+  "reading": {
+   "guides": 8568,
+   "help": 3671,
+   "source": 4434,
+   "templates": 0,
+   "other": 10942
+  },
+  "opened": {
+   "references/three.md": 1,
+   "references/start.md": 1
+  },
+  "files": [
+   "index.html",
+   "source",
+   "promo.png",
+   "promo.txt"
+  ],
+  "phases": {
+   "playable": {
+    "seconds": 434.496,
+    "calls": 13,
+    "input": 615532,
+    "cachedInput": 520064,
+    "output": 76445,
+    "toolReturnBytes": 17335,
+    "toolReturnImages": 0,
+    "mediaCostUSD": null
+   },
+   "production": {
+    "seconds": 323.834,
+    "calls": 10,
+    "input": 1110747,
+    "cachedInput": 1077677,
+    "output": 20614,
+    "toolReturnBytes": 1311,
+    "toolReturnImages": 5,
+    "mediaCostUSD": null
+   },
+   "rework": {
+    "seconds": 0,
+    "calls": 0,
+    "input": 0,
+    "cachedInput": 0,
+    "output": 0,
+    "toolReturnBytes": 0,
+    "toolReturnImages": 0,
+    "mediaCostUSD": null
+   },
+   "delivery": {
+    "seconds": 940.186,
+    "calls": 20,
+    "input": 3085806,
+    "cachedInput": 3034511,
+    "output": 23943,
+    "toolReturnBytes": 8969,
+    "toolReturnImages": 10,
+    "mediaCostUSD": null
+   }
+  },
+  "evaluator": {
+   "stateText": "x=0.0 z=0.0 near=0 rung=0",
+   "start": "direct",
+   "peak": {
+    "on": 0.6334696412086487,
+    "muted": 0
+   },
+   "place": {
+    "walk": {
+     "arrived": true,
+     "seconds": 7.2,
+     "metres": 21.4
+    },
+    "ringsFromAfar": false,
+    "bell": true,
+    "answer": {
+     "still": 0.042,
+     "seconds": [
+      0.4,
+      1.5,
+      3,
+      5,
+      8
+     ],
+     "changed": [
+      0.364,
+      0.323,
+      0.48,
+      0.715,
+      0.725
+     ]
+    },
+    "restart": true,
+    "touchWalk": {
+     "arrived": true,
+     "seconds": 7.3,
+     "metres": 21.2
+    },
+    "touchLook": 0.809,
+    "touchBell": 10
+   },
+   "sizes": {
+    "320x568": {
+     "overflow": false
+    },
+    "844x390": {
+     "overflow": false
+    },
+    "1200x800": {
+     "overflow": false
+    }
+   },
+   "rotation": {
+    "kept": true,
+    "fitsBefore": true,
+    "fitsAfter": true
+   },
+   "pageErrors": [],
+   "networkRequests": []
+  }
+ },
+ {
+  "need": "place",
+  "rep": 2,
+  "group": "C",
+  "run": "we96f61b5",
+  "models": [
+   "claude-sonnet-5-6/xhigh"
+  ],
+  "outsideWorkspace": 0,
+  "denials": 0,
+  "ended": "success",
+  "firstPlayableSeconds": 401,
+  "totalSeconds": 1538,
+  "calls": 41,
+  "firstPlayableCalls": 13,
+  "uncachedPlusOutput": 276054,
+  "firstPlayableUncachedPlusOutput": 166063,
+  "cachedInput": 4450937,
+  "usd": 2.1988497000000002,
+  "failures": [],
+  "playx": "passed",
+  "reading": {
+   "guides": 6244,
+   "help": 7862,
+   "source": 39923,
+   "templates": 0,
+   "other": 20169
+  },
+  "opened": {
+   "references/three.md": 1,
+   "references/start.md": 1,
+   "runtime/walk.ts": 1,
+   "runtime/vista.ts": 1,
+   "runtime/soundscape.ts": 1
+  },
+  "files": [
+   "index.html",
+   "source",
+   "promo.png",
+   "promo.txt"
+  ],
+  "phases": {
+   "playable": {
+    "seconds": 400.68,
+    "calls": 13,
+    "input": 581890,
+    "cachedInput": 486455,
+    "output": 70628,
+    "toolReturnBytes": 58907,
+    "toolReturnImages": 0,
+    "mediaCostUSD": null
+   },
+   "production": {
+    "seconds": 67.152,
+    "calls": 2,
+    "input": 220037,
+    "cachedInput": 211782,
+    "output": 4066,
+    "toolReturnBytes": 513,
+    "toolReturnImages": 3,
+    "mediaCostUSD": null
+   },
+   "rework": {
+    "seconds": 0,
+    "calls": 0,
+    "input": 0,
+    "cachedInput": 0,
+    "output": 0,
+    "toolReturnBytes": 0,
+    "toolReturnImages": 0,
+    "mediaCostUSD": null
+   },
+   "delivery": {
+    "seconds": 1070.224,
+    "calls": 26,
+    "input": 3816780,
+    "cachedInput": 3752700,
+    "output": 33590,
+    "toolReturnBytes": 14778,
+    "toolReturnImages": 16,
+    "mediaCostUSD": null
+   }
+  },
+  "evaluator": {
+   "stateText": "x=0.0 z=0.0 near=0 rung=0",
+   "start": "direct",
+   "peak": {
+    "on": 0.5230574607849121,
+    "muted": 0
+   },
+   "place": {
+    "walk": {
+     "arrived": true,
+     "seconds": 6.1,
+     "metres": 15.9
+    },
+    "ringsFromAfar": false,
+    "bell": true,
+    "answer": {
+     "still": 0.019,
+     "seconds": [
+      0.4,
+      1.5,
+      3,
+      5,
+      8
+     ],
+     "changed": [
+      0.45,
+      0.213,
+      0.863,
+      0.785,
+      0.776
+     ]
+    },
+    "restart": true,
+    "touchWalk": {
+     "arrived": true,
+     "seconds": 6.2,
+     "metres": 15.8
+    },
+    "touchLook": 0.667,
+    "touchBell": 1
+   },
+   "sizes": {
+    "320x568": {
+     "overflow": false
+    },
+    "844x390": {
+     "overflow": false
+    },
+    "1200x800": {
+     "overflow": false
+    }
+   },
+   "rotation": {
+    "kept": true,
+    "fitsBefore": true,
+    "fitsAfter": true
+   },
+   "pageErrors": [],
+   "networkRequests": []
+  }
+ },
+ {
+  "need": "place",
+  "rep": 3,
+  "group": "C",
+  "run": "wcf496878",
+  "models": [
+   "claude-sonnet-5-6/xhigh"
+  ],
+  "outsideWorkspace": 0,
+  "denials": 0,
+  "ended": "success",
+  "firstPlayableSeconds": 342,
+  "totalSeconds": 1132,
+  "calls": 45,
+  "firstPlayableCalls": 15,
+  "uncachedPlusOutput": 236437,
+  "firstPlayableUncachedPlusOutput": 135707,
+  "cachedInput": 4237670,
+  "usd": 1.9434990000000003,
+  "failures": [],
+  "playx": "passed",
+  "reading": {
+   "guides": 6020,
+   "help": 11283,
+   "source": 2327,
+   "templates": 103,
+   "other": 43487
+  },
+  "opened": {
+   "references/three.md": 1,
+   "references/start.md": 1,
+   "vendor/playx/soundscape.ts": 1,
+   "vendor/playx/walk.ts": 1,
+   "vendor/playx/vista.ts": 1
+  },
+  "files": [
+   "index.html",
+   "source",
+   "promo.png",
+   "promo.txt"
+  ],
+  "phases": {
+   "playable": {
+    "seconds": 341.86,
+    "calls": 15,
+    "input": 710593,
+    "cachedInput": 631152,
+    "output": 56266,
+    "toolReturnBytes": 50286,
+    "toolReturnImages": 0,
+    "mediaCostUSD": null
+   },
+   "production": {
+    "seconds": 134.631,
+    "calls": 5,
+    "input": 480071,
+    "cachedInput": 466306,
+    "output": 11154,
+    "toolReturnBytes": 779,
+    "toolReturnImages": 3,
+    "mediaCostUSD": null
+   },
+   "rework": {
+    "seconds": 0,
+    "calls": 0,
+    "input": 0,
+    "cachedInput": 0,
+    "output": 0,
+    "toolReturnBytes": 0,
+    "toolReturnImages": 0,
+    "mediaCostUSD": null
+   },
+   "delivery": {
+    "seconds": 655.63,
+    "calls": 25,
+    "input": 3187749,
+    "cachedInput": 3140212,
+    "output": 28274,
+    "toolReturnBytes": 12155,
+    "toolReturnImages": 10,
+    "mediaCostUSD": null
+   }
+  },
+  "evaluator": {
+   "stateText": "x=0.0 z=0.0 near=0 rung=0",
+   "start": "direct",
+   "peak": {
+    "on": 0.1279905140399933,
+    "muted": 0
+   },
+   "place": {
+    "walk": {
+     "arrived": true,
+     "seconds": 6.5,
+     "metres": 15.1
+    },
+    "ringsFromAfar": false,
+    "bell": true,
+    "answer": {
+     "still": 0.014,
+     "seconds": [
+      0.4,
+      1.5,
+      3,
+      5,
+      8
+     ],
+     "changed": [
+      0.837,
+      0.608,
+      0.877,
+      0.92,
+      0.912
+     ]
+    },
+    "restart": true,
+    "touchWalk": {
+     "arrived": true,
+     "seconds": 6.6,
+     "metres": 15.2
+    },
+    "touchLook": 0.637,
+    "touchBell": 2
+   },
+   "sizes": {
+    "320x568": {
+     "overflow": false
+    },
+    "844x390": {
+     "overflow": false
+    },
+    "1200x800": {
+     "overflow": false
+    }
+   },
+   "rotation": {
+    "kept": true,
+    "fitsBefore": true,
+    "fitsAfter": true
+   },
+   "pageErrors": [],
+   "networkRequests": []
+  }
+ }
+]

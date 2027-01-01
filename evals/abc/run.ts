@@ -28,6 +28,8 @@ export type Setup = {
   runs: string;
   model: string;
   effort: string;
+  // Most one session may spend, in US dollars.
+  budget: string;
   // Installed workspaces that group B and C start from.
   tools: Partial<Record<Group, string>>;
 };
@@ -35,12 +37,13 @@ export type Setup = {
 export function schedule(
   work: string,
   groups: readonly Group[] = ["A", "B", "C"],
+  needs: readonly Need[] = ["tiles", "lighthouse"],
 ): Row[] {
   const file = path.join(work, "map.json");
   if (!fs.existsSync(file)) {
     const map: Row[] = [];
     for (const rep of [1, 2, 3])
-      for (const need of ["tiles", "lighthouse"] as const)
+      for (const need of needs)
         for (const group of groups)
           map.push({
             id: "w" + randomBytes(4).toString("hex"),
@@ -103,7 +106,7 @@ function session(setup: Setup, row: Row): Promise<void> {
       "--output-format",
       "json",
       "--max-budget-usd",
-      "20",
+      setup.budget,
       "--session-id",
       id,
     ],
@@ -156,13 +159,14 @@ function session(setup: Setup, row: Row): Promise<void> {
 }
 
 // Each batch is need:rep, such as tiles:1. Its groups run together. The first call
-// for a work folder fixes which groups it holds.
+// for a work folder fixes which groups and needs it holds.
 export async function run(
   setup: Setup,
   batches: string[],
   groups?: readonly Group[],
+  needs?: readonly Need[],
 ) {
-  const map = schedule(setup.work, groups);
+  const map = schedule(setup.work, groups, needs);
   fs.mkdirSync(path.join(setup.work, "results"), { recursive: true });
   await Promise.all(
     batches.map(async (batch) => {
