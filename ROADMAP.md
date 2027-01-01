@@ -1,14 +1,45 @@
 # PlayX-Anything · Community roadmap / 社区路线图
 
-[国际化与建模 · Languages and Blender](#languages-blender) · [Studio 贡献入口](#studio) · [领取任务 · Pick a task](#tasks) · [提交方式 · Contribute](CONTRIBUTING.md) · [模型对照实验 · Evaluation](#models) · [作品传播 · Showcase](#showcase) · [Issues](https://github.com/BuilderX-Club/PlayX-Anything/issues)
+[**现在最重要的事 · Next up**](#next) · [国际化与建模 · Languages and Blender](#languages-blender) · [Studio 贡献入口](#studio) · [领取任务 · Pick a task](#tasks) · [提交方式 · Contribute](CONTRIBUTING.md) · [模型对照实验 · Evaluation](#models) · [作品传播 · Showcase](#showcase) · [Issues](https://github.com/BuilderX-Club/PlayX-Anything/issues)
 
 **目标是让每个人都能把自己的经历、创意或项目变成游戏，并保留创作决定权。** BuilderX 维护一个入口、一套可替换的工具和一组可以复验的作品。贡献可以是一条失败录像、一张分镜、一条测试或一个小型可玩作品。
 
 **PlayX evolves through playable evidence.** Give a stronger agent room to invent. Keep contracts for authorship, inputs, offline delivery and testing. Compare outputs on matched tasks. Retire constraints that stop helping. Contributors can start with a playtest, translation or asset review. The phases below are proposals, not delivery promises.
 
+<a id="next"></a>
+## 现在最重要的事 / Next up
+
+2027-01-01 整理。issue 和 PR 已清空，剩下的事大多需要人、设备或授权。排序依据是：先让别人用得上，再证明真的好用，最后做得更好。完成一项就在这里写上日期和证据链接。
+
+What matters most now: a public release, people and phones that are not ours, and proof that the Skill makes better games. Code comes after that.
+
+### 先做 / First
+
+| 没做完的事 | 为什么重要 | 做到什么算完成 | 需要 |
+|---|---|---|---|
+| **1. 发布第一个正式版本** | README 的命令只安装 Skill。新游戏默认要用的 `playx` 命令没有公开下载，没有 Release，npm 上也没有。外部创作者只能从源码自己打包 | 公开一个带 SHA-256 的安装包，起步指引写明地址。一位没参与开发的人在干净电脑上，照 README 做出并导出一个游戏 | 发布授权和版本号，与 PX-01 一起做 |
+| **2. 真人试玩** | 目前只有自动回放和维护者看截图，没有独立玩家的证据 | 至少 3 位非作者，各玩一款二维和一款三维。记录第一次操作、卡在哪里、想不想再玩 | 试玩的人，见 PX-02 |
+| **3. 真机** | 全部结果来自电脑上的 Chrome。手机帧率、首次加载和 iPhone 出声都没验证过 | 一台 iPhone（Safari）和一台安卓（Chrome），各跑一款二维和一款三维。记录加载时间、帧率、出声、转屏和切后台 | 两台手机，见 PX-08 |
+| **4. 证明 Skill 让游戏更好** | [对照实验](evals/abc/results.md)里，带 Skill 的费用约是不带的 1.2 倍，共同验收都是 6/6。已证明的好处是离线封包从 0/6 提高到 6/6。好不好玩没有盲评 | 同一需求的两组作品匿名两两对比，至少 3 人。看不出差别，就继续删减指引 | 试玩的人，可与第 2 项一起做，见 PX-06 |
+
+### 然后 / Then
+
+| 没做完的事 | 现状 | 做到什么算完成 | 需要 |
+|---|---|---|---|
+| **5. Windows 能构建** | 贡献者报告，main 在 Windows 上 `build:tools` 因路径分隔符失败，潮灯模型的字节也对不上。维护者还没有复现，CI 只有 Linux | Windows 上 `npm run build` 和 `npm test` 通过，并加进 CI | 一台 Windows 或 CI 额度 |
+| **6. 重测起步指引** | 已改成先写一小块规则就试玩，效果没测。首玩前 98.5% 的时间是模型在写 | 同样两个需求各跑 3 次，比较首玩前写了多少 tokens、返工次数和费用 | 付费授权，上一轮 6 次共 12.85 美元 |
+| **7. 三维起步少写重复代码** | [3 次实测](evals/abc/results.md#三维指引实测)每次都重写循环、输入、声音和重来的接线（169 到 459 行），以及夜空（203 到 230 行） | 接线放进起步模板，用两个题材验证。会话里不再重写 | 开发 |
+| **8. 第二个三维角色** | [人物流程](docs/references/character-making.md)只做过一个角色，不能算通用能力 | 再做一个体型和画风都不同的角色。两份代码重合的部分才抽成公共模块 | 开发、美术盲评 |
+| **9. 守住 main** | main 没有分支保护。生成文件过期也没有检查，#1 就漏交过一个 | 检查通过才能合并。CI 重新构建后，生成文件有变化就报错 | 仓库管理员 |
+
+### 不再追的目标 / Not pursued
+
+- **首玩 30 秒、1 万 tokens。** 实测完整作品做不到，[原因和数据](evals/abc/results.md#首玩之前时间花在哪)。以后只记录，不当验收标准。
+- **5 个候选组件**（辉光、水花、树木生成、镜头控制、ZzFX）。[试过，都不比现有实现好](docs/references/game-components-motion.md#试接结果)。有新的具体缺口再试。
+
 ## 从哪里开始
 
-当前版本 0.7，项目采用 [Apache-2.0](LICENSE)。试玩馆收录 13 款游戏和 2 个工具。[《嘉陵夜驰》](examples/jialing/)展示如何把地理数据改编为游戏，并用同一时刻的不同画质档位检查关键信号。《雾海织星》演示法术编织、敌方反制与本地星谱。首页的游戏动图来自浏览器实录。游戏与 Skill 源码分开，样例规则不决定下一款游戏的题材。现有自动检查覆盖可玩路径和特定输入，无法替代新人试玩。模型升级、品牌触达和用户增长仍需用后续数据验证。
+当前版本 0.8.0-rc.8，还没有正式发布。项目采用 [Apache-2.0](LICENSE)。试玩馆收录 13 款游戏和 2 个工具。[《嘉陵夜驰》](examples/jialing/)展示如何把地理数据改编为游戏，并用同一时刻的不同画质档位检查关键信号。《雾海织星》演示法术编织、敌方反制与本地星谱。首页的游戏动图来自浏览器实录。游戏与 Skill 源码分开，样例规则不决定下一款游戏的题材。现有自动检查覆盖可玩路径和特定输入，无法替代新人试玩。模型升级、品牌触达和用户增长仍需用后续数据验证。
 
 | 阶段 | 提议周期 | 社区交付 | 进入下一阶段的条件 |
 |---|---|---|---|
