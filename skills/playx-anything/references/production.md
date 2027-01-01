@@ -1,6 +1,6 @@
 # Art, sound and replay in a portable Phaser project
 
-Use the matching PlayX CLI (rc.6 or newer). Use the installed tools.mjs from the creator's root if playx is not on PATH. Keep the source entry and assets together. Start with one readable decision, and match the desired medium before spending time on variants. A custom game does not need every module.
+Use the matching PlayX CLI. Use the installed tools.mjs from the creator's root if playx is not on PATH. Keep the source entry and assets together. Start with one readable decision, and match the desired medium before spending time on variants. A custom game does not need every module.
 
 ## Assets first
 

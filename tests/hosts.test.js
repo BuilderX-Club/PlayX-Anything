@@ -47,6 +47,17 @@ test("Every host gets its discovery path, all hosts share three copies, changes 
   assert(!fs.existsSync(old));
   assert.equal(fs.readFileSync(path.join(dir, "AGENTS.md"), "utf8"), "private");
 });
+test("Doctor without a host finds the Skill where another installer put it", (t) => {
+  const dir = fixture(t);
+  assert.match(execute(dir, "doctor").stdout, /absent .*\.agents/);
+  const copy = path.join(dir, ".claude/skills/playx-anything");
+  fs.cpSync("skills/playx-anything", copy, { recursive: true });
+  const r = execute(dir, "doctor");
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /external \(matching\) .*\.claude/);
+  assert.equal(execute(dir, "init").status, 0);
+  assert.match(execute(dir, "doctor").stdout, /current .*\.agents/);
+});
 test("Detect local edits, unmanaged files and linked discovery paths before modifying any copy", (t) => {
   const dir = fixture(t),
     target = path.join(dir, ".agents/skills/playx-anything");
@@ -93,8 +104,7 @@ test("Installed skill runs standalone from a path containing spaces, also via a 
     assert.equal(result.status, 0, result.stderr);
     const hint = JSON.parse(result.stdout);
     assert.equal(hint.engine.choice, choice);
-    if (choice === "three")
-      assert.equal(hint.engine.start, "Three.js starter");
+    if (choice === "three") assert.equal(hint.engine.start, "Three.js starter");
     if (hint.engine.start) {
       const guide = fs.readFileSync(
         path.join(location, "..", hint.references[0]),
