@@ -1,4 +1,4 @@
-// List the pictures, sounds and models a project already has before anyone draws or
+// List the pictures, sounds, fonts and models a project already has before anyone draws or
 // generates another. Reads headers only and never changes a file.
 import fs from "node:fs";
 import path from "node:path";
@@ -16,6 +16,7 @@ const kinds: Record<string, string> = {
   mp3: "sound",
   ogg: "sound",
   m4a: "sound",
+  woff2: "font",
   glb: "model",
   gltf: "model",
 };

@@ -556,6 +556,14 @@ try {
     assert.equal((await read()).aside, 1);
     await touch("touchCancel");
     assert.equal((await read()).aside, 0);
+    // The phone turns under a held thumb. Nothing keeps walking once it lifts.
+    await touch("touchStart", [7, 80, 600]);
+    await touch("touchMove", [7, 80, 560]);
+    await page.setViewportSize({ width: 800, height: 400 });
+    await touch("touchEnd");
+    now = await read();
+    assert.deepEqual([now.aside, now.ahead, now.pad], [0, 0, ""]);
+    await page.setViewportSize({ width: 400, height: 800 });
     // After a tap on a button, Space still belongs to the game. After Tab, to the button.
     await page.touchscreen.tap(20, 10);
     await page.keyboard.press("Space");

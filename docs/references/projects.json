@@ -721,7 +721,8 @@
   {
     "repo": "dgreenheck/ez-tree",
     "urls": [
-      "https://github.com/dgreenheck/ez-tree"
+      "https://github.com/dgreenheck/ez-tree",
+      "https://github.com/dgreenheck/ez-tree/issues/30"
     ],
     "notes": [
       "docs/references/game-components-motion.md"

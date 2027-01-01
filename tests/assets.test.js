@@ -91,6 +91,30 @@ test("The inventory separates used, spare, repeated and uncredited files", async
   assert.deepEqual((await listAssets(game)).uncredited, []);
   assert.equal((await listAssets(dir)).assets.length, 3);
 });
+test("Imported fonts and sounds travel inside the player and its source", async (t) => {
+  const root = temp(t),
+    font = Buffer.from("wOF2\xff\0font", "latin1"),
+    ring = Buffer.from("ID3\xff\0ring", "latin1");
+  for (const canvas of [false, true]) {
+    const dir = path.join(root, canvas ? "canvas" : "scene"),
+      entry = path.join(dir, "game.ts");
+    createProject(dir, canvas);
+    fs.writeFileSync(path.join(dir, "title.woff2"), font);
+    fs.writeFileSync(path.join(dir, "ring.mp3"), ring);
+    const use = `import font from "./title.woff2";\nimport ring from "./ring.mp3";\nObject.assign(document.body.dataset, { font, ring });\n`;
+    fs.writeFileSync(entry, use + fs.readFileSync(entry, "utf8"));
+    const game = await compileGame(entry);
+    assert(
+      game.html.includes("data:font/woff2;base64," + font.toString("base64")),
+    );
+    assert(
+      game.html.includes("data:audio/mpeg;base64," + ring.toString("base64")),
+    );
+    const plan = JSON.parse(fs.readFileSync(path.join(dir, "offline.json")));
+    const files = unzipSync(sourceArchive(game, plan));
+    assert(files["title.woff2"] && files["ring.mp3"]);
+  }
+});
 test("Credits travel in the player and the source, and a moved copy matches", async (t) => {
   const root = temp(t);
   for (const canvas of [false, true]) {
