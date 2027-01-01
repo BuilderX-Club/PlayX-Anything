@@ -31,7 +31,7 @@
 
 ## 可复验入口
 
-按 AGENTS.md 和宿主约定执行 npm ci --ignore-scripts、npm run build、npm test、npm run budget:check。实际浏览器部分按 .github/workflows/verify.yml 单独运行。新增命令 npm run verify:pond 覆盖布局、撤销与动作中断。npm run verify:installed 验证来自本地候选的两种 Phaser 工程、一个 Canvas 工程及发布演练。敏感工作区不要公开上传。
+按 AGENTS.md 和宿主约定执行 npm ci --ignore-scripts、npm run check。检查清单在 scripts/check.ts，每一条也能单独运行。新增命令 npm run verify:pond 覆盖布局、撤销与动作中断。npm run verify:installed 验证来自本地候选的两种 Phaser 工程、一个 Canvas 工程及发布演练。敏感工作区不要公开上传。
 
 以 npm run release:example -- pond-lights out/pond-release 创建本地交付。TS 示例从源文件构建并封存可编辑材料，旧 HTML 作品继续沿用已有交付方式。测试产物放在 out/，不提交个人记录与发布凭据。
 

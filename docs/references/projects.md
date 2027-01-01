@@ -46,7 +46,7 @@
 |[DanielSWolf/rhubarb-lip-sync](https://github.com/DanielSWolf/rhubarb-lip-sync)|历史记录|2|0|[hearing](hearing.md) · [sprite-forge-plan](sprite-forge-plan.md)|
 |[danielwh2/ply2d](https://github.com/danielwh2/ply2d)|历史记录|2|1|[NOTICE](../../NOTICE.md) · [art-direction](../art-direction.md) · [research](../research.md)|
 |[DefinitelyTyped/DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped)|历史记录|1|0|[NOTICE](../../NOTICE.md)|
-|[dgreenheck/ez-tree](https://github.com/dgreenheck/ez-tree)|历史记录|1|0|[game-components-motion](game-components-motion.md)|
+|[dgreenheck/ez-tree](https://github.com/dgreenheck/ez-tree)|历史记录|2|0|[game-components-motion](game-components-motion.md)|
 |[dimforge/rapier](https://github.com/dimforge/rapier)|历史记录|1|0|[game-components-motion](game-components-motion.md)|
 |[dmotz/trystero](https://github.com/dmotz/trystero)|历史记录|1|0|[game-components-motion](game-components-motion.md)|
 |[dubzzz/fast-check](https://github.com/dubzzz/fast-check)|历史记录|1|1|[playx-skill-quality-review](playx-skill-quality-review.md)|

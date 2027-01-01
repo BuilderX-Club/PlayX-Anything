@@ -74,6 +74,16 @@ test("Promo faults cover the archive, card sizes, main picture and clip", () => 
   assert.match(promoFaults(kit({ hero: 0 }), "a").join(), /opening screen/);
   const clip = { turn: 0, blankStart: true, blankEnd: true };
   assert.equal(promoFaults(kit({ hero: 1, clip }), "a").length, 3);
+  // A pause before a move is a choice. A shot without any move is a fault.
+  const shots = [
+    { still: 1.75, frozen: false },
+    { still: 0.65, frozen: true },
+  ];
+  const still = { ...good.clip, blankWithin: true, shots };
+  const found = promoFaults(kit({ ...good, clip: still }), "a");
+  assert.equal(found.length, 2);
+  assert.match(found[0], /goes blank/);
+  assert.match(found[1], /Shot 2 .* frozen for 0\.65 s/);
   assert.match(
     promoFaults({ ...kit(good), "share.png": png(1, 1) }, "a").join(),
     /share\.png/,

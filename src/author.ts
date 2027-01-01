@@ -421,7 +421,7 @@ export function sourceArchive(
       !rel ||
       path.isAbsolute(rel) ||
       rel.split("/").some((p) => p.startsWith(".") || p === "node_modules") ||
-      (!/[.](ts|png|webp|svg|jpg|wav|glb)$/.test(rel) &&
+      (![".ts", ...Object.keys(loaders)].includes(path.extname(rel)) &&
         rel !== "CREDITS.md" &&
         !(
           game.scene &&
