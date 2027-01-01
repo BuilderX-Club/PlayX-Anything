@@ -182,10 +182,13 @@ async function play(name: string, checks: Check[], quiet: boolean) {
 const tail = (file: string) =>
   fs.readFileSync(file, "utf8").trimEnd().split("\n").slice(-25).join("\n");
 
-/** The files this branch changes, with the work in progress, and the catalog before it. */
+/** What changed since main, or since the last commit here that was drawn and marked. */
 function changes() {
   read("git", "fetch", "--quiet", "origin", "main");
-  const base = read("git", "merge-base", "FETCH_HEAD", "HEAD");
+  const fork = read("git", "merge-base", "FETCH_HEAD", "HEAD");
+  const mine = read("git", "rev-list", "--first-parent", fork + "..HEAD");
+  const base =
+    mine.split("\n").filter(Boolean).slice(0, 20).find(marked) ?? fork;
   const list = (...args: string[]) => read("git", ...args).split("\n");
   return {
     files: [
@@ -194,6 +197,16 @@ function changes() {
     ].filter(Boolean),
     before: JSON.parse(read("git", "show", base + ":examples/catalog.json")),
   };
+}
+
+function marked(commit: string) {
+  const query = `.statuses[] | select(.context == "${mark}" and .state == "success") | .context`;
+  const api = `repos/{owner}/{repo}/commits/${commit}/status`;
+  try {
+    return read("gh", "api", api, "--jq", query) === mark;
+  } catch {
+    return false; // Not on GitHub yet.
+  }
 }
 
 /** A problem only a slow machine shows is found on main, after the merge. Say so here. */

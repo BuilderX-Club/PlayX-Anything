@@ -31,7 +31,7 @@ npm run check -- push      # the same on a clean commit, then push and mark it
 npm run check -- all       # everything
 ```
 
-Films need FFmpeg. One game changed: only that game and the checks about it. Shared code: everything. Text: nothing. The list is in [scripts/check.ts](scripts/check.ts). Each line in it also runs alone. Logs are in `out/checks/`.
+Films need FFmpeg. One game changed: only that game and the checks about it. Shared code: everything. Text: nothing. A later commit only needs what changed since the last marked one. The list is in [scripts/check.ts](scripts/check.ts). Each line in it also runs alone. Logs are in `out/checks/`.
 
 CI has no graphics card, so it draws slowly. A pull request runs the types, rules, sizes, packaging and two small games there. It skips the drawing when the last commit carries the mark. Without the mark, as from a fork, it draws everything. `main` draws everything after each merge. Slow machines find problems a fast one hides, so fix a red `main` before the next merge.
 

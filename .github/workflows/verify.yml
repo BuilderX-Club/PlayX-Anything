@@ -23,6 +23,8 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts
       - run: npm run build
+      # Chrome can need longer for its first start on a new machine than a check waits.
+      - run: google-chrome --headless --dump-dom about:blank
       - run: npm run check -- quick
   # Drawing is slow here, there is no graphics card. A pull request skips it when its last
   # commit carries the mark of "npm run check -- push". main always draws everything.
@@ -75,6 +77,7 @@ jobs:
       - run: npm run build
       - if: matrix.films
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: google-chrome --headless --dump-dom about:blank
       - run: npm run check -- "${{ matrix.group }}"
   motion:
     runs-on: ubuntu-latest
