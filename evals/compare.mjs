@@ -37,6 +37,11 @@ export function template(protocol = 1) {
     ),
   };
 }
+export function median(values) {
+  const sorted = [...values].sort((a, b) => a - b),
+    mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
 const legacy = [
   "offline",
   "plays",
@@ -55,10 +60,13 @@ function valid(ok, msg) {
 }
 function index(set) {
   const rows = new Map();
+  valid(set && typeof set === "object", "Unexpected protocol");
   const fields = checks(set.protocol);
   for (const key of ["host", "skillCommit", "budget", "device", "model"])
     valid(typeof set[key] === "string" && set[key].trim(), "Missing " + key);
+  valid(Array.isArray(set.runs), "Missing runs");
   for (const row of set.runs) {
+    valid(row && typeof row === "object", "Invalid run");
     const id = row.id + "#" + row.trial;
     valid(
       !rows.has(id) &&
@@ -138,10 +146,7 @@ export function compare(a, b) {
     };
     regressions.push(...losses.map((id) => k + ":" + id));
   }
-  const median = (s) => {
-    const values = s.runs.map((r) => r.minutes).sort((a, b) => a - b);
-    return (values[values.length / 2 - 1] + values[values.length / 2]) / 2;
-  };
+  const minutes = (s) => s.runs.map((r) => r.minutes);
   return {
     protocol: a.protocol,
     ...(a.protocol === 2
@@ -163,7 +168,7 @@ export function compare(a, b) {
     pairs: left.size,
     changed: changed[0],
     metrics,
-    medianMinutes: [median(a), median(b)],
+    medianMinutes: [median(minutes(a)), median(minutes(b))],
     regressions,
     blockers,
     decision: blockers.length

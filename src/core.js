@@ -3,21 +3,46 @@ import { zipSync, unzipSync, strToU8 as bytes } from "fflate";
 import { parse as html } from "parse5";
 import { parse } from "acorn";
 import { simple } from "acorn-walk";
+import { Script } from "node:vm";
 import { profile as cfg } from "./profile.js";
 import { translator } from "./locale.js";
-const text = (b) => new TextDecoder("utf-8", { fatal: true }).decode(b);
+const decoder = new TextDecoder("utf-8", { fatal: true });
+const text = (b) => decoder.decode(b);
 const mb = (n) => n / 1e6 + " MB";
+const BAD_SEGMENTS = new Set([
+  "..",
+  ".",
+  "__proto__",
+  "constructor",
+  "prototype",
+]);
+const BLOCKED_TAGS = new Set([
+  "iframe",
+  "a",
+  "link",
+  "base",
+  "object",
+  "embed",
+  "form",
+]);
+const WINDOW_OBJECTS = new Set(["window", "globalThis", "self", "navigator"]);
+const LOCATION_OWNERS = new Set([
+  "window",
+  "globalThis",
+  "self",
+  "top",
+  "parent",
+  "frames",
+  "document",
+]);
+// Any script without these words cannot trigger an AST rule or a canvas flag.
+const CHECKED_WORDS =
+  /\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|WebTransport|RTCPeerConnection|Worker|SharedWorker|open|location|createElement|import|export)\b/;
 function valid(p, t) {
   if (
     !p ||
     /[\\:\x00-\x1f]/.test(p) ||
-    p
-      .split("/")
-      .some(
-        (x) =>
-          !x ||
-          ["..", ".", "__proto__", "constructor", "prototype"].includes(x),
-      )
+    p.split("/").some((x) => !x || BAD_SEGMENTS.has(x))
   )
     throw Error(t("Invalid file path ", "无效文件路径 ") + p);
 }
@@ -108,11 +133,17 @@ export function inspect(entries, lang = "en") {
         ),
       );
   }
+  for (const p of files.keys())
+    for (let i = p.indexOf("/"); i !== -1; i = p.indexOf("/", i + 1))
+      if (files.has(p.slice(0, i)))
+        flag(
+          "path",
+          p,
+          t("Path conflicts with a file name ", "路径与文件名冲突 ") + p,
+        );
   let canvas = false,
-    size = 0,
     limits = cfg;
   for (const [file, b] of files) {
-    size += b.length;
     const bad = (code, msg) => flag(code, file, msg);
     // Deduplicate by API symbol, independently of the language of the diagnostics.
     const calls = new Set();
@@ -160,18 +191,77 @@ export function inspect(entries, lang = "en") {
       }
     }
     function css(s) {
-      for (const m of s.matchAll(
-        /(?:url\(\s*|@import\s+)["']?([^)'"]+)["']?/gi,
-      ))
-        ref(m[1]);
+      // Browsers auto-close an unterminated url( or quote at the end of the
+      // style, so these patterns must not require a closing ")" or quote.
+      for (const m of s.matchAll(/url\(\s*["']?([^)'"]+)/gi)) ref(m[1]);
+      for (const m of s.matchAll(/@import\s+["']([^'"]+)/gi)) ref(m[1]);
     }
     function js(src) {
       try {
-        const ast = parse(src, {
-          ecmaVersion: "latest",
-          sourceType: "module",
-          locations: true,
-        });
+        // Clean scripts only need a syntax check; V8 parses far faster than acorn.
+        // A backslash can hide an escaped name such as "\x66etch", so those use acorn.
+        if (
+          !CHECKED_WORDS.test(src) &&
+          !src.includes("\\") &&
+          !src.startsWith("#!")
+        ) {
+          try {
+            new Script(src);
+            return;
+          } catch {}
+        }
+        let ast;
+        try {
+          ast = parse(src, {
+            ecmaVersion: "latest",
+            sourceType: "module",
+          });
+        } catch (moduleError) {
+          // Classic scripts are valid input too; only flag syntax that fails both modes.
+          try {
+            ast = parse(src, {
+              ecmaVersion: "latest",
+              sourceType: "script",
+            });
+          } catch {
+            throw moduleError;
+          }
+        }
+        let lineStarts;
+        const lineAt = (offset) => {
+          if (!lineStarts) {
+            lineStarts = [0];
+            for (let i = 0; i < src.length; i++) {
+              const c = src.charCodeAt(i);
+              if (c === 10 || c === 8232 || c === 8233) lineStarts.push(i + 1);
+              else if (c === 13) {
+                if (src.charCodeAt(i + 1) === 10) i++;
+                lineStarts.push(i + 1);
+              }
+            }
+          }
+          let lo = 0,
+            hi = lineStarts.length - 1;
+          while (lo < hi) {
+            const mid = (lo + hi + 1) >> 1;
+            if (lineStarts[mid] <= offset) lo = mid;
+            else hi = mid - 1;
+          }
+          return lo + 1;
+        };
+        const isLocation = (node) => {
+          if (!node) return false;
+          if (node.type === "Identifier") return node.name === "location";
+          if (node.type !== "MemberExpression") return false;
+          const prop = node.property?.name ?? node.property?.value;
+          if (prop !== "location") return isLocation(node.object);
+          return (
+            (node.object?.type === "Identifier" &&
+              LOCATION_OWNERS.has(node.object.name)) ||
+            node.object?.type === "ThisExpression" ||
+            isLocation(node.object)
+          );
+        };
         const check = (n) => {
           const cal = n.callee,
             name = cal?.name ?? cal?.property?.name ?? cal?.property?.value;
@@ -180,15 +270,15 @@ export function inspect(entries, lang = "en") {
             bad(
               "network",
               t(
-                `Line ${n.loc.start.line} uses ${name}. Bundle the data locally`,
-                `第 ${n.loc.start.line} 行使用 ${name}，请将数据预置到本地`,
+                `Line ${lineAt(n.start)} uses ${name}. Bundle the data locally`,
+                `第 ${lineAt(n.start)} 行使用 ${name}，请将数据预置到本地`,
               ),
             );
           }
           if (
             name === "open" ||
-            (["assign", "replace"].includes(name) &&
-              cal.object?.name === "location")
+            ((name === "assign" || name === "replace") &&
+              isLocation(cal.object))
           )
             bad(
               "navigation",
@@ -209,9 +299,7 @@ export function inspect(entries, lang = "en") {
           MemberExpression: (n) => {
             const k = n.property?.name ?? n.property?.value;
             if (
-              ["window", "globalThis", "self", "navigator"].includes(
-                n.object?.name,
-              ) &&
+              WINDOW_OBJECTS.has(n.object?.name) &&
               cfg.network.includes(k) &&
               !calls.has(k)
             )
@@ -234,14 +322,7 @@ export function inspect(entries, lang = "en") {
                   ),
                 ),
           AssignmentExpression: (n) => {
-            if (
-              [
-                n.left.name,
-                n.left.property?.name,
-                n.left.object?.name,
-                n.left.object?.property?.name,
-              ].includes("location")
-            )
+            if (isLocation(n.left))
               bad(
                 "navigation",
                 t("Remove location redirects", "请移除 location 跳转"),
@@ -256,8 +337,13 @@ export function inspect(entries, lang = "en") {
       }
     }
     function walk(n) {
-      const tag = n.tagName,
-        a = Object.fromEntries((n.attrs || []).map((x) => [x.name, x.value]));
+      const tag = n.tagName;
+      if (!tag) {
+        for (const child of n.childNodes || []) walk(child);
+        return;
+      }
+      const a = {};
+      for (const x of n.attrs || []) a[x.name] = x.value;
       if (tag === "canvas") canvas = true;
       if (
         file === cfg.entry &&
@@ -267,9 +353,7 @@ export function inspect(entries, lang = "en") {
       )
         limits = cfg.scene;
       if (
-        ["iframe", "a", "link", "base", "object", "embed", "form"].includes(
-          tag,
-        ) ||
+        BLOCKED_TAGS.has(tag) ||
         a["http-equiv"]?.toLowerCase() === "refresh"
       )
         bad("tag", t("Remove or replace <", "移除或改写 <") + tag + ">");
@@ -293,7 +377,8 @@ export function inspect(entries, lang = "en") {
       if (
         tag === "script" &&
         !a.src &&
-        (!a.type || /module|javascript/i.test(a.type))
+        (!a.type ||
+          /module|javascript|ecmascript|jscript|livescript/i.test(a.type))
       )
         js(n.childNodes[0]?.value || "");
       if (tag === "style") css(n.childNodes[0]?.value || "");
@@ -303,6 +388,12 @@ export function inspect(entries, lang = "en") {
     if (/\.m?js$/i.test(file)) js(text(b));
     if (/\.css$/i.test(file)) css(text(b));
   }
+  return finalize(files, notes, issues, canvas, limits, lang, t);
+}
+export function finalize(files, notes, issues, canvas, limits, lang, t) {
+  const flag = (code, file, detail) => issues.push({ code, file, detail });
+  let size = 0;
+  for (const b of files.values()) size += b.length;
   if (!canvas)
     flag(
       "canvas",

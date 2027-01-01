@@ -81,6 +81,53 @@ test("Release requires real input and a later assertion. Sealed runtime blocks n
   }
 });
 
+test("Malformed test steps are rejected with a validation error", () => {
+  for (const steps of [[null, null], [5, 5], ["x", "y"]])
+    assert.throws(
+      () => reviewPlan({ steps }),
+      (err) => err instanceof Error && /Unknown test step/.test(err.message),
+    );
+});
+
+test("Sealing keeps document prologues valid with comments and quoted attributes", () => {
+  const decode = (html) =>
+    text(seal(inspect([["index.html", bytes(html)]])).files.get("index.html"));
+  const commented = decode(
+    '<!-- note -->\n<!doctype html><html><head><title>x</title></head><body><canvas></canvas></body></html>',
+  );
+  assert(
+    commented.indexOf('<meta http-equiv="Content-Security-Policy"') >
+      commented.indexOf("<!doctype html>"),
+  );
+  assert(
+    commented.indexOf('<meta http-equiv="Content-Security-Policy"') >
+      commented.indexOf("<head>"),
+  );
+  const quoted = decode(
+    '<!doctype html><html data-x=">"><head><canvas></canvas></html>',
+  );
+  assert(
+    quoted.includes(
+      '<html data-x=">"><head><meta http-equiv="Content-Security-Policy"',
+    ),
+  );
+  for (const prefix of ["<!-->", "<!--->"]) {
+    const out = decode(
+      prefix +
+        '<script>var x = 1</script><!-- x --><!doctype html><html><head><title>x</title></head><body><canvas></canvas></body></html>',
+    );
+    const metaAt = out.indexOf('<meta http-equiv="Content-Security-Policy"');
+    assert(metaAt >= 0 && metaAt < out.indexOf("<script>"), prefix);
+  }
+  const bang = decode(
+    '<!-- note --!><!doctype html><html><head><canvas></canvas></html>',
+  );
+  assert(
+    bang.indexOf('<meta http-equiv="Content-Security-Policy"') >
+      bang.indexOf("<head>"),
+  );
+});
+
 test("Crowd shifts: enumerate every strategy and rewind to the latest decision that can still win", () => {
   const { rushHours, rushRun, recover } = vm.runInNewContext(
     read("rush") + ";({rushHours,rushRun,recover})",

@@ -18,12 +18,88 @@ import { translator } from "./locale.js";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
-import { inspect, readInput, bytes, text } from "./core.js";
+import { readInput, bytes, text, finalize } from "./core.js";
 import { profile } from "./profile.js";
 
 // The shipping build has its own policy. The browser guard below belongs only to the test harness.
 export const policy =
   "default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' data:";
+// Find where the document prologue ends. Browsers also end a leading comment
+// at "<!-->", "<!--->" or "--!>", so all of those must be skipped before the
+// CSP meta tag is inserted.
+function prologueEnd(html) {
+  let i = 0;
+  const skipComment = () => {
+    if (!html.startsWith("<!--", i)) return false;
+    if (html[i + 4] === ">") {
+      i += 5;
+      return true;
+    }
+    if (html[i + 4] === "-" && html[i + 5] === ">") {
+      i += 6;
+      return true;
+    }
+    let end = -1;
+    for (let j = i + 4; j < html.length; j++) {
+      if (html[j] === "-" && html[j + 1] === "-") {
+        if (html[j + 2] === ">") {
+          end = j + 3;
+          break;
+        }
+        if (html[j + 2] === "!" && html[j + 3] === ">") {
+          end = j + 4;
+          break;
+        }
+      }
+    }
+    if (end < 0) return false;
+    i = end;
+    return true;
+  };
+  const skipTrivia = () => {
+    for (;;) {
+      const before = i;
+      while (i < html.length && /\s/.test(html[i])) i++;
+      while (skipComment()) {
+        while (i < html.length && /\s/.test(html[i])) i++;
+      }
+      if (i === before) break;
+    }
+  };
+  const startTagEnd = (name) => {
+    if (html.slice(i, i + 1 + name.length).toLowerCase() !== "<" + name)
+      return -1;
+    const next = html[i + 1 + name.length];
+    if (next !== undefined && !/[\s/>]/.test(next)) return -1;
+    let j = i + 1 + name.length,
+      quote = "";
+    for (; j < html.length; j++) {
+      const ch = html[j];
+      if (quote) {
+        if (ch === quote) quote = "";
+      } else if (ch === '"' || ch === "'") quote = ch;
+      else if (ch === ">") return j + 1;
+    }
+    return -1;
+  };
+  skipTrivia();
+  const doctype = /^<!doctype\s+html\s*>/i.exec(html.slice(i));
+  if (doctype) {
+    i += doctype[0].length;
+    skipTrivia();
+  }
+  let end = startTagEnd("html");
+  if (end >= 0) {
+    i = end;
+    skipTrivia();
+  }
+  end = startTagEnd("head");
+  if (end >= 0) {
+    i = end;
+    skipTrivia();
+  }
+  return i;
+}
 export function seal(result, lang = "en") {
   const t = translator(lang);
   if (!result.archive)
@@ -32,17 +108,26 @@ export function seal(result, lang = "en") {
     );
   const meta =
     '<meta http-equiv="Content-Security-Policy" content="' + policy + '">';
-  const entries = Array.from(result.files, ([id, raw]) => {
-    if (!/\.html?$/i.test(id)) return [id, raw];
+  const limits =
+    profile.scene && result.report.profile === profile.scene.id
+      ? profile.scene
+      : profile;
+  // Adding the meta tag cannot introduce a static issue, so reuse the first check.
+  const files = new Map();
+  for (const [id, raw] of result.files) {
+    if (!/\.html?$/i.test(id)) {
+      files.set(id, raw);
+      continue;
+    }
     const html = text(raw);
-    if (html.startsWith(meta) || html.substring(0, 300).includes(meta))
-      return [id, raw];
-    const prologue = html.match(
-      /^\s*(?:<!doctype\s+html\s*>\s*)?(?:<html(?:\s+[^>]*)?>\s*)?(?:<head(?:\s+[^>]*)?>\s*)?/i,
-    )[0];
-    return [id, bytes(prologue + meta + html.slice(prologue.length))];
-  });
-  return inspect(entries, lang);
+    if (html.startsWith(meta) || html.substring(0, 300).includes(meta)) {
+      files.set(id, raw);
+      continue;
+    }
+    const cut = prologueEnd(html);
+    files.set(id, bytes(html.slice(0, cut) + meta + html.slice(cut)));
+  }
+  return finalize(files, [], [], true, limits, lang, t);
 }
 // What one expectation stands for in the creator's game: the intended outcome,
 // a different one, or getting back through undo or restart.

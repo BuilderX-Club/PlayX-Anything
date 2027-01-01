@@ -42,7 +42,14 @@ export function workspace(catalog, lang = "en") {
       brief: "",
     };
   }
+  const mediaCache = [new WeakMap(), new WeakMap()],
+    entryCache = new WeakMap();
   function validateMedia(input, custom = false) {
+    const cache = mediaCache[custom ? 1 : 0];
+    if (input && typeof input === "object" && !Array.isArray(input)) {
+      const hit = cache.get(input);
+      if (hit) return hit;
+    }
     const output = {};
     const check = (value) => {
       if (!value)
@@ -62,6 +69,11 @@ export function workspace(catalog, lang = "en") {
             !Object.hasOwn(Object.prototype, event)
           : ["action", "success", "miss"].includes(event)) && item,
       );
+      const cachedEntry = entryCache.get(item);
+      if (cachedEntry) {
+        output[event] = cachedEntry;
+        continue;
+      }
       const { sound, volume, rig } = item,
         entry = {};
       if (sound !== undefined) {
@@ -144,9 +156,11 @@ export function workspace(catalog, lang = "en") {
         }
       }
       check(entry.sound || entry.rig);
+      entryCache.set(entry, entry);
       output[event] = entry;
     }
     check(JSON.stringify(output).length <= 1200000);
+    cache.set(output, output);
     return output;
   }
   function validate(raw) {
