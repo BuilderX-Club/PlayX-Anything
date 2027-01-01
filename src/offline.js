@@ -15,15 +15,30 @@ import { recorder } from "./trailer.js";
 import { differences, moments, promoKit } from "./promo.js";
 import { digest } from "../skills/playx-anything/scripts/project.mjs";
 import { translator } from "./locale.js";
+import { parse } from "parse5";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
-import { inspect, readInput, bytes, text } from "./core.js";
+import { readInput, bytes, text, finalize } from "./core.js";
 import { profile } from "./profile.js";
 
 // The shipping build has its own policy. The browser guard below belongs only to the test harness.
 export const policy =
   "default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' data:";
+// Where a browser opens the head: after the head tag it accepts, else the html tag, else the
+// doctype, else the very front. Ask the parser, so quotes, comments and odd spaces cannot fool it.
+function prologueEnd(html) {
+  const doc = parse(html, { sourceCodeLocationInfo: true });
+  const root = doc.childNodes.find((n) => n.nodeName === "html");
+  const at = (n) => n?.sourceCodeLocation;
+  let i =
+    at(root.childNodes.find((n) => n.nodeName === "head"))?.startTag?.endOffset ??
+    at(root)?.startTag?.endOffset ??
+    at(doc.childNodes.find((n) => n.nodeName === "#documentType"))?.endOffset ??
+    0;
+  while (/[\t\n\f\r ]/.test(html[i] ?? "")) i++;
+  return i;
+}
 export function seal(result, lang = "en") {
   const t = translator(lang);
   if (!result.archive)
@@ -32,17 +47,26 @@ export function seal(result, lang = "en") {
     );
   const meta =
     '<meta http-equiv="Content-Security-Policy" content="' + policy + '">';
-  const entries = Array.from(result.files, ([id, raw]) => {
-    if (!/\.html?$/i.test(id)) return [id, raw];
+  const limits =
+    profile.scene && result.report.profile === profile.scene.id
+      ? profile.scene
+      : profile;
+  // Adding the meta tag cannot introduce a static issue, so reuse the first check.
+  const files = new Map();
+  for (const [id, raw] of result.files) {
+    if (!/\.html?$/i.test(id)) {
+      files.set(id, raw);
+      continue;
+    }
     const html = text(raw);
-    if (html.startsWith(meta) || html.substring(0, 300).includes(meta))
-      return [id, raw];
-    const prologue = html.match(
-      /^\s*(?:<!doctype\s+html\s*>\s*)?(?:<html(?:\s+[^>]*)?>\s*)?(?:<head(?:\s+[^>]*)?>\s*)?/i,
-    )[0];
-    return [id, bytes(prologue + meta + html.slice(prologue.length))];
-  });
-  return inspect(entries, lang);
+    if (html.startsWith(meta) || html.substring(0, 300).includes(meta)) {
+      files.set(id, raw);
+      continue;
+    }
+    const cut = prologueEnd(html);
+    files.set(id, bytes(html.slice(0, cut) + meta + html.slice(cut)));
+  }
+  return finalize(files, [], [], true, limits, lang, t);
 }
 // What one expectation stands for in the creator's game: the intended outcome,
 // a different one, or getting back through undo or restart.

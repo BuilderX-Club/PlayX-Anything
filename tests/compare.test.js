@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { template, compare } from "../evals/compare.mjs";
+import { template, compare, median } from "../evals/compare.mjs";
 function sample(model) {
   const s = template();
   Object.assign(s, {
@@ -109,4 +109,9 @@ test("Motion reviews escape labels, keep both recordings inline, and reject inva
     () => motionReview([{ ...rows[0], before: "file.mp4" }], { fps: 24 }),
     /MP4/,
   );
+});
+
+test("Median handles odd and even sample counts", () => {
+  assert.equal(median([3, 1, 2]), 2);
+  assert.equal(median([4, 1, 3, 2]), 2.5);
 });

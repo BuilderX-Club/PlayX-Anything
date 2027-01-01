@@ -5,19 +5,40 @@ import { parse } from "acorn";
 import { simple } from "acorn-walk";
 import { profile as cfg } from "./profile.js";
 import { translator } from "./locale.js";
-const text = (b) => new TextDecoder("utf-8", { fatal: true }).decode(b);
+const decoder = new TextDecoder("utf-8", { fatal: true });
+const text = (b) => decoder.decode(b);
 const mb = (n) => n / 1e6 + " MB";
+const BAD_SEGMENTS = new Set([
+  "..",
+  ".",
+  "__proto__",
+  "constructor",
+  "prototype",
+]);
+const BLOCKED_TAGS = new Set([
+  "iframe",
+  "a",
+  "link",
+  "base",
+  "object",
+  "embed",
+  "form",
+]);
+const WINDOW_OBJECTS = new Set(["window", "globalThis", "self", "navigator"]);
+const LOCATION_OWNERS = new Set([
+  "window",
+  "globalThis",
+  "self",
+  "top",
+  "parent",
+  "frames",
+  "document",
+]);
 function valid(p, t) {
   if (
     !p ||
     /[\\:\x00-\x1f]/.test(p) ||
-    p
-      .split("/")
-      .some(
-        (x) =>
-          !x ||
-          ["..", ".", "__proto__", "constructor", "prototype"].includes(x),
-      )
+    p.split("/").some((x) => !x || BAD_SEGMENTS.has(x))
   )
     throw Error(t("Invalid file path ", "无效文件路径 ") + p);
 }
@@ -108,11 +129,17 @@ export function inspect(entries, lang = "en") {
         ),
       );
   }
+  for (const p of files.keys())
+    for (let i = p.indexOf("/"); i !== -1; i = p.indexOf("/", i + 1))
+      if (files.has(p.slice(0, i)))
+        flag(
+          "path",
+          p,
+          t("Path conflicts with a file name ", "路径与文件名冲突 ") + p,
+        );
   let canvas = false,
-    size = 0,
     limits = cfg;
   for (const [file, b] of files) {
-    size += b.length;
     const bad = (code, msg) => flag(code, file, msg);
     // Deduplicate by API symbol, independently of the language of the diagnostics.
     const calls = new Set();
@@ -160,18 +187,58 @@ export function inspect(entries, lang = "en") {
       }
     }
     function css(s) {
-      for (const m of s.matchAll(
-        /(?:url\(\s*|@import\s+)["']?([^)'"]+)["']?/gi,
-      ))
-        ref(m[1]);
+      // Browsers auto-close an unterminated url( or quote at the end of the
+      // style, so these patterns must not require a closing ")" or quote.
+      for (const m of s.matchAll(/url\(\s*["']?([^)'"]+)/gi)) ref(m[1]);
+      for (const m of s.matchAll(/@import\s+["']([^'"]+)/gi)) ref(m[1]);
     }
-    function js(src) {
+    function js(src, module = false) {
       try {
-        const ast = parse(src, {
-          ecmaVersion: "latest",
-          sourceType: "module",
-          locations: true,
-        });
+        let ast;
+        try {
+          ast = parse(src, {
+            ecmaVersion: "latest",
+            sourceType: "module",
+          });
+        } catch (moduleError) {
+          if (module) throw moduleError;
+          // A classic script, or a file whose tag is not known here.
+          try {
+            ast = parse(src, {
+              ecmaVersion: "latest",
+              sourceType: "script",
+            });
+          } catch {
+            throw moduleError;
+          }
+        }
+        let lineStarts;
+        const lineAt = (offset) => {
+          if (!lineStarts) {
+            lineStarts = [0];
+            for (let i = 0; i < src.length; i++) {
+              const c = src.charCodeAt(i);
+              if (c === 10 || c === 8232 || c === 8233) lineStarts.push(i + 1);
+              else if (c === 13) {
+                if (src.charCodeAt(i + 1) === 10) i++;
+                lineStarts.push(i + 1);
+              }
+            }
+          }
+          let lo = 0,
+            hi = lineStarts.length - 1;
+          while (lo < hi) {
+            const mid = (lo + hi + 1) >> 1;
+            if (lineStarts[mid] <= offset) lo = mid;
+            else hi = mid - 1;
+          }
+          return lo + 1;
+        };
+        const last = (n) => n?.name ?? n?.property?.name ?? n?.property?.value;
+        // location itself, or that of a window. A game may have a hero.location.replace().
+        const isLocation = (n) =>
+          last(n) === "location" &&
+          (n.type === "Identifier" || LOCATION_OWNERS.has(last(n.object)));
         const check = (n) => {
           const cal = n.callee,
             name = cal?.name ?? cal?.property?.name ?? cal?.property?.value;
@@ -180,15 +247,15 @@ export function inspect(entries, lang = "en") {
             bad(
               "network",
               t(
-                `Line ${n.loc.start.line} uses ${name}. Bundle the data locally`,
-                `第 ${n.loc.start.line} 行使用 ${name}，请将数据预置到本地`,
+                `Line ${lineAt(n.start)} uses ${name}. Bundle the data locally`,
+                `第 ${lineAt(n.start)} 行使用 ${name}，请将数据预置到本地`,
               ),
             );
           }
           if (
             name === "open" ||
-            (["assign", "replace"].includes(name) &&
-              cal.object?.name === "location")
+            ((name === "assign" || name === "replace") &&
+              isLocation(cal.object))
           )
             bad(
               "navigation",
@@ -209,9 +276,7 @@ export function inspect(entries, lang = "en") {
           MemberExpression: (n) => {
             const k = n.property?.name ?? n.property?.value;
             if (
-              ["window", "globalThis", "self", "navigator"].includes(
-                n.object?.name,
-              ) &&
+              WINDOW_OBJECTS.has(n.object?.name) &&
               cfg.network.includes(k) &&
               !calls.has(k)
             )
@@ -233,6 +298,7 @@ export function inspect(entries, lang = "en") {
                     "动态模块需人工适配",
                   ),
                 ),
+          // Any owner, because const w = window; w.location = … hides the window.
           AssignmentExpression: (n) => {
             if (
               [
@@ -256,8 +322,13 @@ export function inspect(entries, lang = "en") {
       }
     }
     function walk(n) {
-      const tag = n.tagName,
-        a = Object.fromEntries((n.attrs || []).map((x) => [x.name, x.value]));
+      const tag = n.tagName;
+      if (!tag) {
+        for (const child of n.childNodes || []) walk(child);
+        return;
+      }
+      const a = {};
+      for (const x of n.attrs || []) a[x.name] = x.value;
       if (tag === "canvas") canvas = true;
       if (
         file === cfg.entry &&
@@ -267,9 +338,7 @@ export function inspect(entries, lang = "en") {
       )
         limits = cfg.scene;
       if (
-        ["iframe", "a", "link", "base", "object", "embed", "form"].includes(
-          tag,
-        ) ||
+        BLOCKED_TAGS.has(tag) ||
         a["http-equiv"]?.toLowerCase() === "refresh"
       )
         bad("tag", t("Remove or replace <", "移除或改写 <") + tag + ">");
@@ -293,9 +362,10 @@ export function inspect(entries, lang = "en") {
       if (
         tag === "script" &&
         !a.src &&
-        (!a.type || /module|javascript/i.test(a.type))
+        (!a.type ||
+          /module|javascript|ecmascript|jscript|livescript/i.test(a.type))
       )
-        js(n.childNodes[0]?.value || "");
+        js(n.childNodes[0]?.value || "", /^module$/i.test(a.type));
       if (tag === "style") css(n.childNodes[0]?.value || "");
       for (const child of n.childNodes || []) walk(child);
     }
@@ -303,6 +373,12 @@ export function inspect(entries, lang = "en") {
     if (/\.m?js$/i.test(file)) js(text(b));
     if (/\.css$/i.test(file)) css(text(b));
   }
+  return finalize(files, notes, issues, canvas, limits, lang, t);
+}
+export function finalize(files, notes, issues, canvas, limits, lang, t) {
+  const flag = (code, file, detail) => issues.push({ code, file, detail });
+  let size = 0;
+  for (const b of files.values()) size += b.length;
   if (!canvas)
     flag(
       "canvas",

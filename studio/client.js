@@ -22,15 +22,31 @@ function storageNote() {
         "草稿与版本保存在当前浏览器。换设备或交给 Agent 前，请保存项目文件。",
       );
 }
-const saveLocal = () => {
+let saveTimer = 0;
+function persist(target) {
   try {
-    localStorage.setItem(key + id, JSON.stringify(live()));
+    localStorage.setItem(key + target, JSON.stringify(drafts.get(target)));
     noStorage = false;
   } catch {
     noStorage = true;
   }
   storageNote();
+}
+const saveLocal = () => {
+  if (saveTimer) {
+    clearTimeout(saveTimer);
+    saveTimer = 0;
+  }
+  persist(id);
 };
+function saveSoon() {
+  clearTimeout(saveTimer);
+  const target = id;
+  saveTimer = setTimeout(() => {
+    saveTimer = 0;
+    persist(target);
+  }, 250);
+}
 function add(parent, tag, label) {
   const el = document.createElement(tag);
   if (label) el.textContent = label;
@@ -71,6 +87,35 @@ function edit(update, render = true) {
     preview();
   } else $("heading").textContent = item.draft.title;
 }
+function editText(field, value) {
+  const item = live();
+  if (field === "title") {
+    if (!value.trim() || value.length > 64)
+      throw Error(
+        tr(
+          "Enter a project title of up to 64 characters",
+          "请填写作品名称，限 64 个字符",
+        ),
+      );
+    item.draft = { ...item.draft, title: value.trim() };
+  } else {
+    if (value.length > 2000)
+      throw Error(
+        tr(
+          "The brief can contain up to 2,000 characters",
+          "创意说明限 2000 个字符",
+        ),
+      );
+    item.draft = { ...item.draft, brief: value };
+  }
+  saveSoon();
+  sync();
+  info(tr("Draft updated.", "已修改草稿。"));
+  if (original) {
+    original = false;
+    preview();
+  } else $("heading").textContent = item.draft.title;
+}
 function versions() {
   const all = live().versions;
   $("versions").replaceChildren();
@@ -100,6 +145,7 @@ function commit() {
   info(tr("Saved version V", "已保存版本 V") + item.serial);
 }
 function select(next, labelsOnly = false) {
+  if (saveTimer) saveLocal();
   id = next;
   if (!labelsOnly) original = false;
   const p = live().draft,
@@ -198,12 +244,23 @@ for (const card of catalog) {
   b.onclick = () => select(card.id);
 }
 $("title").oninput = (e) => {
-  if (e.target.value.trim()) edit({ title: e.target.value }, false);
+  if (!e.target.value.trim()) return;
+  try {
+    editText("title", e.target.value);
+  } catch (err) {
+    info(err.message);
+  }
 };
 $("title").onchange = () => ($("title").value = live().draft.title);
 $("language").onchange = (e) =>
   edit({ settings: { ...live().draft.settings, lang: e.target.value } });
-$("brief").oninput = (e) => edit({ brief: e.target.value }, false);
+$("brief").oninput = (e) => {
+  try {
+    editText("brief", e.target.value);
+  } catch (err) {
+    info(err.message);
+  }
+};
 $("restart").onclick = () => preview();
 $("ratio").onclick = () => {
   portrait = !portrait;
@@ -244,6 +301,7 @@ $("file").onchange = async (e) => {
         tr("Projects must be 6 MB or smaller", "项目文件过大，限 6 MB"),
       );
     const imported = api.validate(JSON.parse(await file.text()));
+    if (saveTimer) saveLocal();
     id = imported.template;
     commit();
     live().draft = imported;
@@ -363,6 +421,11 @@ const motions = Object.fromEntries(
   tools.clips(kit.rig).map((k) => [k, tools.bake(kit.rig, k)]),
 );
 motions.wave = tools.bake(kit.lantern, "wave");
+const motionKeys = new Map();
+for (const [name, motion] of Object.entries(motions)) {
+  const signature = JSON.stringify(motion);
+  if (!motionKeys.has(signature)) motionKeys.set(signature, name);
+}
 let ctxAudio, playing, raf, localDoc;
 const current = () => live().draft.media?.[$("event").value] || {};
 function monitor(time = 0) {
@@ -420,9 +483,7 @@ function showMedia() {
         clip.add(new Option(tr("Imported · ", "导入 · ") + name, "input" + i)),
       );
   if (rig) {
-    const match = Object.keys(motions).find(
-      (k) => JSON.stringify(motions[k]) === JSON.stringify(rig),
-    );
+    const match = motionKeys.get(JSON.stringify(rig));
     if (!match)
       clip.add(new Option(tr("Bound · ", "已绑定 · ") + rig.clip, "saved"));
     clip.value = match || "saved";
@@ -614,6 +675,12 @@ $("style").onchange = () => {
 };
 select(catalog[0].id);
 storageNote();
+addEventListener("pagehide", () => {
+  if (saveTimer) saveLocal();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && saveTimer) saveLocal();
+});
 function updateRatioLabel() {
   $("ratio").textContent = portrait
     ? tr("Landscape", "横屏预览")

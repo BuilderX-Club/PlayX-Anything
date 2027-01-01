@@ -61,3 +61,121 @@ test("Only a declared scene may pass 8 MB, and it still has a limit", () => {
   assert.deepEqual(inspect([page(1, mark)]).report.notes, []);
   assert.throws(() => readInput("a.html", page(33, mark)[1]), /32 MB/);
 });
+test("Classic scripts parse, real syntax errors fail, and escapes cannot skip checks", () => {
+  const classic = inspect([
+    [
+      "index.html",
+      bytes(
+        '<canvas></canvas><script>with (Math) { var x = round(1.5); }</script>',
+      ),
+    ],
+  ]);
+  assert.equal(classic.report.status, "checked");
+  const broken = inspect([
+    ["index.html", bytes("<canvas></canvas><script>const = ;</script>")],
+  ]);
+  assert(broken.report.issues.some((q) => q.code === "syntax"));
+  for (const source of [
+    'window["\\x66etch"]("x")',
+    'window["fet\\\nch"]("x")',
+  ]) {
+    const r = inspect([
+      ["index.html", bytes("<canvas></canvas><script>" + source + "</script>")],
+    ]);
+    assert(
+      r.report.issues.some((q) => q.code === "network"),
+      source,
+    );
+  }
+});
+test("CSS url endings, global location calls, legacy MIME types and path conflicts are checked", () => {
+  const ok = inspect([
+    [
+      "index.html",
+      bytes('<canvas></canvas><style>@import url("a.css");</style>'),
+    ],
+    ["a.css", bytes("body{}")],
+  ]);
+  assert.equal(ok.report.status, "checked");
+  for (const style of [
+    "body{background:url(https://example.org/a.png",
+    'body{background:url("https://example.org/a.png',
+  ]) {
+    const r = inspect([
+      ["index.html", bytes("<canvas></canvas><style>" + style + "</style>")],
+    ]);
+    assert(
+      r.report.issues.some((q) => q.code === "url"),
+      style,
+    );
+  }
+  const inline = inspect([
+    [
+      "index.html",
+      bytes(
+        '<canvas></canvas><div style="background:url(https://example.org/a.png"></div>',
+      ),
+    ],
+  ]);
+  assert(inline.report.issues.some((q) => q.code === "url"));
+  const nav = inspect([
+    [
+      "index.html",
+      bytes(
+        '<canvas></canvas><script>window.location.assign("https://example.org")</script>',
+      ),
+    ],
+  ]);
+  assert(nav.report.issues.some((q) => q.code === "navigation"));
+  const own = inspect([
+    [
+      "index.html",
+      bytes(
+        '<canvas></canvas><script>const hero={location:{replace(a,b){}}};hero.location.replace("a","b")</script>',
+      ),
+    ],
+  ]);
+  assert.equal(own.report.status, "checked");
+  const check = (source, type = "") =>
+    inspect([
+      [
+        "index.html",
+        bytes(`<canvas></canvas><script${type}>${source}</script>`),
+      ],
+    ]).report;
+  // A policy cannot stop a page from leaving, so every way to name the window counts.
+  for (const source of [
+    'window.top.location.href="https://example.org"',
+    'window.parent.location="https://example.org"',
+    'window.top.location.assign("https://example.org")',
+    'document.defaultView.location="https://example.org"',
+    'const w=window;w.location="https://example.org"',
+    'onclick=(e)=>{e.view.location="https://example.org"}',
+  ])
+    assert(
+      check(source).issues.some((q) => q.code === "navigation"),
+      source,
+    );
+  const walk = 'class Hero{go(){this.location.replace("cave","inn")}}';
+  assert.equal(check(walk).status, "checked");
+  // A module is strict. What only an old script may say does not run there.
+  const old = "with(Math){round(1)}";
+  assert.equal(check(old).status, "checked");
+  assert.equal(check(old, ' type="module"').issues[0].code, "syntax");
+  const mime = inspect([
+    [
+      "index.html",
+      bytes(
+        '<canvas></canvas><script type="text/ecmascript">fetch("x")</script>',
+      ),
+    ],
+  ]);
+  assert(mime.report.issues.some((q) => q.code === "network"));
+  const conflict = inspect([
+    ["index.html", bytes("<canvas></canvas>")],
+    ["a", bytes("1")],
+    ["a/b", bytes("2")],
+  ]);
+  assert(conflict.report.issues.some((q) => q.code === "path"));
+  assert.equal(conflict.archive, null);
+});
