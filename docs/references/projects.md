@@ -1,6 +1,6 @@
 # PlayX 外部项目目录
 
-按 GitHub 仓库去重，共 142 个项目，本轮复查 24 个。包含同类产品、工具库、测试基准和领域案例。只读过其中部分文件，未对整个仓库作质量或授权背书。
+按 GitHub 仓库去重，共 157 个项目，本轮复查 24 个。包含同类产品、工具库、测试基准和领域案例。只读过其中部分文件，未对整个仓库作质量或授权背书。
 
 [引擎与技术取舍](renderer-decisions.md) · [制作工具取舍](field-production.md) · [按关键词检索](index.html) · [逐文件及版本记录](projects.json)
 
@@ -33,8 +33,9 @@
 |[00vchannel/00GameDevs-VFX-Library](https://github.com/00vchannel/00GameDevs-VFX-Library)|历史记录|1|0|[game-components-motion](game-components-motion.md)|
 |[0xheycat/isometric-game-skills](https://github.com/0xheycat/isometric-game-skills)|历史记录|1|0|[research](../research.md)|
 |[424431185/pixel-asset-master-skills](https://github.com/424431185/pixel-asset-master-skills)|历史记录|1|0|[research](../research.md)|
+|[ahujasid/blender-mcp](https://github.com/ahujasid/blender-mcp)|历史记录|1|0|[character-making](character-making.md)|
 |[anastruct/anaStruct](https://github.com/anastruct/anaStruct)|历史记录|1|0|[span](span.md)|
-|[andrewtdiz/anime-meadow](https://github.com/andrewtdiz/anime-meadow)|历史记录|1|1|[walkable-places](walkable-places.md)|
+|[andrewtdiz/anime-meadow](https://github.com/andrewtdiz/anime-meadow)|历史记录|2|1|[NOTICE](../../NOTICE.md) · [character-making](character-making.md) · [walkable-places](walkable-places.md)|
 |[anthropics/skills](https://github.com/anthropics/skills)|历史记录|2|1|[playx-skill-quality-review](playx-skill-quality-review.md)|
 |[APonder-Dev/Mendelian-Inheritance-Simulator](https://github.com/APonder-Dev/Mendelian-Inheritance-Simulator)|历史记录|1|0|[new-studies](new-studies.md)|
 |[asahidari/rigid_origami_folding_b3d](https://github.com/asahidari/rigid_origami_folding_b3d)|历史记录|1|0|[radicals](radicals.md)|
@@ -66,6 +67,7 @@
 |[HoangLong256/spritefx](https://github.com/HoangLong256/spritefx)|历史记录|1|0|[research](../research.md)|
 |[holtsetio/aurelia](https://github.com/holtsetio/aurelia)|历史记录|2|0|[reserve](reserve.md)|
 |[hyhy111/game-assets-maker](https://github.com/hyhy111/game-assets-maker)|历史记录|1|0|[research](../research.md)|
+|[hyz317/StdGEN](https://github.com/hyz317/StdGEN)|历史记录|1|0|[character-making](character-making.md)|
 |[hzwer/Practical-RIFE](https://github.com/hzwer/Practical-RIFE)|历史记录|1|0|[forge-next-capabilities](forge-next-capabilities.md)|
 |[iart-ai/webgl-animation-skills](https://github.com/iart-ai/webgl-animation-skills)|历史记录|1|0|[visuals](../visuals.md)|
 |[IDEA-Research/HumanArt](https://github.com/IDEA-Research/HumanArt)|历史记录|1|0|[forge-next-capabilities](forge-next-capabilities.md)|
@@ -77,6 +79,7 @@
 |[juliangarnier/anime](https://github.com/juliangarnier/anime)|历史记录|1|0|[game-components-motion](game-components-motion.md)|
 |[k-yumin/punnett-square](https://github.com/k-yumin/punnett-square)|历史记录|1|0|[new-studies](new-studies.md)|
 |[kanaworksai-hue/effekseer-vfx-skill](https://github.com/kanaworksai-hue/effekseer-vfx-skill)|历史记录|1|0|[research](../research.md)|
+|[KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0)|历史记录|1|0|[character-making](character-making.md)|
 |[KhronosGroup/glTF-Validator](https://github.com/KhronosGroup/glTF-Validator)|历史记录|1|1|[playx-skill-quality-review](playx-skill-quality-review.md)|
 |[KilledByAPixel/LittleJS](https://github.com/KilledByAPixel/LittleJS)|历史记录|1|0|[game-components-motion](game-components-motion.md)|
 |[KilledByAPixel/ZzFX](https://github.com/KilledByAPixel/ZzFX)|历史记录|1|0|[game-components-motion](game-components-motion.md)|
@@ -84,13 +87,17 @@
 |[Leonxlnx/earshot](https://github.com/Leonxlnx/earshot)|历史记录|2|1|[NOTICE](../../NOTICE.md) · [art-direction](../art-direction.md)|
 |[liabru/matter-js](https://github.com/liabru/matter-js)|历史记录|1|0|[balance](balance.md)|
 |[libgdx/libgdx](https://github.com/libgdx/libgdx)|历史记录|1|0|[relay-motion](relay-motion.md)|
+|[madjin/vrm-samples](https://github.com/madjin/vrm-samples)|历史记录|1|0|[NOTICE](../../NOTICE.md) · [character-making](character-making.md)|
 |[majidmanzarpour/blender-game-skills](https://github.com/majidmanzarpour/blender-game-skills)|历史记录|1|0|[research](../research.md)|
 |[majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills)|历史记录|1|0|[visuals](../visuals.md)|
 |[makeabilitylab/physcomp](https://github.com/makeabilitylab/physcomp)|历史记录|1|0|[reserve](reserve.md)|
+|[makehumancommunity/mpfb2](https://github.com/makehumancommunity/mpfb2)|历史记录|1|0|[character-making](character-making.md)|
 |[mapbox/pixelmatch](https://github.com/mapbox/pixelmatch)|历史记录|1|1|[playx-skill-quality-review](playx-skill-quality-review.md)|
 |[markldn/sail-simulator](https://github.com/markldn/sail-simulator)|历史记录|1|0|[gridlight](gridlight.md) · [sequence](sequence.md)|
 |[Megvii-BaseDetection/YOLOX](https://github.com/Megvii-BaseDetection/YOLOX)|历史记录|1|0|[forge-next-capabilities](forge-next-capabilities.md)|
+|[Mesh2Motion/mesh2motion-app](https://github.com/Mesh2Motion/mesh2motion-app)|历史记录|1|0|[character-making](character-making.md)|
 |[microsoft/playwright](https://github.com/microsoft/playwright)|历史记录|1|1|[playx-skill-quality-review](playx-skill-quality-review.md)|
+|[microsoft/TRELLIS.2](https://github.com/microsoft/TRELLIS.2)|历史记录|1|0|[character-making](character-making.md)|
 |[mohargorai/cpu-scheduling-visualizer](https://github.com/mohargorai/cpu-scheduling-visualizer)|历史记录|1|0|[scheduler](scheduler.md)|
 |[motion-canvas/motion-canvas](https://github.com/motion-canvas/motion-canvas)|历史记录|1|0|[new-studies](new-studies.md)|
 |[mrdoob/three.js](https://github.com/mrdoob/three.js)|历史记录|3|0|[NOTICE](../../NOTICE.md) · [game-components-motion](game-components-motion.md) · [reserve](reserve.md)|
@@ -98,6 +105,7 @@
 |[nativejie/pixel-stack-skill](https://github.com/nativejie/pixel-stack-skill)|历史记录|1|0|[research](../research.md)|
 |[NetLogo/Sheep-with-brains](https://github.com/NetLogo/Sheep-with-brains)|历史记录|1|0|[new-studies](new-studies.md)|
 |[notaroomba/projectile](https://github.com/notaroomba/projectile)|历史记录|1|0|[gust](gust.md)|
+|[nv-tlabs/kimodo](https://github.com/nv-tlabs/kimodo)|历史记录|1|0|[character-making](character-making.md)|
 |[Ocean3D-Org/ocean3d-lite](https://github.com/Ocean3D-Org/ocean3d-lite)|历史记录|1|0|[beacon](beacon.md)|
 |[open-mmlab/mmpose](https://github.com/open-mmlab/mmpose)|历史记录|1|0|[forge-next-capabilities](forge-next-capabilities.md)|
 |[openai/plugins](https://github.com/openai/plugins)|历史记录|2|1|[playx-skill-quality-review](playx-skill-quality-review.md)|
@@ -118,22 +126,29 @@
 |[richardtallent/vite-plugin-singlefile](https://github.com/richardtallent/vite-plugin-singlefile)|历史记录|1|0|[game-components-motion](game-components-motion.md)|
 |[RxLaboratory/Duik](https://github.com/RxLaboratory/Duik)|历史记录|1|0|[walk-cycle](walk-cycle.md)|
 |[scp93ch/morse-pro](https://github.com/scp93ch/morse-pro)|历史记录|1|0|[beacon](beacon.md)|
+|[Seed3D/Puppeteer](https://github.com/Seed3D/Puppeteer)|历史记录|1|0|[character-making](character-making.md)|
 |[sharpie7/circuitjs1](https://github.com/sharpie7/circuitjs1)|历史记录|1|0|[gridlight](gridlight.md)|
 |[Shellishack/3d-web-game-dev-skills](https://github.com/Shellishack/3d-web-game-dev-skills)|历史记录|1|0|[visuals](../visuals.md)|
 |[skishore/makemeahanzi](https://github.com/skishore/makemeahanzi)|历史记录|1|0|[radicals](radicals.md)|
 |[SkyTNT/anime-segmentation](https://github.com/SkyTNT/anime-segmentation)|历史记录|1|0|[forge-next-capabilities](forge-next-capabilities.md)|
 |[sparkjsdev/spark](https://github.com/sparkjsdev/spark)|历史记录|1|0|[game-components-motion](game-components-motion.md)|
 |[SpriteCook/skills](https://github.com/SpriteCook/skills)|历史记录|1|0|[research](../research.md)|
+|[stepfun-ai/Step1X-3D](https://github.com/stepfun-ai/Step1X-3D)|历史记录|1|0|[character-making](character-making.md)|
 |[steveruizok/perfect-freehand](https://github.com/steveruizok/perfect-freehand)|历史记录|1|0|[new-studies](new-studies.md)|
 |[subprotocol/verlet-js](https://github.com/subprotocol/verlet-js)|历史记录|1|0|[art-pass](art-pass.md)|
 |[Sudharsan10/TilePuzzelSolver-App](https://github.com/Sudharsan10/TilePuzzelSolver-App)|历史记录|1|0|[radicals](radicals.md)|
 |[supertuxkart/stk-code](https://github.com/supertuxkart/stk-code)|历史记录|1|0|[slalom](slalom.md)|
 |[Tau-J/rtmlib](https://github.com/Tau-J/rtmlib)|历史记录|1|0|[forge-next-capabilities](forge-next-capabilities.md)|
+|[Tencent-Hunyuan/Hunyuan3D-2.1](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1)|历史记录|1|0|[character-making](character-making.md)|
+|[Tencent-Hunyuan/HY-Motion-1.0](https://github.com/Tencent-Hunyuan/HY-Motion-1.0)|历史记录|1|0|[character-making](character-making.md)|
 |[TheAlgorithms/JavaScript](https://github.com/TheAlgorithms/JavaScript)|历史记录|2|0|[sequence](sequence.md)|
 |[TheAlgorithms/Python](https://github.com/TheAlgorithms/Python)|历史记录|1|0|[sequence](sequence.md)|
 |[tonaljs/tonal](https://github.com/tonaljs/tonal)|历史记录|2|0|[new-studies](new-studies.md)|
 |[Unidata/MetPy](https://github.com/Unidata/MetPy)|历史记录|1|0|[fronts](fronts.md)|
 |[upbrew-tech/svg-creator-skill](https://github.com/upbrew-tech/svg-creator-skill)|历史记录|1|0|[visuals](../visuals.md)|
+|[VAST-AI-Research/SkinTokens](https://github.com/VAST-AI-Research/SkinTokens)|历史记录|1|0|[character-making](character-making.md)|
+|[VAST-AI-Research/TripoSG](https://github.com/VAST-AI-Research/TripoSG)|历史记录|1|0|[character-making](character-making.md)|
+|[VAST-AI-Research/UniRig](https://github.com/VAST-AI-Research/UniRig)|历史记录|1|0|[character-making](character-making.md)|
 |[vercel-labs/skills](https://github.com/vercel-labs/skills)|历史记录|1|0|[install](../install.md)|
 |[waynchi/gamedevbench](https://github.com/waynchi/gamedevbench)|历史记录|1|1|[playx-skill-quality-review](playx-skill-quality-review.md)|
 |[with-pebbly/aseprite-ai-artist](https://github.com/with-pebbly/aseprite-ai-artist)|历史记录|1|0|[research](../research.md)|

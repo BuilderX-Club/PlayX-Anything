@@ -561,6 +561,17 @@
     "review": "历史记录"
   },
   {
+    "repo": "ahujasid/blender-mcp",
+    "urls": [
+      "https://github.com/ahujasid/blender-mcp"
+    ],
+    "notes": [
+      "docs/references/character-making.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
     "repo": "anastruct/anaStruct",
     "urls": [
       "https://github.com/anastruct/anaStruct"
@@ -574,9 +585,12 @@
   {
     "repo": "andrewtdiz/anime-meadow",
     "urls": [
+      "https://github.com/andrewtdiz/anime-meadow",
       "https://github.com/andrewtdiz/anime-meadow/tree/2b8ebe1bd25abede1ca88bc25ca9e80ad8ca8ce7"
     ],
     "notes": [
+      "NOTICE.md",
+      "docs/references/character-making.md",
       "docs/references/walkable-places.md"
     ],
     "revisions": [
@@ -943,6 +957,17 @@
     "review": "历史记录"
   },
   {
+    "repo": "hyz317/StdGEN",
+    "urls": [
+      "https://github.com/hyz317/StdGEN"
+    ],
+    "notes": [
+      "docs/references/character-making.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
     "repo": "hzwer/Practical-RIFE",
     "urls": [
       "https://github.com/hzwer/Practical-RIFE"
@@ -1069,6 +1094,17 @@
     "review": "历史记录"
   },
   {
+    "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+    "urls": [
+      "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0"
+    ],
+    "notes": [
+      "docs/references/character-making.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
     "repo": "KhronosGroup/glTF-Validator",
     "urls": [
       "https://github.com/KhronosGroup/glTF-Validator/blob/40a561dad1bfaee4f1adbcb3d0fb0718fdf6b200/README.md"
@@ -1152,6 +1188,18 @@
     "review": "历史记录"
   },
   {
+    "repo": "madjin/vrm-samples",
+    "urls": [
+      "https://github.com/madjin/vrm-samples"
+    ],
+    "notes": [
+      "NOTICE.md",
+      "docs/references/character-making.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
     "repo": "majidmanzarpour/blender-game-skills",
     "urls": [
       "https://github.com/majidmanzarpour/blender-game-skills"
@@ -1180,6 +1228,17 @@
     ],
     "notes": [
       "docs/references/reserve.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "makehumancommunity/mpfb2",
+    "urls": [
+      "https://github.com/makehumancommunity/mpfb2"
+    ],
+    "notes": [
+      "docs/references/character-making.md"
     ],
     "revisions": [],
     "review": "历史记录"
@@ -1221,6 +1280,17 @@
     "review": "历史记录"
   },
   {
+    "repo": "Mesh2Motion/mesh2motion-app",
+    "urls": [
+      "https://github.com/Mesh2Motion/mesh2motion-app"
+    ],
+    "notes": [
+      "docs/references/character-making.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
     "repo": "microsoft/playwright",
     "urls": [
       "https://github.com/microsoft/playwright/blob/39fbf06a2696f194d06ffa611b2d990293d43445/README.md"
@@ -1231,6 +1301,17 @@
     "revisions": [
       "39fbf06a2696f194d06ffa611b2d990293d43445"
     ],
+    "review": "历史记录"
+  },
+  {
+    "repo": "microsoft/TRELLIS.2",
+    "urls": [
+      "https://github.com/microsoft/TRELLIS.2"
+    ],
+    "notes": [
+      "docs/references/character-making.md"
+    ],
+    "revisions": [],
     "review": "历史记录"
   },
   {
@@ -1311,6 +1392,17 @@
     ],
     "notes": [
       "docs/references/gust.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "nv-tlabs/kimodo",
+    "urls": [
+      "https://github.com/nv-tlabs/kimodo"
+    ],
+    "notes": [
+      "docs/references/character-making.md"
     ],
     "revisions": [],
     "review": "历史记录"
@@ -1539,6 +1631,17 @@
     "review": "历史记录"
   },
   {
+    "repo": "Seed3D/Puppeteer",
+    "urls": [
+      "https://github.com/Seed3D/Puppeteer"
+    ],
+    "notes": [
+      "docs/references/character-making.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
     "repo": "sharpie7/circuitjs1",
     "urls": [
       "https://github.com/sharpie7/circuitjs1/blob/master/src/com/lushprojects/circuitjs1/client/FuseElm.java"
@@ -1605,6 +1708,17 @@
     "review": "历史记录"
   },
   {
+    "repo": "stepfun-ai/Step1X-3D",
+    "urls": [
+      "https://github.com/stepfun-ai/Step1X-3D"
+    ],
+    "notes": [
+      "docs/references/character-making.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
     "repo": "steveruizok/perfect-freehand",
     "urls": [
       "https://github.com/steveruizok/perfect-freehand/blob/main/packages/perfect-freehand/src/getStrokeOutlinePoints.ts"
@@ -1655,6 +1769,28 @@
     ],
     "notes": [
       "docs/references/forge-next-capabilities.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "Tencent-Hunyuan/Hunyuan3D-2.1",
+    "urls": [
+      "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1"
+    ],
+    "notes": [
+      "docs/references/character-making.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "Tencent-Hunyuan/HY-Motion-1.0",
+    "urls": [
+      "https://github.com/Tencent-Hunyuan/HY-Motion-1.0"
+    ],
+    "notes": [
+      "docs/references/character-making.md"
     ],
     "revisions": [],
     "review": "历史记录"
@@ -1712,6 +1848,39 @@
     ],
     "notes": [
       "docs/visuals.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "VAST-AI-Research/SkinTokens",
+    "urls": [
+      "https://github.com/VAST-AI-Research/SkinTokens"
+    ],
+    "notes": [
+      "docs/references/character-making.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "VAST-AI-Research/TripoSG",
+    "urls": [
+      "https://github.com/VAST-AI-Research/TripoSG"
+    ],
+    "notes": [
+      "docs/references/character-making.md"
+    ],
+    "revisions": [],
+    "review": "历史记录"
+  },
+  {
+    "repo": "VAST-AI-Research/UniRig",
+    "urls": [
+      "https://github.com/VAST-AI-Research/UniRig"
+    ],
+    "notes": [
+      "docs/references/character-making.md"
     ],
     "revisions": [],
     "review": "历史记录"

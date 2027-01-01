@@ -189,4 +189,6 @@ node "$S/scripts/tools.mjs" setup "$ARCHIVE" "$SHA256" --offline
 
 可以走进去的地方，用 `playx create night --template moonbloom` 起步。这是《月下开花》的完整源码：第一人称走过夜里的沙丘，碰一下种子石，花从手边一路开到远处。规则和地形在 dunes.ts，颜色、形状和疏密在 view.ts，操作和文字在 game.ts。走路、环视、触屏摇杆、碰撞和时钟来自 `playx/walk`，光照、薄雾、成片植物和画面分辨率来自 `playx/vista`。
 
-这类作品的 offline.json 可以写三种步骤：`view` 检查主体是否在画面里，`walk` 用真实的摇杆或按键走到一个地标，`film` 在变化过程中连续截图。`playx verify night/game.ts --full` 会在竖屏和横屏各走一遍，报告走路用时、文件大小和本机显卡的每帧时间，并把所有画面拼成一张 scene.png。新增地标时，在 view.ts 的 `showSights` 里起个名字。帧时间来自这台电脑，不代表手机。
+更大的例子是《风起草生》（`examples/meadow`）：一片长出来的草地、一个会跑会爬会滑翔的人物、一座可以登顶的石崖。它是完整作品，不是模板。在仓库里用 `playx verify examples/meadow/game.ts --full` 试玩并检查，记录见[可走进的场景](references/walkable-places.md)。
+
+这类作品的 offline.json 可以写三种步骤：`view` 检查主体是否在画面里，`walk` 用真实的摇杆或按键走到一个地标，`film` 在变化过程中连续截图。`playx verify night/game.ts --full` 会在竖屏和横屏各走一遍，报告走路用时、文件大小和本机显卡的每帧时间，并把所有画面拼成一张 scene.png。新增地标时，在 view.ts 的 `showSights` 里起个名字。帧时间量的是开场画面，来自这台电脑，不代表手机。

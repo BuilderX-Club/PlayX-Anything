@@ -717,6 +717,476 @@
     ]
   },
   {
+    "title": "Anime Meadow",
+    "url": "https://github.com/andrewtdiz/anime-meadow",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 9,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "怎样算“像那一类”",
+        "context": "参考项目 Anime Meadow 是第一人称，没有人物，所以只能拿塞达尔作尺子。没有找到《旷野之息》林克可靠的面数。能确认的是明暗方式很关键：去掉卡通渲染后，角色看上去像塑料（Nintendo Life、Screen Rant，只读过摘要）。"
+      },
+      {
+        "source": "NOTICE.md",
+        "line": 98,
+        "topic": "License scope and third-party components",
+        "section": "Greenwake / 风起草生",
+        "context": "The walkable world in examples/meadow follows the look and the opening of Anime Meadow by Andrew DiZenzo (MIT, copyright 2026): a gray hall that turns into a painted meadow. Its palette, its way of shading grass, leaves and stone, and the order of the change were studied from that project. The code, the layout, the rules, the words and the sounds were written for PlayX. No file of Anime Meadow is included."
+      },
+      {
+        "source": "NOTICE.md",
+        "line": 110,
+        "topic": "License scope and third-party components",
+        "section": "Breakdown film",
+        "context": "The form of the breakdown film made by src/breakdown.ts follows the making-of film of Anime Meadow by Andrew DiZenzo (MIT, copyright 2026): one part on a stand, its code beside it and one number that moves. PlayX wrote its own implementation. It includes no code, footage or art of that project."
+      }
+    ]
+  },
+  {
+    "title": "Nintendo Life",
+    "url": "https://www.nintendolife.com/news/2021/11/random-ever-wondered-what-zelda-breath-of-the-wild-looks-like-without-cel-shading",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 9,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "怎样算“像那一类”",
+        "context": "参考项目 Anime Meadow 是第一人称，没有人物，所以只能拿塞达尔作尺子。没有找到《旷野之息》林克可靠的面数。能确认的是明暗方式很关键：去掉卡通渲染后，角色看上去像塑料（Nintendo Life、Screen Rant，只读过摘要）。"
+      }
+    ]
+  },
+  {
+    "title": "Screen Rant",
+    "url": "https://screenrant.com/zelda-breath-wild-no-cel-shading-plastic-nightmare/",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 9,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "怎样算“像那一类”",
+        "context": "参考项目 Anime Meadow 是第一人称，没有人物，所以只能拿塞达尔作尺子。没有找到《旷野之息》林克可靠的面数。能确认的是明暗方式很关键：去掉卡通渲染后，角色看上去像塑料（Nintendo Life、Screen Rant，只读过摘要）。"
+      }
+    ]
+  },
+  {
+    "title": "Quaternius 基础人物",
+    "url": "https://quaternius.com/packs/universalbasecharacters.html",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 47,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "素材",
+        "context": "Quaternius 基础人物|男女各一，约 1.15 万面，20 种发型|CC0，部分免费|首选"
+      }
+    ]
+  },
+  {
+    "title": "Quaternius 奇幻服装",
+    "url": "https://quaternius.com/packs/modularcharacteroutfitsfantasy.html",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 48,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "素材",
+        "context": "Quaternius 奇幻服装|12 套 62 个部件，免费版含游侠和农夫|CC0，部分免费|已用"
+      },
+      {
+        "source": "NOTICE.md",
+        "line": 102,
+        "topic": "License scope and third-party components",
+        "section": "Greenwake / 风起草生",
+        "context": "Clothes, boots and hands — Male_Ranger of Modular Character Outfits - Fantasy by Quaternius, free Standard edition, folder Legacy. SHA-256 of the archive d7d1196601ddeade…, downloaded 2026-12-31. Recoloured, simplified, without hood and pauldron."
+      }
+    ]
+  },
+  {
+    "title": "Quaternius 动作库",
+    "url": "https://quaternius.com/packs/universalanimationlibrary.html",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 49,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "素材",
+        "context": "Quaternius 动作库、动作库 2|共 250 多个动作。免费版有站、走、跑、跳、翻滚、攻击，没有攀爬循环和滑翔|CC0，部分免费|已用第一套"
+      },
+      {
+        "source": "NOTICE.md",
+        "line": 103,
+        "topic": "License scope and third-party components",
+        "section": "Greenwake / 风起草生",
+        "context": "Standing, walking, running, falling and landing — Universal Animation Library by Quaternius, free Standard edition, UAL1_Standard.glb, SHA-256 69591853d817488e…"
+      }
+    ]
+  },
+  {
+    "title": "动作库 2",
+    "url": "https://quaternius.com/packs/universalanimationlibrary2.html",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 49,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "素材",
+        "context": "Quaternius 动作库、动作库 2|共 250 多个动作。免费版有站、走、跑、跳、翻滚、攻击，没有攀爬循环和滑翔|CC0，部分免费|已用第一套"
+      }
+    ]
+  },
+  {
+    "title": "KayKit 冒险者",
+    "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 50,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "素材",
+        "context": "KayKit 冒险者|Q 版小人，约 6 千面，76 个动作|CC0|Q 版题材首选"
+      }
+    ]
+  },
+  {
+    "title": "VRoid 样例",
+    "url": "https://github.com/madjin/vrm-samples",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 51,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "素材",
+        "context": "VRoid 样例|动漫脸和头发，3.4 万到 4 万面|逐个看。用到的这个文件里写明 CC0|已用头部，减面后 1.2 万面"
+      },
+      {
+        "source": "NOTICE.md",
+        "line": 104,
+        "topic": "License scope and third-party components",
+        "section": "Greenwake / 风起草生",
+        "context": "Face, hair and neck — the VRoid sample Sakurada Fumiriya by pixiv, from madjin/vrm-samples, SHA-256 d8fb05f33e377df0…. The licence written in the file is CC0. Recoloured, rescaled and simplified, with its own eyes and a mark on the cheek. The school clothes of the sample are not used."
+      }
+    ]
+  },
+  {
+    "title": "MPFB",
+    "url": "https://github.com/makehumancommunity/mpfb2",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 52,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "素材",
+        "context": "MPFB|Blender 插件，调参数生成人体|代码 GPLv3，素材 CC0，产出不受限|写实体型备选，没有试"
+      }
+    ]
+  },
+  {
+    "title": "Mesh2Motion",
+    "url": "https://github.com/Mesh2Motion/mesh2motion-app",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 53,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "素材",
+        "context": "Mesh2Motion|网页里自动绑骨、套动作|代码 MIT，素材 CC0|备选，没有试"
+      }
+    ]
+  },
+  {
+    "title": "社区答疑",
+    "url": "https://community.adobe.com/t5/mixamo-discussions/mixamo-faq-licensing-royalties-ownership-eula-and-tos/td-p/13234775",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 54,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "素材",
+        "context": "Mixamo|大量动作|可以用在作品里，原始文件不能再分发（社区答疑，没有核对条款原文）|公开仓库不用"
+      }
+    ]
+  },
+  {
+    "title": "TRELLIS.2",
+    "url": "https://github.com/microsoft/TRELLIS.2",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 62,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "大模型",
+        "context": "图片变模型|TRELLIS.2|MIT，部分渲染依赖另有 NVIDIA 条款|至少 24 GB 显存。有社区 Mac 移植，质量没有核实"
+      }
+    ]
+  },
+  {
+    "title": "混元 3D 2.1",
+    "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 63,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "大模型",
+        "context": "图片变模型|混元 3D 2.1|腾讯社区许可，不含欧盟、英国和韩国，月活超过一百万要另谈|据一篇对比，风格化造型更干净。地区限制使它不适合做默认选项"
+      }
+    ]
+  },
+  {
+    "title": "一篇对比",
+    "url": "https://assetfurnace.com/blog/open-source-image-to-3d-tested",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 63,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "大模型",
+        "context": "图片变模型|混元 3D 2.1|腾讯社区许可，不含欧盟、英国和韩国，月活超过一百万要另谈|据一篇对比，风格化造型更干净。地区限制使它不适合做默认选项"
+      }
+    ]
+  },
+  {
+    "title": "Step1X-3D",
+    "url": "https://github.com/stepfun-ai/Step1X-3D",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 64,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "大模型",
+        "context": "图片变模型|Step1X-3D、TripoSG|Apache-2.0、MIT|授权最省心，人物质量没有资料"
+      }
+    ]
+  },
+  {
+    "title": "TripoSG",
+    "url": "https://github.com/VAST-AI-Research/TripoSG",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 64,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "大模型",
+        "context": "图片变模型|Step1X-3D、TripoSG|Apache-2.0、MIT|授权最省心，人物质量没有资料"
+      }
+    ]
+  },
+  {
+    "title": "StdGEN",
+    "url": "https://github.com/hyz317/StdGEN",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 65,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "大模型",
+        "context": "动漫人物|StdGEN|代码 Apache-2.0，权重据报只限研究|能把身体、衣服和头发分开，思路值得跟"
+      }
+    ]
+  },
+  {
+    "title": "UniRig",
+    "url": "https://github.com/VAST-AI-Research/UniRig",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 66,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "大模型",
+        "context": "自动绑骨|UniRig、SkinTokens、Puppeteer|MIT、MIT、Apache-2.0|SkinTokens 至少 14 GB 显存"
+      }
+    ]
+  },
+  {
+    "title": "SkinTokens",
+    "url": "https://github.com/VAST-AI-Research/SkinTokens",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 66,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "大模型",
+        "context": "自动绑骨|UniRig、SkinTokens、Puppeteer|MIT、MIT、Apache-2.0|SkinTokens 至少 14 GB 显存"
+      }
+    ]
+  },
+  {
+    "title": "Puppeteer",
+    "url": "https://github.com/Seed3D/Puppeteer",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 66,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "大模型",
+        "context": "自动绑骨|UniRig、SkinTokens、Puppeteer|MIT、MIT、Apache-2.0|SkinTokens 至少 14 GB 显存"
+      }
+    ]
+  },
+  {
+    "title": "Kimodo",
+    "url": "https://github.com/nv-tlabs/kimodo",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 67,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "大模型",
+        "context": "文字变动作|Kimodo、HY-Motion|Apache-2.0、腾讯许可|可以补攀爬、滑翔这类缺口"
+      }
+    ]
+  },
+  {
+    "title": "HY-Motion",
+    "url": "https://github.com/Tencent-Hunyuan/HY-Motion-1.0",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 67,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "大模型",
+        "context": "文字变动作|Kimodo、HY-Motion|Apache-2.0、腾讯许可|可以补攀爬、滑翔这类缺口"
+      }
+    ]
+  },
+  {
+    "title": "对比",
+    "url": "https://aigamingdev.com/blog/meshy-vs-tripo-vs-rodin-3d-game-assets/",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 68,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "大模型",
+        "context": "付费云服务|Meshy、Tripo、Rodin（对比）|Meshy 免费版要署名，Tripo 免费版不能商用|由创作者自己决定要不要付费"
+      }
+    ]
+  },
+  {
+    "title": "mcp-for-blender",
+    "url": "https://github.com/ahujasid/blender-mcp",
+    "kind": "GitHub",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 80,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "Blender MCP：不引入",
+        "context": "安全|运行仓库里看得见的脚本|社区版 mcp-for-blender 可以执行任意 Python，有 CVE-2026-10688 和 CVE-2026-10661。同意数据收集后会上传提示词、代码片段和截图"
+      }
+    ]
+  },
+  {
+    "title": "CVE-2026-10688",
+    "url": "https://osv.dev/vulnerability/CVE-2026-10688",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 80,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "Blender MCP：不引入",
+        "context": "安全|运行仓库里看得见的脚本|社区版 mcp-for-blender 可以执行任意 Python，有 CVE-2026-10688 和 CVE-2026-10661。同意数据收集后会上传提示词、代码片段和截图"
+      }
+    ]
+  },
+  {
+    "title": "CVE-2026-10661",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-10661",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 80,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "Blender MCP：不引入",
+        "context": "安全|运行仓库里看得见的脚本|社区版 mcp-for-blender 可以执行任意 Python，有 CVE-2026-10688 和 CVE-2026-10661。同意数据收集后会上传提示词、代码片段和截图"
+      }
+    ]
+  },
+  {
+    "title": "安装说明",
+    "url": "https://aztech3d.com/en/guides/blender-official-mcp-setup/",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 82,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "Blender MCP：不引入",
+        "context": "Blender 官方也有一个 MCP 服务器，需要 5.1 以上（安装说明、两者对比）。官网拒绝自动访问，以上没有核对原文。创作者想边看边调时可以自己装，优先官方版。Skill 不依赖它，也不提供安装步骤。"
+      }
+    ]
+  },
+  {
+    "title": "两者对比",
+    "url": "https://3dxdev.com/official-blender-mcp-vs-mcp-for-blender/",
+    "kind": "文章与文档",
+    "revision": null,
+    "notes": [
+      {
+        "source": "docs/references/character-making.md",
+        "line": 82,
+        "topic": "人物建模：从积木小人到能跑能爬的角色",
+        "section": "Blender MCP：不引入",
+        "context": "Blender 官方也有一个 MCP 服务器，需要 5.1 以上（安装说明、两者对比）。官网拒绝自动访问，以上没有核对原文。创作者想边看边调时可以自己装，优先官方版。Skill 不依赖它，也不提供安装步骤。"
+      }
+    ]
+  },
+  {
     "title": "参考方向",
     "url": "https://github.com/HKUDS/Game-Anything/blob/e6ae89180eda4937193448948601775b6346e087/games/reef/ga.json",
     "kind": "GitHub",
@@ -5164,7 +5634,7 @@
       },
       {
         "source": "NOTICE.md",
-        "line": 98,
+        "line": 114,
         "topic": "License scope and third-party components",
         "section": "Phaser author references",
         "context": "The local author guides under skills/playx-anything/references/phaser include the 33 Phaser 4.3.0 Agent Skills and the custom rendering appendix from Phaser, copyright (c) 2026 Richard Davey, Phaser Studio Inc., under the [MIT license](skills/playx-anything/references/phaser/LICENSE.txt). PlayX removes host-discovery metadata, rewrites links and adds compatibility notes. These references are separate from game exports."

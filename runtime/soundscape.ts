@@ -10,6 +10,7 @@ export type Voice = {
 export class Soundscape<K extends string> {
   private ctx?: AudioContext;
   private bus?: GainNode;
+  private voices?: GainNode;
   private noise?: AudioBuffer;
   private bed?: GainNode;
   private meter?: AnalyserNode;
@@ -28,6 +29,8 @@ export class Soundscape<K extends string> {
       this.meter = c.createAnalyser();
       this.meter.fftSize = 256;
       this.bus.connect(this.meter).connect(c.destination);
+      this.voices = c.createGain();
+      this.voices.connect(this.bus);
       this.noise = c.createBuffer(1, c.sampleRate * 3, c.sampleRate);
       const samples = this.noise.getChannelData(0);
       for (let i = 0; i < samples.length; i++)
@@ -73,7 +76,7 @@ export class Soundscape<K extends string> {
   }
   play(key: K, pan = 0) {
     const c = this.ctx;
-    if (!c || !this.bus || this.muted || this.paused) return;
+    if (!c || !this.voices || this.muted || this.paused) return;
     for (const v of this.cues[key]) {
       const gain = c.createGain(),
         t = c.currentTime + (v.delay ?? 0) * 0.001,
@@ -105,10 +108,18 @@ export class Soundscape<K extends string> {
       gain.gain.exponentialRampToValueAtTime(0.0001, end);
       const pos = c.createStereoPanner();
       pos.pan.value = Math.max(-1, Math.min(1, pan));
-      gain.connect(pos).connect(this.bus);
+      gain.connect(pos).connect(this.voices);
       src.start(t);
       src.stop(end);
     }
+  }
+  // Ends what still rings or waits for its delay, as on a restart. The air goes on.
+  hush() {
+    const c = this.ctx;
+    if (!c || !this.voices) return;
+    this.voices.gain.setTargetAtTime(0, c.currentTime, 0.02);
+    this.voices = c.createGain();
+    this.voices.connect(this.bus!);
   }
   dispose() {
     if (this.ctx) void this.ctx.close().catch(() => {});
