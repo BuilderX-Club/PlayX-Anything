@@ -30,7 +30,6 @@ const ui = createLanguage("meadow", {
     drop: "松手",
     again: "重来",
     sound: "声音",
-    fail: "请用支持 WebGL 2 的浏览器打开",
   },
   en: {
     title: "Greenwake",
@@ -57,7 +56,6 @@ const ui = createLanguage("meadow", {
     drop: "Let go",
     again: "Again",
     sound: "Sound",
-    fail: "Open this in a browser with WebGL 2",
   },
 });
 type Line = Parameters<typeof ui.t>[0];
@@ -272,8 +270,4 @@ async function begin() {
     requestAnimationFrame(frame);
   });
 }
-begin().catch((error) => {
-  console.error(error);
-  el("tip").textContent = ui.t("fail");
-  el("tip").hidden = false;
-});
+void begin();

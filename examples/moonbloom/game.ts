@@ -17,7 +17,6 @@ const ui = createLanguage("moonbloom", {
     bloomTouch: "到处走走",
     again: "重来",
     sound: "声音",
-    fail: "请用支持 WebGL 2 的浏览器打开",
   },
   en: {
     title: "Moonbloom",
@@ -32,7 +31,6 @@ const ui = createLanguage("moonbloom", {
     bloomTouch: "Wander as long as you like",
     again: "Again",
     sound: "Sound",
-    fail: "Open this in a browser with WebGL 2",
   },
 });
 const el = (id: string) => document.getElementById(id)!;
@@ -150,9 +148,4 @@ function begin() {
     requestAnimationFrame(frame);
   });
 }
-try {
-  begin();
-} catch (error) {
-  console.error(error);
-  el("tip").textContent = ui.t("fail");
-}
+begin();

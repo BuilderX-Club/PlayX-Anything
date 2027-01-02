@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import { catalog } from "../examples/catalog.js";
 
@@ -15,7 +16,9 @@ await build({
   outfile: dir + "/check.mjs",
   logLevel: "silent",
 });
-const { groups, mark, scope, select } = await import(dir + "/check.mjs");
+const { groups, mark, scope, select } = await import(
+  pathToFileURL(dir + "/check.mjs").href
+);
 const touched = (...files) => scope(files, catalog, catalog);
 const commands = (what) =>
   Object.values(select(what)).flatMap((checks) => checks.flatMap((c) => c.run));

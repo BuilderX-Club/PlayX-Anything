@@ -36,6 +36,10 @@ export const attribution = [
 ];
 const port =
   "\nModified 2D port of OpenGame OneHandInput, SafeAudioKit and GameFeel. Apache-2.0.\n";
+const noWebGL = fs.readFileSync(
+  new URL("../skills/playx-anything/assets/no-webgl.js", import.meta.url),
+  "utf8",
+);
 // Imported files become part of the script. Models arrive as bytes.
 export const loaders = {
   ".png": "dataurl",
@@ -158,7 +162,9 @@ export async function bundleScene(entry, engine = "phaser") {
           () =>
             '<meta http-equiv="Content-Security-Policy" content="' +
             policy +
-            '"><title>',
+            '">' +
+            (engine === "three" ? `<script>${noWebGL}</script>` : "") +
+            "<title>",
         )
         .replace("/*GAME*/", () => js),
     ) +

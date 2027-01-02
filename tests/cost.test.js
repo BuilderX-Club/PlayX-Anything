@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 
 fs.mkdirSync("out", { recursive: true });
@@ -15,7 +16,7 @@ await build({
   logLevel: "silent",
 });
 const { addMark, collect, check, report, template, totals } = await import(
-  dir + "/cost.mjs"
+  pathToFileURL(dir + "/cost.mjs").href
 );
 const at = (s) => new Date(Date.UTC(2026, 11, 31, 0, 0, s)).toISOString();
 const marks = [

@@ -25,7 +25,7 @@ Open a terminal in an existing game workspace. The command uses Node.js 22+ and 
 请在**打算制作游戏的工作区**运行下面的命令。第一次下载需要联网。编程 Agent 负责理解提示词，安装器不会修改模型设置、启动付费会话或上传游戏。
 
 ```sh
-npx --yes --package=https://github.com/BuilderX-Club/PlayX-Anything/releases/download/v0.1.0/playx-anything-0.1.0.tgz playx init --all
+npx --yes --package=https://github.com/BuilderX-Club/PlayX-Anything/releases/download/v0.1.1/playx-anything-0.1.1.tgz playx init --all
 ```
 
 For one host, replace `--all` with `--agent codex`, `--agent claude`, or an ID below. Use `--agent codex,claude` for several. Omit both to install only under `.agents/skills`. Reopen the workspace. If a host asks about workspace trust, review the files before enabling them.
@@ -115,8 +115,8 @@ The installer refuses to replace unmanaged folders, local edits or symbolic link
 - **Style library / 风格库** — [Download the standalone gallery](https://github.com/BuilderX-Club/PlayX-Anything/raw/refs/heads/main/examples/stylebook.html) to inspect 24 directions, play 16 interactive studies and save their production briefs.
 - **Player / 玩家** — save [arcade.html](../examples/arcade.html) and open it locally. No npm, credentials or server. Spatial games need WebGL 2. On mobile, a chat file preview may block scripts. Open the file in a browser.
 - **Skill / 创作** — the Canvas, model and first-person builders need only Node 22+ and the Skill folder. AI reasoning depends on the host. The optional pixel pipeline uses ply2d. Run it from a full checkout with npm ci.
-- **Delivery / 交付** — run npm ci in the checkout, then `node cli.js doctor ../my-game --agent codex --require-browser` to check local Chrome. The command launches and closes headless Chrome. Use your environment's browser launcher where required. An offline test runs only trusted code.
-- **Reproducibility / 复现** — `npx skills add` takes the Skill from main, which moves on. To keep one release, run `npx skills add 'BuilderX-Club/PlayX-Anything#v0.1.0'`. The Skill of a release always asks for the tools of that release.
+- **Delivery / 交付** — run npm ci in the checkout, then `node cli.js doctor ../my-game --agent codex --require-browser` to check the local browser. The command launches and closes Chrome or Edge without a window. Use your environment's browser launcher where required. An offline test runs only trusted code.
+- **Reproducibility / 复现** — `npx skills add` takes the Skill from main, which moves on. To keep one release, run `npx skills add 'BuilderX-Club/PlayX-Anything#v0.1.1'`. The Skill of a release always asks for the tools of that release.
 
 ## Troubleshooting · 排查
 
@@ -125,9 +125,10 @@ The installer refuses to replace unmanaged folders, local edits or symbolic link
 | npm download fails | Clone the repo, use the local installer or manually copy the Skill directory. Check Node with node -v. |
 | Agent cannot see it | Open the same workspace you installed into. Check the matrix, restart or reload, then open the actual SKILL.md. |
 | Local edits or unmanaged | Keep the existing work. Compare the installed folder with the checkout. Never delete custom files to make an installer pass. |
-| Chrome missing | Run static checks only or install Chrome separately. A draft is not a verified release. |
+| No browser for the check | Install Chrome or Edge, or run the command in the message, which downloads a Chromium. `PLAYX_BROWSER=<program file>` uses another Chromium browser such as Brave. A draft is not a verified release. |
+| A 3D game stays dark or asks for acceleration / 三维游戏一片黑或提示加速 | The browser has graphics acceleration off. In Edge or Chrome open Settings, search for “acceleration”, turn it on and restart the browser. 在 Edge 或 Chrome 的设置里搜索“加速”，打开后重启浏览器。 |
 | Pixel dependency missing | Run npm ci from a complete checkout, then npm run art -- examples/harbor/boat.json boat-review. |
-| Runtime reports network APIs | Remove unused loaders or embed authorized local resources. Recheck the exact exported bytes under offline Chrome. |
+| Runtime reports network APIs | Remove unused loaders or embed authorized local resources. Recheck the exact exported bytes offline. |
 | No WebGL 2 | Choose an independent 2D game or the 2D view of Last Light. A 3D game needs graphics support on its target device. |
 
 ## Optional local Studio / 可选本地工作台
@@ -160,17 +161,17 @@ node "$S/scripts/tools.mjs" build story/game.ts preview.html
 node "$S/scripts/tools.mjs" release story/game.ts release-v1
 ```
 
-`setup` downloads about 40 MB from [GitHub Releases](https://github.com/BuilderX-Club/PlayX-Anything/releases) and the dependencies from npm. Everything stays in `.playx/tools` of this project, about 210 MB on disk. Delete that folder to remove it. Testing and release need Google Chrome. FFmpeg is optional and makes the trailer.
+`setup` downloads about 40 MB from [GitHub Releases](https://github.com/BuilderX-Club/PlayX-Anything/releases) and the dependencies from npm. Everything stays in `.playx/tools` of this project, about 210 MB on disk. Delete that folder to remove it. Testing and release need Google Chrome or Microsoft Edge. Windows comes with Edge. FFmpeg is optional and makes the trailer.
 
-`setup` 从 GitHub Releases 下载约 40 MB，再从 npm 下载依赖，全部放在本项目的 `.playx/tools`，装好后约占 210 MB，删掉这个目录就是卸载。试玩检查和导出需要 Google Chrome。FFmpeg 可选，用来剪预告片。
+`setup` 从 GitHub Releases 下载约 40 MB，再从 npm 下载依赖，全部放在本项目的 `.playx/tools`，装好后约占 210 MB，删掉这个目录就是卸载。试玩检查和导出需要 Google Chrome 或 Microsoft Edge，Windows 自带 Edge。FFmpeg 可选，用来剪预告片。
 
 The SHA-256 comes from the same release, so it finds a broken download, not a changed release. To check against a digest you got elsewhere, or when the download fails, fetch the archive yourself:
 
 摘要和安装包来自同一个发布页，只能发现下载损坏，不能证明发布页没被改过。想用另外核对过的摘要，或者自动下载失败时，先自己下载再安装：
 
 ```sh
-curl -LO https://github.com/BuilderX-Club/PlayX-Anything/releases/download/v0.1.0/playx-anything-0.1.0.tgz
-node "$S/scripts/tools.mjs" setup playx-anything-0.1.0.tgz "$SHA256"
+curl -LO https://github.com/BuilderX-Club/PlayX-Anything/releases/download/v0.1.1/playx-anything-0.1.1.tgz
+node "$S/scripts/tools.mjs" setup playx-anything-0.1.1.tgz "$SHA256"
 ```
 
 From source, run `npm ci --ignore-scripts`, `npm run build` and `npm pack` in a checkout, and use the Skill of the same commit.

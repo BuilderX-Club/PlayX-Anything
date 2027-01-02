@@ -1,5 +1,6 @@
 import { cfRoot } from "../platforms/cloudflare/tools.js";
 import fs from "node:fs";
+import { openBrowser } from "./browser.js";
 import { translator } from "./locale.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -340,24 +341,20 @@ export async function manage(op, args, lang = "en") {
     if (!browser)
       console.log(
         t(
-          "Chrome / WebGL 2: not probed (use --require-browser)",
-          "Chrome / WebGL 2：未检查，使用 --require-browser 实测",
+          "Browser / WebGL 2: not probed (use --require-browser)",
+          "浏览器 / WebGL 2：未检查，使用 --require-browser 实测",
         ),
       );
     if (browser) {
-      const { chromium } = await import("playwright-core");
-      const b = await chromium.launch({
-        headless: true,
-        channel: "chrome",
-        timeout: 14000,
-      });
+      const b = await openBrowser({ timeout: 14000 }, lang);
       try {
         const page = await b.newPage({ offline: true });
         const ok = await page.evaluate(
           () => !!document.createElement("canvas").getContext("webgl2"),
         );
         console.log(
-          "Chrome " +
+          b.brand +
+            " " +
             b.version() +
             " · WebGL 2 " +
             (ok

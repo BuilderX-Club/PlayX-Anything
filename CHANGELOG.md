@@ -1,5 +1,16 @@
 # Changelog / 版本记录
 
+## 0.1.1
+
+2027-01-02. Works on Windows and without Chrome. / 能在 Windows 上用，也不再必须装 Chrome。
+
+- **Windows:** 0.1.0 could not build any TypeScript game there. `build`, `verify` and `release` stopped with `.playx-contract.ts not found`. Fixed. / 0.1.0 在 Windows 上做不了任何 TypeScript 游戏，构建、检查和导出都会报错，已修好。
+- **Edge:** `verify`, `release` and `doctor` needed Google Chrome. They now use Chrome, then Edge, then a downloaded Chromium. / 检查和导出以前只认 Chrome，现在依次用 Chrome、Edge 或下载的 Chromium。
+- **Dark 3D games:** a browser without graphics acceleration showed an empty page. The game now says what to turn on. Rebuild an earlier 3D game to get this. / 浏览器没开图形加速时，三维游戏只有一片黑，现在会告诉玩家打开什么。之前做的三维游戏要重新构建才有。
+- **Checked:** the games in this repository, 52 of them, play through their recorded input in the engines of Safari and Firefox on macOS. The six templates build, pass and open in Edge on Windows. Real iPhones and Android phones are still untested. / 仓库里的 52 款游戏在 macOS 上用 Safari 和 Firefox 的内核跑完了各自的操作回放，六个模板在 Windows 的 Edge 上构建、检查和打开都正常。真手机还没有测。
+
+To update, run `npx skills add BuilderX-Club/PlayX-Anything` again. / 更新方法：再运行一次 `npx skills add BuilderX-Club/PlayX-Anything`。
+
 ## 0.1.0
 
 2027-01-01. The first public version. / 第一个公开版本。

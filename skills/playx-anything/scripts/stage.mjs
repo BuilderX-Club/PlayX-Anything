@@ -73,7 +73,7 @@ export function canvasGame(
     ...(studio ? ["performance.js"] : []),
     ...(/\bdirectionKit\s*\(/.test(code) ? ["direction.js"] : []),
     ...(/\binkStudio\s*\(/.test(code) ? ["print.js"] : []),
-    ...(/\btoonStage\s*\(/.test(code) ? ["miniature.js", "toon.js"] : []),
+    ...(/\btoonStage\s*\(/.test(code) ? ["no-webgl.js", "miniature.js", "toon.js"] : []),
   ]
     .map(asset)
     .join("\n");

@@ -46,14 +46,14 @@ test("Every catalog game has a resolvable plan, including a shared source and ne
   for (const g of games) {
     const p = locate(g.source, { id: g.id });
     assert.equal(p.status, "resolved", g.id);
-    assert.equal(p.plan, g.plan);
-    assert.equal(locate(g.entry).plan, g.plan);
+    assert.equal(p.plan, path.normalize(g.plan));
+    assert.equal(locate(g.entry).plan, path.normalize(g.plan));
     assert.equal(locate(g.entry).id, g.id);
     for (const a of g.alternates ?? []) {
-      assert.equal(locate(a.source).plan, a.plan);
+      assert.equal(locate(a.source).plan, path.normalize(a.plan));
       assert.equal(locate(a.entry).variant, a.variant);
       for (const file of a.aliases ?? [])
-        assert.equal(locate(file).plan, a.plan);
+        assert.equal(locate(file).plan, path.normalize(a.plan));
     }
   }
   assert.equal(locate("examples/field.js").status, "ambiguous");
@@ -83,7 +83,10 @@ test("Standalone nested projects never silently grab an unrelated parent plan", 
   save(dir + "/offline.json", {});
   assert.equal(locate(entry).status, "missing");
   save(dir + "/src/fable-offline.json", {});
-  assert.equal(locate(entry).plan, dir + "/src/fable-offline.json");
+  assert.equal(
+    locate(entry).plan,
+    path.normalize(dir + "/src/fable-offline.json"),
+  );
   save(dir + "/src/offline.json", {});
   assert.equal(locate(entry).status, "ambiguous");
   const hand = JSON.parse(
