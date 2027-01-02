@@ -284,7 +284,7 @@ test("Nothing of the film is in the player, the ZIP, the source or the starter",
   };
   for (const f of fs.readdirSync("dist/phaser/starters", { recursive: true }))
     if (/\.(ts|json|html)$/.test(f))
-      files["starter/" + f] = fs.readFileSync(
+      files["starter/" + f.replaceAll(path.sep, "/")] = fs.readFileSync(
         path.join("dist/phaser/starters", f),
       );
   assert(files["source/rules.ts"] && files["starter/pond-lights/rules.ts"]);

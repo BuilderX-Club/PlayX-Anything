@@ -114,7 +114,7 @@ Beside steps:
 
   verify: () => `
 Builds the source, seals the ZIP and plays it. The plan is offline.json beside the
-entry unless named. Needs Chrome. playx doctor --require-browser checks that.
+entry unless named. Needs Chrome or Edge. playx doctor --require-browser checks that.
 
   --quick   default. Opens once: page errors, network attempts, a first input
             that changes #state, visible controls inside the screen

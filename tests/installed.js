@@ -9,12 +9,14 @@ const here = process.cwd();
 const dir = fs.mkdtempSync(
   path.resolve(process.env.PLAYX_TEST_PARENT || "out", "playx installed "),
 );
-const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 const opts = { timeout: 190000, encoding: "utf8", maxBuffer: 8e6 };
 const archive = JSON.parse(
   execFileSync(
-    npm,
-    ["pack", "--json", "--ignore-scripts", "--pack-destination", dir],
+    process.execPath,
+    [
+      process.env.npm_execpath,
+      ...["pack", "--json", "--ignore-scripts", "--pack-destination", dir],
+    ],
     opts,
   ),
 )[0];

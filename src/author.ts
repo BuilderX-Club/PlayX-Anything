@@ -258,7 +258,10 @@ function check(entry: string, proofs: boolean, audit = false, parts = false) {
     },
   };
   const options = ts.createCompilerHost(opt);
-  const guard = path.join(path.dirname(entry), ".playx-contract.ts");
+  // The compiler writes every path with /, also on Windows.
+  const guard = path
+    .join(path.dirname(entry), ".playx-contract.ts")
+    .replaceAll(path.sep, "/");
   const relative = "./" + path.basename(entry, ".ts");
   const code =
     "import * as game from " +
@@ -327,7 +330,7 @@ function check(entry: string, proofs: boolean, audit = false, parts = false) {
     .filter(
       (f) => !program.isSourceFileDefaultLibrary(f) && f.fileName !== guard,
     )
-    .map((f) => f.fileName);
+    .map((f) => path.normalize(f.fileName));
   return { inputs, engine, findings, errors: formatted };
 }
 

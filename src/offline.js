@@ -14,6 +14,7 @@ import {
 import { recorder } from "./trailer.js";
 import { differences, moments, promoKit } from "./promo.js";
 import { digest } from "../skills/playx-anything/scripts/project.mjs";
+import { openBrowser } from "./browser.js";
 import { translator } from "./locale.js";
 import { parse } from "parse5";
 import fs from "node:fs";
@@ -32,7 +33,8 @@ function prologueEnd(html) {
   const root = doc.childNodes.find((n) => n.nodeName === "html");
   const at = (n) => n?.sourceCodeLocation;
   let i =
-    at(root.childNodes.find((n) => n.nodeName === "head"))?.startTag?.endOffset ??
+    at(root.childNodes.find((n) => n.nodeName === "head"))?.startTag
+      ?.endOffset ??
     at(root)?.startTag?.endOffset ??
     at(doc.childNodes.find((n) => n.nodeName === "#documentType"))?.endOffset ??
     0;
@@ -733,7 +735,7 @@ export async function auditFile(
     await ctx.close();
   }
 }
-// Opens a sealed archive in Chrome from a private copy of its files, then removes both.
+// Opens a sealed archive in a browser from a private copy of its files, then removes both.
 export async function openArchive(archive, prefix, lang, use) {
   const work = fs.mkdtempSync(prefix);
   let browser;
@@ -744,13 +746,10 @@ export async function openArchive(archive, prefix, lang, use) {
       fs.writeFileSync(file, data, { flag: "wx" });
       return file;
     });
-    const { chromium } = await import("playwright-core");
-    browser = await chromium.launch({
-      channel: "chrome",
-      headless: true,
-      chromiumSandbox: true,
-      timeout: 18000,
-    });
+    browser = await openBrowser(
+      { chromiumSandbox: true, timeout: 18000 },
+      lang,
+    );
     const entry = path.join(work, profile.entry);
     return await use({ browser, work, files, entry });
   } finally {
